@@ -22,4 +22,4 @@ python3 -B -m unittest discover -s scripts/qa -p 'test_replay_migrations_091_qa.
 
 Review receipts with a read-only query against the QA container's `abashyaka_qa_replay_audit.receipts`; expect versions `091` and `complete`. The runner deliberately stops if another inventory change is present; extending its pinned baseline requires separate review and validation.
 
-The original Abashyaka repository retains the migration 091 repair plan and prior acceptance evidence. The [OdSaathi foundation record](../../../docs/migration/phase-01-foundation.md) documents the reconciled migration chain and its replay. Deployments require separate approval.
+The original Abashyaka repository retains the migration 091 repair plan and prior acceptance evidence. The [Phase 03 record](../../../docs/migration/phase-03-fresh-database.md) describes how to validate a clean database containing only the reviewed reference data after this replay. Deployments require separate approval.
