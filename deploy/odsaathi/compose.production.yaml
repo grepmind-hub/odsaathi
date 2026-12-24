@@ -1,0 +1,47 @@
+services:
+  api:
+    environment:
+      APP_ENV: production
+      SMS_PROVIDER: fast2sms
+      FAST2SMS_API_KEY: ${FAST2SMS_API_KEY:?Set the server-side Fast2SMS API key}
+      FAST2SMS_DLT_SENDER_ID: ${FAST2SMS_DLT_SENDER_ID:?Set the approved DLT sender}
+      FAST2SMS_DLT_MESSAGE_ID: ${FAST2SMS_DLT_MESSAGE_ID:?Set the approved Fast2SMS DLT Message ID}
+      FAST2SMS_OTP_VARIABLES: ${FAST2SMS_OTP_VARIABLES:?Set the variables in approved DLT template order}
+      QA_OTP_DELIVERY_ENABLED: 'false'
+      QA_OTP_DELIVERY_URL: ''
+      QA_OTP_ALLOWLIST: ''
+      QA_OTP_RUN_ID: ''
+      QA_OTP_WRITER_TOKEN: ''
+      FCM_TEST_OTP_ENABLED: 'false'
+      RIDER_DISPATCH_ENABLED: 'false'
+      RIDER_EARNINGS_ALLOW_SYNTHETIC: 'false'
+      RIDER_EARNINGS_POSTING_ENABLED: 'false'
+      RIDER_EARNINGS_POLICY_APPROVED: 'false'
+      SANDBOX_COD_ENABLED: 'false'
+      PAYMENT_SANDBOX_ENABLED: 'false'
+      PAYMENT_SANDBOX_WEBHOOK_SECRET: ''
+      PAYMENT_SANDBOX_WEBHOOK_KEY_ID: ''
+      PAYMENT_SANDBOX_QA_USER_IDS: ''
+      PAYMENT_PROVIDER: disabled
+      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:?Set the approved OdSaathi OAuth audience}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://odsaathi.com,https://admin.odsaathi.com,https://merchant.odsaathi.com}
+    networks: !override [data, app, edge]
+
+  cloudflared:
+    container_name: odsaathi-cloudflared
+    profiles: [tunnel]
+    image: ${CLOUDFLARED_IMAGE:?Set a digest-pinned Cloudflare Tunnel image}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    user: '1000:1000'
+    command: [tunnel, --no-autoupdate, run, --token-file, /run/secrets/tunnel_token]
+    secrets: [tunnel_token]
+    depends_on:
+      nginx:
+        condition: service_healthy
+    networks: [edge]
+    mem_limit: 256m
+
+secrets:
+  tunnel_token:
+    file: ${TUNNEL_TOKEN_FILE:-/opt/odsaathi/secrets/tunnel-token}

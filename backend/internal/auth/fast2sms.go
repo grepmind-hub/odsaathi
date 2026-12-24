@@ -17,6 +17,7 @@ import (
 )
 
 const fast2SMSSendOTPEndpoint = "https://www.fast2sms.com/dev/otp/send"
+const fast2SMSDLTEndpoint = "https://www.fast2sms.com/dev/bulkV2"
 
 // fast2SMSOTPProvider sends the backend-generated code through Fast2SMS's
 // current Smart OTP template endpoint. Provider-side verification is not used:
@@ -25,21 +26,32 @@ type fast2SMSOTPProvider struct {
 	endpoint   string
 	apiKey     string
 	templateID string
+	dltSender  string
+	dltMessage string
 	variables  string
 	client     *http.Client
 }
 
 func newFast2SMSOTPProvider(cfg *config.Config) (*fast2SMSOTPProvider, error) {
-	if cfg == nil || strings.TrimSpace(cfg.Fast2SMSAPIKey) == "" || strings.TrimSpace(cfg.Fast2SMSOTPTemplateID) == "" {
+	if cfg == nil {
 		return nil, errors.New("Fast2SMS OTP configuration is incomplete")
+	}
+	if err := cfg.ValidateFast2SMSTemplate(); err != nil {
+		return nil, err
 	}
 	if cfg.Fast2SMSRequestTimeout <= 0 || cfg.Fast2SMSRequestTimeout > 20*time.Second {
 		return nil, errors.New("Fast2SMS OTP timeout is invalid")
 	}
+	endpoint := fast2SMSSendOTPEndpoint
+	if cfg.Fast2SMSDLTSenderID != "" {
+		endpoint = fast2SMSDLTEndpoint
+	}
 	return &fast2SMSOTPProvider{
-		endpoint:   fast2SMSSendOTPEndpoint,
+		endpoint:   endpoint,
 		apiKey:     strings.TrimSpace(cfg.Fast2SMSAPIKey),
 		templateID: strings.TrimSpace(cfg.Fast2SMSOTPTemplateID),
+		dltSender:  cfg.Fast2SMSDLTSenderID,
+		dltMessage: cfg.Fast2SMSDLTMessageID,
 		variables:  cfg.Fast2SMSOTPVariables,
 		client:     fast2SMSHTTPClient(cfg.Fast2SMSRequestTimeout),
 	}, nil
@@ -79,6 +91,14 @@ type fast2SMSSendResponse struct {
 	RequestID  string `json:"request_id"`
 }
 
+type fast2SMSDLTRequest struct {
+	Route     string `json:"route"`
+	Sender    string `json:"sender_id"`
+	MessageID string `json:"message"`
+	Variables string `json:"variables_values"`
+	Numbers   string `json:"numbers"`
+}
+
 func (p *fast2SMSOTPProvider) SendOTP(ctx context.Context, delivery OTPDelivery) error {
 	if p == nil || p.client == nil || ctx == nil || ctx.Err() != nil {
 		return errors.New("OTP delivery unavailable")
@@ -99,11 +119,21 @@ func (p *fast2SMSOTPProvider) SendOTP(ctx context.Context, delivery OTPDelivery)
 		return errors.New("OTP delivery unavailable")
 	}
 
-	body, err := json.Marshal(fast2SMSSendRequest{
+	var payload any = fast2SMSSendRequest{
 		Mobile: mobile, OTPTemplateID: p.templateID, OTPExpiry: expiryMinutes,
 		OTPLength: len(delivery.Code), OTP: delivery.Code, VariablesValues: p.variables,
 		UserDefined1: delivery.ChallengeID,
-	})
+	}
+	if p.dltSender != "" {
+		variables := strings.NewReplacer("{otp}", delivery.Code, "{minutes}", fmt.Sprint(expiryMinutes)).Replace(p.variables)
+		for _, value := range strings.Split(variables, "|") {
+			if value == "" || len([]rune(value)) > 40 || strings.ContainsAny(value, "{}\r\n") {
+				return errors.New("OTP delivery unavailable")
+			}
+		}
+		payload = fast2SMSDLTRequest{Route: "dlt", Sender: p.dltSender, MessageID: p.dltMessage, Variables: variables, Numbers: mobile}
+	}
+	body, err := json.Marshal(payload)
 	if err != nil {
 		p.logResult("request_error", 0)
 		return errors.New("OTP delivery unavailable")

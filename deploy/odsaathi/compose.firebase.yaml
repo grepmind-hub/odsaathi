@@ -1,0 +1,12 @@
+services:
+  api:
+    environment:
+      FCM_PROJECT_ID: ${FCM_PROJECT_ID:?Set the dedicated OdSaathi Firebase project ID}
+      FCM_SERVICE_ACCOUNT_PATH: /secrets/firebase-service-account.json
+    volumes:
+      - type: bind
+        source: ${FCM_SERVICE_ACCOUNT_FILE:?Set the protected OdSaathi service-account file}
+        target: /secrets/firebase-service-account.json
+        read_only: true
+        bind:
+          create_host_path: false

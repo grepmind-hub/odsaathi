@@ -37,6 +37,8 @@ type Config struct {
 	Fast2SMSAPIKey         string
 	Fast2SMSOTPTemplateID  string
 	Fast2SMSOTPVariables   string
+	Fast2SMSDLTSenderID    string
+	Fast2SMSDLTMessageID   string
 	Fast2SMSRequestTimeout time.Duration
 	QAOTPDeliveryRequested bool
 	QAOTPDeliveryEnabled   bool
@@ -175,6 +177,8 @@ func Load() *Config {
 		Fast2SMSAPIKey:         getenv("FAST2SMS_API_KEY", ""),
 		Fast2SMSOTPTemplateID:  getenv("FAST2SMS_OTP_TEMPLATE_ID", ""),
 		Fast2SMSOTPVariables:   getenv("FAST2SMS_OTP_VARIABLES", ""),
+		Fast2SMSDLTSenderID:    strings.TrimSpace(os.Getenv("FAST2SMS_DLT_SENDER_ID")),
+		Fast2SMSDLTMessageID:   strings.TrimSpace(os.Getenv("FAST2SMS_DLT_MESSAGE_ID")),
 		Fast2SMSRequestTimeout: parseDuration(getenv("FAST2SMS_REQUEST_TIMEOUT", "5s")),
 		QAOTPDeliveryRequested: qaOTPRequested,
 		QAOTPDeliveryEnabled:   qaOTPAllowed,
@@ -328,8 +332,8 @@ func (c *Config) ValidateAuth() error {
 		if !strings.EqualFold(c.Env, "production") {
 			return errors.New("Fast2SMS delivery is restricted to production; use the isolated QA provider for tests")
 		}
-		if strings.TrimSpace(c.Fast2SMSAPIKey) == "" || strings.TrimSpace(c.Fast2SMSOTPTemplateID) == "" {
-			return errors.New("Fast2SMS requires a server-side API key and approved OTP template ID")
+		if err := c.ValidateFast2SMSTemplate(); err != nil {
+			return err
 		}
 		if c.Fast2SMSRequestTimeout <= 0 || c.Fast2SMSRequestTimeout > 20*time.Second {
 			return errors.New("Fast2SMS request timeout must be greater than zero and at most 20 seconds")
@@ -355,6 +359,27 @@ func (c *Config) ValidateAuth() error {
 	// web client from google-services.json.
 	if strings.TrimSpace(c.GoogleOAuthClientID) == "" && strings.EqualFold(c.Env, "production") {
 		return errors.New("GOOGLE_OAUTH_CLIENT_ID is required in production")
+	}
+	return nil
+}
+
+// ValidateFast2SMSTemplate checks the selected route without exposing provider credentials.
+func (c *Config) ValidateFast2SMSTemplate() error {
+	if strings.TrimSpace(c.Fast2SMSAPIKey) == "" {
+		return errors.New("Fast2SMS requires a server-side API key")
+	}
+	if c.Fast2SMSDLTSenderID == "" && c.Fast2SMSDLTMessageID == "" {
+		if strings.TrimSpace(c.Fast2SMSOTPTemplateID) == "" {
+			return errors.New("Fast2SMS Smart OTP requires an approved OTP template ID")
+		}
+		return nil
+	}
+	if c.Fast2SMSOTPTemplateID != "" || len(c.Fast2SMSDLTSenderID) != 6 || strings.Trim(c.Fast2SMSDLTSenderID, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") != "" ||
+		c.Fast2SMSDLTMessageID == "" || strings.Trim(c.Fast2SMSDLTMessageID, "0123456789") != "" {
+		return errors.New("Fast2SMS DLT requires an approved sender and numeric Message ID, with Smart OTP unset")
+	}
+	if strings.Count(c.Fast2SMSOTPVariables, "{otp}") != 1 {
+		return errors.New("Fast2SMS DLT variables require one {otp} placeholder in approved order")
 	}
 	return nil
 }

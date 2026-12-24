@@ -6,6 +6,7 @@
 **/google-services.json
 **/GoogleService-Info.plist
 **/firebase-service-account*.json
+**/service-account*.json
 **/key.properties
 *.jks
 *.keystore

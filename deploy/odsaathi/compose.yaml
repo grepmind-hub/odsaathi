@@ -55,9 +55,7 @@ services:
       context: ../../backend
       target: api
     environment:
-      # Staging environment: FCM test OTP is restricted to APP_ENV=qa.
-      # Change to 'production' and set FCM_TEST_OTP_ENABLED=false when
-      # real SMS OTP delivery is enabled.
+      # Isolated QA defaults. The production overlay replaces this OTP route.
       APP_ENV: qa
       APP_BASE_URL: ${APP_BASE_URL:-https://api.odsaathi.com}
       DB_HOST: postgres
@@ -72,12 +70,13 @@ services:
       RIDER_EARNINGS_ALLOW_SYNTHETIC: "true"
       RIDER_EARNINGS_POSTING_ENABLED: "true"
       SANDBOX_COD_ENABLED: "${SANDBOX_COD_ENABLED:-false}"
-      PAYMENT_SANDBOX_ENABLED: "false"
+      PAYMENT_SANDBOX_ENABLED: ${PAYMENT_SANDBOX_ENABLED:-false}
+      PAYMENT_SANDBOX_WEBHOOK_SECRET: ${PAYMENT_SANDBOX_WEBHOOK_SECRET:-}
+      PAYMENT_SANDBOX_WEBHOOK_KEY_ID: ${PAYMENT_SANDBOX_WEBHOOK_KEY_ID:-}
+      PAYMENT_SANDBOX_QA_USER_IDS: ${PAYMENT_SANDBOX_QA_USER_IDS:-}
       RIDER_EARNINGS_POLICY_APPROVED: "true"
       S3_ENDPOINT: http://minio:9000
       MINIO_ENDPOINT: minio:9000
-      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?Set the MinIO administrator user}
-      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set the MinIO administrator password}
       S3_BUCKET: odsaathi-media
       S3_PRIVATE_BUCKET: odsaathi-private-billing
       S3_ACCESS_KEY: ${S3_APP_ACCESS_KEY:?Set the restricted MinIO application key}
@@ -85,22 +84,18 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-}
       DB_MAX_OPEN_CONNS: ${DB_MAX_OPEN_CONNS:-25}
       DB_MAX_IDLE_CONNS: ${DB_MAX_IDLE_CONNS:-25}
-      # Firebase Cloud Messaging — staging OTP delivery.
+      # The Firebase overlay supplies the read-only service-account mount.
       FCM_PROJECT_ID: ${FCM_PROJECT_ID:-}
-      FCM_SERVICE_ACCOUNT_PATH: /secrets/firebase-service-account.json
       FCM_HTTP_TIMEOUT: 10s
       FCM_MAX_RETRIES: "3"
-      # Enable FCM test OTP for QA/staging. Set to "false" in production.
-      FCM_TEST_OTP_ENABLED: "true"
+      FCM_TEST_OTP_ENABLED: ${FCM_TEST_OTP_ENABLED:-false}
       FCM_TEST_OTP_CHANNEL: verification
       # QA OTP allowlist: approved staging phone numbers only.
-      QA_OTP_ALLOWLIST: ${QA_OTP_ALLOWLIST:?Set the QA OTP allowlist}
-      QA_OTP_RUN_ID: ${QA_OTP_RUN_ID:?Set the QA OTP run ID}
-      QA_OTP_WRITER_TOKEN: ${QA_OTP_WRITER_TOKEN:?Set the QA OTP writer token}
+      QA_OTP_ALLOWLIST: ${QA_OTP_ALLOWLIST:-}
+      QA_OTP_RUN_ID: ${QA_OTP_RUN_ID:-}
+      QA_OTP_WRITER_TOKEN: ${QA_OTP_WRITER_TOKEN:-}
       # Google Sign-In backend verification.
-      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:?Set the Google web OAuth client ID}
-    volumes:
-      - /opt/odsaathi/secrets/firebase/service-account.json:/secrets/firebase-service-account.json:ro
+      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -134,11 +129,11 @@ services:
       QA_OTP_READER_ENABLED: "true"
       QA_OTP_INBOX_DIR: /run/qa-otp
       QA_OTP_LISTEN_ADDR: ":8090"
-      QA_OTP_RUN_ID: ${QA_OTP_RUN_ID:?Set the QA OTP run ID}
+      QA_OTP_RUN_ID: ${QA_OTP_RUN_ID:-}
       QA_OTP_RUNNER_ID: ${QA_OTP_RUNNER_ID:-qa-runner-dev}
-      QA_OTP_RUNNER_SECRET: ${QA_OTP_RUNNER_SECRET:?Set the QA OTP runner secret}
-      QA_OTP_WRITER_SECRET: ${QA_OTP_WRITER_TOKEN:?Set the QA OTP writer token}
-      QA_OTP_ALLOWLIST: ${QA_OTP_ALLOWLIST:?Set the QA OTP allowlist}
+      QA_OTP_RUNNER_SECRET: ${QA_OTP_RUNNER_SECRET:-}
+      QA_OTP_WRITER_SECRET: ${QA_OTP_WRITER_TOKEN:-}
+      QA_OTP_ALLOWLIST: ${QA_OTP_ALLOWLIST:-}
     ports:
       - "127.0.0.1:18085:8090"
     healthcheck:
@@ -224,22 +219,6 @@ services:
     networks: [app, edge]
     mem_limit: 128m
 
-  cloudflared:
-    <<: *service
-    container_name: odsaathi-cloudflared
-    profiles: [tunnel]
-    image: ${CLOUDFLARED_IMAGE:?Set a digest-pinned Cloudflare Tunnel image}
-    # The verified deployment account owns the mode-0600 token file.
-    user: "1000:1000"
-    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/tunnel_token"]
-    secrets:
-      - tunnel_token
-    depends_on:
-      nginx:
-        condition: service_healthy
-    networks: [edge]
-    mem_limit: 256m
-
 networks:
   data:
     internal: true
@@ -254,7 +233,3 @@ networks:
 volumes:
   postgres:
   minio:
-
-secrets:
-  tunnel_token:
-    file: ${TUNNEL_TOKEN_FILE:-/opt/odsaathi/secrets/tunnel-token}

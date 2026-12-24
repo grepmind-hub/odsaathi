@@ -9,6 +9,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"odsaathi/backend/pkg/config"
 )
 
 func TestFast2SMSUsesServerGeneratedOTPAndCurrentTemplateContract(t *testing.T) {
@@ -123,6 +125,47 @@ func TestFast2SMSProviderFailuresAreGenericAndNeverRetried(t *testing.T) {
 			t.Fatalf("ambiguous provider POST count=%d, want exactly one", got)
 		}
 	})
+}
+
+func TestFast2SMSDLTUsesApprovedVariableOrder(t *testing.T) {
+	delivery := validFast2SMSDelivery()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var payload fast2SMSDLTRequest
+		if r.URL.Path != "/dev/bulkV2" || r.Header.Get("Authorization") != "test-api-key" ||
+			json.NewDecoder(r.Body).Decode(&payload) != nil {
+			t.Error("DLT request did not use the expected endpoint, authorization and JSON content")
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		if payload.Route != "dlt" || payload.Sender != "SAMPLE" || payload.MessageID != "123456" ||
+			payload.Numbers != strings.TrimPrefix(delivery.PhoneE164, "+91") ||
+			payload.Variables != "OdSaathi|"+delivery.Code+"|2" {
+			t.Error("DLT payload did not match the approved variable order")
+		}
+		_, _ = w.Write([]byte(`{"return":true}`))
+	}))
+	defer server.Close()
+
+	cfg := &config.Config{
+		Fast2SMSAPIKey: "test-api-key", Fast2SMSDLTSenderID: "SAMPLE", Fast2SMSDLTMessageID: "123456",
+		Fast2SMSOTPVariables: "OdSaathi|{otp}|{minutes}", Fast2SMSRequestTimeout: time.Second,
+	}
+	provider, err := newFast2SMSOTPProvider(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if provider.endpoint != fast2SMSDLTEndpoint {
+		t.Fatal("DLT configuration selected the wrong provider endpoint")
+	}
+	provider.endpoint = server.URL + "/dev/bulkV2"
+	delivery.ExpiresAt = delivery.CreatedAt.Add(61 * time.Second)
+	if err := provider.SendOTP(context.Background(), delivery); err != nil {
+		t.Fatal(err)
+	}
+	cfg.Fast2SMSOTPVariables = "OdSaathi|{minutes}"
+	if _, err := newFast2SMSOTPProvider(cfg); err == nil {
+		t.Fatal("DLT configuration accepted a missing OTP placeholder")
+	}
 }
 
 func TestFast2SMSRejectsUnsupportedOrMalformedDelivery(t *testing.T) {
