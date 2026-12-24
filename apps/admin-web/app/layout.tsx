@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  icons: { icon: "/odsaathi_logo.png" },
+  icons: { icon: '/admin/odsaathi_logo.png' },
   title: 'OdSaathi — Admin',
   description: 'Platform moderation and operations portal',
 }

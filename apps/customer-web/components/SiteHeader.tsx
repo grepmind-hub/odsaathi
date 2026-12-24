@@ -63,14 +63,11 @@ export function SiteHeader() {
           <Link href="/" className="group flex shrink-0 items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/customer/odsaathi_logo.png"
+              src="/customer/odsaathi_wordmark.png"
               alt="OdSaathi"
-              className="h-9 w-9 rounded-xl bg-white p-1 shadow-sm transition-transform duration-200 group-hover:scale-105"
+              className="h-9 w-[108px] rounded-lg bg-white object-contain sm:h-11 sm:w-[132px]"
             />
             <div className="leading-tight">
-              <span className="block whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">
-                OdSaathi <span className="font-bold text-teal-200/90">| ଆବଶ୍ୟକ</span>
-              </span>
               <span className="hidden text-[10px] font-medium tracking-wide text-teal-100/80 xl:block">
                 {t('Everything Nearby. One Tap Away.', 'ସବୁକିଛି ନିକଟରେ। ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ।')}
               </span>

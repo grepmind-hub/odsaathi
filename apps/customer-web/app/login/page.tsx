@@ -246,14 +246,14 @@ export default function LoginPage() {
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/customer/odsaathi_logo.png"
+            src="/customer/odsaathi_wordmark.png"
             alt="OdSaathi"
-            className="mx-auto h-14 w-14 rounded-2xl bg-white p-1.5 shadow-md"
+            className="mx-auto h-14 w-[168px] rounded-xl bg-white object-contain shadow-md"
           />
           <h1 className="mt-3 text-xl font-extrabold tracking-tight">
             {step === 'otp'
               ? t('Verify OTP', 'OTP ଯାଞ୍ଚ କରନ୍ତୁ')
-              : t('Sign in to OdSaathi', 'ଆବଶ୍ୟକରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ')}
+              : t('Sign in to OdSaathi', 'ଓଡ଼ସାଥୀରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ')}
           </h1>
           <p className="mt-1 text-xs text-teal-100/90">
             {!serviceabilityVerified

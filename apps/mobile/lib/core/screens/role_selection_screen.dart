@@ -178,7 +178,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                   children: [
                     const SizedBox(height: 4),
 
-                    // Top Brand Logo (Option 2 Commerce-A)
+                    // OdSaathi heritage emblem.
                     const Center(child: OdSaathiLogoMark(size: 68)),
                     const SizedBox(height: 6),
 

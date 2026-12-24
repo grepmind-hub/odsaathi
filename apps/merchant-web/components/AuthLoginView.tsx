@@ -57,7 +57,7 @@ export function AuthLoginView({ onLoginSuccess }: {
   return (
     <main className="grid min-h-screen place-items-center bg-background p-4">
       <section className="w-full max-w-md rounded-2xl border border-borderMuted bg-surface p-6 shadow-card sm:p-8">
-        <BrandLogo size={44} className="mb-4 rounded-xl" />
+        <BrandLogo size={56} className="mb-4 rounded-xl border border-borderMuted" wordmark />
         <h1 className="text-2xl font-bold text-slateText-main">
           {changingPassword ? 'Set your password' : 'Sign in to Merchant Web'}
         </h1>

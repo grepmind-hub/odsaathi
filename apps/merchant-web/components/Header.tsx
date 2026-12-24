@@ -36,10 +36,9 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Brand & Workspace Title */}
       <div className="flex items-center space-x-6">
         <div className="flex items-center space-x-3">
-          <BrandLogo size={40} className="shrink-0 rounded-xl shadow-md" alt="" />
+          <BrandLogo size={36} className="shrink-0 rounded-lg border border-borderMuted" wordmark />
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-lg font-bold tracking-tight text-slateText-main">OdSaathi</span>
               <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
                 Merchant
               </span>

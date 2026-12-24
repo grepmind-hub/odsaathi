@@ -104,7 +104,7 @@ class OdSaathiPremiumHeader extends StatelessWidget {
     final palette = context.odsaathi;
     return Row(
       children: [
-        // Brand Logo (Option 2 Commerce-A)
+        // OdSaathi heritage emblem.
         const OdSaathiLogoMark(size: 32),
         const SizedBox(width: 8),
 

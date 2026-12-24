@@ -366,7 +366,6 @@ class _OrderShoppingHubScreenState
                         OdSaathiLogoMark(
                           size: 28,
                           badgeColor: OdSaathiColors.pureWhite,
-                          letterColor: OdSaathiColors.signatureTeal,
                         ),
                         SizedBox(width: 8),
                         Text(

@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, Lock, Phone, ShieldCheck, User } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, Lock, Phone, User } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -177,14 +178,13 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F3F6FC] px-4 py-10">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-28 -top-32 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F3F7F8] px-4 py-10">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-28 -top-32 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -right-20 h-96 w-96 rounded-full bg-teal-100/60 blur-3xl" />
       <Card className="relative w-full max-w-md rounded-3xl border border-white/80 bg-white/95 shadow-[0_24px_80px_-32px_rgba(21,48,100,.28)] backdrop-blur">
         <CardHeader className="space-y-4 px-8 pt-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#087F0D] text-white shadow-lg shadow-emerald-900/20">
-            <ShieldCheck className="h-7 w-7" />
-          </div>
+          <Image src="/admin/odsaathi_wordmark.png" alt="OdSaathi" width={180} height={60}
+            className="mx-auto rounded-xl border border-[#E4E7EC]" unoptimized />
           <div className="space-y-1">
             <CardTitle className="text-2xl font-bold tracking-tight text-[#172820]">Admin sign in</CardTitle>
             <CardDescription className="text-sm text-[#64748B]">Secure access to OdSaathi platform operations</CardDescription>
@@ -268,7 +268,7 @@ export default function LoginPage() {
 
               <Button
                 type="submit"
-                className="h-12 w-full rounded-xl bg-[#087F0D] text-base font-semibold hover:bg-[#06680A]"
+                className="h-12 w-full rounded-xl bg-[#00545B] text-base font-semibold hover:bg-[#003D44]"
                 disabled={loading || !username.trim() || !password}
               >
                 {loading ? 'Verifying credentials…' : <>Sign in to Admin <ArrowRight className="ml-2 h-4 w-4" /></>}
@@ -284,7 +284,7 @@ export default function LoginPage() {
                 </span>
               </label>
               {error && <p role="alert" className="rounded-xl border border-rose-100 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">{error}</p>}
-              <Button type="submit" className="h-12 w-full rounded-xl bg-[#087F0D] text-base font-semibold hover:bg-[#06680A]" disabled={loading}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-[#00545B] text-base font-semibold hover:bg-[#003D44]" disabled={loading}>
                 {loading ? 'Sending code…' : <>Continue securely <ArrowRight className="ml-2 h-4 w-4" /></>}
               </Button>
               {pinEnrolled && (
@@ -306,7 +306,7 @@ export default function LoginPage() {
                 <Input type="password" inputMode="numeric" autoComplete="new-password" pattern="[0-9]{6}" maxLength={6} value={confirmPIN} onChange={(event) => setConfirmPIN(event.target.value.replace(/[^0-9]/g, ''))} required className="h-12 rounded-xl" />
               </label>}
               {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
-              <Button type="submit" className="h-12 w-full rounded-xl bg-[#087F0D] hover:bg-[#06680A]" disabled={loading || pin.length !== 6 || (step === 'enroll' && confirmPIN.length !== 6)}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-[#00545B] hover:bg-[#003D44]" disabled={loading || pin.length !== 6 || (step === 'enroll' && confirmPIN.length !== 6)}>
                 {loading ? 'Please wait…' : step === 'enroll' ? 'Save PIN' : 'Verify PIN'}
               </Button>
               <Button type="button" variant="outline" className="h-12 w-full" disabled={loading} onClick={() => {
@@ -330,19 +330,19 @@ export default function LoginPage() {
                 </span>
               </label>
               {error && <p role="alert" className="rounded-xl border border-rose-100 bg-rose-50 px-3.5 py-3 text-sm text-rose-700">{error}</p>}
-              <Button type="submit" className="h-12 w-full rounded-xl bg-[#087F0D] text-base font-semibold hover:bg-[#06680A]" disabled={loading || otp.length !== 6}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-[#00545B] text-base font-semibold hover:bg-[#003D44]" disabled={loading || otp.length !== 6}>
                 {loading ? 'Verifying…' : <>Verify and continue <ArrowRight className="ml-2 h-4 w-4" /></>}
               </Button>
-              <button type="button" disabled={loading || resendSeconds > 0} onClick={() => requestOtp(phone)} className="min-h-11 w-full text-sm font-medium text-[#087F0D] disabled:text-[#98A2B3]">
+              <button type="button" disabled={loading || resendSeconds > 0} onClick={() => requestOtp(phone)} className="min-h-11 w-full text-sm font-medium text-[#00545B] disabled:text-[#98A2B3]">
                 {resendSeconds > 0 ? `Resend code in 00:${String(resendSeconds).padStart(2, '0')}` : 'Resend code'}
               </button>
-              <button type="button" onClick={() => { setStep('phone'); setOtp(''); setError('') }} className="flex min-h-11 w-full items-center justify-center gap-2 text-sm font-medium text-[#667085] hover:text-[#087F0D]"><ArrowLeft className="h-4 w-4" /> Change mobile number</button>
+              <button type="button" onClick={() => { setStep('phone'); setOtp(''); setError('') }} className="flex min-h-11 w-full items-center justify-center gap-2 text-sm font-medium text-[#667085] hover:text-[#00545B]"><ArrowLeft className="h-4 w-4" /> Change mobile number</button>
             </form>
           )}
           <p className="mt-5 text-center text-xs leading-5 text-[#98A2B3]">Administrator privileges are verified after signing in. Access is protected by expiring, rotating sessions.</p>
         </CardContent>
         <CardFooter className="justify-center border-t border-[#F2F4F7] px-8 py-4">
-          <Link href="/" className="text-sm font-medium text-[#667085] hover:text-[#087F0D]">Back to portal</Link>
+          <Link href="/" className="text-sm font-medium text-[#667085] hover:text-[#00545B]">Back to portal</Link>
         </CardFooter>
       </Card>
     </main>

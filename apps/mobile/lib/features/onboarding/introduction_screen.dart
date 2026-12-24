@@ -143,10 +143,8 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                     ),
                                     child: Text(
                                       'Skip',
-                                      style:
-                                          OdSaathiTypography.categoryLabel(
-                                            
-                                          ).copyWith(
+                                      style: OdSaathiTypography.categoryLabel()
+                                          .copyWith(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w700,
                                           ),
@@ -159,7 +157,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                               // Central Large Seamless 3D Illustration
                               ExcludeSemantics(
                                 child: Image.asset(
-                                  'assets/illustrations/onboarding_local_3d.webp',
+                                  'assets/illustrations/odsaathi_neighborhood.jpg',
                                   height: (constraints.maxHeight * 0.38).clamp(
                                     160.0,
                                     310.0,

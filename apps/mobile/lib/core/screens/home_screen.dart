@@ -811,7 +811,6 @@ class _HeaderCardState extends State<_HeaderCard> {
                         child: const OdSaathiLogoMark(
                           size: 38,
                           badgeColor: OdSaathiColors.pureWhite,
-                          letterColor: OdSaathiColors.signatureTeal,
                         ),
                       ),
                       const SizedBox(width: 10),

@@ -599,7 +599,6 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                     const OdSaathiLogoMark(
                       size: 30,
                       badgeColor: OdSaathiColors.pureWhite,
-                      letterColor: OdSaathiColors.signatureTeal,
                     ),
                     const SizedBox(width: 10),
                     Expanded(

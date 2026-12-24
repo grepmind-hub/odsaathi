@@ -13,6 +13,12 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: '/customer/odsaathi_logo.png',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/customer/odsaathi_icon_512.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',

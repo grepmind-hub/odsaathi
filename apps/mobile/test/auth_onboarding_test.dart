@@ -28,12 +28,9 @@ class _FakeAuthNotifier extends AuthNotifier {
 }
 
 void main() {
-  testWidgets('splash presents the approved OdSaathi identity', (
-    tester,
-  ) async {
+  testWidgets('splash presents the approved OdSaathi identity', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: SplashScreen()));
 
-    expect(find.byType(Image), findsOneWidget);
     expect(find.text('ସବୁ ଆବଶ୍ୟକତା,\nଆପଣଙ୍କ ପାଖରେ।'), findsOneWidget);
     final images = tester.widgetList<Image>(find.byType(Image));
     expect(
@@ -44,7 +41,10 @@ void main() {
             : provider;
         return (asset as AssetImage).assetName;
       }),
-      contains('assets/backgrounds/premium/onboarding_background.webp'),
+      containsAll([
+        'assets/backgrounds/premium/onboarding_background.webp',
+        'assets/odsaathi/heritage_wordmark.png',
+      ]),
     );
     expect(find.text('Everything You Need, Locally.'), findsOneWidget);
   });

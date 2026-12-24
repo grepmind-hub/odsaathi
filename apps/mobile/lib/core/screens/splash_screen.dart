@@ -144,7 +144,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               ),
             ),
 
-            // Foreground: Centered Option 2 Commerce-A Brand Lockup + Heritage Tagline
+            // Keep the supplied artwork legible on both splash themes.
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 24, 24, 235),
@@ -153,26 +153,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    OdSaathiLogoMark(
-                      size: 96,
-                      badgeColor: dark
-                          ? const Color(0xFF152232)
-                          : OdSaathiColors.signatureTeal,
-                      borderColor: dark
-                          ? const Color(0xFF243447)
-                          : Colors.white.withValues(alpha: 0.35),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      'OdSaathi',
-                      style: OdSaathiTypography.brandWordmark(
-                        color: primaryText,
-                      ).copyWith(
-                        fontSize: 36,
-                        letterSpacing: -0.6,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
+                    const OdSaathiWordmark(),
                     const SizedBox(height: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(

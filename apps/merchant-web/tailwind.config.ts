@@ -9,13 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#F8FAFC',
+        background: '#F3F7F8',
         surface: '#FFFFFF',
         primary: {
-          DEFAULT: '#2457D6',
-          dark: '#1B42A6',
-          light: '#EEF2FF',
-          accent: '#3B82F6',
+          DEFAULT: '#00545B',
+          dark: '#003D44',
+          light: '#EAF6F7',
+          accent: '#008C95',
         },
         discovery: {
           DEFAULT: '#0F766E',
