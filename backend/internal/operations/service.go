@@ -16,10 +16,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/financecompliance"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/financecompliance"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 type OrderStatusPublisher func(ctx context.Context, customerID, businessID, orderID, status string)
@@ -393,7 +393,7 @@ func (s *Service) CreateOrder(w http.ResponseWriter, r *http.Request, userID str
 		requestHash = hex.EncodeToString(sum[:])
 	}
 	orderID := uuid.NewString()
-	reference := "AB-" + strings.ToUpper(strings.ReplaceAll(orderID[:8], "-", ""))
+	reference := "ODS-" + strings.ToUpper(strings.ReplaceAll(orderID[:8], "-", ""))
 	replayed := false
 	err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
 		if req.OrderType == "food_delivery" {
@@ -927,7 +927,7 @@ func (s *Service) CancelOrder(w http.ResponseWriter, r *http.Request, userID str
 				       COALESCE((SELECT sum(pr.amount_minor) FROM payment_refunds pr WHERE pr.payment_attempt_id=a.id AND pr.status IN ('requested','approved','processing','succeeded','reconciliation_required')), 0)
 				FROM payment_intents i
 				JOIN payment_attempts a ON a.payment_intent_id=i.id
-				WHERE i.order_id=$1 AND i.customer_user_id=$2 AND a.status='succeeded' AND a.provider='abashyaka_sandbox'
+				WHERE i.order_id=$1 AND i.customer_user_id=$2 AND a.status='succeeded' AND a.provider IN ('odsaathi_sandbox','abashyaka_sandbox')
 				ORDER BY a.attempt_number DESC LIMIT 1 FOR UPDATE OF i, a`, orderID, userID).Scan(&intentID, &attemptID, &currency, &captured, &refunded)
 			if errors.Is(err, sql.ErrNoRows) {
 				return checkoutError(409, "REFUND_NOT_ELIGIBLE", "No verified sandbox capture is available to refund.")
@@ -1040,7 +1040,7 @@ func (s *Service) UpdateOrderStatus(w http.ResponseWriter, r *http.Request, user
 		return
 	}
 	if source == "platform_catalog" {
-		writeError(w, 409, "INVALID_STATE", "Use the assigned partner fulfillment actions for this Abashyaka order.")
+		writeError(w, 409, "INVALID_STATE", "Use the assigned partner fulfillment actions for this OdSaathi order.")
 		return
 	}
 	if !s.hasMembership(r.Context(), userID, businessID) {

@@ -5,8 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
 
 class _ClaimApiAdapter implements HttpClientAdapter {
   bool submitted = false;

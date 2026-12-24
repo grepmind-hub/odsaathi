@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the pinned 001–116 baseline into an explicitly isolated fresh QA DB."""
+"""Replay the pinned 001–117 baseline into an explicitly isolated fresh QA DB."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MIGRATIONS = ROOT / 'backend' / 'migrations'
 SUPPORT = ROOT / 'scripts' / 'qa' / 'migration-replay-091'
-BASELINE_HASH = '60e89623cc36a01322a6b4317b0fd1d7c42f839429531f0fb8e2372854ca05eb'
+BASELINE_HASH = '73bd3b939127e16edd8c9384cd829b888b271f77dd1d769b87204554d261ed7f'
 ORIGINAL_HASH = '954d800a150f6497eb1f9ca97a6c8590454169c414a2a22c21e195c9cc58bc05'
 IMAGE_ID = 'sha256:598aed6d6c562b21e071701e6f8ac3092eece7ae332418347025f9e38bcb351f'
 DATABASE = 'm091_replay_qa'
@@ -24,13 +24,13 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 def load_inputs():
-    manifest = (SUPPORT / 'replay_baseline_001_116.json').read_bytes()
+    manifest = (SUPPORT / 'replay_baseline_001_117.json').read_bytes()
     if digest(manifest) != BASELINE_HASH:
         raise Refusal('Pinned inventory checksum differs.')
     expected = json.loads(manifest)
     paths = sorted(MIGRATIONS.glob('[0-9][0-9][0-9]_*.sql'))
-    if len(paths) != 116 or [int(p.name[:3]) for p in paths] != list(range(1, 117)):
-        raise Refusal('Expected exactly one migration for each version 001–116.')
+    if len(paths) != 117 or [int(p.name[:3]) for p in paths] != list(range(1, 118)):
+        raise Refusal('Expected exactly one migration for each version 001–117.')
     if {p.name for p in paths} != set(expected):
         raise Refusal('Migration filenames differ from the pinned inventory.')
     files = []
@@ -172,7 +172,7 @@ def main():
             print('Replay failed at ' + phase + '; do not assume the disposable database is complete.', file=sys.stderr)
             print('PostgreSQL exit status:', result.returncode, file=sys.stderr)
             return 1
-        print('PASS: pinned 001–116 QA replay completed; 091 and completion receipts recorded.')
+        print('PASS: pinned 001–117 QA replay completed; 091 and completion receipts recorded.')
         return 0
     except (Refusal, OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
         print('Replay refused:', type(exc).__name__ + (': ' + str(exc) if isinstance(exc, Refusal) else ''), file=sys.stderr)

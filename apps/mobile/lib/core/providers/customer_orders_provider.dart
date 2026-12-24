@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/customer_order.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/models/customer_order.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 class CustomerOrdersState {
   final List<CustomerOrder> orders;

@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"abashyaka/backend/internal/qafixtures"
+	"odsaathi/backend/internal/qafixtures"
 )
 
 func main() {

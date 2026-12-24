@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/categories_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
-import 'package:abashyaka_mobile/core/screens/search_results_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/discovery_controls.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
-import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
+import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/categories_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
+import 'package:odsaathi_mobile/core/screens/search_results_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/discovery_controls.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
+import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
@@ -50,7 +50,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   Widget build(BuildContext context) {
     final location = ref.watch(appLocationProvider);
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: SafeArea(
         child: Column(
           children: [
@@ -64,7 +64,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     Text(
                       'Explore',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -74,7 +74,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         label: location.displayName.isEmpty
                             ? 'Choose locality'
                             : location.displayName,
-                        foregroundColor: AbashyakaColors.pureWhite,
+                        foregroundColor: OdSaathiColors.pureWhite,
                         onPressed: () => LocationSelectionSheet.show(context),
                       ),
                     ),
@@ -95,13 +95,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 style: ButtonStyle(
                   foregroundColor: WidgetStateProperty.resolveWith(
                     (states) => states.contains(WidgetState.selected)
-                        ? context.abashyaka.navActiveText
-                        : context.abashyaka.textPrimary,
+                        ? context.odsaathi.navActiveText
+                        : context.odsaathi.textPrimary,
                   ),
                   backgroundColor: WidgetStateProperty.resolveWith(
                     (states) => states.contains(WidgetState.selected)
-                        ? context.abashyaka.navActivePill
-                        : context.abashyaka.card,
+                        ? context.odsaathi.navActivePill
+                        : context.odsaathi.card,
                   ),
                 ),
                 segments: const [
@@ -152,7 +152,7 @@ class _ExploreFeedHeader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final locale = resolveExperienceLocale(ref);
     final city = ref.watch(
       appLocationProvider.select((value) => value.cityName),
@@ -271,7 +271,7 @@ class _ExploreFeedHeader extends ConsumerWidget {
     List<ExploreCollection> collections,
     String locale,
   ) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SizedBox(
       height: scaledRailHeight(context, 132),
       child: ListView.separated(
@@ -342,7 +342,7 @@ class _ExploreFeedHeader extends ConsumerWidget {
   }
 
   Widget _itemsRail(BuildContext context, List<HomeCatalogItem> items) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SizedBox(
       height: scaledRailHeight(context, 196),
       child: ListView.separated(
@@ -441,7 +441,7 @@ class _ExploreFeedHeader extends ConsumerWidget {
   }
 
   Widget _offersRail(BuildContext context, List<HomeOffer> offers) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SizedBox(
       height: scaledRailHeight(context, 132),
       child: ListView.separated(
@@ -487,7 +487,7 @@ class _ExploreFeedHeader extends ConsumerWidget {
                               fontWeight: FontWeight.w800,
                               color: palette.isDark
                                   ? palette.canvas
-                                  : AbashyakaColors.pureWhite,
+                                  : OdSaathiColors.pureWhite,
                             ),
                           ),
                         )
@@ -574,7 +574,7 @@ class _ExploreSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: Column(

@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/financialledger"
+	"odsaathi/backend/internal/financialledger"
 )
 
 // PostBillingRecognitionTx posts balanced double-entry tax and revenue splits for an issued billing document.

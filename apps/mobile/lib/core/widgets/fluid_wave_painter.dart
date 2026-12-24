@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
+import '../theme/odsaathi_colors.dart';
 
 /// Available variants for the FluidWavePainter.
 enum FluidWaveVariant {
@@ -77,9 +77,9 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AbashyakaColors.darkOceanTeal,
-          AbashyakaColors.deepMetallicTeal,
-          AbashyakaColors.darkOceanTeal,
+          OdSaathiColors.darkOceanTeal,
+          OdSaathiColors.deepMetallicTeal,
+          OdSaathiColors.darkOceanTeal,
         ],
         stops: [0.0, 0.5, 1.0],
       ).createShader(bgRect);
@@ -91,7 +91,7 @@ class FluidWavePainter extends CustomPainter {
         center: const Alignment(-0.2, -0.1),
         radius: 0.9,
         colors: [
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.18),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.18),
           Colors.transparent,
         ],
       ).createShader(bgRect);
@@ -110,8 +110,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.deepMetallicTeal.withValues(alpha: 0.4),
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.25),
+          OdSaathiColors.deepMetallicTeal.withValues(alpha: 0.4),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.25),
         ],
       ).createShader(bgRect);
     canvas.drawPath(path1, paint1);
@@ -129,9 +129,9 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.bottomLeft,
         end: Alignment.topRight,
         colors: [
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.22),
-          AbashyakaColors.brightTeal.withValues(alpha: 0.35),
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.15),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.22),
+          OdSaathiColors.brightTeal.withValues(alpha: 0.35),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.15),
         ],
       ).createShader(bgRect);
     canvas.drawPath(path2, paint2);
@@ -148,8 +148,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.bottomLeft,
         end: Alignment.topRight,
         colors: [
-          AbashyakaColors.lightAqua.withValues(alpha: 0.55),
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.85),
+          OdSaathiColors.lightAqua.withValues(alpha: 0.55),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.85),
           Colors.transparent,
         ],
       ).createShader(bgRect);
@@ -168,8 +168,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AbashyakaColors.deepMetallicTeal.withValues(alpha: 0.5),
-          AbashyakaColors.darkOceanTeal.withValues(alpha: 0.8),
+          OdSaathiColors.deepMetallicTeal.withValues(alpha: 0.5),
+          OdSaathiColors.darkOceanTeal.withValues(alpha: 0.8),
         ],
       ).createShader(bgRect);
     canvas.drawPath(pathBottom, paintBottom);
@@ -182,13 +182,13 @@ class FluidWavePainter extends CustomPainter {
     final bgRect = Offset.zero & size;
 
     // 1. Pearl White base
-    canvas.drawRect(bgRect, Paint()..color = AbashyakaColors.pearlWhite);
+    canvas.drawRect(bgRect, Paint()..color = OdSaathiColors.pearlWhite);
 
     // Subtle radial light at center
     final lightPaint = Paint()
       ..shader = const RadialGradient(
         radius: 0.8,
-        colors: [AbashyakaColors.pureWhite, AbashyakaColors.pearlWhite],
+        colors: [OdSaathiColors.pureWhite, OdSaathiColors.pearlWhite],
       ).createShader(bgRect);
     canvas.drawRect(bgRect, lightPaint);
 
@@ -205,8 +205,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.lightAqua.withValues(alpha: 0.45),
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.20),
+          OdSaathiColors.lightAqua.withValues(alpha: 0.45),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.20),
         ],
       ).createShader(bgRect);
     canvas.drawPath(topPath1, topPaint1);
@@ -224,8 +224,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.55),
-          AbashyakaColors.brightTeal.withValues(alpha: 0.35),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.55),
+          OdSaathiColors.brightTeal.withValues(alpha: 0.35),
         ],
       ).createShader(bgRect);
     canvas.drawPath(topPath2, topPaint2);
@@ -239,7 +239,7 @@ class FluidWavePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6
-        ..color = AbashyakaColors.aquaGlow.withValues(alpha: 0.6),
+        ..color = OdSaathiColors.aquaGlow.withValues(alpha: 0.6),
     );
 
     // 3. Bottom waves (blending with Odisha landmark)
@@ -255,8 +255,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.35),
-          AbashyakaColors.deepMetallicTeal.withValues(alpha: 0.70),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.35),
+          OdSaathiColors.deepMetallicTeal.withValues(alpha: 0.70),
         ],
       ).createShader(bgRect);
     canvas.drawPath(bottomPath1, bottomPaint1);
@@ -273,8 +273,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AbashyakaColors.deepMetallicTeal,
-          AbashyakaColors.darkOceanTeal,
+          OdSaathiColors.deepMetallicTeal,
+          OdSaathiColors.darkOceanTeal,
         ],
       ).createShader(bgRect);
     canvas.drawPath(bottomPath2, bottomPaint2);
@@ -299,8 +299,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.lightAqua.withValues(alpha: 0.35),
-          AbashyakaColors.iceAquaWhite.withValues(alpha: 0.60),
+          OdSaathiColors.lightAqua.withValues(alpha: 0.35),
+          OdSaathiColors.iceAquaWhite.withValues(alpha: 0.60),
         ],
       ).createShader(bgRect);
     canvas.drawPath(wave1, paint1);
@@ -317,8 +317,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.20),
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.12),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.20),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.12),
         ],
       ).createShader(bgRect);
     canvas.drawPath(wave2, paint2);
@@ -343,8 +343,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.25),
-          AbashyakaColors.brightTeal.withValues(alpha: 0.12),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.25),
+          OdSaathiColors.brightTeal.withValues(alpha: 0.12),
         ],
       ).createShader(bgRect);
     canvas.drawPath(topWave1, paintTop1);
@@ -361,8 +361,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.brightTeal.withValues(alpha: 0.35),
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.20),
+          OdSaathiColors.brightTeal.withValues(alpha: 0.35),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.20),
         ],
       ).createShader(bgRect);
     canvas.drawPath(topWave2, paintTop2);
@@ -380,8 +380,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AbashyakaColors.lightAqua.withValues(alpha: 0.25),
-          AbashyakaColors.iceAquaWhite.withValues(alpha: 0.50),
+          OdSaathiColors.lightAqua.withValues(alpha: 0.25),
+          OdSaathiColors.iceAquaWhite.withValues(alpha: 0.50),
         ],
       ).createShader(bgRect);
     canvas.drawPath(bottomWave, paintBottom);
@@ -396,7 +396,7 @@ class FluidWavePainter extends CustomPainter {
     // Pearl White base behind the bottom curve
     canvas.drawRect(
       bgRect,
-      Paint()..color = AbashyakaColors.pearlWhite,
+      Paint()..color = OdSaathiColors.pearlWhite,
     );
 
     // Primary rich Signature Teal -> Metallic Teal wave
@@ -415,8 +415,8 @@ class FluidWavePainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AbashyakaColors.signatureTeal,
-            AbashyakaColors.metallicTeal,
+            OdSaathiColors.signatureTeal,
+            OdSaathiColors.metallicTeal,
           ],
         ).createShader(bgRect),
     );
@@ -437,8 +437,8 @@ class FluidWavePainter extends CustomPainter {
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            AbashyakaColors.luminousAqua.withValues(alpha: 0.65),
-            AbashyakaColors.aquaGlow.withValues(alpha: 0.35),
+            OdSaathiColors.luminousAqua.withValues(alpha: 0.65),
+            OdSaathiColors.aquaGlow.withValues(alpha: 0.35),
           ],
         ).createShader(bgRect),
     );
@@ -454,7 +454,7 @@ class FluidWavePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6
-        ..color = AbashyakaColors.lightAqua.withValues(alpha: 0.85),
+        ..color = OdSaathiColors.lightAqua.withValues(alpha: 0.85),
     );
   }
 
@@ -476,8 +476,8 @@ class FluidWavePainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          AbashyakaColors.brightTeal.withValues(alpha: 0.25),
-          AbashyakaColors.aquaGlow.withValues(alpha: 0.15),
+          OdSaathiColors.brightTeal.withValues(alpha: 0.25),
+          OdSaathiColors.aquaGlow.withValues(alpha: 0.15),
         ],
       ).createShader(bgRect);
     canvas.drawPath(path, paint);
@@ -490,7 +490,7 @@ class FluidWavePainter extends CustomPainter {
 
     canvas.drawRect(
       bgRect,
-      Paint()..color = AbashyakaColors.pearlWhite,
+      Paint()..color = OdSaathiColors.pearlWhite,
     );
 
     final path = Path()
@@ -507,8 +507,8 @@ class FluidWavePainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AbashyakaColors.signatureTeal,
-            AbashyakaColors.metallicTeal,
+            OdSaathiColors.signatureTeal,
+            OdSaathiColors.metallicTeal,
           ],
         ).createShader(bgRect),
     );
@@ -546,8 +546,8 @@ class FluidWavePainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AbashyakaColors.signatureTeal,
-            AbashyakaColors.metallicTeal,
+            OdSaathiColors.signatureTeal,
+            OdSaathiColors.metallicTeal,
           ],
         ).createShader(bgRect),
     );
@@ -567,8 +567,8 @@ class FluidWavePainter extends CustomPainter {
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            AbashyakaColors.aquaGlow.withValues(alpha: 0.55),
-            AbashyakaColors.luminousAqua.withValues(alpha: 0.28),
+            OdSaathiColors.aquaGlow.withValues(alpha: 0.55),
+            OdSaathiColors.luminousAqua.withValues(alpha: 0.28),
           ],
         ).createShader(bgRect),
     );
@@ -583,7 +583,7 @@ class FluidWavePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6
-        ..color = AbashyakaColors.aquaGlow.withValues(alpha: 0.78),
+        ..color = OdSaathiColors.aquaGlow.withValues(alpha: 0.78),
     );
   }
 

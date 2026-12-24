@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"abashyaka/backend/internal/auth"
+	"odsaathi/backend/internal/auth"
 )
 
 // Phase 9B.3 CSRF defense for cookie-authenticated web sessions.

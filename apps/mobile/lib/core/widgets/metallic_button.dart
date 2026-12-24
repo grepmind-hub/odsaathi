@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../theme/abashyaka_colors.dart';
-import '../theme/abashyaka_gradients.dart';
-import '../theme/abashyaka_tokens.dart';
-import '../theme/abashyaka_typography.dart';
+import '../theme/odsaathi_colors.dart';
+import '../theme/odsaathi_gradients.dart';
+import '../theme/odsaathi_tokens.dart';
+import '../theme/odsaathi_typography.dart';
 
-/// The official metallic teal glossy primary button for Abashyaka.
+/// The official metallic teal glossy primary button for OdSaathi.
 ///
 /// Features:
 /// - Three-stop metallic teal gradient (#00B3AE -> #008C95 -> #00545B)
@@ -33,7 +33,7 @@ class MetallicButton extends StatelessWidget {
     this.trailingIcon,
     this.leadingIcon,
     this.height = 54.0,
-    this.radius = AbashyakaRadius.button,
+    this.radius = OdSaathiRadius.button,
     this.width,
     this.buttonKey,
   });
@@ -54,12 +54,12 @@ class MetallicButton extends StatelessWidget {
           gradient: isDisabled
               ? const LinearGradient(
                   colors: [
-                    AbashyakaColors.softGrey,
-                    AbashyakaColors.silverGlass,
+                    OdSaathiColors.softGrey,
+                    OdSaathiColors.silverGlass,
                   ],
                 )
-              : AbashyakaGradients.metallicButton,
-          boxShadow: isDisabled ? null : AbashyakaShadows.metallicButton,
+              : OdSaathiGradients.metallicButton,
+          boxShadow: isDisabled ? null : OdSaathiShadows.metallicButton,
         ),
         child: Material(
           color: Colors.transparent,
@@ -71,8 +71,8 @@ class MetallicButton extends StatelessWidget {
                     onPressed?.call();
                   },
             borderRadius: BorderRadius.circular(radius),
-            splashColor: AbashyakaColors.aquaGlow.withValues(alpha: 0.2),
-            highlightColor: AbashyakaColors.darkOceanTeal.withValues(
+            splashColor: OdSaathiColors.aquaGlow.withValues(alpha: 0.2),
+            highlightColor: OdSaathiColors.darkOceanTeal.withValues(
               alpha: 0.1,
             ),
             child: Stack(
@@ -90,7 +90,7 @@ class MetallicButton extends StatelessWidget {
                       ),
                       child: Container(
                         decoration: const BoxDecoration(
-                          gradient: AbashyakaGradients.buttonGlassHighlight,
+                          gradient: OdSaathiGradients.buttonGlassHighlight,
                         ),
                       ),
                     ),
@@ -105,7 +105,7 @@ class MetallicButton extends StatelessWidget {
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              AbashyakaColors.pureWhite,
+                              OdSaathiColors.pureWhite,
                             ),
                           ),
                         )
@@ -122,10 +122,10 @@ class MetallicButton extends StatelessWidget {
                                 text,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: AbashyakaTypography.buttonText(
+                                style: OdSaathiTypography.buttonText(
                                   color: isDisabled
-                                      ? AbashyakaColors.secondaryText
-                                      : AbashyakaColors.pureWhite,
+                                      ? OdSaathiColors.secondaryText
+                                      : OdSaathiColors.pureWhite,
                                 ),
                               ),
                             ),
@@ -161,7 +161,7 @@ class PremiumSecondaryButton extends StatelessWidget {
     this.onPressed,
     this.leadingIcon,
     this.height = 54.0,
-    this.radius = AbashyakaRadius.button,
+    this.radius = OdSaathiRadius.button,
     this.width,
     this.buttonKey,
   });
@@ -173,10 +173,10 @@ class PremiumSecondaryButton extends StatelessWidget {
       width: width ?? double.infinity,
       height: height,
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: AbashyakaColors.silverGlass, width: 1.2),
-        boxShadow: AbashyakaShadows.card,
+        border: Border.all(color: OdSaathiColors.silverGlass, width: 1.2),
+        boxShadow: OdSaathiShadows.card,
       ),
       child: Material(
         color: Colors.transparent,
@@ -188,7 +188,7 @@ class PremiumSecondaryButton extends StatelessWidget {
                   onPressed?.call();
                 },
           borderRadius: BorderRadius.circular(radius),
-          splashColor: AbashyakaColors.lightAqua.withValues(alpha: 0.3),
+          splashColor: OdSaathiColors.lightAqua.withValues(alpha: 0.3),
           child: Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -204,8 +204,8 @@ class PremiumSecondaryButton extends StatelessWidget {
                     ],
                     Text(
                       text,
-                      style: AbashyakaTypography.buttonText(
-                        color: AbashyakaColors.inkBlack,
+                      style: OdSaathiTypography.buttonText(
+                        color: OdSaathiColors.inkBlack,
                       ).copyWith(fontSize: 15, fontWeight: FontWeight.w600),
                     ),
                   ],

@@ -1,4 +1,4 @@
-# Abashyaka Prometheus template (Phase 9B.8 deployment; NOT run in dev — 9B.2).
+# OdSaathi Prometheus template (Phase 9B.8 deployment; NOT run in dev — 9B.2).
 # Scrape targets live only on private container networks. No public routes.
 global:
   scrape_interval: 15s
@@ -15,7 +15,7 @@ alerting:
 scrape_configs:
   # Application instrumentation (backend/cmd/api/metrics.go, Phase 9B.2).
   # /metrics is private-IP-guarded in the handler and not proxied by nginx.
-  - job_name: abashyaka-api
+  - job_name: odsaathi-api
     metrics_path: /metrics
     static_configs:
       - targets: ["api:8080"]

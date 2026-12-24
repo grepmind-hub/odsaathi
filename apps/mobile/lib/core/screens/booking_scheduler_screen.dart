@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../theme/abashyaka_palette.dart';
+import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/screen_illustration_card.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/screen_illustration_card.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart';
 
 /// Screen 15: Appointment Slot Scheduler.
 ///
@@ -215,7 +215,7 @@ class _BookingSchedulerScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Select a time slot and enter the service address'),
-          backgroundColor: AbashyakaColors.error,
+          backgroundColor: OdSaathiColors.error,
         ),
       );
       return;
@@ -234,7 +234,7 @@ class _BookingSchedulerScreenState
       ].join('\n');
 
       String? createdId;
-      // Live API booking call to Abashyaka backend
+      // Live API booking call to OdSaathi backend
       try {
         final res = await apiClient.post(
           '/businesses/$bizId/requests',
@@ -288,7 +288,7 @@ class _BookingSchedulerScreenState
       builder: (ctx) => Container(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
         decoration: const BoxDecoration(
-          color: AbashyakaColors.pureWhite,
+          color: OdSaathiColors.pureWhite,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: Column(
@@ -299,7 +299,7 @@ class _BookingSchedulerScreenState
               width: 44,
               height: 5,
               decoration: BoxDecoration(
-                color: AbashyakaColors.aquaSilverBorder,
+                color: OdSaathiColors.aquaSilverBorder,
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
@@ -310,13 +310,13 @@ class _BookingSchedulerScreenState
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: AbashyakaColors.successSurface,
+                color: OdSaathiColors.successSurface,
                 shape: BoxShape.circle,
                 border: Border.all(color: const Color(0xFFA7F3D0), width: 2),
               ),
               child: const Icon(
                 Icons.check_circle_rounded,
-                color: AbashyakaColors.success,
+                color: OdSaathiColors.success,
                 size: 46,
               ),
             ),
@@ -347,14 +347,14 @@ class _BookingSchedulerScreenState
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AbashyakaColors.pearlWhite,
+                color: OdSaathiColors.pearlWhite,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AbashyakaColors.softGrey),
+                border: Border.all(color: OdSaathiColors.softGrey),
               ),
               child: Column(
                 children: [
                   _buildReceiptRow('Booking ID', '#$bookingId', isBold: true),
-                  const Divider(height: 20, color: AbashyakaColors.softGrey),
+                  const Divider(height: 20, color: OdSaathiColors.softGrey),
                   _buildReceiptRow('Professional', _providerName),
                   const SizedBox(height: 8),
                   _buildReceiptRow(
@@ -369,7 +369,7 @@ class _BookingSchedulerScreenState
                   ),
                   const SizedBox(height: 8),
                   _buildReceiptRow('Location', _locationController.text),
-                  const Divider(height: 20, color: AbashyakaColors.softGrey),
+                  const Divider(height: 20, color: OdSaathiColors.softGrey),
                   _buildReceiptRow(
                     'Estimated Amount',
                     '₹$_calculatedPrice',
@@ -446,7 +446,7 @@ class _BookingSchedulerScreenState
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                   ),
@@ -496,9 +496,9 @@ class _BookingSchedulerScreenState
     final formattedMonth = monthFormat.format(_selectedDate);
 
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
-        backgroundColor: context.abashyaka.card,
+        backgroundColor: context.odsaathi.card,
         elevation: 0,
         centerTitle: false,
         leading: IconButton(
@@ -571,9 +571,9 @@ class _BookingSchedulerScreenState
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AbashyakaColors.softGrey),
+        border: Border.all(color: OdSaathiColors.softGrey),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -602,7 +602,7 @@ class _BookingSchedulerScreenState
                 child: Text(
                   _providerShortName.isNotEmpty ? _providerShortName[0] : 'P',
                   style: const TextStyle(
-                    color: AbashyakaColors.pureWhite,
+                    color: OdSaathiColors.pureWhite,
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
                   ),
@@ -617,7 +617,7 @@ class _BookingSchedulerScreenState
                     color: AppTheme.mint,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.check, size: 10, color: AbashyakaColors.pureWhite),
+                  child: const Icon(Icons.check, size: 10, color: OdSaathiColors.pureWhite),
                 ),
               ),
             ],
@@ -716,9 +716,9 @@ class _BookingSchedulerScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AbashyakaColors.softGrey),
+        border: Border.all(color: OdSaathiColors.softGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -756,9 +756,9 @@ class _BookingSchedulerScreenState
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AbashyakaColors.unavailableSurface,
+                color: OdSaathiColors.unavailableSurface,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AbashyakaColors.aquaSilverBorder),
+                border: Border.all(color: OdSaathiColors.aquaSilverBorder),
               ),
               child: Row(
                 children: [
@@ -832,12 +832,12 @@ class _BookingSchedulerScreenState
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? AppTheme.mintLight
-                                : AbashyakaColors.pearlWhite,
+                                : OdSaathiColors.pearlWhite,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: isSelected
                                   ? AppTheme.mint
-                                  : AbashyakaColors.softGrey,
+                                  : OdSaathiColors.softGrey,
                               width: isSelected ? 1.5 : 1,
                             ),
                           ),
@@ -907,9 +907,9 @@ class _BookingSchedulerScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AbashyakaColors.softGrey),
+        border: Border.all(color: OdSaathiColors.softGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -937,7 +937,7 @@ class _BookingSchedulerScreenState
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.unavailableSurface,
+                  color: OdSaathiColors.unavailableSurface,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -1002,12 +1002,12 @@ class _BookingSchedulerScreenState
                         decoration: BoxDecoration(
                           color: isSelected
                               ? AppTheme.primary
-                              : AbashyakaColors.pearlWhite,
+                              : OdSaathiColors.pearlWhite,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: isSelected
                                 ? AppTheme.primary
-                                : AbashyakaColors.softGrey,
+                                : OdSaathiColors.softGrey,
                             width: isSelected ? 1.5 : 1,
                           ),
                           boxShadow: isSelected
@@ -1032,7 +1032,7 @@ class _BookingSchedulerScreenState
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: isSelected
-                                    ? AbashyakaColors.pureWhite.withValues(alpha: 0.85)
+                                    ? OdSaathiColors.pureWhite.withValues(alpha: 0.85)
                                     : AppTheme.secondaryText,
                               ),
                             ),
@@ -1043,7 +1043,7 @@ class _BookingSchedulerScreenState
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
                                 color: isSelected
-                                    ? AbashyakaColors.pureWhite
+                                    ? OdSaathiColors.pureWhite
                                     : AppTheme.mainText,
                               ),
                             ),
@@ -1055,7 +1055,7 @@ class _BookingSchedulerScreenState
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: isSelected
-                                      ? AbashyakaColors.pureWhite
+                                      ? OdSaathiColors.pureWhite
                                       : AppTheme.primary,
                                 ),
                               ),
@@ -1078,9 +1078,9 @@ class _BookingSchedulerScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AbashyakaColors.softGrey),
+        border: Border.all(color: OdSaathiColors.softGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1104,7 +1104,7 @@ class _BookingSchedulerScreenState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.successSurface,
+                  color: OdSaathiColors.successSurface,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -1114,7 +1114,7 @@ class _BookingSchedulerScreenState
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: AbashyakaColors.success,
+                    color: OdSaathiColors.success,
                   ),
                 ),
               ),
@@ -1128,13 +1128,13 @@ class _BookingSchedulerScreenState
             periodTitle: 'Morning',
             timeRange: '8:00 AM - 12:00 PM',
             icon: Icons.wb_sunny_outlined,
-            iconColor: AbashyakaColors.ratingStar,
+            iconColor: OdSaathiColors.ratingStar,
             slots: _getMorningSlots(),
           ),
 
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Divider(height: 1, color: AbashyakaColors.unavailableSurface),
+            child: Divider(height: 1, color: OdSaathiColors.unavailableSurface),
           ),
 
           // Afternoon Slots
@@ -1148,7 +1148,7 @@ class _BookingSchedulerScreenState
 
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Divider(height: 1, color: AbashyakaColors.unavailableSurface),
+            child: Divider(height: 1, color: OdSaathiColors.unavailableSurface),
           ),
 
           // Evening Slots
@@ -1233,17 +1233,17 @@ class _BookingSchedulerScreenState
                 ),
                 decoration: BoxDecoration(
                   color: isBooked
-                      ? AbashyakaColors.unavailableSurface
+                      ? OdSaathiColors.unavailableSurface
                       : isSelected
                       ? AppTheme.primary
-                      : AbashyakaColors.pureWhite,
+                      : OdSaathiColors.pureWhite,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isBooked
-                        ? AbashyakaColors.softGrey
+                        ? OdSaathiColors.softGrey
                         : isSelected
                         ? AppTheme.primary
-                        : AbashyakaColors.aquaSilverBorder,
+                        : OdSaathiColors.aquaSilverBorder,
                     width: isSelected ? 1.5 : 1,
                   ),
                   boxShadow: isSelected
@@ -1267,9 +1267,9 @@ class _BookingSchedulerScreenState
                           : Icons.schedule_rounded,
                       size: 14,
                       color: isBooked
-                          ? AbashyakaColors.disabledText
+                          ? OdSaathiColors.disabledText
                           : isSelected
-                          ? AbashyakaColors.pureWhite
+                          ? OdSaathiColors.pureWhite
                           : AppTheme.secondaryText,
                     ),
                     const SizedBox(width: 6),
@@ -1281,9 +1281,9 @@ class _BookingSchedulerScreenState
                             ? FontWeight.w800
                             : FontWeight.w600,
                         color: isBooked
-                            ? AbashyakaColors.disabledText
+                            ? OdSaathiColors.disabledText
                             : isSelected
-                            ? AbashyakaColors.pureWhite
+                            ? OdSaathiColors.pureWhite
                             : AppTheme.mainText,
                         decoration: isBooked
                             ? TextDecoration.lineThrough
@@ -1315,9 +1315,9 @@ class _BookingSchedulerScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AbashyakaColors.softGrey),
+        border: Border.all(color: OdSaathiColors.softGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1336,9 +1336,9 @@ class _BookingSchedulerScreenState
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: AbashyakaColors.pearlWhite,
+              color: OdSaathiColors.pearlWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AbashyakaColors.softGrey),
+              border: Border.all(color: OdSaathiColors.softGrey),
             ),
             child: Row(
               children: [
@@ -1396,14 +1396,14 @@ class _BookingSchedulerScreenState
               ),
               contentPadding: const EdgeInsets.all(12),
               filled: true,
-              fillColor: AbashyakaColors.pearlWhite,
+              fillColor: OdSaathiColors.pearlWhite,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AbashyakaColors.softGrey),
+                borderSide: const BorderSide(color: OdSaathiColors.softGrey),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AbashyakaColors.softGrey),
+                borderSide: const BorderSide(color: OdSaathiColors.softGrey),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -1425,8 +1425,8 @@ class _BookingSchedulerScreenState
 
     return Container(
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
-        border: const Border(top: BorderSide(color: AbashyakaColors.softGrey)),
+        color: OdSaathiColors.pureWhite,
+        border: const Border(top: BorderSide(color: OdSaathiColors.softGrey)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -1498,7 +1498,7 @@ class _BookingSchedulerScreenState
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                             strokeWidth: 2,
                           ),
                         )
@@ -1507,7 +1507,7 @@ class _BookingSchedulerScreenState
                           children: [
                             Icon(
                               Icons.check_rounded,
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                               size: 18,
                             ),
                             SizedBox(width: 6),
@@ -1516,7 +1516,7 @@ class _BookingSchedulerScreenState
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
-                                color: AbashyakaColors.pureWhite,
+                                color: OdSaathiColors.pureWhite,
                               ),
                             ),
                           ],

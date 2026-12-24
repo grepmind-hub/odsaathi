@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
+import '../theme/odsaathi_colors.dart';
 import 'fluid_wave_painter.dart';
 
 /// Reusable background wrapper providing the official
@@ -16,7 +16,7 @@ class PremiumBackground extends StatelessWidget {
     required this.child,
     this.variant = FluidWaveVariant.brandLight,
     this.useSafeArea = true,
-    this.backgroundColor = AbashyakaColors.pearlWhite,
+    this.backgroundColor = OdSaathiColors.pearlWhite,
   });
 
   @override
@@ -32,7 +32,7 @@ class PremiumBackground extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: variant == FluidWaveVariant.brandDark
-          ? AbashyakaColors.darkOceanTeal
+          ? OdSaathiColors.darkOceanTeal
           : backgroundColor,
       body: content,
     );

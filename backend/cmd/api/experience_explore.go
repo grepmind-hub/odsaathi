@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.6 — Explore discovery feed.

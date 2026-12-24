@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_permission.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_permission.dart';
 
 class FakeGateway implements NotificationPermissionGateway {
   bool? enabled = false;

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../theme/abashyaka_palette.dart';
-import '../theme/abashyaka_tokens.dart';
-import '../theme/abashyaka_typography.dart';
+import '../theme/odsaathi_palette.dart';
+import '../theme/odsaathi_tokens.dart';
+import '../theme/odsaathi_typography.dart';
 
 class FloatingNavItem {
   final IconData icon;
@@ -17,7 +17,7 @@ class FloatingNavItem {
   });
 }
 
-/// The official floating glossy bottom navigation bar for Abashyaka.
+/// The official floating glossy bottom navigation bar for OdSaathi.
 class FloatingBottomNavigation extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -32,7 +32,7 @@ class FloatingBottomNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SafeArea(
       top: false,
       child: Container(
@@ -40,12 +40,12 @@ class FloatingBottomNavigation extends StatelessWidget {
         margin: const EdgeInsets.only(left: 16, right: 16, bottom: 10),
         decoration: BoxDecoration(
           color: palette.navBackground,
-          borderRadius: BorderRadius.circular(AbashyakaRadius.nav),
+          borderRadius: BorderRadius.circular(OdSaathiRadius.nav),
           border: Border.all(
             color: palette.border.withValues(alpha: 0.9),
             width: 1.2,
           ),
-          boxShadow: AbashyakaShadows.floatingNav,
+          boxShadow: OdSaathiShadows.floatingNav,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -60,7 +60,7 @@ class FloatingBottomNavigation extends StatelessWidget {
 
   Widget _buildNavItem(BuildContext context, int index, FloatingNavItem item) {
     final isSelected = index == currentIndex;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
 
     return Semantics(
       selected: isSelected,
@@ -99,7 +99,7 @@ class FloatingBottomNavigation extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 item.label,
-                style: AbashyakaTypography.categoryLabel(
+                style: OdSaathiTypography.categoryLabel(
                   fontSize: 10.5,
                   color: isSelected
                       ? palette.navActiveText

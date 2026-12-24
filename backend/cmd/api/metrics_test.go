@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/pkg/logger"
 )
 
 func TestObservabilityMiddlewareMetricsAndRequestID(t *testing.T) {

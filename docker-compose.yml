@@ -1,4 +1,6 @@
-# Abashyaka — Docker Compose (local development)
+name: odsaathi
+
+# OdSaathi — Docker Compose (local development)
 #
 # Start:  docker compose up -d
 # Stop:   docker compose down
@@ -17,11 +19,11 @@ services:
   # ---------------------------------------------------------------
   postgres:
     image: postgis/postgis:16-3.4
-    container_name: abashyaka_postgres
+    container_name: odsaathi_postgres
     environment:
-      POSTGRES_USER: ${DB_USER:-abashyaka}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-abashyaka_dev}
-      POSTGRES_DB: ${DB_NAME:-abashyaka}
+      POSTGRES_USER: ${DB_USER:-odsaathi_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-odsaathi_dev}
+      POSTGRES_DB: ${DB_NAME:-odsaathi}
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -29,12 +31,12 @@ services:
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-abashyaka} -d ${DB_NAME:-abashyaka}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odsaathi_app} -d ${DB_NAME:-odsaathi}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
 
   # ---------------------------------------------------------------
@@ -42,11 +44,11 @@ services:
   # ---------------------------------------------------------------
   minio:
     image: elestio/minio:latest
-    container_name: abashyaka_minio
+    container_name: odsaathi_minio
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
       MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minioadmin}
-      MINIO_DEFAULT_BUCKETS: ${S3_BUCKET:-abashyaka}
+      MINIO_DEFAULT_BUCKETS: ${S3_BUCKET:-odsaathi-media}
     ports:
       - "9000:9000"   # API
       - "9001:9001"   # Console
@@ -58,7 +60,7 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
     command: server /data --console-address ":9001"
 
@@ -70,7 +72,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: api
-    container_name: abashyaka_api
+    container_name: odsaathi_api
     depends_on:
       postgres:
         condition: service_healthy
@@ -82,9 +84,9 @@ services:
       APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
       DB_HOST: postgres
       DB_PORT: ${DB_PORT:-5432}
-      DB_USER: ${DB_USER:-abashyaka}
-      DB_PASSWORD: ${DB_PASSWORD:-abashyaka_dev}
-      DB_NAME: ${DB_NAME:-abashyaka}
+      DB_USER: ${DB_USER:-odsaathi_app}
+      DB_PASSWORD: ${DB_PASSWORD:-odsaathi_dev}
+      DB_NAME: ${DB_NAME:-odsaathi}
       DB_SSLMODE: ${DB_SSLMODE:-disable}
       JWT_SECRET: ${JWT_SECRET:-replace-with-strong-secret-min-32-chars}
       JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-72h}
@@ -93,17 +95,17 @@ services:
       OTP_RESEND_COOLDOWN: ${OTP_RESEND_COOLDOWN:-60s}
       OTP_MAX_ATTEMPTS: ${OTP_MAX_ATTEMPTS:-5}
       OTP_PROVIDER: ${OTP_PROVIDER:-stub}
-      OTP_FROM: ${OTP_FROM:-Abashyaka}
+      OTP_FROM: ${OTP_FROM:-OdSaathi}
       S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
       S3_REGION: ${S3_REGION:-us-east-1}
-      S3_BUCKET: ${S3_BUCKET:-abashyaka}
+      S3_BUCKET: ${S3_BUCKET:-odsaathi-media}
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
       S3_USE_SSL: ${S3_USE_SSL:-false}
-      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-abashyaka-dev}
+      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-}
       RATE_LIMIT_AUTH: ${RATE_LIMIT_AUTH:-1000/min}
       RATE_LIMIT_API: ${RATE_LIMIT_API:-5000/min}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://api.near.abashyaka.com,http://172.18.160.150:80}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://api.near.odsaathi.com,http://172.18.160.150:80}
     ports:
       - "8080:8080"
     healthcheck:
@@ -112,7 +114,7 @@ services:
       timeout: 5s
       retries: 10
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
 
   # ---------------------------------------------------------------
@@ -123,7 +125,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: worker
-    container_name: abashyaka_worker
+    container_name: odsaathi_worker
     depends_on:
       postgres:
         condition: service_healthy
@@ -133,23 +135,23 @@ services:
       APP_ENV: ${APP_ENV:-local}
       DB_HOST: postgres
       DB_PORT: ${DB_PORT:-5432}
-      DB_USER: ${DB_USER:-abashyaka}
-      DB_PASSWORD: ${DB_PASSWORD:-abashyaka_dev}
-      DB_NAME: ${DB_NAME:-abashyaka}
+      DB_USER: ${DB_USER:-odsaathi_app}
+      DB_PASSWORD: ${DB_PASSWORD:-odsaathi_dev}
+      DB_NAME: ${DB_NAME:-odsaathi}
       DB_SSLMODE: ${DB_SSLMODE:-disable}
       JWT_SECRET: ${JWT_SECRET:-replace-with-strong-secret-min-32-chars}
       OTP_TTL: ${OTP_TTL:-10m}
       OTP_PROVIDER: ${OTP_PROVIDER:-stub}
-      OTP_FROM: ${OTP_FROM:-Abashyaka}
+      OTP_FROM: ${OTP_FROM:-OdSaathi}
       S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
       S3_REGION: ${S3_REGION:-us-east-1}
-      S3_BUCKET: ${S3_BUCKET:-abashyaka}
+      S3_BUCKET: ${S3_BUCKET:-odsaathi-media}
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
       S3_USE_SSL: ${S3_USE_SSL:-false}
-      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-abashyaka-dev}
+      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-}
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
 
   # ---------------------------------------------------------------
@@ -157,7 +159,7 @@ services:
   # ---------------------------------------------------------------
   nginx:
     image: nginx:alpine
-    container_name: abashyaka_nginx
+    container_name: odsaathi_nginx
     depends_on:
       api:
         condition: service_healthy
@@ -166,7 +168,7 @@ services:
     ports:
       - "80:80"
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
 
   # ---------------------------------------------------------------
@@ -178,17 +180,17 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_MERCHANT_PORTAL_URL: ${NEXT_PUBLIC_MERCHANT_PORTAL_URL:-http://localhost:3001/}
-    container_name: abashyaka_admin_web
+    container_name: odsaathi_admin_web
     depends_on:
       api:
         condition: service_healthy
     environment:
       NEXT_PUBLIC_API_BASE_URL: http://localhost:8080/api/v1
-      NEXT_PUBLIC_APP_NAME: Abashyaka Admin
+      NEXT_PUBLIC_APP_NAME: OdSaathi Admin
     ports:
       - "3000:3000"
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
 
   # ---------------------------------------------------------------
@@ -200,21 +202,21 @@ services:
       dockerfile: Dockerfile
       args:
         API_PROXY_TARGET: ${MERCHANT_API_PROXY_TARGET:-http://api:8080/api/v1}
-    container_name: abashyaka_merchant_web
+    container_name: odsaathi_merchant_web
     depends_on:
       api:
         condition: service_healthy
     environment:
       NEXT_PUBLIC_API_BASE_URL: http://localhost:8080/api/v1
-      NEXT_PUBLIC_APP_NAME: Abashyaka Merchant
+      NEXT_PUBLIC_APP_NAME: OdSaathi Merchant
     ports:
       - "3001:3001"
     networks:
-      - abashyaka
+      - odsaathi
     restart: unless-stopped
 
 networks:
-  abashyaka:
+  odsaathi:
     driver: bridge
 
 volumes:

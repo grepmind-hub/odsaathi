@@ -202,7 +202,7 @@ export default function LoginPage() {
       });
       envelopeData<Record<string, unknown>>(res as never);
       setAuthToken();
-      toast(t('Signed in to Abashyaka!', 'ଆବଶ୍ୟକରେ ସ୍ୱାଗତ!'), 'success');
+      toast(t('Signed in to OdSaathi!', 'ଆବଶ୍ୟକରେ ସ୍ୱାଗତ!'), 'success');
       router.push('/profile');
       router.refresh();
     } catch (err) {
@@ -246,14 +246,14 @@ export default function LoginPage() {
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/customer/abashyaka_logo.png"
-            alt="Abashyaka"
+            src="/customer/odsaathi_logo.png"
+            alt="OdSaathi"
             className="mx-auto h-14 w-14 rounded-2xl bg-white p-1.5 shadow-md"
           />
           <h1 className="mt-3 text-xl font-extrabold tracking-tight">
             {step === 'otp'
               ? t('Verify OTP', 'OTP ଯାଞ୍ଚ କରନ୍ତୁ')
-              : t('Sign in to Abashyaka', 'ଆବଶ୍ୟକରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ')}
+              : t('Sign in to OdSaathi', 'ଆବଶ୍ୟକରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ')}
           </h1>
           <p className="mt-1 text-xs text-teal-100/90">
             {!serviceabilityVerified
@@ -289,7 +289,7 @@ export default function LoginPage() {
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                         {areaResult.message ||
                           t(
-                            'Abashyaka has not launched in this location yet. Leave your mobile number to get notified when we arrive!',
+                            'OdSaathi has not launched in this location yet. Leave your mobile number to get notified when we arrive!',
                             'ଏହି ଅଞ୍ଚଳରେ ସେବା ଏବେ ଆରମ୍ଭ ହୋଇନାହିଁ। ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ନମ୍ବର ଦିଅନ୍ତୁ!',
                           )}
                       </p>
@@ -319,7 +319,7 @@ export default function LoginPage() {
                         />
                         <span>
                           {t(
-                            'Notify me when Abashyaka launches in my area.',
+                            'Notify me when OdSaathi launches in my area.',
                             'ମୋ ଅଞ୍ଚଳରେ ଆରମ୍ଭ ହେଲେ ମୋତେ ସୂଚନା ଦିଅନ୍ତୁ।',
                           )}
                         </span>

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 typedef LocalListingArea = ({String city, String locality});
 

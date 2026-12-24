@@ -4,8 +4,8 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 class CartLine {
   final String productId;

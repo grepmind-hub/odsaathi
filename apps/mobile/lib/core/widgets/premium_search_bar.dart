@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
-import '../theme/abashyaka_tokens.dart';
-import '../theme/abashyaka_typography.dart';
+import '../theme/odsaathi_colors.dart';
+import '../theme/odsaathi_tokens.dart';
+import '../theme/odsaathi_typography.dart';
 
-/// The official glossy search bar for the Abashyaka Home and Search screens.
+/// The official glossy search bar for the OdSaathi Home and Search screens.
 class PremiumSearchBar extends StatelessWidget {
   final String hintText;
   final VoidCallback? onTap;
@@ -33,10 +33,10 @@ class PremiumSearchBar extends StatelessWidget {
       key: searchKey,
       height: 48,
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
-        borderRadius: BorderRadius.circular(AbashyakaRadius.search),
+        color: OdSaathiColors.pureWhite,
+        borderRadius: BorderRadius.circular(OdSaathiRadius.search),
         border: Border.all(
-          color: AbashyakaColors.silverGlass.withValues(alpha: 0.8),
+          color: OdSaathiColors.silverGlass.withValues(alpha: 0.8),
         ),
         boxShadow: const [
           BoxShadow(
@@ -50,14 +50,14 @@ class PremiumSearchBar extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(AbashyakaRadius.search),
+          borderRadius: BorderRadius.circular(OdSaathiRadius.search),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Row(
               children: [
                 const Icon(
                   Icons.search_rounded,
-                  color: AbashyakaColors.secondaryText,
+                  color: OdSaathiColors.secondaryText,
                   size: 22,
                 ),
                 const SizedBox(width: 10),
@@ -65,7 +65,7 @@ class PremiumSearchBar extends StatelessWidget {
                   child: readOnly
                       ? Text(
                           hintText,
-                          style: AbashyakaTypography.bodyMedium(),
+                          style: OdSaathiTypography.bodyMedium(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         )
@@ -73,12 +73,12 @@ class PremiumSearchBar extends StatelessWidget {
                           controller: controller,
                           onChanged: onChanged,
                           onSubmitted: onSubmitted,
-                          cursorColor: AbashyakaColors.metallicTeal,
-                          style: AbashyakaTypography.bodyLarge(fontSize: 14),
+                          cursorColor: OdSaathiColors.metallicTeal,
+                          style: OdSaathiTypography.bodyLarge(fontSize: 14),
                           decoration: InputDecoration(
                             isDense: true,
                             hintText: hintText,
-                            hintStyle: AbashyakaTypography.bodyMedium(),
+                            hintStyle: OdSaathiTypography.bodyMedium(),
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.zero,
                           ),
@@ -93,7 +93,7 @@ class PremiumSearchBar extends StatelessWidget {
                       padding: EdgeInsets.all(4),
                       child: Icon(
                         Icons.mic_none_rounded,
-                        color: AbashyakaColors.secondaryText,
+                        color: OdSaathiColors.secondaryText,
                         size: 20,
                       ),
                     ),

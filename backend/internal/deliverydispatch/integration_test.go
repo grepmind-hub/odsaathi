@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 // This test is opt-in and must only target a disposable database whose name

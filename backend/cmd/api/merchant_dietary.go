@@ -3,7 +3,7 @@ package main
 import (
 	"net/http"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 func validateMerchantDietary(w http.ResponseWriter, r *http.Request, db *database.DB, businessID string, dietary *string) bool {

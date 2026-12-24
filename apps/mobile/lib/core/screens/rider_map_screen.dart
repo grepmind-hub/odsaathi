@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Screen 14 & 18: Rider Active Delivery Route & Navigation Screen.
 ///
-/// Implements authoritative workflow screens from `Abashyaka Rider App Workflow Screens.webp`:
+/// Implements authoritative workflow screens from `OdSaathi Rider App Workflow Screens.webp`:
 /// - Screen 14: In-Transit Delivery Route & Destination Overview
 /// - Screen 18: Turn-by-Turn Route Guidance & Interactive Radar/Path Canvas
 ///
@@ -100,12 +100,12 @@ class _RiderDeliveryRouteMapScreenState
         widget.assignment['order_id']?.toString() ??
         'GN-ORDER';
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Delivery Route Navigation',
             subtitle: 'Order: $orderRef',
             variant: FluidWaveVariant.rider,
@@ -127,7 +127,7 @@ class _RiderDeliveryRouteMapScreenState
                     Text(
                       'Route Preview',
                       style: TextStyle(
-                        color: context.abashyaka.card,
+                        color: context.odsaathi.card,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
@@ -190,7 +190,7 @@ class _RiderDeliveryRouteMapScreenState
                       isEnRoute
                           ? Icons.turn_right_rounded
                           : Icons.straight_rounded,
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                       size: 26,
                     ),
                   ),
@@ -205,7 +205,7 @@ class _RiderDeliveryRouteMapScreenState
                               ? 'In 250m, continue onto Cuttack-Kuanpal Road'
                               : 'Head North towards $partnerName',
                           style: TextStyle(
-                            color: context.abashyaka.card,
+                            color: context.odsaathi.card,
                             fontWeight: FontWeight.w800,
                             fontSize: 14,
                           ),
@@ -260,7 +260,7 @@ class _RiderDeliveryRouteMapScreenState
                       ? Icons.my_location_rounded
                       : Icons.location_searching_rounded,
                   color: _isRecentered ? AppTheme.emerald : Colors.white,
-                  iconColor: _isRecentered ? Colors.white : context.abashyaka.textPrimary,
+                  iconColor: _isRecentered ? Colors.white : context.odsaathi.textPrimary,
                   onPressed: () {
                     setState(() {
                       _isRecentered = !_isRecentered;
@@ -280,7 +280,7 @@ class _RiderDeliveryRouteMapScreenState
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: context.abashyaka.card,
+                color: context.odsaathi.card,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: const Color(0xFFE2E8F0)),
                 boxShadow: const [
@@ -325,14 +325,14 @@ class _RiderDeliveryRouteMapScreenState
                       Icon(
                         Icons.lock_clock_outlined,
                         size: 14,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         'Single-use code required',
                         style: TextStyle(
                           fontSize: 11,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -366,7 +366,7 @@ class _RiderDeliveryRouteMapScreenState
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
-                                color: context.abashyaka.textPrimary,
+                                color: context.odsaathi.textPrimary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -378,7 +378,7 @@ class _RiderDeliveryRouteMapScreenState
                                   : 'Pickup location · $partnerName',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -397,7 +397,7 @@ class _RiderDeliveryRouteMapScreenState
                         Expanded(
                           child: OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: context.abashyaka.textPrimary,
+                              foregroundColor: context.odsaathi.textPrimary,
                               side: const BorderSide(color: Color(0xFFCBD5E1)),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
@@ -420,7 +420,7 @@ class _RiderDeliveryRouteMapScreenState
                       Expanded(
                         child: OutlinedButton.icon(
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: context.abashyaka.textPrimary,
+                            foregroundColor: context.odsaathi.textPrimary,
                             side: const BorderSide(color: Color(0xFFCBD5E1)),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -509,7 +509,7 @@ class _RiderDeliveryRouteMapScreenState
     Color? color,
     Color? iconColor,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       width: 42,
       height: 42,

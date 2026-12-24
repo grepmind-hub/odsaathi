@@ -6,21 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'about_abashyaka_screen.dart';
+import 'about_odsaathi_screen.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/notifications_inbox_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_earnings_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_locality_hubs_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_map_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/shimmer_skeleton.dart';
-import 'package:abashyaka_mobile/core/widgets/swipe_to_confirm.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/notifications_inbox_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_earnings_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_locality_hubs_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_map_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/shimmer_skeleton.dart';
+import 'package:odsaathi_mobile/core/widgets/swipe_to_confirm.dart';
 
 class RiderDashboardScreen extends StatefulWidget {
   const RiderDashboardScreen({super.key});
@@ -239,21 +239,21 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: AbashyakaColors.signatureTeal.withValues(
-                alpha: context.abashyaka.isDark ? 0.22 : 0.11,
+              color: OdSaathiColors.signatureTeal.withValues(
+                alpha: context.odsaathi.isDark ? 0.22 : 0.11,
               ),
               borderRadius: BorderRadius.circular(9),
             ),
-            child: Icon(icon, size: 15, color: context.abashyaka.accent),
+            child: Icon(icon, size: 15, color: context.odsaathi.accent),
           ),
           const SizedBox(width: 6),
           Expanded(
@@ -266,7 +266,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
                 Text(
@@ -274,7 +274,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w800,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -316,13 +316,13 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
     final riderLocationLabel =
         localities.isNotEmpty ? localities.join(', ') : null;
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
-            title: 'Abashyaka Rider',
+          OdSaathiWaveHeader(
+            title: 'OdSaathi Rider',
             subtitle: _online
                 ? 'Rider Partner · Ready for dispatch'
                 : 'Rider Partner · Offline',
@@ -332,7 +332,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  AbashyakaWaveActionButton(
+                  OdSaathiWaveActionButton(
                     icon: _unreadNotificationsCount > 0
                         ? Icons.notifications_active_rounded
                         : Icons.notifications_none_rounded,
@@ -357,7 +357,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: AbashyakaColors.saffronOrange,
+                          color: OdSaathiColors.saffronOrange,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -408,7 +408,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                                 decoration: BoxDecoration(
                                   color: (_online
                                           ? palette.success
-                                          : AbashyakaColors.signatureTeal)
+                                          : OdSaathiColors.signatureTeal)
                                       .withValues(
                                         alpha: palette.isDark ? 0.22 : 0.12,
                                       ),
@@ -652,7 +652,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                                     style: FilledButton.styleFrom(
                                       backgroundColor: Colors.white,
                                       foregroundColor:
-                                          AbashyakaColors.signatureTeal,
+                                          OdSaathiColors.signatureTeal,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(12),
                                       ),
@@ -723,7 +723,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                                     fontWeight: FontWeight.w900,
                                     color: palette.textPrimary,
                                     fontFeatures:
-                                        AbashyakaTypography.tabularFigures,
+                                        OdSaathiTypography.tabularFigures,
                                   ),
                                 ),
                               ],
@@ -772,7 +772,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                                     fontWeight: FontWeight.w900,
                                     color: palette.textPrimary,
                                     fontFeatures:
-                                        AbashyakaTypography.tabularFigures,
+                                        OdSaathiTypography.tabularFigures,
                                   ),
                                 ),
                               ],
@@ -871,12 +871,12 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                               Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: AbashyakaColors.successSurface,
+                                  color: OdSaathiColors.successSurface,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: const Icon(
                                   Icons.verified_user_rounded,
-                                  color: AbashyakaColors.success,
+                                  color: OdSaathiColors.success,
                                   size: 22,
                                 ),
                               ),
@@ -897,10 +897,10 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                                           ),
                                     ),
                                     Text(
-                                      'Verified Abashyaka Partner',
+                                      'Verified OdSaathi Partner',
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: context.abashyaka.textSecondary,
+                                        color: context.odsaathi.textSecondary,
                                       ),
                                     ),
                                   ],
@@ -943,7 +943,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                               'Vehicle · $vehicleType',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: context.abashyaka.textMuted,
+                                color: context.odsaathi.textMuted,
                               ),
                             ),
                             const SizedBox(height: 10),
@@ -984,7 +984,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.card,
+                        color: context.odsaathi.card,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: palette.border),
                       ),
@@ -1020,7 +1020,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                             Text(
                               _online ? 'No delivery offers right now.' : 'Go online to receive offers for your approved localities.',
                               style: TextStyle(
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                           for (final item in _offers)
@@ -1043,7 +1043,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                     ],
                     const SizedBox(height: 12),
                     Material(
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                         side: const BorderSide(color: Color(0xFFD8E3F5)),
@@ -1052,7 +1052,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                         leading: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: AbashyakaColors.iceAquaWhite,
+                            color: OdSaathiColors.iceAquaWhite,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(
@@ -1078,7 +1078,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                     ),
                     const SizedBox(height: 12),
                     Material(
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                         side: const BorderSide(
@@ -1116,7 +1116,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                     ),
                     const SizedBox(height: 12),
                     Material(
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                         side: const BorderSide(color: Color(0xFFD8E3F5)),
@@ -1125,7 +1125,7 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                         leading: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: AbashyakaColors.successSurface,
+                            color: OdSaathiColors.successSurface,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(
@@ -1759,9 +1759,9 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: context.abashyaka.border),
+                  border: Border.all(color: context.odsaathi.border),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1776,7 +1776,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                         ),
@@ -1786,8 +1786,8 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                               : Icons.cancel_outlined,
                           size: 16,
                           color: item['status']?.toString() == 'delivered'
-                              ? context.abashyaka.success
-                              : context.abashyaka.danger,
+                              ? context.odsaathi.success
+                              : context.odsaathi.danger,
                         ),
                         const SizedBox(width: 4),
                         Text(
@@ -1798,8 +1798,8 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: item['status']?.toString() == 'delivered'
-                                ? context.abashyaka.success
-                                : context.abashyaka.danger,
+                                ? context.odsaathi.success
+                                : context.odsaathi.danger,
                           ),
                         ),
                       ],
@@ -1809,7 +1809,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                       item['merchant_name']?.toString() ?? 'Merchant',
                       style: TextStyle(
                         fontSize: 13,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     const Divider(height: 20),
@@ -1823,7 +1823,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                                 'Payment method',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: context.abashyaka.textSecondary,
+                                  color: context.odsaathi.textSecondary,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -1836,7 +1836,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: context.abashyaka.textPrimary,
+                                  color: context.odsaathi.textPrimary,
                                 ),
                               ),
                             ],
@@ -1849,7 +1849,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                               'Delivery earnings',
                               style: TextStyle(
                                 fontSize: 11,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -1858,7 +1858,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
-                                color: context.abashyaka.success,
+                                color: context.odsaathi.success,
                               ),
                             ),
                           ],
@@ -1876,17 +1876,17 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Deliveries',
             subtitle: 'Assigned pickups & customer handovers',
             variant: FluidWaveVariant.rider,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 onPressed: _load,
                 icon: Icons.refresh,
                 tooltip: 'Refresh',
@@ -1911,20 +1911,20 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                           child: Text(entry.$2, maxLines: 1),
                         ),
                         selected: _deliveryTab == entry.$1,
-                        selectedColor: AbashyakaColors.signatureTeal,
+                        selectedColor: OdSaathiColors.signatureTeal,
                         checkmarkColor: Colors.white,
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         labelPadding: EdgeInsets.zero,
-                        backgroundColor: context.abashyaka.card,
+                        backgroundColor: context.odsaathi.card,
                         side: BorderSide(
                           color: _deliveryTab == entry.$1
                               ? const Color(0xFF00545B)
-                              : context.abashyaka.border,
+                              : context.odsaathi.border,
                         ),
                         labelStyle: TextStyle(
                           color: _deliveryTab == entry.$1
                               ? Colors.white
-                              : context.abashyaka.textPrimary,
+                              : context.odsaathi.textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
                         onSelected: (selected) {
@@ -1990,9 +1990,9 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                         vertical: 36,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.card,
+                        color: context.odsaathi.card,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AbashyakaColors.softGrey),
+                        border: Border.all(color: OdSaathiColors.softGrey),
                         boxShadow: const [
                           BoxShadow(
                             color: Color(0x05000000),
@@ -2006,7 +2006,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: const BoxDecoration(
-                              color: AbashyakaColors.iceAquaWhite,
+                              color: OdSaathiColors.iceAquaWhite,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
@@ -2021,7 +2021,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -2030,7 +2030,7 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
-                              color: context.abashyaka.textMuted,
+                              color: context.odsaathi.textMuted,
                               height: 1.4,
                             ),
                           ),
@@ -2074,7 +2074,7 @@ class _OfferCard extends StatelessWidget {
     margin: const EdgeInsets.only(top: 12),
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       borderRadius: BorderRadius.circular(18),
       border: Border.all(color: const Color(0xFFB8F2DC), width: 1.5),
       boxShadow: const [
@@ -2095,7 +2095,7 @@ class _OfferCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: AbashyakaColors.iceAquaWhite,
+                color: OdSaathiColors.iceAquaWhite,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Row(
@@ -2117,7 +2117,7 @@ class _OfferCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: AbashyakaColors.warningSurface,
+                color: OdSaathiColors.warningSurface,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Text(
@@ -2125,7 +2125,7 @@ class _OfferCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  color: AbashyakaColors.warning,
+                  color: OdSaathiColors.warning,
                 ),
               ),
             ),
@@ -2139,7 +2139,7 @@ class _OfferCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFFF8FAF9),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AbashyakaColors.softGrey),
+            border: Border.all(color: OdSaathiColors.softGrey),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2149,7 +2149,7 @@ class _OfferCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.iceAquaWhite,
+                      color: OdSaathiColors.iceAquaWhite,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Icon(
@@ -2200,7 +2200,7 @@ class _OfferCard extends StatelessWidget {
                       Icon(
                         Icons.pin_drop_rounded,
                         size: 14,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                       const SizedBox(width: 4),
                       Expanded(
@@ -2210,7 +2210,7 @@ class _OfferCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ),
@@ -2227,7 +2227,7 @@ class _OfferCard extends StatelessWidget {
           child: Icon(
             Icons.arrow_downward_rounded,
             size: 16,
-            color: AbashyakaColors.disabledText,
+            color: OdSaathiColors.disabledText,
           ),
         ),
         const SizedBox(height: 8),
@@ -2236,9 +2236,9 @@ class _OfferCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: context.abashyaka.cardElevated,
+            color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AbashyakaColors.softGrey),
+            border: Border.all(color: OdSaathiColors.softGrey),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2254,7 +2254,7 @@ class _OfferCard extends StatelessWidget {
                     child: const Icon(
                       Icons.person_pin_circle_rounded,
                       size: 16,
-                      color: AbashyakaColors.information,
+                      color: OdSaathiColors.information,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -2264,7 +2264,7 @@ class _OfferCard extends StatelessWidget {
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.8,
-                      color: AbashyakaColors.information,
+                      color: OdSaathiColors.information,
                     ),
                   ),
                 ],
@@ -2275,7 +2275,7 @@ class _OfferCard extends StatelessWidget {
                   Icon(
                     Icons.near_me_rounded,
                     size: 14,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                   const SizedBox(width: 4),
                   Expanded(
@@ -2299,7 +2299,7 @@ class _OfferCard extends StatelessWidget {
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                       ],
@@ -2323,7 +2323,7 @@ class _OfferCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   offer['payment_status'] == 'paid'
-                      ? 'UPI · verified by Abashyaka'
+                      ? 'UPI · verified by OdSaathi'
                       : 'UPI · payment not verified',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
@@ -2367,7 +2367,7 @@ class _OfferCard extends StatelessWidget {
                 Icon(
                   Icons.inventory_2_outlined,
                   size: 14,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                 ),
                 const SizedBox(width: 6),
                 Expanded(
@@ -2386,9 +2386,9 @@ class _OfferCard extends StatelessWidget {
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
-                  foregroundColor: AbashyakaColors.mutedText,
+                  foregroundColor: OdSaathiColors.mutedText,
                   side: const BorderSide(
-                    color: AbashyakaColors.aquaSilverBorder,
+                    color: OdSaathiColors.aquaSilverBorder,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -2404,7 +2404,7 @@ class _OfferCard extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
                   backgroundColor: AppTheme.emerald,
-                  foregroundColor: AbashyakaColors.pureWhite,
+                  foregroundColor: OdSaathiColors.pureWhite,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -2423,7 +2423,7 @@ class _OfferCard extends StatelessWidget {
           'Offer expires ${offer['expires_at'] ?? ''}',
           style: TextStyle(
             fontSize: 11,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
       ],
@@ -2467,7 +2467,7 @@ class _AssignmentCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
       decoration: BoxDecoration(
-        color: AbashyakaColors.unavailableSurface,
+        color: OdSaathiColors.unavailableSurface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -2479,7 +2479,7 @@ class _AssignmentCard extends StatelessWidget {
                   height: 2,
                   color: i <= current
                       ? AppTheme.emerald
-                      : AbashyakaColors.aquaSilverBorder,
+                      : OdSaathiColors.aquaSilverBorder,
                 ),
               ),
             Column(
@@ -2494,19 +2494,19 @@ class _AssignmentCard extends StatelessWidget {
                         ? AppTheme.emerald
                         : i == current
                         ? AppTheme.emeraldDark
-                        : AbashyakaColors.aquaSilverBorder,
+                        : OdSaathiColors.aquaSilverBorder,
                   ),
                   child: Center(
                     child: i < current
                         ? const Icon(
                             Icons.check,
                             size: 14,
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                           )
                         : Text(
                             '${i + 1}',
                             style: const TextStyle(
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                             ),
@@ -2523,7 +2523,7 @@ class _AssignmentCard extends StatelessWidget {
                         : FontWeight.w500,
                     color: i == current
                         ? AppTheme.emeraldDark
-                        : AbashyakaColors.mutedText,
+                        : OdSaathiColors.mutedText,
                   ),
                 ),
               ],
@@ -2541,9 +2541,9 @@ class _AssignmentCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AbashyakaColors.softGrey),
+        border: Border.all(color: OdSaathiColors.softGrey),
         boxShadow: const [
           BoxShadow(
             color: Color(0x06000000),
@@ -2568,7 +2568,7 @@ class _AssignmentCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.iceAquaWhite,
+                  color: OdSaathiColors.iceAquaWhite,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: const Color(0xFFB8F2DC)),
                 ),
@@ -2595,7 +2595,7 @@ class _AssignmentCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFF8FAF9),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AbashyakaColors.softGrey),
+              border: Border.all(color: OdSaathiColors.softGrey),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2605,7 +2605,7 @@ class _AssignmentCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.iceAquaWhite,
+                        color: OdSaathiColors.iceAquaWhite,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -2643,10 +2643,10 @@ class _AssignmentCard extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: AbashyakaColors.iceAquaWhite,
+                          color: OdSaathiColors.iceAquaWhite,
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: AbashyakaColors.aquaSilverBorder,
+                            color: OdSaathiColors.aquaSilverBorder,
                           ),
                         ),
                         child: const Row(
@@ -2702,7 +2702,7 @@ class _AssignmentCard extends StatelessWidget {
                         Icon(
                           Icons.pin_drop_rounded,
                           size: 14,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
@@ -2710,7 +2710,7 @@ class _AssignmentCard extends StatelessWidget {
                             'Pickup · ${value['pickup_address']}',
                             style: TextStyle(
                               fontSize: 13,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                         ),
@@ -2726,9 +2726,9 @@ class _AssignmentCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: context.abashyaka.cardElevated,
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AbashyakaColors.softGrey),
+              border: Border.all(color: OdSaathiColors.softGrey),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2744,7 +2744,7 @@ class _AssignmentCard extends StatelessWidget {
                       child: const Icon(
                         Icons.person_pin_circle_rounded,
                         size: 16,
-                        color: AbashyakaColors.information,
+                        color: OdSaathiColors.information,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -2754,7 +2754,7 @@ class _AssignmentCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: AbashyakaColors.information,
+                        color: OdSaathiColors.information,
                       ),
                     ),
                     const Spacer(),
@@ -2786,7 +2786,7 @@ class _AssignmentCard extends StatelessWidget {
                             Icon(
                               Icons.navigation_outlined,
                               size: 12,
-                              color: AbashyakaColors.information,
+                              color: OdSaathiColors.information,
                             ),
                             SizedBox(width: 4),
                             Text(
@@ -2794,7 +2794,7 @@ class _AssignmentCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AbashyakaColors.information,
+                                color: OdSaathiColors.information,
                               ),
                             ),
                           ],
@@ -2809,7 +2809,7 @@ class _AssignmentCard extends StatelessWidget {
                     Icon(
                       Icons.person_rounded,
                       size: 14,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                     const SizedBox(width: 4),
                     Expanded(
@@ -2872,14 +2872,14 @@ class _AssignmentCard extends StatelessWidget {
                       Icon(
                         Icons.location_city_rounded,
                         size: 14,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         'Destination · ${value['destination_locality'] ?? ''}, ${value['destination_district'] ?? ''}',
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     ],
@@ -2894,7 +2894,7 @@ class _AssignmentCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AbashyakaColors.unavailableSurface,
+              color: OdSaathiColors.unavailableSurface,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -2905,7 +2905,7 @@ class _AssignmentCard extends StatelessWidget {
                     Icon(
                       Icons.inventory_2_rounded,
                       size: 14,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                     const SizedBox(width: 6),
                     Text(
@@ -2913,7 +2913,7 @@ class _AssignmentCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -2941,7 +2941,7 @@ class _AssignmentCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AbashyakaColors.successSurface,
+                color: OdSaathiColors.successSurface,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -2954,7 +2954,7 @@ class _AssignmentCard extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     value['payment_status'] == 'paid'
-                        ? 'Payment · UPI verified by Abashyaka'
+                        ? 'Payment · UPI verified by OdSaathi'
                         : 'Payment · UPI not verified',
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
@@ -3005,7 +3005,7 @@ class _AssignmentCard extends StatelessWidget {
           const SizedBox(height: 16),
           if (busy) const LinearProgressIndicator(color: AppTheme.emerald),
           if (state == 'assigned')
-            AbashyakaSwipeConfirm(
+            OdSaathiSwipeConfirm(
               label: 'Arrived at pickup',
               icon: Icons.storefront_outlined,
               color: AppTheme.emerald,
@@ -3013,7 +3013,7 @@ class _AssignmentCard extends StatelessWidget {
               onConfirmed: busy ? null : () => onTransition('arriving_at_pickup'),
             ),
           if (state == 'arriving_at_pickup')
-            AbashyakaSwipeConfirm(
+            OdSaathiSwipeConfirm(
               label: 'I am at the partner',
               icon: Icons.location_on_outlined,
               color: AppTheme.emerald,
@@ -3021,7 +3021,7 @@ class _AssignmentCard extends StatelessWidget {
               onConfirmed: busy ? null : () => onTransition('at_pickup'),
             ),
           if (state == 'at_pickup')
-            AbashyakaSwipeConfirm(
+            OdSaathiSwipeConfirm(
               label: 'Verify partner handover',
               icon: Icons.verified_outlined,
               color: AppTheme.emerald,
@@ -3029,7 +3029,7 @@ class _AssignmentCard extends StatelessWidget {
               onConfirmed: busy ? null : onVerifyPickup,
             ),
           if (state == 'picked_up')
-            AbashyakaSwipeConfirm(
+            OdSaathiSwipeConfirm(
               label: 'Start delivery',
               icon: Icons.route_outlined,
               color: AppTheme.emerald,
@@ -3037,7 +3037,7 @@ class _AssignmentCard extends StatelessWidget {
               onConfirmed: busy ? null : () => onTransition('en_route'),
             ),
           if (state == 'en_route')
-            AbashyakaSwipeConfirm(
+            OdSaathiSwipeConfirm(
               label: 'Confirm customer handover',
               icon: Icons.verified_user_outlined,
               color: AppTheme.emeraldDark,
@@ -3049,7 +3049,7 @@ class _AssignmentCard extends StatelessWidget {
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(50),
                 backgroundColor: AppTheme.riderAmberDark,
-                foregroundColor: AbashyakaColors.pureWhite,
+                foregroundColor: OdSaathiColors.pureWhite,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -3072,8 +3072,8 @@ class _AssignmentCard extends StatelessWidget {
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(46),
-                foregroundColor: context.abashyaka.textPrimary,
-                side: const BorderSide(color: AbashyakaColors.aquaSilverBorder),
+                foregroundColor: context.odsaathi.textPrimary,
+                side: const BorderSide(color: OdSaathiColors.aquaSilverBorder),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -3086,7 +3086,7 @@ class _AssignmentCard extends StatelessWidget {
             Text(
               'This report does not release your assignment or transfer custody. Keep the order secure and wait for operations instructions.',
               style: TextStyle(
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
                 fontSize: 12,
               ),
             ),
@@ -3104,7 +3104,7 @@ class _AssignmentCard extends StatelessWidget {
           Text(
             'No GPS tracking or delivery ETA is available.',
             style: TextStyle(
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
               fontSize: 12,
             ),
           ),
@@ -3208,7 +3208,7 @@ class _RiderWorkspaceProfileScreenState
               bottom: MediaQuery.of(ctx).viewInsets.bottom,
             ),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
@@ -3255,7 +3255,7 @@ class _RiderWorkspaceProfileScreenState
                     'Update your operational profile, vehicle registration, and emergency contact.',
                     style: TextStyle(
                       fontSize: 13,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -3277,7 +3277,7 @@ class _RiderWorkspaceProfileScreenState
                   // 2. Mobile (read-only)
                   TextField(
                     readOnly: true,
-                    style: TextStyle(color: context.abashyaka.textPrimary),
+                    style: TextStyle(color: context.odsaathi.textPrimary),
                     controller: TextEditingController(
                       text: user?.phoneE164 ?? '+91 99900 00173',
                     ),
@@ -3285,13 +3285,13 @@ class _RiderWorkspaceProfileScreenState
                       labelText: 'Registered Mobile (Verified)',
                       prefixIcon: Icon(
                         Icons.phone_android_rounded,
-                        color: context.abashyaka.navActiveText,
+                        color: context.odsaathi.navActiveText,
                       ),
                       suffixIcon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Icon(
                           Icons.verified_rounded,
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                           size: 20,
                         ),
                       ),
@@ -3299,7 +3299,7 @@ class _RiderWorkspaceProfileScreenState
                         borderRadius: BorderRadius.circular(12),
                       ),
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -3372,7 +3372,7 @@ class _RiderWorkspaceProfileScreenState
                   FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: AppTheme.riderAmberDark,
-                      foregroundColor: AbashyakaColors.pureWhite,
+                      foregroundColor: OdSaathiColors.pureWhite,
                       minimumSize: const Size.fromHeight(50),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -3481,7 +3481,7 @@ class _RiderWorkspaceProfileScreenState
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -3490,7 +3490,7 @@ class _RiderWorkspaceProfileScreenState
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ],
@@ -3505,19 +3505,19 @@ class _RiderWorkspaceProfileScreenState
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(authProvider).user;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          const AbashyakaWaveHeader(
+          const OdSaathiWaveHeader(
             title: 'Rider Profile',
             subtitle: 'Vehicle, localities & account preferences',
             variant: FluidWaveVariant.rider,
           ),
           Expanded(
             child: _loading
-                ? const AbashyakaDashboardSkeleton()
+                ? const OdSaathiDashboardSkeleton()
                 : RefreshIndicator(
                     onRefresh: _load,
                     child: SingleChildScrollView(
@@ -3556,7 +3556,7 @@ class _RiderWorkspaceProfileScreenState
                                       width: 58,
                                       height: 58,
                                       decoration: BoxDecoration(
-                                        color: context.abashyaka.card,
+                                        color: context.odsaathi.card,
                                         shape: BoxShape.circle,
                                         border: Border.all(
                                           color: AppTheme.riderAmberBorder,
@@ -3601,7 +3601,7 @@ class _RiderWorkspaceProfileScreenState
                                                       vertical: 3,
                                                     ),
                                                 decoration: BoxDecoration(
-                                                  color: AbashyakaColors
+                                                  color: OdSaathiColors
                                                       .successSurface,
                                                   borderRadius:
                                                       BorderRadius.circular(8),
@@ -3617,7 +3617,7 @@ class _RiderWorkspaceProfileScreenState
                                                   children: [
                                                     Icon(
                                                       Icons.verified_rounded,
-                                                      color: AbashyakaColors
+                                                      color: OdSaathiColors
                                                           .success,
                                                       size: 14,
                                                     ),
@@ -3628,7 +3628,7 @@ class _RiderWorkspaceProfileScreenState
                                                         fontSize: 11,
                                                         fontWeight:
                                                             FontWeight.w800,
-                                                        color: AbashyakaColors
+                                                        color: OdSaathiColors
                                                             .success,
                                                       ),
                                                     ),
@@ -3728,7 +3728,7 @@ class _RiderWorkspaceProfileScreenState
                                   'Identity, mobile, address and vehicle registration',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: context.abashyaka.textSecondary,
+                                    color: context.odsaathi.textSecondary,
                                   ),
                                 ),
                                 const Divider(height: 24),
@@ -3746,14 +3746,14 @@ class _RiderWorkspaceProfileScreenState
                                   value: user?.phoneE164 ?? '+91 99900 00173',
                                   iconColor: AppTheme.forest,
                                   containerColor:
-                                      AbashyakaColors.successSurface,
+                                      OdSaathiColors.successSurface,
                                   trailing: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 6,
                                       vertical: 2,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: AbashyakaColors.successSurface,
+                                      color: OdSaathiColors.successSurface,
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: const Text(
@@ -3761,7 +3761,7 @@ class _RiderWorkspaceProfileScreenState
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w800,
-                                        color: AbashyakaColors.success,
+                                        color: OdSaathiColors.success,
                                       ),
                                     ),
                                   ),
@@ -3950,10 +3950,10 @@ class _RiderWorkspaceProfileScreenState
                           const SizedBox(height: 12),
                           const _PhaseNotice(
                             title: 'Privacy & Operational Security',
-                            body: 'Your service locality access is controlled by Abashyaka Admin. GPS tracking is not active in this phase and no real customer locations are shared outside assigned delivery scopes.',
+                            body: 'Your service locality access is controlled by OdSaathi Admin. GPS tracking is not active in this phase and no real customer locations are shared outside assigned delivery scopes.',
                           ),
                           const SizedBox(height: 16),
-                          const AboutAbashyakaLink(),
+                          const AboutOdSaathiLink(),
                           OutlinedButton.icon(
                             key: const ValueKey('rider_logout_button'),
                             onPressed: () => _confirmLogout(context),
@@ -3977,7 +3977,7 @@ class _RiderWorkspaceProfileScreenState
 
   void _showAppearanceSheet(BuildContext context) {
     final current = ref.read(themeModeProvider);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: palette.card,
@@ -4080,7 +4080,7 @@ class _PhaseNotice extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(18),
     decoration: BoxDecoration(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       borderRadius: BorderRadius.circular(16),
       border: Border.all(color: const Color(0xFFE4EAF2)),
     ),
@@ -4091,7 +4091,7 @@ class _PhaseNotice extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           body,
-          style: TextStyle(color: context.abashyaka.textSecondary, height: 1.4),
+          style: TextStyle(color: context.odsaathi.textSecondary, height: 1.4),
         ),
       ],
     ),
@@ -4217,12 +4217,12 @@ class _RemittanceSubmissionDialogState
       FilledButton(
         onPressed: _submit,
         style: FilledButton.styleFrom(
-          backgroundColor: context.abashyaka.isDark
+          backgroundColor: context.odsaathi.isDark
               ? AppTheme.riderAmberDark
               : AppTheme.riderAmberDeep,
-          foregroundColor: context.abashyaka.isDark
-              ? AbashyakaColors.inkBlack
-              : AbashyakaColors.pureWhite,
+          foregroundColor: context.odsaathi.isDark
+              ? OdSaathiColors.inkBlack
+              : OdSaathiColors.pureWhite,
         ),
         child: const Text('Submit'),
       ),
@@ -4330,17 +4330,17 @@ class _RiderCashAccountabilityScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Cash Accountability',
             subtitle: 'COD collection & remittance ledger',
             variant: FluidWaveVariant.rider,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 onPressed: _busy ? null : _load,
                 icon: Icons.refresh_rounded,
                 tooltip: 'Refresh',
@@ -4349,7 +4349,7 @@ class _RiderCashAccountabilityScreenState
           ),
           Expanded(
             child: _loading
-                ? const AbashyakaDashboardSkeleton()
+                ? const OdSaathiDashboardSkeleton()
                 : RefreshIndicator(
                     onRefresh: _load,
                     child: ListView(
@@ -4374,13 +4374,13 @@ class _RiderCashAccountabilityScreenState
                           ),
                         if (_summary != null) ...[
                           Card(
-                            color: context.abashyaka.isDark
-                                ? context.abashyaka.card
+                            color: context.odsaathi.isDark
+                                ? context.odsaathi.card
                                 : AppTheme.riderAmberLight,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                               side: BorderSide(
-                                color: context.abashyaka.isDark
+                                color: context.odsaathi.isDark
                                     ? AppTheme.riderAmberBorder.withValues(
                                         alpha: 0.45,
                                       )
@@ -4397,8 +4397,8 @@ class _RiderCashAccountabilityScreenState
                                     style: TextStyle(
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: .6,
-                                      color: context.abashyaka.isDark
-                                          ? AbashyakaColors.metallicGold
+                                      color: context.odsaathi.isDark
+                                          ? OdSaathiColors.metallicGold
                                           : AppTheme.riderAmberDeep,
                                     ),
                                   ),
@@ -4442,12 +4442,12 @@ class _RiderCashAccountabilityScreenState
                           ),
                           FilledButton.icon(
                             style: FilledButton.styleFrom(
-                              backgroundColor: context.abashyaka.isDark
+                              backgroundColor: context.odsaathi.isDark
                                   ? AppTheme.riderAmberDark
                                   : AppTheme.riderAmberDeep,
-                              foregroundColor: context.abashyaka.isDark
-                                  ? AbashyakaColors.inkBlack
-                                  : AbashyakaColors.pureWhite,
+                              foregroundColor: context.odsaathi.isDark
+                                  ? OdSaathiColors.inkBlack
+                                  : OdSaathiColors.pureWhite,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),

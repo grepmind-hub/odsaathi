@@ -7,9 +7,9 @@ import (
 	"syscall"
 	"time"
 
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
+	"odsaathi/backend/pkg/logger"
 )
 
 func main() {

@@ -14,10 +14,10 @@ const nextConfig = {
     unoptimized: true,
     // 9B.7: restricted optimizer hosts (was wildcard '**' — an open proxy).
     remotePatterns: [
-      { protocol: 'https', hostname: 'api.abashyaka.com' },
-      { protocol: 'https', hostname: 'abashyaka.com' },
+      { protocol: 'https', hostname: 'api.odsaathi.com' },
+      { protocol: 'https', hostname: 'odsaathi.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: '**.abashyaka.com' },
+      { protocol: 'https', hostname: '**.odsaathi.com' },
     ],
   },
   // 9B.7 indexation policy: authenticated/staging surfaces stay noindex

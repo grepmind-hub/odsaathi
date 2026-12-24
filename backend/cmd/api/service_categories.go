@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 var serviceCategorySlugPattern = regexp.MustCompile(`^[a-z][a-z0-9_]{1,60}$`)

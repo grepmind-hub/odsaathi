@@ -13,10 +13,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/media"
-	"abashyaka/backend/pkg/database"
 	"github.com/google/uuid"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/media"
+	"odsaathi/backend/pkg/database"
 )
 
 const merchantCatalogPageSize = 50

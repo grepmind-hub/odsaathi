@@ -12,7 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 var (

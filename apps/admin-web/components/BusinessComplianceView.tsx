@@ -15,7 +15,7 @@ export type ComplianceSection =
   | 'monitoring';
 
 const SECTION_META: Record<ComplianceSection, { title: string; subtitle: string }> = {
-  'platform-legal': { title: 'Platform Legal Profile', subtitle: 'Versioned Abashyaka legal entity, PAN, TAN, and registered office.' },
+  'platform-legal': { title: 'Platform Legal Profile', subtitle: 'Versioned ABASHYAKA legal entity, PAN, TAN, and registered office.' },
   'gst-tcs': { title: 'Public Platform Registrations', subtitle: 'GST, TCS and central FSSAI registrations linked to an approved legal profile.' },
   fssai: { title: 'FSSAI Management', subtitle: 'Central e-commerce food licence and premises-level FSSAI oversight.' },
   'trademark-licences': { title: 'Trademark & Licences', subtitle: 'Trademark certificates, trade licences, and incorporation records.' },

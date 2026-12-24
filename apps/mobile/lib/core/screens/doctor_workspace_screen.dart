@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import '../theme/abashyaka_palette.dart';
+import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
 import 'package:image_picker/image_picker.dart';
 
 class DoctorWorkspaceScreen extends ConsumerStatefulWidget {
@@ -180,7 +180,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                   '${p['full_name']} (${p['qualifications']})\nReg: ${p['registration_number']} · ${p['registration_authority']}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -550,7 +550,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
         _appointments.where((a) => a['status'] == 'completed').length;
 
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: Column(
         children: [
           Container(
@@ -560,8 +560,8 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AbashyakaColors.darkOceanTeal,
-                  AbashyakaColors.signatureTeal,
+                  OdSaathiColors.darkOceanTeal,
+                  OdSaathiColors.signatureTeal,
                 ],
               ),
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
@@ -581,14 +581,14 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(
                         Icons.arrow_back,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                     const Expanded(
                       child: Text(
                         'Doctor Workspace',
                         style: TextStyle(
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                         ),
@@ -598,7 +598,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                       onPressed: _loadAll,
                       icon: const Icon(
                         Icons.refresh,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                   ],
@@ -617,7 +617,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                           child: photoUrl.isEmpty
                               ? const Icon(
                                   Icons.medical_services_outlined,
-                                  color: AbashyakaColors.pureWhite,
+                                  color: OdSaathiColors.pureWhite,
                                 )
                               : null,
                         ),
@@ -629,7 +629,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                               Text(
                                 (p['full_name'] ?? '').toString(),
                                 style: const TextStyle(
-                                  color: AbashyakaColors.pureWhite,
+                                  color: OdSaathiColors.pureWhite,
                                   fontSize: 17,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -675,7 +675,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
             child: _loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                     ),
                   )
                 : _error != null
@@ -730,17 +730,17 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
-                                  color: context.abashyaka.textPrimary,
+                                  color: context.odsaathi.textPrimary,
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Container(
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: context.abashyaka.card,
+                                  color: context.odsaathi.card,
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(
-                                    color: context.abashyaka.border,
+                                    color: context.odsaathi.border,
                                   ),
                                 ),
                                 child: Column(
@@ -751,14 +751,14 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                                           .toString(),
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
-                                        color: context.abashyaka.textPrimary,
+                                        color: context.odsaathi.textPrimary,
                                       ),
                                     ),
                                     Text(
                                       '${_schedules.first['start_time']} – ${_schedules.first['end_time']} IST · ${activeAppts.length} active appointments',
                                       style: const TextStyle(
                                         fontSize: 12.5,
-                                        color: AbashyakaColors.signatureTeal,
+                                        color: OdSaathiColors.signatureTeal,
                                       ),
                                     ),
                                   ],
@@ -1013,9 +1013,9 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1023,7 +1023,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
         children: [
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+            style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
           ),
           const SizedBox(height: 4),
           Text(
@@ -1031,7 +1031,7 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: AbashyakaColors.signatureTeal,
+              color: OdSaathiColors.signatureTeal,
             ),
           ),
         ],
@@ -1052,13 +1052,13 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
         ),
         child: Row(
           children: [
-            Icon(icon, color: AbashyakaColors.signatureTeal, size: 20),
+            Icon(icon, color: OdSaathiColors.signatureTeal, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1068,14 +1068,14 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
                     title,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                   Text(
                     subtitle,
                     style: TextStyle(
                       fontSize: 11.5,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 ],
@@ -1097,9 +1097,9 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1108,14 +1108,14 @@ class _DoctorWorkspaceScreenState extends ConsumerState<DoctorWorkspaceScreen> {
             title,
             style: TextStyle(
               fontWeight: FontWeight.w700,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 2),
             Text(
               subtitle,
-              style: TextStyle(fontSize: 12.5, color: context.abashyaka.textSecondary),
+              style: TextStyle(fontSize: 12.5, color: context.odsaathi.textSecondary),
             ),
           ],
           if (child != null) ...[

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class PharmacyMarketplaceScreen extends ConsumerStatefulWidget {
   const PharmacyMarketplaceScreen({super.key});
@@ -109,11 +109,11 @@ class _PharmacyMarketplaceScreenState
         .toList(growable: false);
 
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         title: const Text('Medicines & Pharmacy'),
-        backgroundColor: context.abashyaka.card,
-        foregroundColor: context.abashyaka.textPrimary,
+        backgroundColor: context.odsaathi.card,
+        foregroundColor: context.odsaathi.textPrimary,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
@@ -125,14 +125,14 @@ class _PharmacyMarketplaceScreenState
         children: [
           // Subheader context
           Container(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: Row(
               children: [
                 Icon(
                   Icons.location_on_outlined,
                   size: 16,
-                  color: context.abashyaka.navActiveText,
+                  color: context.odsaathi.navActiveText,
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -140,7 +140,7 @@ class _PharmacyMarketplaceScreenState
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
               ],
@@ -253,18 +253,18 @@ class _PharmacyMarketplaceScreenState
                   label: Text(filter),
                   selected: isSelected,
                   selectedColor: const Color(0xFFE8F5E9),
-                  backgroundColor: context.abashyaka.card,
+                  backgroundColor: context.odsaathi.card,
                   side: BorderSide(
                     color: isSelected
                         ? AppTheme.emerald
-                        : context.abashyaka.border,
+                        : context.odsaathi.border,
                   ),
                   labelStyle: TextStyle(
                     fontSize: 12,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected
                         ? AppTheme.emeraldDark
-                        : context.abashyaka.textPrimary,
+                        : context.odsaathi.textPrimary,
                   ),
                   showCheckmark: false,
                   onSelected: (selected) {
@@ -404,9 +404,9 @@ class _PharmacyStoreCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A000000),
@@ -453,7 +453,7 @@ class _PharmacyStoreCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 15.5,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 3),
@@ -461,7 +461,7 @@ class _PharmacyStoreCard extends StatelessWidget {
                             'Chemist & Druggist · ${business.locality ?? business.city ?? 'Local'}',
                             style: TextStyle(
                               fontSize: 12,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                         ],
@@ -506,16 +506,16 @@ class _PharmacyStoreCard extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: context.abashyaka.canvas,
+                    color: context.odsaathi.canvas,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: context.abashyaka.border),
+                    border: Border.all(color: context.odsaathi.border),
                   ),
                   child: Row(
                     children: [
                       Icon(
                         Icons.access_time_rounded,
                         size: 14,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                       const SizedBox(width: 6),
                       Expanded(
@@ -527,8 +527,8 @@ class _PharmacyStoreCard extends StatelessWidget {
                             fontSize: 11.5,
                             fontWeight: FontWeight.w500,
                             color: business.isOpenNow
-                                ? context.abashyaka.success
-                                : context.abashyaka.textSecondary,
+                                ? context.odsaathi.success
+                                : context.odsaathi.textSecondary,
                           ),
                         ),
                       ),
@@ -544,8 +544,8 @@ class _PharmacyStoreCard extends StatelessWidget {
                       child: OutlinedButton.icon(
                         onPressed: onCall,
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: context.abashyaka.textPrimary,
-                          side: BorderSide(color: context.abashyaka.border),
+                          foregroundColor: context.odsaathi.textPrimary,
+                          side: BorderSide(color: context.odsaathi.border),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),

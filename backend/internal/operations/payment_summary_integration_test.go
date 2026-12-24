@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 // Runs after an isolated lifecycle fixture; it never inserts financial data.

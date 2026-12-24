@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/models/platform_catalog.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/platform_catalog_provider.dart';
-import 'package:abashyaka_mobile/core/screens/order_shopping_hub_screen.dart';
-import 'package:abashyaka_mobile/core/screens/platform_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/screens/platform_product_detail_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/platform_catalog_provider.dart';
+import 'package:odsaathi_mobile/core/screens/order_shopping_hub_screen.dart';
+import 'package:odsaathi_mobile/core/screens/platform_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/screens/platform_product_detail_screen.dart';
 
 const testFoodProduct = PlatformCatalogProduct(
   id: 'product-1',
@@ -83,7 +83,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Order on Abashyaka'), findsWidgets);
+      expect(find.text('Order on OdSaathi'), findsWidgets);
       await tester.tap(find.byKey(const ValueKey('orders_food_catalog')));
       await tester.pumpAndSettle();
       expect(find.byType(PlatformCatalogScreen), findsOneWidget);

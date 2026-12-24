@@ -5,12 +5,12 @@ import { expect, test } from '@playwright/test';
 test.describe('Customer Website 9A.2', () => {
   test('addresses page requires sign-in', async ({ page }) => {
     await page.goto('addresses');
-    await expect(page.getByText('Sign in to Abashyaka')).toBeVisible();
+    await expect(page.getByText('Sign in to OdSaathi')).toBeVisible();
   });
 
   test('orders page requires sign-in', async ({ page }) => {
     await page.goto('orders');
-    await expect(page.getByText('Sign in to Abashyaka')).toBeVisible();
+    await expect(page.getByText('Sign in to OdSaathi')).toBeVisible();
   });
 
   test('profile exposes orders and addresses entries', async ({ page }) => {

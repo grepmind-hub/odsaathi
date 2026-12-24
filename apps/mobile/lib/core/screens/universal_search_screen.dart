@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
 /// Phase 8C.2 universal search: one grouped experience across businesses,
 /// products, services, and verified doctors.
@@ -186,7 +186,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final showResults = _searched && !_suggesting;
     return Scaffold(
       backgroundColor: palette.canvas,
@@ -289,7 +289,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
   }
 
   Widget _buildSuggestions() {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final recents = _suggestions
         .where((s) => s['kind'] == 'recent')
         .toList(growable: false);
@@ -365,7 +365,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
   };
 
   Widget _sectionLabel(String text) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
@@ -380,7 +380,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
   }
 
   Widget _buildResults() {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     if (_error != null) {
       return Center(
         child: Padding(
@@ -433,7 +433,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
   }
 
   Widget _resultTile(String group, Map<String, dynamic> item) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final name = (item['name'] ?? item['full_name'] ?? '').toString();
     final subtitle = switch (group) {
       'products' => '${item['business_name'] ?? ''} · ₹${item['price'] ?? ''}',

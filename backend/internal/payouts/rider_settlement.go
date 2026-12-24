@@ -10,7 +10,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/financialledger"
+	"odsaathi/backend/internal/financialledger"
 )
 
 type CreateRiderSettlementRequest struct {

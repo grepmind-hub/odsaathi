@@ -9,9 +9,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/database"
 )
 
 type rescheduleRequest struct {

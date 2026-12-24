@@ -5,15 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/metallic_button.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/metallic_button.dart';
 
 /// Screen 19: Merchant Registration & Claim Screen
 ///
@@ -84,21 +84,21 @@ class _ClaimRequestSheetState extends State<_ClaimRequestSheet> {
           const SizedBox(height: 6),
           Text(
             widget.businessName,
-            style: TextStyle(color: context.abashyaka.textSecondary),
+            style: TextStyle(color: context.odsaathi.textSecondary),
           ),
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AbashyakaColors.iceAquaWhite,
+              color: OdSaathiColors.iceAquaWhite,
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Text(
-              'Signing in verifies your Abashyaka account, not control of this business. An administrator will review your claim before any ownership or access changes.',
+              'Signing in verifies your OdSaathi account, not control of this business. An administrator will review your claim before any ownership or access changes.',
               style: TextStyle(
                 fontSize: 13,
                 height: 1.35,
-                color: AbashyakaColors.signatureTeal,
+                color: OdSaathiColors.signatureTeal,
               ),
             ),
           ),
@@ -180,7 +180,7 @@ class _CategoryPickerState extends State<_CategoryPicker> {
             hintText: 'Search all ${widget.categories.length} categories',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
             filled: true,
-            fillColor: context.abashyaka.cardElevated,
+            fillColor: context.odsaathi.cardElevated,
           ),
         ),
         const SizedBox(height: 10),
@@ -199,7 +199,7 @@ class _CategoryPickerState extends State<_CategoryPicker> {
                   fontSize: 11,
                   letterSpacing: 0.8,
                   fontWeight: FontWeight.w700,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                 ),
               ),
             ),
@@ -247,7 +247,7 @@ class _CategoryPickerState extends State<_CategoryPicker> {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: context.abashyaka.textSecondary,
+                                      color: context.odsaathi.textSecondary,
                                     ),
                                   ),
                               ],
@@ -479,7 +479,7 @@ class _MerchantRegistrationScreenState
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       builder: (_) => _ClaimRequestSheet(
         businessName: business['name'] as String? ?? 'Business listing',
       ),
@@ -875,12 +875,12 @@ class _MerchantRegistrationScreenState
       return _buildSuccessScreen();
     }
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Merchant Onboarding',
             subtitle: 'Register or claim your local business',
             variant: FluidWaveVariant.merchant,
@@ -905,11 +905,11 @@ class _MerchantRegistrationScreenState
   Widget _buildModeSegmentedControl() {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AbashyakaColors.softGrey,
-        borderRadius: BorderRadius.circular(AbashyakaRadius.md),
+        color: OdSaathiColors.softGrey,
+        borderRadius: BorderRadius.circular(OdSaathiRadius.md),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(AbashyakaSpacing.xxs),
+        padding: const EdgeInsets.all(OdSaathiSpacing.xxs),
         child: Row(
           children: [
             _modeOption(
@@ -933,30 +933,30 @@ class _MerchantRegistrationScreenState
     required bool selected,
     required VoidCallback onTap,
   }) {
-    final radius = BorderRadius.circular(AbashyakaRadius.sm);
+    final radius = BorderRadius.circular(OdSaathiRadius.sm);
     return Expanded(
       child: Semantics(
         selected: selected,
         child: Material(
-          color: selected ? AbashyakaColors.pureWhite : Colors.transparent,
+          color: selected ? OdSaathiColors.pureWhite : Colors.transparent,
           borderRadius: radius,
           child: InkWell(
             borderRadius: radius,
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(
-                minHeight: AbashyakaSpacing.touchTargetMin,
+                minHeight: OdSaathiSpacing.touchTargetMin,
               ),
               alignment: Alignment.center,
-              padding: const EdgeInsets.all(AbashyakaSpacing.xs),
+              padding: const EdgeInsets.all(OdSaathiSpacing.xs),
               child: Text(
                 label,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
                   color: selected
-                      ? AbashyakaColors.signatureTeal
-                      : AbashyakaColors.graphiteCharcoal,
+                      ? OdSaathiColors.signatureTeal
+                      : OdSaathiColors.graphiteCharcoal,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -1007,30 +1007,30 @@ class _MerchantRegistrationScreenState
           Text(
             'Step ${_currentStep + 1} of ${steps.length}',
             style: const TextStyle(
-              color: AbashyakaColors.graphiteCharcoal,
+              color: OdSaathiColors.graphiteCharcoal,
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: AbashyakaSpacing.xxs),
+          const SizedBox(height: OdSaathiSpacing.xxs),
           Semantics(
             header: true,
             child: Text(
               steps[_currentStep],
               style: const TextStyle(
-                color: AbashyakaColors.premiumObsidian,
+                color: OdSaathiColors.premiumObsidian,
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           ClipRRect(
-            borderRadius: BorderRadius.circular(AbashyakaRadius.xs),
+            borderRadius: BorderRadius.circular(OdSaathiRadius.xs),
             child: LinearProgressIndicator(
               value: (_currentStep + 1) / steps.length,
               minHeight: 6,
-              color: AbashyakaColors.signatureTeal,
-              backgroundColor: AbashyakaColors.silverGlass,
+              color: OdSaathiColors.signatureTeal,
+              backgroundColor: OdSaathiColors.silverGlass,
             ),
           ),
         ],
@@ -1076,7 +1076,7 @@ class _MerchantRegistrationScreenState
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
@@ -1084,7 +1084,7 @@ class _MerchantRegistrationScreenState
           'Choose the model that best describes how you conduct business.',
           style: TextStyle(
             fontSize: 13,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const SizedBox(height: 16),
@@ -1095,7 +1095,7 @@ class _MerchantRegistrationScreenState
           title: 'Retail Shop & Showroom',
           subtitle:
               'Physical storefront with counter sales and customer walk-ins.',
-          color: AbashyakaColors.information,
+          color: OdSaathiColors.information,
         ),
         const SizedBox(height: 12),
         _buildEnterpriseTypeCard(
@@ -1111,7 +1111,7 @@ class _MerchantRegistrationScreenState
           icon: Icons.restaurant_outlined,
           title: 'Food, Dining & Cafe',
           subtitle: 'Dine-in restaurant, takeaway outlet, bakery, or cafe.',
-          color: AbashyakaColors.offer,
+          color: OdSaathiColors.offer,
         ),
         const SizedBox(height: 12),
         _buildEnterpriseTypeCard(
@@ -1119,7 +1119,7 @@ class _MerchantRegistrationScreenState
           icon: Icons.spa_outlined,
           title: 'Salon, Spa & Wellness',
           subtitle: 'Appointment-based beauty salon, unisex parlour, or therapy studio.',
-          color: AbashyakaColors.admin,
+          color: OdSaathiColors.admin,
         ),
 
         const SizedBox(height: 24),
@@ -1128,7 +1128,7 @@ class _MerchantRegistrationScreenState
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
@@ -1136,7 +1136,7 @@ class _MerchantRegistrationScreenState
           'Choose the closest match. This helps customers find your listing.',
           style: TextStyle(
             fontSize: 13,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const SizedBox(height: 12),
@@ -1232,7 +1232,7 @@ class _MerchantRegistrationScreenState
                               fontWeight: FontWeight.w700,
                               color: isSelected
                                   ? color
-                                  : context.abashyaka.textPrimary,
+                                  : context.odsaathi.textPrimary,
                             ),
                           ),
                         ),
@@ -1245,7 +1245,7 @@ class _MerchantRegistrationScreenState
                       subtitle,
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                         height: 1.3,
                       ),
                     ),
@@ -1271,7 +1271,7 @@ class _MerchantRegistrationScreenState
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
@@ -1279,7 +1279,7 @@ class _MerchantRegistrationScreenState
             'Official details displayed to customers and verified on receipts.',
             style: TextStyle(
               fontSize: 13,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
           const SizedBox(height: 16),
@@ -1295,7 +1295,7 @@ class _MerchantRegistrationScreenState
                 borderRadius: BorderRadius.circular(12),
               ),
               filled: true,
-              fillColor: context.abashyaka.cardElevated,
+              fillColor: context.odsaathi.cardElevated,
             ),
           ),
           const SizedBox(height: 14),
@@ -1311,7 +1311,7 @@ class _MerchantRegistrationScreenState
                 borderRadius: BorderRadius.circular(12),
               ),
               filled: true,
-              fillColor: context.abashyaka.cardElevated,
+              fillColor: context.odsaathi.cardElevated,
             ),
           ),
           const SizedBox(height: 14),
@@ -1331,7 +1331,7 @@ class _MerchantRegistrationScreenState
                       borderRadius: BorderRadius.circular(12),
                     ),
                     filled: true,
-                    fillColor: context.abashyaka.cardElevated,
+                    fillColor: context.odsaathi.cardElevated,
                   ),
                 ),
               ),
@@ -1350,7 +1350,7 @@ class _MerchantRegistrationScreenState
                 borderRadius: BorderRadius.circular(12),
               ),
               filled: true,
-              fillColor: context.abashyaka.cardElevated,
+              fillColor: context.odsaathi.cardElevated,
             ),
           ),
           const SizedBox(height: 14),
@@ -1366,7 +1366,7 @@ class _MerchantRegistrationScreenState
                 borderRadius: BorderRadius.circular(12),
               ),
               filled: true,
-              fillColor: context.abashyaka.cardElevated,
+              fillColor: context.odsaathi.cardElevated,
             ),
           ),
           const SizedBox(height: 18),
@@ -1385,7 +1385,7 @@ class _MerchantRegistrationScreenState
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     Row(
@@ -1400,7 +1400,7 @@ class _MerchantRegistrationScreenState
                           'Local artisan / No GST',
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ],
@@ -1419,7 +1419,7 @@ class _MerchantRegistrationScreenState
                         borderRadius: BorderRadius.circular(12),
                       ),
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                     ),
                   ),
                 ] else ...[
@@ -1427,14 +1427,14 @@ class _MerchantRegistrationScreenState
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: context.abashyaka.cardElevated,
+                      color: context.odsaathi.cardElevated,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       'Unregistered businesses and artisans can still list with Aadhaar or Electricity Bill proof.',
                       style: TextStyle(
                         fontSize: 11,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ),
@@ -1453,7 +1453,7 @@ class _MerchantRegistrationScreenState
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -1462,7 +1462,7 @@ class _MerchantRegistrationScreenState
                   decoration: InputDecoration(
                     labelText: 'Registration source',
                     filled: true,
-                    fillColor: context.abashyaka.cardElevated,
+                    fillColor: context.odsaathi.cardElevated,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1505,7 +1505,7 @@ class _MerchantRegistrationScreenState
                       decoration: InputDecoration(
                         labelText: 'Select Field Executive',
                         filled: true,
-                        fillColor: context.abashyaka.cardElevated,
+                        fillColor: context.odsaathi.cardElevated,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -1537,7 +1537,7 @@ class _MerchantRegistrationScreenState
                     decoration: InputDecoration(
                       labelText: 'Field Executive ID (e.g. AFE-1000)',
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1577,7 +1577,7 @@ class _MerchantRegistrationScreenState
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
@@ -1585,7 +1585,7 @@ class _MerchantRegistrationScreenState
           'Accurate location ensures nearby customers can find and visit your shop.',
           style: TextStyle(
             fontSize: 13,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const SizedBox(height: 16),
@@ -1599,7 +1599,7 @@ class _MerchantRegistrationScreenState
             prefixIcon: const Icon(Icons.location_on_outlined),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             filled: true,
-            fillColor: context.abashyaka.cardElevated,
+            fillColor: context.odsaathi.cardElevated,
           ),
         ),
         const SizedBox(height: 14),
@@ -1617,7 +1617,7 @@ class _MerchantRegistrationScreenState
                     borderRadius: BorderRadius.circular(12),
                   ),
                   filled: true,
-                  fillColor: context.abashyaka.cardElevated,
+                  fillColor: context.odsaathi.cardElevated,
                 ),
               ),
             ),
@@ -1640,7 +1640,7 @@ class _MerchantRegistrationScreenState
                     borderRadius: BorderRadius.circular(12),
                   ),
                   filled: true,
-                  fillColor: context.abashyaka.cardElevated,
+                  fillColor: context.odsaathi.cardElevated,
                 ),
               ),
             ),
@@ -1658,7 +1658,7 @@ class _MerchantRegistrationScreenState
             prefixIcon: const Icon(Icons.pin_drop_outlined),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             filled: true,
-            fillColor: context.abashyaka.cardElevated,
+            fillColor: context.odsaathi.cardElevated,
           ),
         ),
         const SizedBox(height: 18),
@@ -1666,8 +1666,8 @@ class _MerchantRegistrationScreenState
         // Actual device location, captured only after merchant consent.
         PremiumCard(
           padding: const EdgeInsets.all(14),
-          color: AbashyakaColors.successSurface,
-          borderColor: AbashyakaColors.successSurface,
+          color: OdSaathiColors.successSurface,
+          borderColor: OdSaathiColors.successSurface,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1677,12 +1677,12 @@ class _MerchantRegistrationScreenState
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.success,
+                      color: OdSaathiColors.success,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
                       Icons.my_location,
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                       size: 20,
                     ),
                   ),
@@ -1702,8 +1702,8 @@ class _MerchantRegistrationScreenState
                             color:
                                 _businessLatitude == null ||
                                     _businessLongitude == null
-                                ? context.abashyaka.textPrimary
-                                : AbashyakaColors.success,
+                                ? context.odsaathi.textPrimary
+                                : OdSaathiColors.success,
                           ),
                         ),
                         Text(
@@ -1713,7 +1713,7 @@ class _MerchantRegistrationScreenState
                               : '${_businessLatitude!.toStringAsFixed(5)}, ${_businessLongitude!.toStringAsFixed(5)}',
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ],
@@ -1810,7 +1810,7 @@ class _MerchantRegistrationScreenState
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 8),
@@ -1821,7 +1821,7 @@ class _MerchantRegistrationScreenState
           child: Container(
             height: 140,
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: _coverPhotoUrl != null
@@ -1864,7 +1864,7 @@ class _MerchantRegistrationScreenState
                               Text(
                                 'Change',
                                 style: TextStyle(
-                                  color: context.abashyaka.card,
+                                  color: context.odsaathi.card,
                                   fontSize: 11,
                                 ),
                               ),
@@ -1897,7 +1897,7 @@ class _MerchantRegistrationScreenState
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                         const Text(
@@ -1926,7 +1926,7 @@ class _MerchantRegistrationScreenState
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
@@ -1934,7 +1934,7 @@ class _MerchantRegistrationScreenState
           'Set how you service orders and define your service reach.',
           style: TextStyle(
             fontSize: 13,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const SizedBox(height: 16),
@@ -1964,7 +1964,7 @@ class _MerchantRegistrationScreenState
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                   Container(
@@ -1973,7 +1973,7 @@ class _MerchantRegistrationScreenState
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.iceAquaWhite,
+                      color: OdSaathiColors.iceAquaWhite,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -1992,7 +1992,7 @@ class _MerchantRegistrationScreenState
                 'Customers within this perimeter will see your listing under "Nearby".',
                 style: TextStyle(
                   fontSize: 12,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                 ),
               ),
               Slider(
@@ -2027,7 +2027,7 @@ class _MerchantRegistrationScreenState
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 8),
@@ -2055,7 +2055,7 @@ class _MerchantRegistrationScreenState
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: context.abashyaka.cardElevated,
+            color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: AppTheme.border),
           ),
@@ -2075,7 +2075,7 @@ class _MerchantRegistrationScreenState
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                 ],
@@ -2109,7 +2109,7 @@ class _MerchantRegistrationScreenState
             label,
             style: TextStyle(
               fontSize: 12,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
           Expanded(
@@ -2119,7 +2119,7 @@ class _MerchantRegistrationScreenState
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -2153,7 +2153,7 @@ class _MerchantRegistrationScreenState
                 size: 18,
                 color: isSelected
                     ? Colors.white
-                    : context.abashyaka.textSecondary,
+                    : context.odsaathi.textSecondary,
               ),
               const SizedBox(height: 4),
               Text(
@@ -2163,7 +2163,7 @@ class _MerchantRegistrationScreenState
                   fontWeight: FontWeight.w700,
                   color: isSelected
                       ? Colors.white
-                      : context.abashyaka.textPrimary,
+                      : context.odsaathi.textPrimary,
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 1,
@@ -2185,7 +2185,7 @@ class _MerchantRegistrationScreenState
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? AbashyakaColors.iceAquaWhite : Colors.white,
+          color: isSelected ? OdSaathiColors.iceAquaWhite : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected ? AppTheme.primary : AppTheme.border,
@@ -2211,14 +2211,14 @@ class _MerchantRegistrationScreenState
                       fontWeight: FontWeight.w700,
                       color: isSelected
                           ? AppTheme.primary
-                          : context.abashyaka.textPrimary,
+                          : context.odsaathi.textPrimary,
                     ),
                   ),
                   Text(
                     subtitle,
                     style: TextStyle(
                       fontSize: 11,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 ],
@@ -2235,7 +2235,7 @@ class _MerchantRegistrationScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         border: const Border(top: BorderSide(color: AppTheme.border)),
         boxShadow: [
           BoxShadow(
@@ -2309,9 +2309,9 @@ class _MerchantRegistrationScreenState
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AbashyakaColors.iceAquaWhite,
+            color: OdSaathiColors.iceAquaWhite,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AbashyakaColors.aquaSilverBorder),
+            border: Border.all(color: OdSaathiColors.aquaSilverBorder),
           ),
           child: const Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2323,7 +2323,7 @@ class _MerchantRegistrationScreenState
                   'Search approved business listings in Cuttack and Jajpur. You can request a review; ownership changes only after an administrator verifies the claim.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AbashyakaColors.signatureTeal,
+                    color: OdSaathiColors.signatureTeal,
                     height: 1.35,
                   ),
                 ),
@@ -2339,7 +2339,7 @@ class _MerchantRegistrationScreenState
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
           const SizedBox(height: 8),
@@ -2348,15 +2348,15 @@ class _MerchantRegistrationScreenState
             final approved = status == 'approved';
             final rejected = status == 'rejected';
             final color = approved
-                ? AbashyakaColors.success
+                ? OdSaathiColors.success
                 : rejected
-                ? AbashyakaColors.error
+                ? OdSaathiColors.error
                 : AppTheme.primary;
             return Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: context.abashyaka.card,
+                color: context.odsaathi.card,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppTheme.border),
               ),
@@ -2417,7 +2417,7 @@ class _MerchantRegistrationScreenState
             prefixIcon: const Icon(Icons.search),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
             filled: true,
-            fillColor: context.abashyaka.cardElevated,
+            fillColor: context.odsaathi.cardElevated,
           ),
         ),
         const SizedBox(height: 18),
@@ -2430,7 +2430,7 @@ class _MerchantRegistrationScreenState
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
             Text(
@@ -2439,7 +2439,7 @@ class _MerchantRegistrationScreenState
                   : '${_filteredClaimable.length} found',
               style: TextStyle(
                 fontSize: 12,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           ],
@@ -2480,7 +2480,7 @@ class _MerchantRegistrationScreenState
               child: Text(
                 'Enter at least 2 characters to search approved listings.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: context.abashyaka.textSecondary),
+                style: TextStyle(color: context.odsaathi.textSecondary),
               ),
             ),
           )
@@ -2505,7 +2505,7 @@ class _MerchantRegistrationScreenState
                     'Try a different business name, category or locality.',
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -2540,7 +2540,7 @@ class _MerchantRegistrationScreenState
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w700,
             ),
@@ -2551,7 +2551,7 @@ class _MerchantRegistrationScreenState
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
               fontSize: 13,
             ),
           ),
@@ -2568,7 +2568,7 @@ class _MerchantRegistrationScreenState
             leadingIcon: Icon(
               Icons.verified_outlined,
               size: 16,
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
             ),
             onPressed: () => _showClaimConfirmationSheet(item),
           ),
@@ -2582,7 +2582,7 @@ class _MerchantRegistrationScreenState
   // -------------------------------------------------------------
   Widget _buildSuccessScreen() {
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -2594,13 +2594,13 @@ class _MerchantRegistrationScreenState
                 height: 88,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AbashyakaColors.signatureTeal,
+                  color: OdSaathiColors.signatureTeal,
                 ),
                 child: Center(
                   child: Icon(
                     Icons.check_rounded,
                     size: 54,
-                    color: context.abashyaka.card,
+                    color: context.odsaathi.card,
                   ),
                 ),
               ),
@@ -2612,7 +2612,7 @@ class _MerchantRegistrationScreenState
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: AbashyakaColors.premiumObsidian,
+                  color: OdSaathiColors.premiumObsidian,
                   letterSpacing: -0.3,
                 ),
                 textAlign: TextAlign.center,
@@ -2622,7 +2622,7 @@ class _MerchantRegistrationScreenState
                 'Your business details have been submitted. We will verify and activate your store shortly.',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AbashyakaColors.graphiteCharcoal,
+                  color: OdSaathiColors.graphiteCharcoal,
                   height: 1.4,
                 ),
                 textAlign: TextAlign.center,
@@ -2634,9 +2634,9 @@ class _MerchantRegistrationScreenState
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.luminousWhite,
+                  color: OdSaathiColors.luminousWhite,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AbashyakaColors.aquaSilverBorder),
+                  border: Border.all(color: OdSaathiColors.aquaSilverBorder),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
@@ -2644,7 +2644,7 @@ class _MerchantRegistrationScreenState
                     Icon(
                       Icons.info_outline_rounded,
                       size: 18,
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                     ),
                     SizedBox(width: 8),
                     Text(
@@ -2652,7 +2652,7 @@ class _MerchantRegistrationScreenState
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AbashyakaColors.secondaryText,
+                        color: OdSaathiColors.secondaryText,
                       ),
                     ),
                   ],
@@ -2706,7 +2706,7 @@ class _MerchantRegistrationScreenState
                 child: ElevatedButton.icon(
                   key: const Key('goToDashboardButton'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AbashyakaColors.signatureTeal,
+                    backgroundColor: OdSaathiColors.signatureTeal,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -2752,13 +2752,13 @@ class _MerchantRegistrationScreenState
   Widget _buildSuccessRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: context.abashyaka.textSecondary),
+        Icon(icon, size: 18, color: context.odsaathi.textSecondary),
         const SizedBox(width: 10),
         Text(
           label,
           style: TextStyle(
             fontSize: 13,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const Spacer(),
@@ -2770,7 +2770,7 @@ class _MerchantRegistrationScreenState
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

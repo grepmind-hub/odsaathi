@@ -7,13 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:intl/intl.dart';
 import 'package:dio/dio.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/booking_scheduler_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_availability_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/booking_scheduler_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_availability_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
 
 /// Uses generated local merchant/customer identities and cleanup-owned records.
 /// Run with scripts/merchant_ui_injection.ps1 -Scenario Availability.

@@ -1,4 +1,4 @@
-# Abashyaka Disaster Recovery Runbook (Phase 9B.4)
+# OdSaathi Disaster Recovery Runbook (Phase 9B.4)
 
 Scope: development today, production pattern at 9B.8. Approvals: destructive
 actions (DB restore over live data, key rotation, retention --apply on the
@@ -6,13 +6,13 @@ last copies) require founder approval. Never print secrets in incidents.
 
 ## Contents and recovery points (what a set contains)
 
-`postgres_globals.sql`, `abashyaka.dump`, `minio_data.tar.gz` (all buckets incl.
+`postgres_globals.sql`, `odsaathi.dump`, `minio_data.tar.gz` (all buckets incl.
 private billing PDFs), `manifest.json` (migration marker, image digests,
 encryption mode, plaintext hashes when encrypted), `config/` (compose+nginx),
 `SHA256SUMS`. NOT in sets: secrets (see below), Docker images (rebuildable /
 retained locally), host OS.
 
-**Secrets process (separate, offline):** `/opt/abashyaka/secrets/deployment.env`
+**Secrets process (separate, offline):** `/opt/odsaathi/secrets/deployment.env`
 values + JWT/MinIO/DB credentials live in the founder password manager.
 age private key: offline only (password manager + sealed offline copy).
 Losing both copies = encrypted sets unrecoverable (plaintext sets still usable).
@@ -51,7 +51,7 @@ blindly over the only copy. Re-grant app role after restore.
 New host (cloud snapshot/volume attach if provider-managed) → scenario 6.
 
 ### 6. Complete server loss
-New host → clone repo (`abashyaka-hub/abashyaka-hub`, branch at manifest commit
+New host → clone repo (`odsaathi-hub/odsaathi-hub`, branch at manifest commit
 family) → install secrets from password manager → deploy compose stack →
 restore latest set (offsite R2/S3 download + age decrypt offline if encrypted) →
 verification checklist below → DNS/tunnel re-point (Cloudflare routes unchanged

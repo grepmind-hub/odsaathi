@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/search_results_screen.dart';
-import 'package:abashyaka_mobile/core/screens/universal_search_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/search_results_screen.dart';
+import 'package:odsaathi_mobile/core/screens/universal_search_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
 
 /// Phase 8B Local Services hub (Screen 1 reference).
 ///
@@ -151,7 +151,7 @@ class _LocalServicesHubScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final professionals = ref.watch(businessesProvider).items;
 
     return Scaffold(
@@ -312,7 +312,7 @@ class _LocalServicesHubScreenState
                         child: Text(
                           _t('no_professionals_nearby'),
                           style: TextStyle(
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ),
@@ -355,7 +355,7 @@ class _LocalServicesHubScreenState
               _categoryError == 'load_failed'
                   ? _t('categories_load_failed')
                   : _categoryError!,
-              style: TextStyle(color: context.abashyaka.textSecondary),
+              style: TextStyle(color: context.odsaathi.textSecondary),
             ),
             TextButton(onPressed: _loadCategories, child: Text(_t('retry'))),
           ],
@@ -368,7 +368,7 @@ class _LocalServicesHubScreenState
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Text(
           _t('no_categories_yet'),
-          style: TextStyle(color: context.abashyaka.textSecondary),
+          style: TextStyle(color: context.odsaathi.textSecondary),
         ),
       );
     }
@@ -389,7 +389,7 @@ class _LocalServicesHubScreenState
           final slug = category['slug'] as String? ?? '';
           final name = category['name'] as String? ?? '';
           return Material(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             borderRadius: BorderRadius.circular(14),
             child: InkWell(
               key: ValueKey('trade_$slug'),
@@ -402,7 +402,7 @@ class _LocalServicesHubScreenState
                   children: [
                     Icon(
                       _tradeIcon(slug),
-                      color: context.abashyaka.accent,
+                      color: context.odsaathi.accent,
                       size: 28,
                     ),
                     const SizedBox(height: 8),
@@ -414,7 +414,7 @@ class _LocalServicesHubScreenState
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                   ],
@@ -436,7 +436,7 @@ class _ProfessionalTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       decoration: BoxDecoration(

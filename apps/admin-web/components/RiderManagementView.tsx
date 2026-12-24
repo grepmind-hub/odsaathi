@@ -305,7 +305,7 @@ export function RiderManagementView({ initialRiderId }: { initialRiderId?: strin
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Abashyaka Rider Profile · ${escapeHtml(detail.rider_code || detail.display_name)}</title>
+  <title>OdSaathi Rider Profile · ${escapeHtml(detail.rider_code || detail.display_name)}</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; color: #172033; padding: 32px; max-width: 820px; margin: auto; }
     header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #00545B; padding-bottom: 14px; margin-bottom: 20px; }
@@ -324,7 +324,7 @@ export function RiderManagementView({ initialRiderId }: { initialRiderId?: strin
 <body>
   <header>
     <div>
-      <div class="brand">Abashyaka · Rider Application Summary</div>
+      <div class="brand">OdSaathi · Rider Application Summary</div>
       <div style="font-size:12px;color:#667085;">${mode === 'pdf' ? 'Use Save as PDF in the print dialog' : 'Official Admin Printout'}</div>
     </div>
     <div class="badge">${escapeHtml(detail.rider_code || 'AR-PENDING')}</div>
@@ -349,7 +349,7 @@ export function RiderManagementView({ initialRiderId }: { initialRiderId?: strin
     <div class="label">Verification Documents</div>
     <table><thead><tr><th>Document</th><th>Format</th><th>Review Status</th></tr></thead><tbody>${docRows}</tbody></table>
   </div>
-  <p class="note">Generated from Abashyaka Admin Portal · ${new Date().toISOString()}</p>
+  <p class="note">Generated from OdSaathi Admin Portal · ${new Date().toISOString()}</p>
   <script>window.onload = function(){ window.print(); };</script>
 </body>
 </html>`);

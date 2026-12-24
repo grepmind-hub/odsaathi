@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Circular category item matching Screen 7 (Home / Explore) in the UI showcase.
 class CategoryCircleItem extends StatelessWidget {
@@ -43,8 +43,8 @@ class CategoryCircleItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: isSelected
-                      ? context.abashyaka.accent
-                      : context.abashyaka.border,
+                      ? context.odsaathi.accent
+                      : context.odsaathi.border,
                   width: isSelected ? 2.5 : 1.0,
                 ),
                 boxShadow: [
@@ -74,8 +74,8 @@ class CategoryCircleItem extends StatelessWidget {
                   height: 1.2,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                   color: isSelected
-                      ? context.abashyaka.accent
-                      : context.abashyaka.textPrimary,
+                      ? context.odsaathi.accent
+                      : context.odsaathi.textPrimary,
                   letterSpacing: -0.2,
                 ),
               ),

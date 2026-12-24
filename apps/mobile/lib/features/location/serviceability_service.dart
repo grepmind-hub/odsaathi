@@ -1,4 +1,4 @@
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 /// Approved pilot locality centers from the serviceability configuration.
 ({double latitude, double longitude})? configuredLocalityCenter(

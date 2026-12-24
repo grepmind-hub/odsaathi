@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
 
 class VisitingDoctorsSection extends ConsumerStatefulWidget {
   final String businessId;
@@ -97,7 +97,7 @@ class _VisitingDoctorsSectionState
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AbashyakaColors.pureWhite,
+              color: OdSaathiColors.pureWhite,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: const Color(0xFFDCE8E8)),
             ),
@@ -127,7 +127,7 @@ class _VisitingDoctorsSectionState
                     style: const TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
-                      color: AbashyakaColors.metallicTeal,
+                      color: OdSaathiColors.metallicTeal,
                     ),
                   ),
                 ],
@@ -146,7 +146,7 @@ class _VisitingDoctorsSectionState
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AbashyakaColors.metallicTeal,
+                      color: OdSaathiColors.metallicTeal,
                     ),
                   ),
                 ),

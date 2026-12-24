@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"abashyaka/backend/internal/financialledger"
+	"odsaathi/backend/internal/financialledger"
 )
 
 const adminQueueLimit = 50

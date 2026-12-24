@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
-import '../theme/abashyaka_tokens.dart';
-import '../theme/abashyaka_typography.dart';
+import '../theme/odsaathi_colors.dart';
+import '../theme/odsaathi_tokens.dart';
+import '../theme/odsaathi_typography.dart';
 
-/// The official glossy input field for Abashyaka authentication and forms.
+/// The official glossy input field for OdSaathi authentication and forms.
 class PremiumTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String? hintText;
@@ -34,7 +34,7 @@ class PremiumTextField extends StatelessWidget {
     this.focusNode,
     this.inputKey,
     this.height = 56.0,
-    this.radius = AbashyakaRadius.button,
+    this.radius = OdSaathiRadius.button,
   });
 
   @override
@@ -42,9 +42,9 @@ class PremiumTextField extends StatelessWidget {
     return Container(
       height: height,
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: AbashyakaColors.silverGlass, width: 1.2),
+        border: Border.all(color: OdSaathiColors.silverGlass, width: 1.2),
         boxShadow: const [
           BoxShadow(
             color: Color(0x08003F46),
@@ -63,13 +63,13 @@ class PremiumTextField extends StatelessWidget {
           onChanged: onChanged,
           onFieldSubmitted: onSubmitted,
           validator: validator,
-          cursorColor: AbashyakaColors.metallicTeal,
-          style: AbashyakaTypography.bodyLarge(),
+          cursorColor: OdSaathiColors.metallicTeal,
+          style: OdSaathiTypography.bodyLarge(),
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
             isDense: true,
             hintText: hintText,
-            hintStyle: AbashyakaTypography.bodyMedium(),
+            hintStyle: OdSaathiTypography.bodyMedium(),
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             border: InputBorder.none,

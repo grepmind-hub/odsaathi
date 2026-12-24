@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/pkg/config"
 )
 
 const (

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
-import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
-import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
-import 'package:abashyaka_mobile/core/widgets/metallic_button.dart';
-import 'package:abashyaka_mobile/features/branding/abashyaka_theme.dart';
-import 'package:abashyaka_mobile/features/onboarding/introduction_preferences.dart';
-import 'package:abashyaka_mobile/features/onboarding/pre_login_availability_screen.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
+import 'package:odsaathi_mobile/core/screens/role_selection_screen.dart';
+import 'package:odsaathi_mobile/core/screens/splash_screen.dart';
+import 'package:odsaathi_mobile/core/widgets/metallic_button.dart';
+import 'package:odsaathi_mobile/features/branding/odsaathi_theme.dart';
+import 'package:odsaathi_mobile/features/onboarding/introduction_preferences.dart';
+import 'package:odsaathi_mobile/features/onboarding/pre_login_availability_screen.dart';
+import 'package:odsaathi_mobile/main.dart';
 
 /// Screen 03: Get Started / Onboarding Screen.
 ///
@@ -82,9 +82,9 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
         if (snapshot.data == true) return const PreLoginAvailabilityScreen();
 
         return Theme(
-          data: AbashyakaTheme.theme(context),
+          data: OdSaathiTheme.theme(context),
           child: Scaffold(
-            backgroundColor: AbashyakaColors.pearlWhite,
+            backgroundColor: OdSaathiColors.pearlWhite,
             body: Stack(
               children: [
                 // Background: Approved Full-Screen Metallic Wave Canvas from bg-3.webp
@@ -109,7 +109,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                         constraints: const BoxConstraints(maxWidth: 520),
                         child: SingleChildScrollView(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: AbashyakaSpacing.screenHorizontal,
+                            horizontal: OdSaathiSpacing.screenHorizontal,
                             vertical: 12,
                           ),
                           child: Column(
@@ -127,10 +127,10 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                       vertical: 7,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: AbashyakaColors.pureWhite,
+                                      color: OdSaathiColors.pureWhite,
                                       borderRadius: BorderRadius.circular(16),
                                       border: Border.all(
-                                        color: AbashyakaColors.silverGlass,
+                                        color: OdSaathiColors.silverGlass,
                                         width: 1.2,
                                       ),
                                       boxShadow: const [
@@ -144,7 +144,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                     child: Text(
                                       'Skip',
                                       style:
-                                          AbashyakaTypography.categoryLabel(
+                                          OdSaathiTypography.categoryLabel(
                                             
                                           ).copyWith(
                                             fontSize: 13,
@@ -167,7 +167,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                   width: double.infinity,
                                   fit: BoxFit.contain,
                                   errorBuilder: (_, _, _) => Image.asset(
-                                    'assets/abashyaka/onboarding_3d_phone.png',
+                                    'assets/odsaathi/onboarding_3d_phone.png',
                                     height: (constraints.maxHeight * 0.38)
                                         .clamp(160.0, 310.0),
                                     fit: BoxFit.contain,
@@ -183,7 +183,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                   'Everything Local\nAt Your Doorstep',
                                   textAlign: TextAlign.center,
                                   style:
-                                      AbashyakaTypography.displayHeading(
+                                      OdSaathiTypography.displayHeading(
                                         fontSize: 27,
                                       ).copyWith(
                                         height: 1.25,
@@ -202,7 +202,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                 child: Text(
                                   'Discover shops, book services, order food & grocery — all in one app.',
                                   textAlign: TextAlign.center,
-                                  style: AbashyakaTypography.supportingText(
+                                  style: OdSaathiTypography.supportingText(
                                     fontSize: 14.5,
                                   ).copyWith(height: 1.45),
                                 ),
@@ -217,7 +217,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                     width: 24,
                                     height: 6,
                                     decoration: BoxDecoration(
-                                      color: AbashyakaColors.metallicTeal,
+                                      color: OdSaathiColors.metallicTeal,
                                       borderRadius: BorderRadius.circular(3),
                                     ),
                                   ),
@@ -226,7 +226,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                     width: 6,
                                     height: 6,
                                     decoration: const BoxDecoration(
-                                      color: AbashyakaColors.silverGlass,
+                                      color: OdSaathiColors.silverGlass,
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -235,7 +235,7 @@ class _IntroductionScreenState extends ConsumerState<IntroductionScreen> {
                                     width: 6,
                                     height: 6,
                                     decoration: const BoxDecoration(
-                                      color: AbashyakaColors.silverGlass,
+                                      color: OdSaathiColors.silverGlass,
                                       shape: BoxShape.circle,
                                     ),
                                   ),

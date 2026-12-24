@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import '../theme/abashyaka_palette.dart';
+import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_premium_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/metallic_button.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_premium_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/metallic_button.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
 
 /// Screen 18: Service Request Status Tracker
 /// Phase 8B.7 adds quotation review, customer reschedule, completion
@@ -411,17 +411,17 @@ class _ServiceRequestStatusScreenState
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => SafeArea(
         top: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
-            AbashyakaSpacing.lg,
+            OdSaathiSpacing.lg,
             0,
-            AbashyakaSpacing.lg,
-            AbashyakaSpacing.lg,
+            OdSaathiSpacing.lg,
+            OdSaathiSpacing.lg,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -507,7 +507,7 @@ class _ServiceRequestStatusScreenState
                     child: Container(
                       width: double.infinity,
                       constraints: const BoxConstraints(
-                        minHeight: AbashyakaSpacing.touchTargetMin,
+                        minHeight: OdSaathiSpacing.touchTargetMin,
                       ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
@@ -535,7 +535,7 @@ class _ServiceRequestStatusScreenState
                 width: double.infinity,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, AbashyakaSpacing.touchTargetMin),
+                    minimumSize: const Size(0, OdSaathiSpacing.touchTargetMin),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -562,17 +562,17 @@ class _ServiceRequestStatusScreenState
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => SafeArea(
         top: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
-            AbashyakaSpacing.lg,
+            OdSaathiSpacing.lg,
             0,
-            AbashyakaSpacing.lg,
-            AbashyakaSpacing.lg,
+            OdSaathiSpacing.lg,
+            OdSaathiSpacing.lg,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -679,7 +679,7 @@ class _ServiceRequestStatusScreenState
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => _SheetControllerScope(
@@ -689,10 +689,10 @@ class _ServiceRequestStatusScreenState
             top: false,
             child: SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(
-                AbashyakaSpacing.lg,
+                OdSaathiSpacing.lg,
                 0,
-                AbashyakaSpacing.lg,
-                MediaQuery.viewInsetsOf(ctx).bottom + AbashyakaSpacing.lg,
+                OdSaathiSpacing.lg,
+                MediaQuery.viewInsetsOf(ctx).bottom + OdSaathiSpacing.lg,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -728,7 +728,7 @@ class _ServiceRequestStatusScreenState
                                 : Icons.star_outline_rounded,
                             size: 36,
                             color: star <= rating
-                                ? AbashyakaColors.ratingText
+                                ? OdSaathiColors.ratingText
                                 : AppTheme.secondaryText,
                           ),
                         ),
@@ -783,7 +783,7 @@ class _ServiceRequestStatusScreenState
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => _SheetControllerScope(
@@ -793,10 +793,10 @@ class _ServiceRequestStatusScreenState
             top: false,
             child: SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(
-                AbashyakaSpacing.lg,
+                OdSaathiSpacing.lg,
                 0,
-                AbashyakaSpacing.lg,
-                MediaQuery.viewInsetsOf(ctx).bottom + AbashyakaSpacing.lg,
+                OdSaathiSpacing.lg,
+                MediaQuery.viewInsetsOf(ctx).bottom + OdSaathiSpacing.lg,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -886,17 +886,17 @@ class _ServiceRequestStatusScreenState
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => SafeArea(
         top: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
-            AbashyakaSpacing.lg,
+            OdSaathiSpacing.lg,
             0,
-            AbashyakaSpacing.lg,
-            AbashyakaSpacing.lg,
+            OdSaathiSpacing.lg,
+            OdSaathiSpacing.lg,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1005,7 +1005,7 @@ class _ServiceRequestStatusScreenState
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => StatefulBuilder(
@@ -1024,10 +1024,10 @@ class _ServiceRequestStatusScreenState
             top: false,
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
-                AbashyakaSpacing.lg,
+                OdSaathiSpacing.lg,
                 0,
-                AbashyakaSpacing.lg,
-                AbashyakaSpacing.lg,
+                OdSaathiSpacing.lg,
+                OdSaathiSpacing.lg,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -1192,27 +1192,27 @@ class _ServiceRequestStatusScreenState
         top: false,
         child: ListView(
           children: [
-            AbashyakaPremiumHeader(
+            OdSaathiPremiumHeader(
               variant: FluidWaveVariant.tracking,
               bottom: _buildStatusCard(status),
             ),
             Padding(
-              padding: const EdgeInsets.all(AbashyakaSpacing.md),
+              padding: const EdgeInsets.all(OdSaathiSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _buildTimeline(status),
-                  const SizedBox(height: AbashyakaSpacing.md),
+                  const SizedBox(height: OdSaathiSpacing.md),
                   if (_shouldShowQuotationSection) ...[
                     _buildQuotationSection(),
-                    const SizedBox(height: AbashyakaSpacing.md),
+                    const SizedBox(height: OdSaathiSpacing.md),
                   ],
                   if (_currentStatus == 'completed') ...[
                     _buildCompletionCard(),
-                    const SizedBox(height: AbashyakaSpacing.md),
+                    const SizedBox(height: OdSaathiSpacing.md),
                   ],
                   _buildProfessionalCard(),
-                  const SizedBox(height: AbashyakaSpacing.md),
+                  const SizedBox(height: OdSaathiSpacing.md),
                   _buildReceipt(),
                 ],
               ),
@@ -1239,19 +1239,19 @@ class _ServiceRequestStatusScreenState
         _t('st_requested'),
         _t('st_requested_desc'),
         Icons.hourglass_top_rounded,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'accepted' => (
         _t('st_accepted'),
         _t('st_accepted_desc'),
         Icons.event_available_outlined,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'scheduled' => (
         _t('st_scheduled'),
         _t('st_scheduled_desc'),
         Icons.event_rounded,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'rescheduled' => (
         _t('st_rescheduled_customer'),
@@ -1259,91 +1259,91 @@ class _ServiceRequestStatusScreenState
             ? _t('st_rescheduled_customer_desc')
             : _t('st_rescheduled_merchant_desc'),
         Icons.event_repeat_rounded,
-        AbashyakaColors.ratingText,
+        OdSaathiColors.ratingText,
       ),
       'professional_travelling' || 'en_route' => (
         _t('st_travelling'),
         _t('st_travelling_desc'),
         Icons.navigation_outlined,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'arrived' => (
         _t('st_arrived'),
         _t('st_arrived_desc'),
         Icons.location_on_outlined,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'inspection_completed' => (
         _t('st_inspection'),
         _t('st_inspection_desc'),
         Icons.fact_check_rounded,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'quotation_submitted' => (
         _t('st_quote_submitted'),
         _t('st_quote_submitted_desc'),
         Icons.request_quote_outlined,
-        AbashyakaColors.ratingText,
+        OdSaathiColors.ratingText,
       ),
       'quotation_approved' => (
         _t('st_quote_approved'),
         _t('st_quote_approved_desc'),
         Icons.thumb_up_alt_outlined,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'quotation_rejected' => (
         _t('st_quote_rejected'),
         _t('st_quote_rejected_desc'),
         Icons.thumb_down_alt_outlined,
-        AbashyakaColors.ratingText,
+        OdSaathiColors.ratingText,
       ),
       'in_progress' => (
         _t('st_in_progress'),
         _t('st_in_progress_desc'),
         Icons.build_outlined,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'completed' => (
         _t('st_completed'),
         _t('st_completed_desc'),
         Icons.task_alt_rounded,
-        AbashyakaColors.signatureTeal,
+        OdSaathiColors.signatureTeal,
       ),
       'declined' => (
         _t('st_declined'),
         _t('st_declined_desc'),
         Icons.block_outlined,
-        AbashyakaColors.error,
+        OdSaathiColors.error,
       ),
       'rejected' => (
         _t('st_rejected'),
         _t('st_rejected_desc'),
         Icons.block_rounded,
-        AbashyakaColors.error,
+        OdSaathiColors.error,
       ),
       'no_show' => (
         _t('st_no_show'),
         _t('st_no_show_desc'),
         Icons.person_off_outlined,
-        AbashyakaColors.error,
+        OdSaathiColors.error,
       ),
       'disputed' => (
         _t('st_disputed'),
         _t('st_disputed_desc'),
         Icons.gavel_outlined,
-        AbashyakaColors.error,
+        OdSaathiColors.error,
       ),
       'cancelled' => (
         _t('st_cancelled'),
         _t('st_cancelled_desc'),
         Icons.cancel_outlined,
-        AbashyakaColors.error,
+        OdSaathiColors.error,
       ),
       _ => (
         _t('st_unavailable'),
         _t('st_unavailable_desc'),
         Icons.info_outline,
-        AbashyakaColors.graphiteCharcoal,
+        OdSaathiColors.graphiteCharcoal,
       ),
     };
 
@@ -1360,7 +1360,7 @@ class _ServiceRequestStatusScreenState
           Row(
             children: [
               _iconTile(status.icon, status.color),
-              const SizedBox(width: AbashyakaSpacing.sm),
+              const SizedBox(width: OdSaathiSpacing.sm),
               Expanded(
                 child: Semantics(
                   header: true,
@@ -1370,31 +1370,31 @@ class _ServiceRequestStatusScreenState
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: AbashyakaColors.premiumObsidian,
+                      color: OdSaathiColors.premiumObsidian,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           Text(
             status.description,
-            style: const TextStyle(color: AbashyakaColors.graphiteCharcoal),
+            style: const TextStyle(color: OdSaathiColors.graphiteCharcoal),
           ),
           if (_currentStatus == 'rescheduled' && _scheduledTime != null) ...[
-            const SizedBox(height: AbashyakaSpacing.sm),
+            const SizedBox(height: OdSaathiSpacing.sm),
             _receiptField(
               'Proposed Appointment',
               DateFormat('EEE, MMM d, yyyy · h:mm a').format(_scheduledTime!),
             ),
           ],
-          const SizedBox(height: AbashyakaSpacing.xs),
+          const SizedBox(height: OdSaathiSpacing.xs),
           Text(
             'Booking ID $_bookingId',
             style: const TextStyle(
               fontSize: 12,
-              color: AbashyakaColors.graphiteCharcoal,
+              color: OdSaathiColors.graphiteCharcoal,
             ),
           ),
           if (_referenceCode != null && _referenceCode!.isNotEmpty)
@@ -1402,7 +1402,7 @@ class _ServiceRequestStatusScreenState
               'Reference $_referenceCode',
               style: const TextStyle(
                 fontSize: 12,
-                color: AbashyakaColors.graphiteCharcoal,
+                color: OdSaathiColors.graphiteCharcoal,
               ),
             ),
         ],
@@ -1460,7 +1460,7 @@ class _ServiceRequestStatusScreenState
                 ? _t('request_timeline')
                 : _t('live_timeline'),
           ),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           for (final (index, step) in steps.indexed)
             _timelineRow(
               title: step.$2,
@@ -1493,7 +1493,7 @@ class _ServiceRequestStatusScreenState
           bottom: last ? null : 0,
           height: last ? 20 : null,
           child: const ColoredBox(
-            color: AbashyakaColors.silverGlass,
+            color: OdSaathiColors.silverGlass,
             child: SizedBox(width: 2),
           ),
         ),
@@ -1501,13 +1501,13 @@ class _ServiceRequestStatusScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: AbashyakaSpacing.xs),
+              padding: const EdgeInsets.only(top: OdSaathiSpacing.xs),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: current ? color : AbashyakaColors.pureWhite,
+                  color: current ? color : OdSaathiColors.pureWhite,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: current ? color : AbashyakaColors.silverGlass,
+                    color: current ? color : OdSaathiColors.silverGlass,
                     width: 2,
                   ),
                 ),
@@ -1517,21 +1517,21 @@ class _ServiceRequestStatusScreenState
                       ? const Icon(
                           Icons.circle,
                           size: 8,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         )
                       : null,
                 ),
               ),
             ),
-            const SizedBox(width: AbashyakaSpacing.sm),
+            const SizedBox(width: OdSaathiSpacing.sm),
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: current ? AbashyakaColors.iceAquaWhite : null,
-                  borderRadius: BorderRadius.circular(AbashyakaRadius.sm),
+                  color: current ? OdSaathiColors.iceAquaWhite : null,
+                  borderRadius: BorderRadius.circular(OdSaathiRadius.sm),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(AbashyakaSpacing.xs),
+                  padding: const EdgeInsets.all(OdSaathiSpacing.xs),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1542,7 +1542,7 @@ class _ServiceRequestStatusScreenState
                           fontWeight: current
                               ? FontWeight.w800
                               : FontWeight.w600,
-                          color: AbashyakaColors.premiumObsidian,
+                          color: OdSaathiColors.premiumObsidian,
                         ),
                       ),
                       if (current || detail != null)
@@ -1553,7 +1553,7 @@ class _ServiceRequestStatusScreenState
                           ].join(' · '),
                           style: const TextStyle(
                             fontSize: 12,
-                            color: AbashyakaColors.graphiteCharcoal,
+                            color: OdSaathiColors.graphiteCharcoal,
                           ),
                         ),
                     ],
@@ -1582,11 +1582,11 @@ class _ServiceRequestStatusScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _heading(_t('quote_heading')),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           if (quotation == null)
             Text(
               _t('quote_preparing'),
-              style: TextStyle(color: AbashyakaColors.graphiteCharcoal),
+              style: TextStyle(color: OdSaathiColors.graphiteCharcoal),
             )
           else ...[
             Row(
@@ -1596,7 +1596,7 @@ class _ServiceRequestStatusScreenState
                     '${_t('quote_version')} ${quotation['version'] ?? 1}',
                     style: const TextStyle(
                       fontSize: 13,
-                      color: AbashyakaColors.graphiteCharcoal,
+                      color: OdSaathiColors.graphiteCharcoal,
                     ),
                   ),
                 ),
@@ -1606,24 +1606,24 @@ class _ServiceRequestStatusScreenState
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: quoteStatus == 'approved'
-                        ? AbashyakaColors.signatureTeal
+                        ? OdSaathiColors.signatureTeal
                         : quoteStatus == 'rejected'
-                        ? AbashyakaColors.error
-                        : AbashyakaColors.ratingText,
+                        ? OdSaathiColors.error
+                        : OdSaathiColors.ratingText,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: AbashyakaSpacing.sm),
+            const SizedBox(height: OdSaathiSpacing.sm),
             if (quoteStatus == 'draft')
               Text(
                 _t('quote_draft'),
-                style: TextStyle(color: AbashyakaColors.graphiteCharcoal),
+                style: TextStyle(color: OdSaathiColors.graphiteCharcoal),
               )
             else ...[
               for (final line in lines)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: AbashyakaSpacing.xxs),
+                  padding: const EdgeInsets.only(bottom: OdSaathiSpacing.xxs),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1636,7 +1636,7 @@ class _ServiceRequestStatusScreenState
                           ].join(' '),
                           style: const TextStyle(
                             fontSize: 13,
-                            color: AbashyakaColors.premiumObsidian,
+                            color: OdSaathiColors.premiumObsidian,
                           ),
                         ),
                       ),
@@ -1647,13 +1647,13 @@ class _ServiceRequestStatusScreenState
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: AbashyakaColors.premiumObsidian,
+                          color: OdSaathiColors.premiumObsidian,
                         ),
                       ),
                     ],
                   ),
                 ),
-              const SizedBox(height: AbashyakaSpacing.xs),
+              const SizedBox(height: OdSaathiSpacing.xs),
               Row(
                 children: [
                   Expanded(
@@ -1662,7 +1662,7 @@ class _ServiceRequestStatusScreenState
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: AbashyakaColors.premiumObsidian,
+                        color: OdSaathiColors.premiumObsidian,
                       ),
                     ),
                   ),
@@ -1671,37 +1671,37 @@ class _ServiceRequestStatusScreenState
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                     ),
                   ),
                 ],
               ),
               if (paymentDisclosure.isNotEmpty) ...[
-                const SizedBox(height: AbashyakaSpacing.xs),
+                const SizedBox(height: OdSaathiSpacing.xs),
                 Text(
                   paymentDisclosure,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: AbashyakaColors.graphiteCharcoal,
+                    color: OdSaathiColors.graphiteCharcoal,
                   ),
                 ),
               ],
               if (quoteStatus == 'rejected' &&
                   rejectionReason != null &&
                   rejectionReason.isNotEmpty) ...[
-                const SizedBox(height: AbashyakaSpacing.xs),
+                const SizedBox(height: OdSaathiSpacing.xs),
                 Text(
                   '${_t('quote_reason')}: $rejectionReason',
                   style: const TextStyle(
                     fontSize: 12,
-                    color: AbashyakaColors.graphiteCharcoal,
+                    color: OdSaathiColors.graphiteCharcoal,
                   ),
                 ),
               ],
             ],
           ],
           if (quoteStatus == 'submitted') ...[
-            const SizedBox(height: AbashyakaSpacing.sm),
+            const SizedBox(height: OdSaathiSpacing.sm),
             Row(
               children: [
                 Expanded(
@@ -1713,11 +1713,11 @@ class _ServiceRequestStatusScreenState
                         _approveQuotation(quotation!['id'] as String),
                   ),
                 ),
-                const SizedBox(width: AbashyakaSpacing.sm),
+                const SizedBox(width: OdSaathiSpacing.sm),
                 Expanded(
                   child: OutlinedButton(
                     key: const Key('quotation_reject'),
-                    style: _outlineStyle(foreground: AbashyakaColors.error),
+                    style: _outlineStyle(foreground: OdSaathiColors.error),
                     onPressed: _isActing
                         ? null
                         : () => _showRejectQuotationSheet(
@@ -1749,7 +1749,7 @@ class _ServiceRequestStatusScreenState
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => _SheetControllerScope(
@@ -1758,10 +1758,10 @@ class _ServiceRequestStatusScreenState
           top: false,
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
-              AbashyakaSpacing.lg,
+              OdSaathiSpacing.lg,
               0,
-              AbashyakaSpacing.lg,
-              MediaQuery.viewInsetsOf(ctx).bottom + AbashyakaSpacing.lg,
+              OdSaathiSpacing.lg,
+              MediaQuery.viewInsetsOf(ctx).bottom + OdSaathiSpacing.lg,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1822,15 +1822,15 @@ class _ServiceRequestStatusScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _heading(_t('completion_heading')),
-          const SizedBox(height: AbashyakaSpacing.xs),
+          const SizedBox(height: OdSaathiSpacing.xs),
           Text(
             _t('completion_sub'),
             style: TextStyle(
               fontSize: 13,
-              color: AbashyakaColors.graphiteCharcoal,
+              color: OdSaathiColors.graphiteCharcoal,
             ),
           ),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           Row(
             children: [
               Expanded(
@@ -1841,11 +1841,11 @@ class _ServiceRequestStatusScreenState
                   onPressed: _showReviewSheet,
                 ),
               ),
-              const SizedBox(width: AbashyakaSpacing.sm),
+              const SizedBox(width: OdSaathiSpacing.sm),
               Expanded(
                 child: OutlinedButton(
                   key: const Key('open_support'),
-                  style: _outlineStyle(foreground: AbashyakaColors.error),
+                  style: _outlineStyle(foreground: OdSaathiColors.error),
                   onPressed: _showReportSheet,
                   child: Text(_t('report_issue')),
                 ),
@@ -1868,15 +1868,15 @@ class _ServiceRequestStatusScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _heading(_t('pro_heading')),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _iconTile(
                 Icons.person_outline_rounded,
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
               ),
-              const SizedBox(width: AbashyakaSpacing.sm),
+              const SizedBox(width: OdSaathiSpacing.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1886,7 +1886,7 @@ class _ServiceRequestStatusScreenState
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: AbashyakaColors.premiumObsidian,
+                        color: OdSaathiColors.premiumObsidian,
                       ),
                     ),
                     if (pro?.isVerified ?? false) Text(_t('verified_business')),
@@ -1899,10 +1899,10 @@ class _ServiceRequestStatusScreenState
               ),
             ],
           ),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           Wrap(
-            spacing: AbashyakaSpacing.xs,
-            runSpacing: AbashyakaSpacing.xxs,
+            spacing: OdSaathiSpacing.xs,
+            runSpacing: OdSaathiSpacing.xxs,
             children: [
               OutlinedButton.icon(
                 style: _outlineStyle(),
@@ -1934,7 +1934,7 @@ class _ServiceRequestStatusScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _heading(_t('receipt_heading')),
-          const SizedBox(height: AbashyakaSpacing.sm),
+          const SizedBox(height: OdSaathiSpacing.sm),
           _receiptField(_t('receipt_service'), _serviceTitle),
           _receiptField(
             _currentStatus == 'rescheduled'
@@ -1979,7 +1979,7 @@ class _ServiceRequestStatusScreenState
 
   Widget _receiptField(String label, String value) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AbashyakaSpacing.xs),
+      padding: const EdgeInsets.only(bottom: OdSaathiSpacing.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1987,14 +1987,14 @@ class _ServiceRequestStatusScreenState
             label,
             style: const TextStyle(
               fontSize: 12,
-              color: AbashyakaColors.graphiteCharcoal,
+              color: OdSaathiColors.graphiteCharcoal,
             ),
           ),
           Text(
             value,
             style: const TextStyle(
               fontWeight: FontWeight.w600,
-              color: AbashyakaColors.premiumObsidian,
+              color: OdSaathiColors.premiumObsidian,
             ),
           ),
         ],
@@ -2028,7 +2028,7 @@ class _ServiceRequestStatusScreenState
         ),
       if (canCancel)
         OutlinedButton(
-          style: _outlineStyle(foreground: AbashyakaColors.error),
+          style: _outlineStyle(foreground: OdSaathiColors.error),
           onPressed: _showCancelConfirmationModal,
           child: Text(_t('cancel')),
         ),
@@ -2044,23 +2044,23 @@ class _ServiceRequestStatusScreenState
         rescheduled || scale > 24 || actions.length > 3 || completed;
 
     return ColoredBox(
-      color: AbashyakaColors.pureWhite,
+      color: OdSaathiColors.pureWhite,
       child: SafeArea(
         top: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AbashyakaSpacing.md,
-            vertical: AbashyakaSpacing.xs,
+            horizontal: OdSaathiSpacing.md,
+            vertical: OdSaathiSpacing.xs,
           ),
           child: stacked
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
-                  spacing: AbashyakaSpacing.xxs,
+                  spacing: OdSaathiSpacing.xxs,
                   children: actions,
                 )
               : Row(
-                  spacing: AbashyakaSpacing.xs,
+                  spacing: OdSaathiSpacing.xs,
                   children: [
                     for (final action in actions) Expanded(child: action),
                   ],
@@ -2071,18 +2071,18 @@ class _ServiceRequestStatusScreenState
   }
 
   ButtonStyle _outlineStyle({
-    Color foreground = AbashyakaColors.signatureTeal,
+    Color foreground = OdSaathiColors.signatureTeal,
   }) {
     return OutlinedButton.styleFrom(
       foregroundColor: foreground,
       padding: const EdgeInsets.symmetric(
-        horizontal: AbashyakaSpacing.sm,
-        vertical: AbashyakaSpacing.xs,
+        horizontal: OdSaathiSpacing.sm,
+        vertical: OdSaathiSpacing.xs,
       ),
-      minimumSize: const Size(0, AbashyakaSpacing.touchTargetMin),
-      side: const BorderSide(color: AbashyakaColors.silverGlass),
+      minimumSize: const Size(0, OdSaathiSpacing.touchTargetMin),
+      side: const BorderSide(color: OdSaathiColors.silverGlass),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AbashyakaRadius.button),
+        borderRadius: BorderRadius.circular(OdSaathiRadius.button),
       ),
     );
   }
@@ -2095,7 +2095,7 @@ class _ServiceRequestStatusScreenState
         style: const TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.w800,
-          color: AbashyakaColors.premiumObsidian,
+          color: OdSaathiColors.premiumObsidian,
         ),
       ),
     );
@@ -2105,7 +2105,7 @@ class _ServiceRequestStatusScreenState
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.09),
-        borderRadius: BorderRadius.circular(AbashyakaRadius.sm),
+        borderRadius: BorderRadius.circular(OdSaathiRadius.sm),
       ),
       child: SizedBox.square(
         dimension: 48,

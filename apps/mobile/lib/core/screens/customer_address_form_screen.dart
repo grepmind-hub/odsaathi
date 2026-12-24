@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/models/platform_catalog.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class CustomerAddressFormScreen extends StatefulWidget {
   const CustomerAddressFormScreen({super.key, this.address});
@@ -142,7 +142,7 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: context.abashyaka.canvas,
+    backgroundColor: context.odsaathi.canvas,
     appBar: AppBar(
       title: Text(widget.address == null ? 'Add address' : 'Edit address'),
     ),
@@ -186,7 +186,7 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
                   ? _localityId
                   : null,
               decoration: const InputDecoration(
-                labelText: 'Abashyaka delivery locality (optional)',
+                labelText: 'OdSaathi delivery locality (optional)',
                 helperText: 'Required to check Food and Grocery delivery.',
               ),
               items: [
@@ -238,16 +238,16 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
           ),
           _field('state', 'State'),
           Card(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: context.abashyaka.border),
+              side: BorderSide(color: context.odsaathi.border),
             ),
             child: ListTile(
               leading: Icon(
                 Icons.map_outlined,
-                color: context.abashyaka.accent,
+                color: context.odsaathi.accent,
               ),
               title: Text(
                 _pin == null ? 'Add map pin (optional)' : 'Map pin saved',

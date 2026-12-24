@@ -12,8 +12,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/pkg/database"
 )
 
 type Service struct {

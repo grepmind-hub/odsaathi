@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	"github.com/lib/pq"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.4 — personalized home experience feed.

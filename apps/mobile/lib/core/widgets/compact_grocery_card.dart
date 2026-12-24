@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Compact grocery product card for 2-column quick-commerce grids (inspired by Blinkit & Zepto).
 /// Features 18-20dp rounded corners, pure white surface, high-contrast imagery, unit labels,
@@ -42,9 +42,9 @@ class CompactGroceryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A17352C),
@@ -72,7 +72,7 @@ class CompactGroceryCard extends StatelessWidget {
                       child: Container(
                         height: 110,
                         width: double.infinity,
-                        color: context.abashyaka.canvas,
+                        color: context.odsaathi.canvas,
                         child: imageUrl != null && imageUrl!.isNotEmpty
                             ? CachedNetworkImage(
                                 imageUrl: apiClient.resolveMediaUrl(imageUrl!),
@@ -134,7 +134,7 @@ class CompactGroceryCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                     height: 1.25,
                   ),
                 ),
@@ -145,7 +145,7 @@ class CompactGroceryCard extends StatelessWidget {
                   unit,
                   style: TextStyle(
                     fontSize: 11,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -165,7 +165,7 @@ class CompactGroceryCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                           if (mrpMinor != null && mrpMinor! > priceMinor)
@@ -174,7 +174,7 @@ class CompactGroceryCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 11,
                                 decoration: TextDecoration.lineThrough,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                         ],

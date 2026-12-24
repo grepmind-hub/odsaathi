@@ -1,4 +1,4 @@
-# Abashyaka CI (Phase 9B.5). Runs on every branch push + PR.
+# OdSaathi CI (Phase 9B.5). Runs on every branch push + PR.
 # Required checks for branch protection: go-backend, flutter, web-build, secret-scan.
 # Known-quarantined Go tests (audit R6): the four tests in QUARANTINED below fail on the
 # current baseline for pre-existing reasons unrelated to this change; they are skipped
@@ -24,12 +24,12 @@ jobs:
       postgres:
         image: postgis/postgis:16-3.4
         env:
-          POSTGRES_USER: abashyaka_test
-          POSTGRES_PASSWORD: abashyaka_test
-          POSTGRES_DB: abashyaka_test
+          POSTGRES_USER: odsaathi_test
+          POSTGRES_PASSWORD: odsaathi_test
+          POSTGRES_DB: odsaathi_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U abashyaka_test -d abashyaka_test"
+          --health-cmd "pg_isready -U odsaathi_test -d odsaathi_test"
           --health-interval 10s --health-timeout 5s --health-retries 5
     env:
       # Minimal env (mirrors validated local runs): DB-backed tests self-apply
@@ -37,7 +37,7 @@ jobs:
       JWT_SECRET: ci-test-secret-key-min-32-chars-long
       # 127.0.0.1 (published service port), not the `postgres` service DNS name:
       # the Go resolver failed service-name lookup on the runner (9B.5 evidence).
-      ABASHYAKA_TEST_DATABASE_URL: postgres://abashyaka_test:abashyaka_test@127.0.0.1:5432/abashyaka_test?sslmode=disable
+      ODSAATHI_TEST_DATABASE_URL: postgres://odsaathi_test:odsaathi_test@127.0.0.1:5432/odsaathi_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -47,7 +47,7 @@ jobs:
       - name: Create DB extensions (migrations require postgis/trgm/pgcrypto)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
-          PGPASSWORD=abashyaka_test psql -h localhost -U abashyaka_test -d abashyaka_test \
+          PGPASSWORD=odsaathi_test psql -h localhost -U odsaathi_test -d odsaathi_test \
             -c "CREATE EXTENSION IF NOT EXISTS postgis; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto;"
       - name: Vet
         working-directory: backend

@@ -16,8 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"golang.org/x/crypto/bcrypt"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 func TestRefreshRejectsExpiredToken(t *testing.T) {
@@ -289,12 +289,12 @@ func refreshRequest(svc *Service, token string) *httptest.ResponseRecorder {
 
 func newSessionIntegrationService(t *testing.T) (*Service, string) {
 	t.Helper()
-	dsn := os.Getenv("ABASHYAKA_TEST_DATABASE_URL")
+	dsn := os.Getenv("ODSAATHI_TEST_DATABASE_URL")
 	if dsn == "" {
 		dsn = os.Getenv("TEST_DATABASE_URL")
 	}
 	if dsn == "" {
-		t.Skip("set ABASHYAKA_TEST_DATABASE_URL to run PostgreSQL session lifecycle integration tests")
+		t.Skip("set ODSAATHI_TEST_DATABASE_URL to run PostgreSQL session lifecycle integration tests")
 	}
 	adminDB, err := sqlx.Open("pgx", dsn)
 	if err != nil {

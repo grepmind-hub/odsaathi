@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Abashyaka — Everything Nearby',
-    short_name: 'Abashyaka',
+    name: 'OdSaathi — Everything Nearby',
+    short_name: 'OdSaathi',
     description: 'Local shops, food, groceries, doctors, services and transport near you.',
     start_url: '/customer/',
     scope: '/customer/',
@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#00545B',
     icons: [
       {
-        src: '/customer/abashyaka_logo.png',
+        src: '/customer/odsaathi_logo.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',

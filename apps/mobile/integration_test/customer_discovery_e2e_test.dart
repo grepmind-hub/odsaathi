@@ -5,17 +5,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/explore_screen.dart';
-import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
-import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
-import 'package:abashyaka_mobile/core/widgets/business_card.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/explore_screen.dart';
+import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
+import 'package:odsaathi_mobile/core/screens/onboarding_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
+import 'package:odsaathi_mobile/core/widgets/business_card.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/main.dart';
 
 /// Runs the customer OTP and discovery flow against disposable local fixtures.
 /// The test gets its fresh phone and listings from merchant_ui_injection.ps1.
@@ -142,7 +142,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const AbashyakaNearApp(),
+          child: const OdSaathiApp(),
         ),
       );
       await waitFor(

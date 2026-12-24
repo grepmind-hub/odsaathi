@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/screens/booking_scheduler_screen.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/screens/booking_scheduler_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
 
 void main() {
   setUpAll(() {

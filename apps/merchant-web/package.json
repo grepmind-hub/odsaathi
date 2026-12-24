@@ -1,8 +1,8 @@
 {
-  "name": "abashyaka-merchant-web",
+  "name": "odsaathi-merchant-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Abashyaka Merchant Desktop Workspace (Next.js + TypeScript + Tailwind)",
+  "description": "OdSaathi Merchant Desktop Workspace (Next.js + TypeScript + Tailwind)",
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",

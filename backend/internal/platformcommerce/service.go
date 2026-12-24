@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/internal/financecompliance"
-	"abashyaka/backend/internal/stage3ops"
-	"abashyaka/backend/pkg/database"
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/financecompliance"
+	"odsaathi/backend/internal/stage3ops"
+	"odsaathi/backend/pkg/database"
 )
 
 const maxLines = 50
@@ -504,7 +504,7 @@ func (s *Service) Submit(w http.ResponseWriter, r *http.Request, userID string) 
 	}
 	requestHash := fmt.Sprintf("%s|%s|%s|%s", userID, req.QuoteID, strings.TrimSpace(req.Notes), req.PaymentMethod)
 	orderID := uuid.NewString()
-	reference := "AB-" + strings.ToUpper(strings.ReplaceAll(orderID[:8], "-", ""))
+	reference := "ODS-" + strings.ToUpper(strings.ReplaceAll(orderID[:8], "-", ""))
 	replay := false
 	selectedPartnerID := ""
 	err = s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {

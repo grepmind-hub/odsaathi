@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/financialledger"
+	"odsaathi/backend/internal/financialledger"
 )
 
 type operationalCARegister struct {
@@ -49,7 +49,7 @@ var operationalCARegisters = map[string]operationalCARegister{
 		query: `SELECT p.id::text attempt_id,o.id::text order_id,o.business_id::text,o.reference_code,
 			COALESCE(o.payment_method,'upi') payment_method,p.provider,p.status,p.amount_minor,p.currency,
 			COALESCE(c.amount_minor,0)::bigint captured_minor,COALESCE(c.posted_at,p.created_at) activity_at,
-			CASE WHEN p.provider='abashyaka_sandbox' THEN true ELSE ts.is_synthetic_qa END synthetic_scope
+			CASE WHEN p.provider IN ('odsaathi_sandbox','abashyaka_sandbox') THEN true ELSE ts.is_synthetic_qa END synthetic_scope
 			FROM payment_attempts p JOIN payment_intents i ON i.id=p.payment_intent_id JOIN customer_orders o ON o.id=i.order_id
 			LEFT JOIN ca_report_order_tax_basis ts ON ts.order_id=o.id
 			LEFT JOIN LATERAL (SELECT j.posted_at,sum(l.amount_minor)::bigint amount_minor
@@ -69,7 +69,7 @@ var operationalCARegisters = map[string]operationalCARegister{
 				JOIN financial_journals j ON j.id=p.journal_id AND j.status='posted'
 				WHERE p.journal_id=r.financial_journal_id AND p.side='credit'),0) posted_journal_credit_minor,
 			COALESCE(r.failure_code,'') failure_code,r.updated_at activity_at
-			FROM payment_refunds r JOIN customer_orders o ON o.id=r.order_id WHERE r.provider='abashyaka_sandbox'`,
+			FROM payment_refunds r JOIN customer_orders o ON o.id=r.order_id WHERE r.provider IN ('odsaathi_sandbox','abashyaka_sandbox')`,
 	},
 	"cod_settlement_funding": {
 		title: "COD Settlement Funding", qaOnly: true, timeColumn: "activity_at",

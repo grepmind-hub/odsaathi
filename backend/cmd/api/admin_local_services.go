@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // adminLocalServicesOverview aggregates the KPI tiles for the Admin Local
@@ -79,17 +79,17 @@ func adminLocalServicesOverview(_ *auth.Service, db *database.DB, w http.Respons
 		return
 	}
 	data := map[string]interface{}{
-		"total_requests":        total,
-		"active_requests":       active,
-		"completed_requests":    completed,
-		"disputed_requests":     disputed,
-		"no_show_requests":      noShow,
-		"total_quotations":      quotesTotal,
-		"quotations_awaiting":   quotesAwaiting,
-		"professionals":         professionals,
-		"reviews_count":         reviewsCount,
-		"reviews_average":       nil,
-		"requests_by_category":  byCategory,
+		"total_requests":       total,
+		"active_requests":      active,
+		"completed_requests":   completed,
+		"disputed_requests":    disputed,
+		"no_show_requests":     noShow,
+		"total_quotations":     quotesTotal,
+		"quotations_awaiting":  quotesAwaiting,
+		"professionals":        professionals,
+		"reviews_count":        reviewsCount,
+		"reviews_average":      nil,
+		"requests_by_category": byCategory,
 	}
 	if avgRating.Valid {
 		data["reviews_average"] = avgRating.Float64
@@ -171,20 +171,20 @@ func adminLocalServicesRequests(_ *auth.Service, db *database.DB, w http.Respons
 		}
 		_ = allowed
 		m := map[string]interface{}{
-			"id":                         item.ID,
-			"reference_code":             item.Ref,
-			"business_name":              item.Business,
-			"city":                       item.City,
-			"customer_name":              item.Customer,
-			"customer_phone":             item.Phone,
-			"description":                item.Description,
-			"status":                     item.Status,
-			"service_category_slug":      item.Category,
-			"assigned_member_id":         nilIfEmpty(item.AssignedID),
-			"assigned_member_name":       nilIfEmpty(item.AssignedName),
-			"completion_evidence_urls":   parseEvidenceURLs(item.EvidenceRaw),
-			"cancel_reason":              item.CancelReason,
-			"dispute_reason":             item.DisputeReason,
+			"id":                       item.ID,
+			"reference_code":           item.Ref,
+			"business_name":            item.Business,
+			"city":                     item.City,
+			"customer_name":            item.Customer,
+			"customer_phone":           item.Phone,
+			"description":              item.Description,
+			"status":                   item.Status,
+			"service_category_slug":    item.Category,
+			"assigned_member_id":       nilIfEmpty(item.AssignedID),
+			"assigned_member_name":     nilIfEmpty(item.AssignedName),
+			"completion_evidence_urls": parseEvidenceURLs(item.EvidenceRaw),
+			"cancel_reason":            item.CancelReason,
+			"dispute_reason":           item.DisputeReason,
 		}
 		if item.RequestedFor.Valid {
 			m["requested_for"] = item.RequestedFor.Time.Format("2006-01-02T15:04:05Z07:00")

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestProductionProviderForConfigFailClosed(t *testing.T) {

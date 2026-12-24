@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/appointment_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
 
 class DoctorDirectoryScreen extends ConsumerStatefulWidget {
   const DoctorDirectoryScreen({super.key});
@@ -154,7 +154,7 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(healthcareLocaleProvider);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
 
     return Scaffold(
       backgroundColor: palette.canvas,
@@ -166,8 +166,8 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AbashyakaColors.darkOceanTeal,
-                  AbashyakaColors.signatureTeal,
+                  OdSaathiColors.darkOceanTeal,
+                  OdSaathiColors.signatureTeal,
                 ],
               ),
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
@@ -186,14 +186,14 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(
                         Icons.arrow_back,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                     Expanded(
                       child: Text(
                         HealthcareStrings.t(locale, 'doctors_near_you'),
                         style: const TextStyle(
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                         ),
@@ -222,7 +222,7 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                       },
                       icon: const Icon(
                         Icons.calendar_month_outlined,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                   ],
@@ -350,12 +350,12 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
                               color: selected
-                                  ? AbashyakaColors.signatureTeal
+                                  ? OdSaathiColors.signatureTeal
                                   : palette.card,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: selected
-                                    ? AbashyakaColors.signatureTeal
+                                    ? OdSaathiColors.signatureTeal
                                     : palette.border,
                               ),
                             ),
@@ -366,7 +366,7 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                                   _iconForKey(sp.iconKey),
                                   size: 22,
                                   color: selected
-                                      ? AbashyakaColors.pureWhite
+                                      ? OdSaathiColors.pureWhite
                                       : palette.accent,
                                 ),
                                 const SizedBox(height: 6),
@@ -379,7 +379,7 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                     color: selected
-                                        ? AbashyakaColors.pureWhite
+                                        ? OdSaathiColors.pureWhite
                                         : palette.textPrimary,
                                   ),
                                 ),
@@ -396,7 +396,7 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
                       padding: EdgeInsets.all(32),
                       child: Center(
                         child: CircularProgressIndicator(
-                          color: AbashyakaColors.signatureTeal,
+                          color: OdSaathiColors.signatureTeal,
                         ),
                       ),
                     )
@@ -541,16 +541,16 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
   }
 
   Widget _filterChip(String label, bool selected, VoidCallback onTap) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: ChoiceChip(
         label: Text(label),
         selected: selected,
-        selectedColor: AbashyakaColors.signatureTeal,
+        selectedColor: OdSaathiColors.signatureTeal,
         backgroundColor: palette.card,
         labelStyle: TextStyle(
-          color: selected ? AbashyakaColors.pureWhite : palette.accent,
+          color: selected ? OdSaathiColors.pureWhite : palette.accent,
           fontWeight: FontWeight.w600,
         ),
         side: BorderSide(color: palette.border),

@@ -22,8 +22,8 @@ test.describe('Merchant platform order fulfillment UI', () => {
     const qaOrder = order('qa-order-accept', 'QA-FULFILL-ACCEPT');
 
     await page.addInitScript(() => {
-      localStorage.setItem('abashyaka_merchant_token', 'qa-browser-token');
-      localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify({
+      localStorage.setItem('odsaathi_merchant_token', 'qa-browser-token');
+      localStorage.setItem('odsaathi_merchant_web_session', JSON.stringify({
         userId: 'qa-merchant-owner', name: 'QA Merchant', phone: '+919900000001', role: 'owner', token: 'qa-browser-token',
       }));
     });
@@ -51,10 +51,10 @@ test.describe('Merchant platform order fulfillment UI', () => {
 
     await page.goto('', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Workspace overview' })).toBeVisible();
-    await expect(page.getByRole('banner').getByText('Abashyaka', { exact: true })).toBeVisible();
+    await expect(page.getByRole('banner').getByText('OdSaathi', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: /Platform Orders/ }).click();
     await expect(page.locator('#platform-orders-title')).toBeVisible();
-    await expect(page.getByText('Abashyaka commerce')).toBeVisible();
+    await expect(page.getByText('OdSaathi commerce')).toBeVisible();
     await page.locator('article button').first().click();
     await expect(page.getByText('QA Biryani')).toBeVisible();
     await expect(page.getByText('Pack the chutney separately.')).toBeVisible();
@@ -79,8 +79,8 @@ test.describe('Merchant platform order fulfillment UI', () => {
   test('requires a meaningful rejection reason', async ({ page }) => {
     const qaOrder = { ...order('qa-order-reject', 'QA-FULFILL-REJECT'), payment_method: 'upi' };
     await page.addInitScript(() => {
-      localStorage.setItem('abashyaka_merchant_token', 'qa-browser-token');
-      localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify({ userId: 'qa-merchant-owner', name: 'QA Merchant', phone: '+919900000001', role: 'owner', token: 'qa-browser-token' }));
+      localStorage.setItem('odsaathi_merchant_token', 'qa-browser-token');
+      localStorage.setItem('odsaathi_merchant_web_session', JSON.stringify({ userId: 'qa-merchant-owner', name: 'QA Merchant', phone: '+919900000001', role: 'owner', token: 'qa-browser-token' }));
     });
     await page.route('**/api/v1/**', async route => {
       const path = new URL(route.request().url()).pathname.replace('/api/v1', '');

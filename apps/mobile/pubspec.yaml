@@ -1,4 +1,4 @@
-name: abashyaka_mobile
+name: odsaathi_mobile
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -111,8 +111,8 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/abashyaka/
-    - assets/abashyaka/categories/
+    - assets/odsaathi/
+    - assets/odsaathi/categories/
     - assets/branding/
     - assets/backgrounds/
     - assets/backgrounds/premium/
@@ -125,9 +125,7 @@ flutter:
     - assets/images/screen_illustrations.png
     - assets/images/login_welcome.jpg
     - assets/images/category_sample_atlas.png
-    - assets/images/abashyaka_official_logo.png
-    - assets/images/abashyaka_emblem_official.png
-    - assets/branding/launcher_icon_option_1.png
+    - assets/images/odsaathi_mark.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

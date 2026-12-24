@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestValidateServiceCategoryInput(t *testing.T) {
@@ -83,7 +83,7 @@ func TestServicePricingValidators(t *testing.T) {
 }
 
 // TestServiceCategoryAdminAndPublicEndpoints exercises admin CRUD + public list
-// against an isolated schema when ABASHYAKA_TEST_DATABASE_URL is configured.
+// against an isolated schema when ODSAATHI_TEST_DATABASE_URL is configured.
 func TestServiceCategoryAdminAndPublicEndpoints(t *testing.T) {
 	db, _, _, customerID, _, _, _, _, _, _, _ := newAPISecurityFixture(t)
 	adminID := "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
@@ -243,7 +243,7 @@ func signTestCategoryToken(t *testing.T, secret, subject string) string {
 	t.Helper()
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
 		Subject:   subject,
-		Issuer:    "abashyaka",
+		Issuer:    "odsaathi",
 		IssuedAt:  jwt.NewNumericDate(time.Now()),
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 	}).SignedString([]byte(secret))

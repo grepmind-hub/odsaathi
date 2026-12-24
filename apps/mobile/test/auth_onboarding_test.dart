@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
-import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/onboarding_screen.dart';
+import 'package:odsaathi_mobile/core/screens/splash_screen.dart';
 
 class _FakeAuthNotifier extends AuthNotifier {
   int requestCount = 0;
@@ -28,7 +28,7 @@ class _FakeAuthNotifier extends AuthNotifier {
 }
 
 void main() {
-  testWidgets('splash presents the approved Abashyaka identity', (
+  testWidgets('splash presents the approved OdSaathi identity', (
     tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: SplashScreen()));
@@ -44,7 +44,7 @@ void main() {
             : provider;
         return (asset as AssetImage).assetName;
       }),
-      contains('assets/abashyaka/splash_landscape.png'),
+      contains('assets/backgrounds/premium/onboarding_background.webp'),
     );
     expect(find.text('Everything You Need, Locally.'), findsOneWidget);
   });

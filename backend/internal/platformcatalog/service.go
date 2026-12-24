@@ -16,8 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/pkg/database"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/pkg/database"
+	"odsaathi/backend/pkg/logger"
 )
 
 const (

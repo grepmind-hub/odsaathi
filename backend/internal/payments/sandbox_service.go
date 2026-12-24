@@ -16,10 +16,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/billing"
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/internal/stage3ops"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/internal/billing"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/internal/stage3ops"
+	"odsaathi/backend/pkg/logger"
 )
 
 var ErrWebhookReplayConflict = errors.New("provider event ID was replayed with different content")
@@ -209,7 +209,7 @@ func (s *Service) ReceiveSandboxWebhook(w http.ResponseWriter, r *http.Request) 
 		writeFailure(w, 400, "WEBHOOK_EVENT_INVALID", "Provider event is invalid.")
 		return
 	}
-	sigHeader := r.Header.Get("X-Abashyaka-Sandbox-Signature")
+	sigHeader := r.Header.Get("X-OdSaathi-Sandbox-Signature")
 	if sigHeader == "" {
 		sigHeader = r.Header.Get("X-Razorpay-Signature")
 	}

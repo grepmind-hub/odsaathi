@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/local_listings_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/categories_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_directory_screen.dart';
-import 'package:abashyaka_mobile/core/screens/local_transport_screen.dart';
-import 'package:abashyaka_mobile/core/screens/pharmacy_marketplace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/search_results_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
+import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/local_listings_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/categories_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_directory_screen.dart';
+import 'package:odsaathi_mobile/core/screens/local_transport_screen.dart';
+import 'package:odsaathi_mobile/core/screens/pharmacy_marketplace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/search_results_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
 typedef HomeCategoryQuery = ({String category, String city, String locality});
 typedef HomeCategoryData = ({
@@ -133,7 +133,7 @@ class HomeCategoryResults extends ConsumerWidget {
     final place = location.localityName.isEmpty
         ? location.cityName
         : location.localityName;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       key: ValueKey('home_results_$category'),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -268,7 +268,7 @@ class _LocalProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final image = product.imageUrl;
     final price = product.price;
     final currency = product.currency == 'INR' ? '₹' : '${product.currency} ';

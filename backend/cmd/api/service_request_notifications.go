@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/notifications"
+	"odsaathi/backend/internal/notifications"
 )
 
 // serviceRequestNotificationMatrix is the audited FCM/SSE policy for service
@@ -23,7 +23,7 @@ var auditedServiceRequestNotificationMatrix = serviceRequestNotificationMatrix{
 		"accepted": true, "declined": true, "rejected": true,
 		"scheduled": true, "rescheduled": true,
 		"quotation_submitted": true,
-		"completed": true, "cancelled": true, "no_show": true, "disputed": true,
+		"completed":           true, "cancelled": true, "no_show": true, "disputed": true,
 	},
 	MerchantFCM: map[string]bool{
 		"rescheduled": true, "disputed": true,
@@ -64,7 +64,7 @@ func publishServiceRequestStatus(hub *notifications.Hub, ctx context.Context, bi
 		return
 	}
 	payload := map[string]interface{}{
-		"request_id": reqID,
+		"request_id":  reqID,
 		"business_id": bizID,
 		"status":      status,
 		"updated_at":  time.Now().UTC().Format(time.RFC3339),

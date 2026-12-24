@@ -3,18 +3,18 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_categories_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_categories_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
-import 'package:abashyaka_mobile/core/utils/category_sample_image.dart';
-import 'package:abashyaka_mobile/core/utils/catalog_pricing.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/utils/category_sample_image.dart';
+import 'package:odsaathi_mobile/core/utils/catalog_pricing.dart';
 
 const _offlineGstRates = [0, 500, 1200, 1800, 4000];
 final _gstOptionsProvider = FutureProvider.autoDispose<List<int>>((ref) async {
@@ -75,7 +75,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
   @override
   Widget build(BuildContext context) {
     ref.watch(_gstOptionsProvider);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final catalogState = ref.watch(merchantCatalogProvider);
     ref.watch(merchantProfileProvider(''));
 
@@ -83,12 +83,12 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Catalog Management',
             subtitle: 'Products & services inventory',
             variant: FluidWaveVariant.merchant,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 tooltip: 'Manage categories',
                 icon: Icons.category_outlined,
                 onPressed: () => Navigator.push(
@@ -99,7 +99,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                 ),
               ),
               const SizedBox(width: 8),
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 icon: Icons.refresh,
                 tooltip: 'Refresh Catalog',
                 onPressed: () =>
@@ -260,7 +260,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
         key: Key(
           _tabController.index == 0 ? 'add_product_fab' : 'add_service_fab',
         ),
-        backgroundColor: AbashyakaColors.signatureTeal,
+        backgroundColor: OdSaathiColors.signatureTeal,
         foregroundColor: Colors.white,
         shape: const StadiumBorder(),
         extendedPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -386,9 +386,9 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                 width: 72,
                 height: 72,
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.verifiedSurface,
+                  color: OdSaathiColors.verifiedSurface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AbashyakaColors.lightAqua),
+                  border: Border.all(color: OdSaathiColors.lightAqua),
                 ),
                 child: p.imageUrl != null && p.imageUrl!.isNotEmpty
                     ? ClipRRect(
@@ -423,7 +423,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -436,7 +436,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       Text(
                         code,
                         style: Theme.of(context).textTheme.labelSmall
-                            ?.copyWith(color: context.abashyaka.textSecondary),
+                            ?.copyWith(color: context.odsaathi.textSecondary),
                       ),
                     if (p.description != null && p.description!.isNotEmpty) ...[
                       const SizedBox(height: 4),
@@ -444,7 +444,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                         p.description!,
                         style: TextStyle(
                           fontSize: 13,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -464,7 +464,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
-                            color: context.abashyaka.navActiveText,
+                            color: context.odsaathi.navActiveText,
                           ),
                         ),
                         if (mrp != null &&
@@ -474,7 +474,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                             _catalogPriceText(mrp),
                             style: TextStyle(
                               fontSize: 12,
-                              color: context.abashyaka.textMuted,
+                              color: context.odsaathi.textMuted,
                               decoration: TextDecoration.lineThrough,
                             ),
                           ),
@@ -484,7 +484,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               vertical: 1,
                             ),
                             decoration: BoxDecoration(
-                              color: AbashyakaColors.warningSurface,
+                              color: OdSaathiColors.warningSurface,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -492,7 +492,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                color: AbashyakaColors.warning,
+                                color: OdSaathiColors.warning,
                               ),
                             ),
                           ),
@@ -507,7 +507,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: context.abashyaka.accentSurface,
+                              color: context.odsaathi.accentSurface,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -515,7 +515,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: context.abashyaka.navActiveText,
+                                color: context.odsaathi.navActiveText,
                               ),
                             ),
                           ),
@@ -537,13 +537,13 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
               // Screen 14 Quick Stock Stepper
               if (qty != null)
                 Material(
-                  color: context.abashyaka.cardElevated,
+                  color: context.odsaathi.cardElevated,
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: context.abashyaka.border,
+                        color: context.odsaathi.border,
                       ),
                     ),
                     child: Row(
@@ -575,7 +575,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                             child: Icon(
                               Icons.remove,
                               size: 16,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                         ),
@@ -585,13 +585,13 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                             horizontal: 10,
                             vertical: 8,
                           ),
-                          color: context.abashyaka.card,
+                          color: context.odsaathi.card,
                           child: Text(
                             'Qty: $qty',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                         ),
@@ -642,8 +642,8 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       : Icons.visibility_off_outlined,
                   size: 20,
                   color: p.isPublished
-                      ? context.abashyaka.navActiveText
-                      : context.abashyaka.textSecondary,
+                      ? context.odsaathi.navActiveText
+                      : context.odsaathi.textSecondary,
                 ),
                 tooltip: p.isPublished
                     ? 'Unpublish (make draft)'
@@ -661,7 +661,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
               TextButton.icon(
                 key: Key('edit_product_btn_${p.id}'),
                 style: TextButton.styleFrom(
-                  foregroundColor: context.abashyaka.navActiveText,
+                  foregroundColor: context.odsaathi.navActiveText,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 onPressed: () => _showProductModal(context, p),
@@ -801,7 +801,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                         ),
@@ -812,8 +812,8 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           ),
                           decoration: BoxDecoration(
                             color: s.isActive
-                                ? AbashyakaColors.successSurface
-                                : AbashyakaColors.unavailableSurface,
+                                ? OdSaathiColors.successSurface
+                                : OdSaathiColors.unavailableSurface,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -822,8 +822,8 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: s.isActive
-                                  ? AbashyakaColors.success
-                                  : context.abashyaka.textSecondary,
+                                  ? OdSaathiColors.success
+                                  : context.odsaathi.textSecondary,
                             ),
                           ),
                         ),
@@ -835,7 +835,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                         s.description!,
                         style: TextStyle(
                           fontSize: 13,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -881,7 +881,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     s.isActive ? 'Available' : 'Paused',
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 ],
@@ -938,12 +938,12 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.emerald : context.abashyaka.card,
+          color: isSelected ? AppTheme.emerald : context.odsaathi.card,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
                 ? AppTheme.emerald
-                : context.abashyaka.border,
+                : context.odsaathi.border,
           ),
         ),
         child: Text(
@@ -951,7 +951,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
           style: TextStyle(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? Colors.white : context.abashyaka.textPrimary,
+            color: isSelected ? Colors.white : context.odsaathi.textPrimary,
           ),
         ),
       ),
@@ -966,26 +966,26 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
 
     switch (stock) {
       case 'in_stock':
-        bg = AbashyakaColors.successSurface;
-        fg = AbashyakaColors.success;
+        bg = OdSaathiColors.successSurface;
+        fg = OdSaathiColors.success;
         label = 'In Stock';
         icon = Icons.check_circle_outline;
         break;
       case 'limited':
-        bg = AbashyakaColors.warningSurface;
-        fg = AbashyakaColors.warning;
+        bg = OdSaathiColors.warningSurface;
+        fg = OdSaathiColors.warning;
         label = 'Limited';
         icon = Icons.timelapse;
         break;
       case 'out_of_stock':
-        bg = AbashyakaColors.errorSurface;
-        fg = AbashyakaColors.error;
+        bg = OdSaathiColors.errorSurface;
+        fg = OdSaathiColors.error;
         label = 'Out of Stock';
         icon = Icons.cancel_outlined;
         break;
       default:
-        bg = AbashyakaColors.unavailableSurface;
-        fg = context.abashyaka.textSecondary;
+        bg = OdSaathiColors.unavailableSurface;
+        fg = context.odsaathi.textSecondary;
         label = 'Unknown';
         icon = Icons.help_outline;
     }
@@ -1019,8 +1019,8 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: isPublished
-            ? AbashyakaColors.informationSurface
-            : AbashyakaColors.unavailableSurface,
+            ? OdSaathiColors.informationSurface
+            : OdSaathiColors.unavailableSurface,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
@@ -1030,7 +1030,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
           fontWeight: FontWeight.w700,
           color: isPublished
               ? AppTheme.primary
-              : context.abashyaka.textSecondary,
+              : context.odsaathi.textSecondary,
         ),
       ),
     );
@@ -1067,7 +1067,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -1076,7 +1076,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
               subtitle,
               style: TextStyle(
                 fontSize: 14,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
                 height: 1.4,
               ),
               textAlign: TextAlign.center,
@@ -1168,7 +1168,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1221,7 +1221,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
               isScrollControlled: true,
               useSafeArea: true,
               showDragHandle: true,
-              backgroundColor: context.abashyaka.card,
+              backgroundColor: context.odsaathi.card,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
@@ -1241,7 +1241,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
-                                  color: context.abashyaka.textPrimary,
+                                  color: context.odsaathi.textPrimary,
                                 ),
                               ),
                             ),
@@ -1259,7 +1259,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           'Select one of our curated high-quality photos for your product category.',
                           style: TextStyle(
                             fontSize: 13,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ),
@@ -1276,13 +1276,13 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               ),
                           itemCount: categorySampleLabels.length,
                           itemBuilder: (context, index) => Material(
-                            color: context.abashyaka.card,
+                            color: context.odsaathi.card,
                             elevation: 1,
                             shadowColor: Colors.black.withValues(alpha: 0.06),
                             clipBehavior: Clip.antiAlias,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
-                              side: BorderSide(color: context.abashyaka.border),
+                              side: BorderSide(color: context.odsaathi.border),
                             ),
                             child: InkWell(
                               key: ValueKey('category_sample_$index'),
@@ -1308,7 +1308,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
-                                        color: context.abashyaka.textPrimary,
+                                        color: context.odsaathi.textPrimary,
                                       ),
                                     ),
                                   ),
@@ -1372,7 +1372,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                       ),
@@ -1389,7 +1389,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     Text(
                       'Product code · $code',
                       style: Theme.of(modalCtx).textTheme.labelMedium
-                          ?.copyWith(color: modalCtx.abashyaka.textSecondary),
+                          ?.copyWith(color: modalCtx.odsaathi.textSecondary),
                     ),
                     const SizedBox(height: 12),
                   ],
@@ -1406,7 +1406,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     decoration: InputDecoration(
                       hintText: 'e.g. Copper Water Bottle 1L',
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       isDense: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -1445,7 +1445,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                 prefixText: '₹ ',
                                 hintText: '299',
                                 filled: true,
-                                fillColor: context.abashyaka.cardElevated,
+                                fillColor: context.odsaathi.cardElevated,
                                 isDense: true,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -1479,7 +1479,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                 prefixText: '₹ ',
                                 hintText: '399',
                                 filled: true,
-                                fillColor: context.abashyaka.cardElevated,
+                                fillColor: context.odsaathi.cardElevated,
                                 isDense: true,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -1528,7 +1528,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                   const SizedBox(height: 14),
                   PremiumCard(
                     padding: const EdgeInsets.all(14),
-                    color: context.abashyaka.cardElevated,
+                    color: context.odsaathi.cardElevated,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -1613,7 +1613,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                 : 'Preview only until GST is enabled on the catalog server.',
                             style: TextStyle(
                               fontSize: 12,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                         ],
@@ -1632,7 +1632,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     initialValue: stockStatus,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       isDense: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -1670,7 +1670,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     initialValue: inventoryMode,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       isDense: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -1698,7 +1698,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       'Use not tracked for made-to-order items. Finite stock is reduced after an order is created.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ),
@@ -1712,7 +1712,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                         labelText: 'Available quantity',
                         hintText: 'Enter current stock',
                         filled: true,
-                        fillColor: context.abashyaka.cardElevated,
+                        fillColor: context.odsaathi.cardElevated,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -1735,7 +1735,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       hintText:
                           'Add details, material, dimensions or warranty...',
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -1755,7 +1755,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: context.abashyaka.card,
+                        color: context.odsaathi.card,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppTheme.merchantCoralBorder),
                         boxShadow: [
@@ -1785,7 +1785,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                       ),
                                       errorWidget: const ColoredBox(
                                         color:
-                                            AbashyakaColors.informationSurface,
+                                            OdSaathiColors.informationSurface,
                                         child: Center(
                                           child: Text(
                                             'Image preview unavailable',
@@ -1955,18 +1955,18 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               'Camera',
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
-                                color: context.abashyaka.textPrimary,
+                                color: context.odsaathi.textPrimary,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               side: const BorderSide(
-                                color: AbashyakaColors.aquaSilverBorder,
+                                color: OdSaathiColors.aquaSilverBorder,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              backgroundColor: context.abashyaka.card,
+                              backgroundColor: context.odsaathi.card,
                             ),
                           ),
                         ),
@@ -1986,18 +1986,18 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               'Gallery',
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
-                                color: context.abashyaka.textPrimary,
+                                color: context.odsaathi.textPrimary,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               side: const BorderSide(
-                                color: AbashyakaColors.aquaSilverBorder,
+                                color: OdSaathiColors.aquaSilverBorder,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              backgroundColor: context.abashyaka.card,
+                              backgroundColor: context.odsaathi.card,
                             ),
                           ),
                         ),
@@ -2018,7 +2018,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           'Choose a sample photo',
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -2029,7 +2029,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          backgroundColor: context.abashyaka.isDark
+                          backgroundColor: context.odsaathi.isDark
                               ? AppTheme.coral.withValues(alpha: 0.16)
                               : AppTheme.merchantCoralLight,
                         ),
@@ -2040,7 +2040,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       'Capture with camera, choose from gallery, or select from curated sample photos.',
                       style: TextStyle(
                         fontSize: 11,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -2059,7 +2059,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       Switch.adaptive(
                         value: isPublished,
                         activeThumbColor: AppTheme.emerald,
-                        activeTrackColor: AbashyakaColors.lightAqua,
+                        activeTrackColor: OdSaathiColors.lightAqua,
                         onChanged: (val) =>
                             setModalState(() => isPublished = val),
                       ),
@@ -2419,7 +2419,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -2452,7 +2452,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                       ),
@@ -2478,7 +2478,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     decoration: InputDecoration(
                       hintText: 'e.g. Fan Installation & Repair',
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       isDense: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -2510,7 +2510,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                 prefixText: '₹ ',
                                 hintText: '199',
                                 filled: true,
-                                fillColor: context.abashyaka.cardElevated,
+                                fillColor: context.odsaathi.cardElevated,
                                 isDense: true,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -2541,7 +2541,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                 prefixText: '₹ ',
                                 hintText: '499',
                                 filled: true,
-                                fillColor: context.abashyaka.cardElevated,
+                                fillColor: context.odsaathi.cardElevated,
                                 isDense: true,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -2568,7 +2568,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                     decoration: InputDecoration(
                       hintText: 'Includes diagnostic inspection, wiring check, and safety testing...',
                       filled: true,
-                      fillColor: context.abashyaka.cardElevated,
+                      fillColor: context.odsaathi.cardElevated,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -2598,7 +2598,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               decoration: InputDecoration(
                                 hintText: '996331',
                                 filled: true,
-                                fillColor: context.abashyaka.cardElevated,
+                                fillColor: context.odsaathi.cardElevated,
                                 isDense: true,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -2628,7 +2628,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               decoration: InputDecoration(
                                 hintText: '1800',
                                 filled: true,
-                                fillColor: context.abashyaka.cardElevated,
+                                fillColor: context.odsaathi.cardElevated,
                                 isDense: true,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),

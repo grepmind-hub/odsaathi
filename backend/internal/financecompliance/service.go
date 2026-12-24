@@ -13,8 +13,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/pkg/database"
 )
 
 type Service struct {
@@ -501,7 +501,7 @@ func (s *Service) ListLicences(w http.ResponseWriter, r *http.Request, actorID, 
 	expiringDays, _ := strconv.Atoi(r.URL.Query().Get("expiring_within_days"))
 	rows := []map[string]any{}
 	qRows, err := s.db.QueryxContext(r.Context(), `SELECT l.id::text, l.owner_type, COALESCE(l.business_id::text,'') AS business_id,
-		COALESCE(b.name,'Abashyaka Platform') AS owner_name, l.licence_type, l.licence_number, l.issuing_authority,
+		COALESCE(b.name,'OdSaathi Platform') AS owner_name, l.licence_type, l.licence_number, l.issuing_authority,
 		COALESCE(l.category_scope,'') AS category_scope, l.issued_at, l.expires_at,
 		COALESCE(l.document_object_key,'') AS document_object_key, l.status, COALESCE(l.rejection_reason,'') AS rejection_reason,
 		l.created_by::text, COALESCE(l.reviewed_by::text,'') AS reviewed_by, l.reviewed_at, l.created_at

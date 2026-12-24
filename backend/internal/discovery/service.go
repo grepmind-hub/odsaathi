@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 var (

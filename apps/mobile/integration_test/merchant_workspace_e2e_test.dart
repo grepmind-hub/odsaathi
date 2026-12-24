@@ -6,10 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// Exercises real merchant request/profile APIs and widgets using disposable

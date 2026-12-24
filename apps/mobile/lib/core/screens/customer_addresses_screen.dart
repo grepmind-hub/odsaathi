@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/screens/customer_address_form_screen.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/screens/customer_address_form_screen.dart';
 
 class CustomerAddressesScreen extends StatefulWidget {
   const CustomerAddressesScreen({super.key, this.selectAddress = false});
@@ -101,7 +101,7 @@ class _CustomerAddressesScreenState extends State<CustomerAddressesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(

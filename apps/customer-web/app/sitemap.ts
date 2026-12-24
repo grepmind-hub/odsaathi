@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { ALL_CURATED } from '@/lib/categories';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://abashyaka.com';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://odsaathi.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

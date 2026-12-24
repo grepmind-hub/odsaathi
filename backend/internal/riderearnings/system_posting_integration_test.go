@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 func TestSystemRiderPostingPostGIS(t *testing.T) {

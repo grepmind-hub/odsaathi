@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class CustomerCartScreen extends ConsumerStatefulWidget {
   const CustomerCartScreen({super.key});
@@ -28,7 +28,7 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
     final cart = ref.watch(cartProvider);
     final notifier = ref.read(cartProvider.notifier);
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         leading: Navigator.canPop(context)
             ? IconButton(
@@ -53,7 +53,7 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                     Icon(
                       Icons.shopping_bag_outlined,
                       size: 56,
-                      color: context.abashyaka.success,
+                      color: context.odsaathi.success,
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -89,17 +89,17 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: context.abashyaka.border),
+                      border: Border.all(color: context.odsaathi.border),
                     ),
                     child: Row(
                       children: [
                         CircleAvatar(
-                          backgroundColor: context.abashyaka.successSurface,
+                          backgroundColor: context.odsaathi.successSurface,
                           child: Icon(
                             Icons.storefront_rounded,
-                            color: context.abashyaka.success,
+                            color: context.odsaathi.success,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -116,7 +116,7 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                               Text(
                                 'Single-merchant cart',
                                 style: TextStyle(
-                                  color: context.abashyaka.textSecondary,
+                                  color: context.odsaathi.textSecondary,
                                 ),
                               ),
                             ],
@@ -166,9 +166,9 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                       margin: const EdgeInsets.only(top: 8),
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.card,
+                        color: context.odsaathi.card,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: context.abashyaka.border),
+                        border: Border.all(color: context.odsaathi.border),
                       ),
                       child: Column(
                         children: [
@@ -189,7 +189,7 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                                 child: Text(
                                   'Add ${_money(cart.minimumOrderMinor! - cart.subtotalMinor!)} more to meet the minimum order.',
                                   style: TextStyle(
-                                    color: context.abashyaka.warning,
+                                    color: context.odsaathi.warning,
                                   ),
                                 ),
                               ),
@@ -198,7 +198,7 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                           Text(
                             'Prices and availability are refreshed from the merchant before continuing.',
                             style: TextStyle(
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                               fontSize: 12,
                             ),
                           ),
@@ -256,13 +256,13 @@ class _CartLineCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: unavailable
               ? Theme.of(context).colorScheme.onErrorContainer
                     .withValues(alpha: 0.4)
-              : context.abashyaka.border,
+              : context.odsaathi.border,
         ),
       ),
       child: Row(
@@ -272,20 +272,20 @@ class _CartLineCard extends StatelessWidget {
             height: 58,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: context.abashyaka.cardElevated,
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(12),
             ),
             child: line.imageUrl == null || line.imageUrl!.isEmpty
                 ? Icon(
                     Icons.shopping_bag_outlined,
-                    color: context.abashyaka.accent,
+                    color: context.odsaathi.accent,
                   )
                 : CachedNetworkImage(
                     imageUrl: apiClient.resolveMediaUrl(line.imageUrl!),
                     fit: BoxFit.cover,
                     errorWidget: (_, _, _) => Icon(
                       Icons.shopping_bag_outlined,
-                      color: context.abashyaka.accent,
+                      color: context.odsaathi.accent,
                     ),
                   ),
           ),
@@ -306,7 +306,7 @@ class _CartLineCard extends StatelessWidget {
                     unitLabel,
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textMuted,
+                      color: context.odsaathi.textMuted,
                     ),
                   ),
                 ],
@@ -320,7 +320,7 @@ class _CartLineCard extends StatelessWidget {
                           ? 'Price refresh pending'
                           : '₹${(updated / 100).toStringAsFixed(2)} each',
                       style: TextStyle(
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -331,7 +331,7 @@ class _CartLineCard extends StatelessWidget {
                         '₹${(mrpMinor / 100).toStringAsFixed(2)}',
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textMuted,
+                          color: context.odsaathi.textMuted,
                           decoration: TextDecoration.lineThrough,
                         ),
                       ),
@@ -345,7 +345,7 @@ class _CartLineCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.accent,
+                        color: context.odsaathi.accent,
                       ),
                     ),
                   ),
@@ -353,7 +353,7 @@ class _CartLineCard extends StatelessWidget {
                   Text(
                     'Price updated by merchant',
                     style: TextStyle(
-                      color: context.abashyaka.warning,
+                      color: context.odsaathi.warning,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -437,7 +437,7 @@ class _NoticeCard extends StatelessWidget {
     margin: const EdgeInsets.only(top: 10),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: context.abashyaka.warningSurface,
+      color: context.odsaathi.warningSurface,
       borderRadius: BorderRadius.circular(12),
     ),
     child: Row(
@@ -445,7 +445,7 @@ class _NoticeCard extends StatelessWidget {
         Expanded(
           child: Text(
             message,
-            style: TextStyle(color: context.abashyaka.warning),
+            style: TextStyle(color: context.odsaathi.warning),
           ),
         ),
         ?action,

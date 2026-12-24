@@ -2,27 +2,27 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:abashyaka_mobile/core/constants/app_constants.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/screens/explore_screen.dart';
-import 'package:abashyaka_mobile/core/screens/home_screen.dart';
-import 'package:abashyaka_mobile/core/screens/profile_screen.dart';
-import 'package:abashyaka_mobile/features/onboarding/introduction_screen.dart';
-import 'package:abashyaka_mobile/core/screens/splash_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_platform_orders_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_earnings_screen.dart';
-import 'package:abashyaka_mobile/core/screens/orders_tab_navigator.dart';
-import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
-import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_earnings_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_locality_hubs_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/notifications/firebase_bootstrap.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
+import 'package:odsaathi_mobile/core/constants/app_constants.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/screens/explore_screen.dart';
+import 'package:odsaathi_mobile/core/screens/home_screen.dart';
+import 'package:odsaathi_mobile/core/screens/profile_screen.dart';
+import 'package:odsaathi_mobile/features/onboarding/introduction_screen.dart';
+import 'package:odsaathi_mobile/core/screens/splash_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_platform_orders_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_earnings_screen.dart';
+import 'package:odsaathi_mobile/core/screens/orders_tab_navigator.dart';
+import 'package:odsaathi_mobile/core/screens/role_selection_screen.dart';
+import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_earnings_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_locality_hubs_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/notifications/firebase_bootstrap.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
@@ -39,17 +39,17 @@ void main() {
   }());
   // Initialize API client before running the app
   apiClient.init();
-  runApp(const ProviderScope(child: AbashyakaNearApp()));
+  runApp(const ProviderScope(child: OdSaathiApp()));
 }
 
-class AbashyakaNearApp extends ConsumerStatefulWidget {
-  const AbashyakaNearApp({super.key});
+class OdSaathiApp extends ConsumerStatefulWidget {
+  const OdSaathiApp({super.key});
 
   @override
-  ConsumerState<AbashyakaNearApp> createState() => _AbashyakaNearAppState();
+  ConsumerState<OdSaathiApp> createState() => _OdSaathiAppState();
 }
 
-class _AbashyakaNearAppState extends ConsumerState<AbashyakaNearApp> {
+class _OdSaathiAppState extends ConsumerState<OdSaathiApp> {
   bool _splashComplete = false;
   bool _testFastTransition = false;
 
@@ -201,7 +201,7 @@ class _MainNavigatorState extends ConsumerState<MainNavigator> {
         ),
         bottomNavigationBar: Builder(
           builder: (context) {
-            final palette = context.abashyaka;
+            final palette = context.odsaathi;
             return SafeArea(
               top: false,
               child: Container(
@@ -209,7 +209,7 @@ class _MainNavigatorState extends ConsumerState<MainNavigator> {
                 decoration: BoxDecoration(
                   color: palette.navBackground,
                   borderRadius: BorderRadius.circular(28),
-                  boxShadow: AbashyakaShadows.floatingNav,
+                  boxShadow: OdSaathiShadows.floatingNav,
                   border: Border.all(color: palette.border, width: 1.2),
                 ),
                 child: ClipRRect(
@@ -357,12 +357,12 @@ class _MainNavigatorState extends ConsumerState<MainNavigator> {
             activeIcon: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
-                color: context.abashyaka.navActivePill,
+                color: context.odsaathi.navActivePill,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(
                 Icons.home_rounded,
-                color: context.abashyaka.navActiveText,
+                color: context.odsaathi.navActiveText,
               ),
             ),
             label: 'Home',

@@ -96,7 +96,7 @@ export default function BannerCarousel({ slides }: { slides: HomeSlide[] }) {
                   />
                 ) : (
                   <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-teal-ocean to-primary text-white">
-                    <span className="px-6 text-center text-xl font-extrabold">{slide.alt || 'Abashyaka'}</span>
+                    <span className="px-6 text-center text-xl font-extrabold">{slide.alt || 'OdSaathi'}</span>
                   </span>
                 )}
                 {slide.sponsored && (

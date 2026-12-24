@@ -109,11 +109,11 @@ func TestQAProviderWebhookVerification(t *testing.T) {
 	qp := NewIsolatedQAPayoutProvider(secret)
 	ctx := context.Background()
 
-	rawBody := []byte(`{"provider":"abashyaka_qa_payout","event_id":"evt_1","status":"reversed"}`)
+	rawBody := []byte(`{"provider":"odsaathi_qa_payout","event_id":"evt_1","status":"reversed"}`)
 	sig := qp.SignWebhook(rawBody)
 
 	headers := http.Header{}
-	headers.Set("X-Abashyaka-Payout-Signature", sig)
+	headers.Set("X-OdSaathi-Payout-Signature", sig)
 
 	evt, err := qp.VerifyWebhook(ctx, headers, rawBody)
 	if err != nil {
@@ -124,7 +124,7 @@ func TestQAProviderWebhookVerification(t *testing.T) {
 	}
 
 	// Invalid signature
-	headers.Set("X-Abashyaka-Payout-Signature", "deadbeef0000111122223333444455556666777788889999aaaabbbbccccdddd")
+	headers.Set("X-OdSaathi-Payout-Signature", "deadbeef0000111122223333444455556666777788889999aaaabbbbccccdddd")
 	_, err = qp.VerifyWebhook(ctx, headers, rawBody)
 	if err == nil {
 		t.Error("Expected error for invalid signature, got nil")

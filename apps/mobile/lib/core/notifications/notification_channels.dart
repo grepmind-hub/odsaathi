@@ -1,6 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-/// Android notification channel definitions for Abashyaka.
+/// Android notification channel definitions for OdSaathi.
 ///
 /// Channels are created once on app startup. Users can manage per-channel
 /// settings in Android system settings. FCM messages routed through these

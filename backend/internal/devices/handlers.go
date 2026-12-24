@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"abashyaka/backend/internal/fcm"
+	"odsaathi/backend/internal/fcm"
 )
 
 type registerResponse struct {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/financialledger"
+	"odsaathi/backend/internal/financialledger"
 )
 
 // --- HSN / SAC Master ---
@@ -39,14 +39,14 @@ func (s *Service) ListHSNSAC(w http.ResponseWriter, r *http.Request, actorID str
 
 func (s *Service) CreateHSNSAC(w http.ResponseWriter, r *http.Request, actorID string) {
 	var in struct {
-		Code           string `json:"code"`
-		CodeType       string `json:"code_type"`
-		Description    string `json:"description"`
-		DefaultGSTBps  int    `json:"default_gst_bps"`
-		CessBps        int    `json:"cess_bps"`
-		IsExempt       bool   `json:"is_exempt"`
-		IsNilRated     bool   `json:"is_nil_rated"`
-		CAReference    string `json:"ca_reference"`
+		Code          string `json:"code"`
+		CodeType      string `json:"code_type"`
+		Description   string `json:"description"`
+		DefaultGSTBps int    `json:"default_gst_bps"`
+		CessBps       int    `json:"cess_bps"`
+		IsExempt      bool   `json:"is_exempt"`
+		IsNilRated    bool   `json:"is_nil_rated"`
+		CAReference   string `json:"ca_reference"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
 		writeError(w, 400, "INVALID_REQUEST", "Invalid JSON payload.")

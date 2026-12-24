@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
 	"github.com/google/uuid"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.9 — Admin Customer Experience Management (backend gaps).

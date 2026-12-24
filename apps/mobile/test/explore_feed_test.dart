@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/providers/local_listings_provider.dart';
-import 'package:abashyaka_mobile/core/screens/explore_screen.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/providers/local_listings_provider.dart';
+import 'package:odsaathi_mobile/core/screens/explore_screen.dart';
 
 class _QuietCategories extends CategoriesNotifier {
   @override

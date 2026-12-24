@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_manager.dart';
 
-/// Foreground OTP notification banner matching the approved Abashyaka design.
+/// Foreground OTP notification banner matching the approved OdSaathi design.
 ///
 /// Displayed near the top of the OTP verification screen when an FCM data
 /// message carrying a test OTP is received. The banner is shown only while
@@ -98,7 +98,7 @@ class _OtpNotificationBannerState extends State<OtpNotificationBanner> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Text(
-                      'Abashyaka',
+                      'OdSaathi',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

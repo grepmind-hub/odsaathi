@@ -3,23 +3,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
-import 'package:abashyaka_mobile/core/screens/booking_scheduler_screen.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/providers/saved_items_provider.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
-import 'package:abashyaka_mobile/core/screens/grocery_shopping_screen.dart';
-import 'package:abashyaka_mobile/core/screens/checkout_review_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/utils/contact_actions.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/visiting_doctors_section.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_screen.dart';
+import 'package:odsaathi_mobile/core/screens/booking_scheduler_screen.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/providers/saved_items_provider.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
+import 'package:odsaathi_mobile/core/screens/grocery_shopping_screen.dart';
+import 'package:odsaathi_mobile/core/screens/checkout_review_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/utils/contact_actions.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/visiting_doctors_section.dart';
 
 part 'business_detail/business_reviews_widgets.dart';
 
@@ -301,7 +301,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
     );
 
     return Scaffold(
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) {
           return [
@@ -315,7 +315,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                 padding: const EdgeInsets.all(8),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: AbashyakaColors.pureWhite.withValues(alpha: 0.9),
+                    color: OdSaathiColors.pureWhite.withValues(alpha: 0.9),
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
@@ -333,7 +333,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   padding: const EdgeInsets.only(right: 8),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.pureWhite.withValues(alpha: 0.9),
+                      color: OdSaathiColors.pureWhite.withValues(alpha: 0.9),
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
@@ -352,7 +352,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   padding: const EdgeInsets.only(right: 8),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.pureWhite.withValues(alpha: 0.9),
+                      color: OdSaathiColors.pureWhite.withValues(alpha: 0.9),
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
@@ -363,7 +363,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             : Icons.person_add_alt_1_rounded,
                         size: 20,
                         color: isFollowing
-                            ? AbashyakaColors.signatureTeal
+                            ? OdSaathiColors.signatureTeal
                             : AppTheme.mainText,
                       ),
                       onPressed: () async {
@@ -398,7 +398,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   padding: const EdgeInsets.only(right: 12),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.pureWhite.withValues(alpha: 0.9),
+                      color: OdSaathiColors.pureWhite.withValues(alpha: 0.9),
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
@@ -445,12 +445,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AbashyakaColors.signatureTeal.withValues(
+                          color: OdSaathiColors.signatureTeal.withValues(
                             alpha: 0.9,
                           ),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: AbashyakaColors.pureWhite.withValues(
+                            color: OdSaathiColors.pureWhite.withValues(
                               alpha: 0.35,
                             ),
                           ),
@@ -461,7 +461,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             const Icon(
                               Icons.verified_user_rounded,
                               size: 14,
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                             ),
                             const SizedBox(width: 4),
                             Text(
@@ -469,7 +469,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                               style: const TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w800,
-                                color: AbashyakaColors.pureWhite,
+                                color: OdSaathiColors.pureWhite,
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -486,7 +486,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
             SliverToBoxAdapter(
               child: Container(
                 decoration: BoxDecoration(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(24),
                   ),
@@ -506,7 +506,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                               letterSpacing: -0.4,
                             ),
                           ),
@@ -518,10 +518,10 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: context.abashyaka.accentSurface,
+                              color: context.odsaathi.accentSurface,
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: AbashyakaColors.metallicTeal.withValues(
+                                color: OdSaathiColors.metallicTeal.withValues(
                                   alpha: 0.3,
                                 ),
                               ),
@@ -532,7 +532,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                 Icon(
                                   Icons.verified,
                                   size: 14,
-                                  color: context.abashyaka.accent,
+                                  color: context.odsaathi.accent,
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
@@ -540,7 +540,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
-                                    color: context.abashyaka.accent,
+                                    color: context.odsaathi.accent,
                                   ),
                                 ),
                               ],
@@ -562,7 +562,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             const Icon(
                               Icons.star_rounded,
                               size: 18,
-                              color: AbashyakaColors.ratingStar,
+                              color: OdSaathiColors.ratingStar,
                             ),
                             const SizedBox(width: 4),
                             Text(
@@ -576,7 +576,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: context.abashyaka.textPrimary,
+                                color: context.odsaathi.textPrimary,
                               ),
                             ),
                             const SizedBox(width: 3),
@@ -584,7 +584,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                               '(${biz.reviewCount ?? _customReviews.length})',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                           ],
@@ -592,7 +592,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         Text(
                           ' • ',
                           style: TextStyle(
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                         Text(
@@ -604,7 +604,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                         : 'Local Business')),
                           style: TextStyle(
                             fontSize: 13,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -615,7 +615,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: context.abashyaka.accentSurface,
+                            color: context.odsaathi.accentSurface,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -623,7 +623,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.accent,
+                              color: context.odsaathi.accent,
                             ),
                           ),
                         ),
@@ -631,14 +631,14 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           Text(
                             ' • ',
                             style: TextStyle(
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                           Text(
                             biz.distanceText,
                             style: TextStyle(
                               fontSize: 13,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -658,8 +658,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: context.abashyaka.isDark
-                                ? context.abashyaka.cardElevated
+                            color: context.odsaathi.isDark
+                                ? context.odsaathi.cardElevated
                                 : const Color(0xFFECFDF3),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -670,8 +670,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                 Icons.circle,
                                 size: 8,
                                 color: biz.isOpenNow
-                                    ? context.abashyaka.success
-                                    : context.abashyaka.textSecondary,
+                                    ? context.odsaathi.success
+                                    : context.odsaathi.textSecondary,
                               ),
                               const SizedBox(width: 6),
                               Text(
@@ -680,8 +680,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: biz.isOpenNow
-                                      ? context.abashyaka.success
-                                      : context.abashyaka.textSecondary,
+                                      ? context.odsaathi.success
+                                      : context.odsaathi.textSecondary,
                                 ),
                               ),
                             ],
@@ -706,7 +706,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                 Icon(
                                   Icons.delivery_dining_rounded,
                                   size: 14,
-                                  color: context.abashyaka.accent,
+                                  color: context.odsaathi.accent,
                                 ),
                                 const SizedBox(width: 5),
                                 Text(
@@ -716,7 +716,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
-                                    color: context.abashyaka.accent,
+                                    color: context.odsaathi.accent,
                                   ),
                                 ),
                               ],
@@ -729,7 +729,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: context.abashyaka.successSurface,
+                              color: context.odsaathi.successSurface,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
                                 color: const Color(0xFFBBF7D0),
@@ -741,7 +741,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                 Icon(
                                   Icons.hotel_rounded,
                                   size: 14,
-                                  color: context.abashyaka.accent,
+                                  color: context.odsaathi.accent,
                                 ),
                                 const SizedBox(width: 5),
                                 Text(
@@ -749,7 +749,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
-                                    color: context.abashyaka.accent,
+                                    color: context.odsaathi.accent,
                                   ),
                                 ),
                               ],
@@ -766,8 +766,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         _buildCircleAction(
                           'Call',
                           Icons.phone_rounded,
-                          context.abashyaka.accentSurface,
-                          context.abashyaka.accent,
+                          context.odsaathi.accentSurface,
+                          context.odsaathi.accent,
                           contactPhone != null
                               ? () => _launchContact(
                                   () => ref
@@ -780,7 +780,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           'Directions',
                           Icons.directions_rounded,
                           const Color(0xFFDFEEFF),
-                          AbashyakaColors.information,
+                          OdSaathiColors.information,
                           () => _launchUrl(
                             'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(biz.addressText)}',
                           ),
@@ -788,8 +788,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         _buildCircleAction(
                           'WhatsApp',
                           Icons.chat_bubble_rounded,
-                          context.abashyaka.successSurface,
-                          context.abashyaka.success,
+                          context.odsaathi.successSurface,
+                          context.odsaathi.success,
                           whatsappPhone != null
                               ? () => _launchContact(
                                   () => ref
@@ -806,7 +806,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           const Color(0xFFFFF3E0),
                           isFavorited
                               ? const Color(0xFFFF8A00)
-                              : AbashyakaColors.warning,
+                              : OdSaathiColors.warning,
                           () => _toggleFavorite(biz.id),
                         ),
                       ],
@@ -825,9 +825,9 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   onTap: (index) {
                     if (index == 1) _recordView('catalog');
                   },
-                  labelColor: context.abashyaka.accent,
-                  unselectedLabelColor: context.abashyaka.textSecondary,
-                  indicatorColor: context.abashyaka.accent,
+                  labelColor: context.odsaathi.accent,
+                  unselectedLabelColor: context.odsaathi.textSecondary,
+                  indicatorColor: context.odsaathi.accent,
                   indicatorWeight: 3,
                   labelStyle: const TextStyle(
                     fontSize: 14,
@@ -873,10 +873,10 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
     bool isFood,
     bool isHotel,
   ) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final actionColor = palette.isDark
         ? palette.accentSoft
-        : AbashyakaColors.signatureTeal;
+        : OdSaathiColors.signatureTeal;
     final contactPhone = biz.phoneE164?.trim().isNotEmpty == true
         ? biz.phoneE164
         : null;
@@ -885,7 +885,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
       return Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.12),
@@ -903,7 +903,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
               if (ready == true && mounted) _openFoodDeliverySheet(biz);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AbashyakaColors.signatureTeal,
+              backgroundColor: OdSaathiColors.signatureTeal,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -921,7 +921,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.pureWhite.withValues(
+                        color: OdSaathiColors.pureWhite.withValues(
                           alpha: 0.25,
                         ),
                         borderRadius: BorderRadius.circular(8),
@@ -931,7 +931,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                     ),
@@ -941,7 +941,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w900,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                   ],
@@ -953,14 +953,14 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                     SizedBox(width: 6),
                     Icon(
                       Icons.arrow_forward_rounded,
                       size: 18,
-                      color: AbashyakaColors.pureWhite,
+                      color: OdSaathiColors.pureWhite,
                     ),
                   ],
                 ),
@@ -1004,7 +1004,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -1051,18 +1051,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.delivery_dining_rounded,
                         size: 20,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: const Text(
                         'Order Delivery',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1117,18 +1117,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.calendar_month_rounded,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: const Text(
                         'Book Stay / Room',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1182,18 +1182,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.local_taxi_rounded,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: const Text(
                         'Book Ride',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1247,18 +1247,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.calendar_month_rounded,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: const Text(
                         'Book Appointment',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1313,18 +1313,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             ? Icons.spa_rounded
                             : Icons.fitness_center_rounded,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: Text(
                         biz.primaryActionLabel,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1378,18 +1378,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.handyman_rounded,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: Text(
                         biz.primaryActionLabel,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1442,18 +1442,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.school_rounded,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: const Text(
                         'Enquire Now',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1509,18 +1509,18 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             ? Icons.shopping_bag_outlined
                             : Icons.storefront_outlined,
                         size: 19,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: Text(
                         biz.primaryActionLabel,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AbashyakaColors.signatureTeal,
+                        backgroundColor: OdSaathiColors.signatureTeal,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1554,7 +1554,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 8),
@@ -1565,7 +1565,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           style: TextStyle(
             fontSize: 13,
             height: 1.5,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const SizedBox(height: 20),
@@ -1581,7 +1581,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
           const SizedBox(height: 10),
@@ -1595,9 +1595,9 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
-                  color: context.abashyaka.successSurface,
+                  color: context.odsaathi.successSurface,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: context.abashyaka.successSurface),
+                  border: Border.all(color: context.odsaathi.successSurface),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1605,7 +1605,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     Icon(
                       Icons.check_circle_rounded,
                       size: 14,
-                      color: context.abashyaka.success,
+                      color: context.odsaathi.success,
                     ),
                     const SizedBox(width: 6),
                     Text(
@@ -1613,7 +1613,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: context.abashyaka.success,
+                        color: context.odsaathi.success,
                       ),
                     ),
                   ],
@@ -1630,16 +1630,16 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: context.abashyaka.cardElevated,
+            color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: context.abashyaka.border),
+            border: Border.all(color: context.odsaathi.border),
           ),
           child: Row(
             children: [
@@ -1647,12 +1647,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: context.abashyaka.accentSurface,
+                  color: context.odsaathi.accentSurface,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   Icons.location_on_rounded,
-                  color: context.abashyaka.accent,
+                  color: context.odsaathi.accent,
                   size: 22,
                 ),
               ),
@@ -1668,7 +1668,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -1678,7 +1678,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           : 'City not provided',
                       style: TextStyle(
                         fontSize: 11,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -1704,16 +1704,16 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: context.abashyaka.cardElevated,
+            color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: context.abashyaka.border),
+            border: Border.all(color: context.odsaathi.border),
           ),
           child: hours.isEmpty
               ? Align(
@@ -1722,7 +1722,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     'Operating hours have not been provided by this business.',
                     style: TextStyle(
                       fontSize: 13,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 )
@@ -1783,8 +1783,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         Container(
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: context.abashyaka.card,
-            border: Border(bottom: BorderSide(color: context.abashyaka.border)),
+            color: context.odsaathi.card,
+            border: Border(bottom: BorderSide(color: context.odsaathi.border)),
           ),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -1799,7 +1799,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       height: 14,
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(3),
@@ -1807,7 +1807,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       child: Center(
                         child: CircleAvatar(
                           radius: 3,
-                          backgroundColor: context.abashyaka.success,
+                          backgroundColor: context.odsaathi.success,
                         ),
                       ),
                     ),
@@ -1820,12 +1820,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     ),
                     selected: _vegOnly,
                     onSelected: (val) => setState(() => _vegOnly = val),
-                    backgroundColor: context.abashyaka.cardElevated,
-                    selectedColor: context.abashyaka.successSurface,
-                    checkmarkColor: context.abashyaka.success,
+                    backgroundColor: context.odsaathi.cardElevated,
+                    selectedColor: context.odsaathi.successSurface,
+                    checkmarkColor: context.odsaathi.success,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
-                      side: BorderSide(color: context.abashyaka.border),
+                      side: BorderSide(color: context.odsaathi.border),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -1848,17 +1848,17 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             ? FontWeight.w700
                             : FontWeight.w500,
                         color: isSelected
-                            ? AbashyakaColors.pureWhite
-                            : context.abashyaka.textPrimary,
+                            ? OdSaathiColors.pureWhite
+                            : context.odsaathi.textPrimary,
                       ),
-                      backgroundColor: context.abashyaka.cardElevated,
+                      backgroundColor: context.odsaathi.cardElevated,
                       selectedColor: AppTheme.primary,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                         side: BorderSide(
                           color: isSelected
                               ? AppTheme.primary
-                              : context.abashyaka.border,
+                              : context.odsaathi.border,
                         ),
                       ),
                     ),
@@ -1877,7 +1877,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 110),
                   itemCount: filtered.length,
                   separatorBuilder: (_, _) =>
-                      Divider(height: 24, color: context.abashyaka.border),
+                      Divider(height: 24, color: context.odsaathi.border),
                   itemBuilder: (context, i) {
                     final item = filtered[i];
                     return _buildFoodItemRow(biz, item);
@@ -1913,10 +1913,10 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         }.contains(biz.categorySlug) ||
         (p.foodCategory != null && p.foodCategory!.isNotEmpty);
     final dietaryBadge = switch (p.dietaryType) {
-      'veg' => ('Vegetarian', context.abashyaka.success),
-      'vegan' => ('Vegan', context.abashyaka.success),
-      'egg' => ('Contains egg', context.abashyaka.warning),
-      'non_veg' => ('Non-vegetarian', AbashyakaColors.error),
+      'veg' => ('Vegetarian', context.odsaathi.success),
+      'vegan' => ('Vegan', context.odsaathi.success),
+      'egg' => ('Contains egg', context.odsaathi.warning),
+      'non_veg' => ('Non-vegetarian', OdSaathiColors.error),
       _ => null,
     };
     return Row(
@@ -1964,20 +1964,20 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   if (p.preparationTimeMin != null &&
                       p.preparationTimeMin! > 0) ...[
                     Text(
                       ' • ',
-                      style: TextStyle(color: context.abashyaka.textMuted),
+                      style: TextStyle(color: context.odsaathi.textMuted),
                     ),
                     Text(
                       '⏱️ ${p.preparationTimeMin}m',
                       style: TextStyle(
                         fontSize: 11,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -1989,7 +1989,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
               const SizedBox(height: 4),
@@ -2002,7 +2002,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                   if (p.unitLabel != null && p.unitLabel!.isNotEmpty) ...[
@@ -2012,7 +2012,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -2022,7 +2022,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       '₹${p.mrp!.round()}',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textMuted,
+                        color: context.odsaathi.textMuted,
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
@@ -2035,7 +2035,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         vertical: 1.5,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.successSurface,
+                        color: context.odsaathi.successSurface,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
@@ -2043,7 +2043,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                         ),
                       ),
                     ),
@@ -2059,7 +2059,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.4,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
               ],
@@ -2075,9 +2075,9 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
               width: 88,
               height: 80,
               decoration: BoxDecoration(
-                color: context.abashyaka.cardElevated,
+                color: context.odsaathi.cardElevated,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: context.abashyaka.border),
+                border: Border.all(color: context.odsaathi.border),
               ),
               child: Center(
                 child: Icon(
@@ -2086,9 +2086,9 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       : Icons.shopping_bag_outlined,
                   color: isFoodProduct
                       ? (p.isVeg
-                            ? context.abashyaka.success
-                            : AbashyakaColors.error)
-                      : AbashyakaColors.metallicTeal,
+                            ? context.odsaathi.success
+                            : OdSaathiColors.error)
+                      : OdSaathiColors.metallicTeal,
                   size: 32,
                 ),
               ),
@@ -2103,7 +2103,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       onPressed: () => _addToCart(p, biz),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                           width: 1.5,
                         ),
                         padding: EdgeInsets.zero,
@@ -2116,7 +2116,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                         ),
                       ),
                     ),
@@ -2125,7 +2125,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     height: 32,
                     width: 88,
                     decoration: BoxDecoration(
-                      color: context.abashyaka.success,
+                      color: context.odsaathi.success,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
@@ -2141,7 +2141,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             child: Icon(
                               Icons.remove,
                               size: 16,
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                             ),
                           ),
                         ),
@@ -2150,7 +2150,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                           ),
                         ),
                         InkWell(
@@ -2163,7 +2163,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                             child: Icon(
                               Icons.add,
                               size: 16,
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                             ),
                           ),
                         ),
@@ -2179,9 +2179,9 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
   Widget _buildHotelRoomCard(Business biz, Product room) {
     return Container(
       decoration: BoxDecoration(
-        color: AbashyakaColors.pureWhite,
+        color: OdSaathiColors.pureWhite,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AbashyakaColors.aquaSilverBorder),
+        border: Border.all(color: OdSaathiColors.aquaSilverBorder),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -2215,7 +2215,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: AbashyakaColors.pureWhite.withValues(alpha: 0.2),
+                    color: OdSaathiColors.pureWhite.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Row(
@@ -2223,7 +2223,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       Icon(
                         Icons.king_bed_rounded,
                         size: 14,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       SizedBox(width: 4),
                       Text(
@@ -2231,7 +2231,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                     ],
@@ -2243,7 +2243,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: AbashyakaColors.pureWhite,
+                    color: OdSaathiColors.pureWhite,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text(
@@ -2312,14 +2312,14 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       icon: const Icon(
                         Icons.bookmark_add_rounded,
                         size: 16,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                       label: const Text(
                         'Reserve Room',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
@@ -2381,7 +2381,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
             return Container(
               height: MediaQuery.of(context).size.height * 0.78,
               decoration: const BoxDecoration(
-                color: AbashyakaColors.pureWhite,
+                color: OdSaathiColors.pureWhite,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
@@ -2393,7 +2393,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       width: 44,
                       height: 5,
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.aquaSilverBorder,
+                        color: OdSaathiColors.aquaSilverBorder,
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
@@ -2450,7 +2450,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   selectedColor: AppTheme.emerald,
                                   labelStyle: TextStyle(
                                     color: isSel
-                                        ? AbashyakaColors.pureWhite
+                                        ? OdSaathiColors.pureWhite
                                         : AppTheme.mainText,
                                     fontWeight: isSel
                                         ? FontWeight.w700
@@ -2494,7 +2494,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                       selectedColor: AppTheme.emerald,
                                       labelStyle: TextStyle(
                                         color: isSel
-                                            ? AbashyakaColors.pureWhite
+                                            ? OdSaathiColors.pureWhite
                                             : AppTheme.mainText,
                                         fontWeight: isSel
                                             ? FontWeight.w700
@@ -2537,7 +2537,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   selectedColor: AppTheme.emerald,
                                   labelStyle: TextStyle(
                                     color: isSel
-                                        ? AbashyakaColors.pureWhite
+                                        ? OdSaathiColors.pureWhite
                                         : AppTheme.mainText,
                                     fontWeight: isSel
                                         ? FontWeight.w700
@@ -2575,7 +2575,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   selectedColor: AppTheme.emerald,
                                   labelStyle: TextStyle(
                                     color: isSel
-                                        ? AbashyakaColors.pureWhite
+                                        ? OdSaathiColors.pureWhite
                                         : AppTheme.mainText,
                                     fontWeight: isSel
                                         ? FontWeight.w700
@@ -2666,7 +2666,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                     child: const Text(
                                       'Awesome, Done!',
                                       style: TextStyle(
-                                        color: AbashyakaColors.pureWhite,
+                                        color: OdSaathiColors.pureWhite,
                                       ),
                                     ),
                                   ),
@@ -2696,7 +2696,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                           ),
                         ),
                       ),
@@ -2738,7 +2738,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
             return Container(
               height: MediaQuery.of(context).size.height * 0.78,
               decoration: const BoxDecoration(
-                color: AbashyakaColors.pureWhite,
+                color: OdSaathiColors.pureWhite,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
@@ -2750,7 +2750,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       width: 44,
                       height: 5,
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.aquaSilverBorder,
+                        color: OdSaathiColors.aquaSilverBorder,
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
@@ -2850,7 +2850,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   selectedColor: AppTheme.primary,
                                   labelStyle: TextStyle(
                                     color: isSel
-                                        ? AbashyakaColors.pureWhite
+                                        ? OdSaathiColors.pureWhite
                                         : AppTheme.mainText,
                                     fontWeight: isSel
                                         ? FontWeight.w700
@@ -2890,7 +2890,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                   selectedColor: AppTheme.primary,
                                   labelStyle: TextStyle(
                                     color: isSel
-                                        ? AbashyakaColors.pureWhite
+                                        ? OdSaathiColors.pureWhite
                                         : AppTheme.mainText,
                                     fontWeight: isSel
                                         ? FontWeight.w700
@@ -2907,10 +2907,10 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: AbashyakaColors.pearlWhite,
+                            color: OdSaathiColors.pearlWhite,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: AbashyakaColors.aquaSilverBorder,
+                              color: OdSaathiColors.aquaSilverBorder,
                             ),
                           ),
                           child: Column(
@@ -3050,7 +3050,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                                           child: const Text(
                                             'View Booking Receipt',
                                             style: TextStyle(
-                                              color: AbashyakaColors.pureWhite,
+                                              color: OdSaathiColors.pureWhite,
                                             ),
                                           ),
                                         ),
@@ -3080,7 +3080,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                           ),
                         ),
                       ),
@@ -3126,7 +3126,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           child: Text(
             'No active offers are available from this business.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: context.abashyaka.textSecondary),
+            style: TextStyle(color: context.odsaathi.textSecondary),
           ),
         ),
       );
@@ -3141,10 +3141,10 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AbashyakaColors.warningSurface.withValues(alpha: 0.3),
+            color: OdSaathiColors.warningSurface.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: AbashyakaColors.ratingStar.withValues(alpha: 0.4),
+              color: OdSaathiColors.ratingStar.withValues(alpha: 0.4),
             ),
           ),
           child: Row(
@@ -3153,12 +3153,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                 width: 48,
                 height: 48,
                 decoration: const BoxDecoration(
-                  color: AbashyakaColors.ratingStar,
+                  color: OdSaathiColors.ratingStar,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.local_offer_rounded,
-                  color: AbashyakaColors.pureWhite,
+                  color: OdSaathiColors.pureWhite,
                   size: 24,
                 ),
               ),
@@ -3172,7 +3172,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -3181,7 +3181,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         o.description!,
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     const SizedBox(height: 6),
@@ -3190,7 +3190,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: AbashyakaColors.warning,
+                        color: OdSaathiColors.warning,
                       ),
                     ),
                   ],
@@ -3230,7 +3230,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
           ],
@@ -3259,7 +3259,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
             name,
             style: TextStyle(
               fontSize: 12,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
           Text(
@@ -3271,7 +3271,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
               fontWeight: FontWeight.w600,
               color: h.isClosed
                   ? AppTheme.error
-                  : context.abashyaka.textPrimary,
+                  : context.odsaathi.textPrimary,
             ),
           ),
         ],
@@ -3316,7 +3316,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         return Container(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           decoration: const BoxDecoration(
-            color: AbashyakaColors.pureWhite,
+            color: OdSaathiColors.pureWhite,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(
@@ -3328,7 +3328,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AbashyakaColors.softGrey,
+                    color: OdSaathiColors.softGrey,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -3340,12 +3340,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.warningSurface,
+                      color: OdSaathiColors.warningSurface,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       Icons.local_taxi_rounded,
-                      color: AbashyakaColors.warning,
+                      color: OdSaathiColors.warning,
                       size: 24,
                     ),
                   ),
@@ -3359,14 +3359,14 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
-                            color: AbashyakaColors.premiumObsidian,
+                            color: OdSaathiColors.premiumObsidian,
                           ),
                         ),
                         Text(
                           '${biz.name} • ${biz.locality}',
                           style: const TextStyle(
                             fontSize: 13,
-                            color: AbashyakaColors.graphiteCharcoal,
+                            color: OdSaathiColors.graphiteCharcoal,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -3380,7 +3380,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                   ),
                 ],
               ),
-              const Divider(height: 24, color: AbashyakaColors.softGrey),
+              const Divider(height: 24, color: OdSaathiColors.softGrey),
               // Option 1: Instant Driver Call
               Material(
                 type: MaterialType.transparency,
@@ -3390,12 +3390,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.iceAquaWhite,
+                      color: OdSaathiColors.iceAquaWhite,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.phone_in_talk_rounded,
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                       size: 20,
                     ),
                   ),
@@ -3404,7 +3404,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AbashyakaColors.premiumObsidian,
+                      color: OdSaathiColors.premiumObsidian,
                     ),
                   ),
                   subtitle: Text(
@@ -3413,7 +3413,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                         : 'Connect with driver stand in ${biz.locality}',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: AbashyakaColors.graphiteCharcoal,
+                      color: OdSaathiColors.graphiteCharcoal,
                     ),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
@@ -3439,12 +3439,12 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.successSurface,
+                      color: OdSaathiColors.successSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.schedule_rounded,
-                      color: AbashyakaColors.success,
+                      color: OdSaathiColors.success,
                       size: 20,
                     ),
                   ),
@@ -3453,14 +3453,14 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AbashyakaColors.premiumObsidian,
+                      color: OdSaathiColors.premiumObsidian,
                     ),
                   ),
                   subtitle: const Text(
                     'Enter pickup location, destination & preferred time',
                     style: TextStyle(
                       fontSize: 12,
-                      color: AbashyakaColors.graphiteCharcoal,
+                      color: OdSaathiColors.graphiteCharcoal,
                     ),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
@@ -3480,7 +3480,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
   Widget _buildEmptyCatalogState(Business biz) {
     final slug = biz.categorySlug.toLowerCase().trim().replaceAll('-', '_');
     IconData icon = Icons.inventory_2_outlined;
-    Color iconColor = AbashyakaColors.signatureTeal;
+    Color iconColor = OdSaathiColors.signatureTeal;
     String title = 'Catalog Updating';
     String message =
         'Products and stock items are being curated by the merchant.';
@@ -3490,7 +3490,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         slug == 'cab' ||
         slug == 'auto') {
       icon = Icons.local_taxi_rounded;
-      iconColor = AbashyakaColors.warning;
+      iconColor = OdSaathiColors.warning;
       title = 'On-Demand Rides & Fares';
       message =
           'Auto-rickshaw and cab services are active in ${biz.locality}. Tap "Book Ride" below or call the driver stand directly.';
@@ -3499,7 +3499,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         slug == 'clinic' ||
         slug == 'hospital') {
       icon = Icons.medical_services_rounded;
-      iconColor = AbashyakaColors.information;
+      iconColor = OdSaathiColors.information;
       title = 'Doctor Consultations & Care';
       message =
           'Clinic consultations and specialist appointments are active in ${biz.locality}. Tap "Book Appointment" below.';
@@ -3510,7 +3510,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         slug == 'construction' ||
         slug == 'home_painting_decor') {
       icon = Icons.handyman_rounded;
-      iconColor = AbashyakaColors.signatureTeal;
+      iconColor = OdSaathiColors.signatureTeal;
       title = 'Doorstep Services & Rates';
       message =
           'Verified service professionals cover ${biz.locality} and nearby areas. Tap "Book Service" below to request assistance.';
@@ -3533,7 +3533,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
         slug == 'fitness' ||
         slug == 'gym') {
       icon = Icons.fitness_center_rounded;
-      iconColor = AbashyakaColors.success;
+      iconColor = OdSaathiColors.success;
       title = 'Fitness & Memberships';
       message =
           'Gym memberships, personal training, and wellness slots in ${biz.locality}. Tap "Join Now" below.';
@@ -3560,7 +3560,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: AbashyakaColors.premiumObsidian,
+                color: OdSaathiColors.premiumObsidian,
               ),
             ),
             const SizedBox(height: 8),
@@ -3570,7 +3570,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
               style: const TextStyle(
                 fontSize: 13,
                 height: 1.5,
-                color: AbashyakaColors.graphiteCharcoal,
+                color: OdSaathiColors.graphiteCharcoal,
               ),
             ),
           ],
@@ -3612,7 +3612,7 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    return Container(color: context.abashyaka.card, child: tabBar);
+    return Container(color: context.odsaathi.card, child: tabBar);
   }
 
   @override

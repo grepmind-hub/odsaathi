@@ -12,15 +12,15 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/logger"
 )
 
 const fast2SMSSendOTPEndpoint = "https://www.fast2sms.com/dev/otp/send"
 
 // fast2SMSOTPProvider sends the backend-generated code through Fast2SMS's
 // current Smart OTP template endpoint. Provider-side verification is not used:
-// Abashyaka remains the sole authority for challenge verification.
+// OdSaathi remains the sole authority for challenge verification.
 type fast2SMSOTPProvider struct {
 	endpoint   string
 	apiKey     string

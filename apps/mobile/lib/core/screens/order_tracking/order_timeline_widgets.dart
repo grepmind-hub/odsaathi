@@ -71,8 +71,8 @@ class _TimelineStepItem extends StatelessWidget {
                   color: isFirst
                       ? Colors.transparent
                       : (isCompleted || isActive
-                            ? context.abashyaka.success
-                            : context.abashyaka.border),
+                            ? context.odsaathi.success
+                            : context.odsaathi.border),
                 ),
                 // Indicator Node
                 Container(
@@ -81,22 +81,22 @@ class _TimelineStepItem extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: isActive
-                        ? context.abashyaka.success
+                        ? context.odsaathi.success
                         : isCompleted
-                        ? context.abashyaka.successSurface
-                        : context.abashyaka.cardElevated,
+                        ? context.odsaathi.successSurface
+                        : context.odsaathi.cardElevated,
                     border: Border.all(
                       color: isActive
-                          ? context.abashyaka.success
+                          ? context.odsaathi.success
                           : isCompleted
-                          ? context.abashyaka.success
-                          : context.abashyaka.border,
+                          ? context.odsaathi.success
+                          : context.odsaathi.border,
                       width: isActive ? 2.5 : 1.5,
                     ),
                     boxShadow: isActive
                         ? [
                             BoxShadow(
-                              color: context.abashyaka.success.withValues(
+                              color: context.odsaathi.success.withValues(
                                 alpha: 0.3,
                               ),
                               blurRadius: 6,
@@ -115,12 +115,12 @@ class _TimelineStepItem extends StatelessWidget {
                           ? 13
                           : (isCompleted || isActive ? 14 : 6),
                       color: isActive
-                          ? (context.abashyaka.isDark
-                                ? context.abashyaka.canvas
-                                : AbashyakaColors.pureWhite)
+                          ? (context.odsaathi.isDark
+                                ? context.odsaathi.canvas
+                                : OdSaathiColors.pureWhite)
                           : isCompleted
-                          ? context.abashyaka.success
-                          : context.abashyaka.textMuted,
+                          ? context.odsaathi.success
+                          : context.odsaathi.textMuted,
                     ),
                   ),
                 ),
@@ -131,8 +131,8 @@ class _TimelineStepItem extends StatelessWidget {
                       : Container(
                           width: 2.5,
                           color: isCompleted
-                              ? context.abashyaka.success
-                              : context.abashyaka.border,
+                              ? context.odsaathi.success
+                              : context.odsaathi.border,
                         ),
                 ),
               ],
@@ -158,8 +158,8 @@ class _TimelineStepItem extends StatelessWidget {
                                 ? FontWeight.w800
                                 : FontWeight.w700,
                             color: isActive
-                                ? context.abashyaka.success
-                                : context.abashyaka.textPrimary,
+                                ? context.odsaathi.success
+                                : context.odsaathi.textPrimary,
                           ),
                         ),
                       ),
@@ -170,10 +170,10 @@ class _TimelineStepItem extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: context.abashyaka.successSurface,
+                            color: context.odsaathi.successSurface,
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
-                              color: context.abashyaka.success.withValues(
+                              color: context.odsaathi.success.withValues(
                                 alpha: 0.25,
                               ),
                             ),
@@ -183,7 +183,7 @@ class _TimelineStepItem extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.success,
+                              color: context.odsaathi.success,
                             ),
                           ),
                         ),
@@ -195,7 +195,7 @@ class _TimelineStepItem extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: context.abashyaka.textMuted,
+                      color: context.odsaathi.textMuted,
                     ),
                   ),
                   if (detail != null && detail!.isNotEmpty) ...[
@@ -204,7 +204,7 @@ class _TimelineStepItem extends StatelessWidget {
                       detail!,
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -300,16 +300,16 @@ class _UnifiedOrderTimeline extends StatelessWidget {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: context.abashyaka.successSurface,
+                  color: context.odsaathi.successSurface,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: context.abashyaka.success.withValues(alpha: 0.25),
+                    color: context.odsaathi.success.withValues(alpha: 0.25),
                   ),
                 ),
                 child: Icon(
                   Icons.alt_route_rounded,
                   size: 18,
-                  color: context.abashyaka.success,
+                  color: context.odsaathi.success,
                 ),
               ),
               const SizedBox(width: 10),
@@ -318,7 +318,7 @@ class _UnifiedOrderTimeline extends StatelessWidget {
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 15,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
             ],
@@ -337,7 +337,7 @@ class _UnifiedOrderTimeline extends StatelessWidget {
               child: Text(
                 'Order updates will appear here as the partner and rider progress.',
                 style: TextStyle(
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   fontSize: 13,
                 ),
               ),
@@ -359,9 +359,9 @@ class _UnifiedOrderTimeline extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: context.abashyaka.cardElevated,
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: context.abashyaka.border),
+              border: Border.all(color: context.odsaathi.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -373,7 +373,7 @@ class _UnifiedOrderTimeline extends StatelessWidget {
                         width: 6,
                         height: 6,
                         decoration: BoxDecoration(
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -382,7 +382,7 @@ class _UnifiedOrderTimeline extends StatelessWidget {
                         child: Text(
                           'Current delivery state · ${_deliveryLabels[state] ?? state!.replaceAll('_', ' ')}',
                           style: TextStyle(
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
                           ),
@@ -395,7 +395,7 @@ class _UnifiedOrderTimeline extends StatelessWidget {
                 Text(
                   'No live location or estimated arrival time is shown.',
                   style: TextStyle(
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                     fontSize: 11,
                   ),
                 ),
@@ -430,16 +430,16 @@ class _StatusTimeline extends StatelessWidget {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: context.abashyaka.successSurface,
+                  color: context.odsaathi.successSurface,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: context.abashyaka.success.withValues(alpha: 0.25),
+                    color: context.odsaathi.success.withValues(alpha: 0.25),
                   ),
                 ),
                 child: Icon(
                   Icons.history_rounded,
                   size: 18,
-                  color: context.abashyaka.success,
+                  color: context.odsaathi.success,
                 ),
               ),
               const SizedBox(width: 10),
@@ -448,7 +448,7 @@ class _StatusTimeline extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
             ],
@@ -458,7 +458,7 @@ class _StatusTimeline extends StatelessWidget {
             Text(
               'No status history is available for this order yet.',
               style: TextStyle(
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
                 fontSize: 13,
               ),
             )

@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/onboarding_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
 
 const _kDeepTeal = Color(0xFF00545B);
 const _kVibrantTeal = Color(0xFF008C95);
@@ -64,7 +64,7 @@ class _PreLoginAvailabilityScreenState
             ),
             content: Text(
               _t(
-                'Please enable device location (GPS) so Abashyaka can verify service availability and PIN code in your area.',
+                'Please enable device location (GPS) so OdSaathi can verify service availability and PIN code in your area.',
                 'ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ସେବା ଉପଲବ୍ଧତା ଏବଂ ପିନ୍ କୋଡ୍ ଯାଞ୍ଚ କରିବା ପାଇଁ ଦୟାକରି ମୋବାଇଲ୍ ଲୋକେସନ୍ (GPS) ଅନ୍ କରନ୍ତୁ।',
               ),
             ),
@@ -442,7 +442,7 @@ class _PreLoginAvailabilityScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: SafeArea(
@@ -457,13 +457,13 @@ class _PreLoginAvailabilityScreenState
                 children: [
                   Row(
                     children: [
-                      const AbashyakaLogoMark(size: 36),
+                      const OdSaathiLogoMark(size: 36),
                       const SizedBox(width: 10),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Abashyaka | ଆବଶ୍ୟକ',
+                            'OdSaathi | ଓଡ଼ସାଥୀ',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w900,
@@ -529,7 +529,7 @@ class _PreLoginAvailabilityScreenState
     );
   }
 
-  Widget _buildChooseStep(AbashyakaPalette palette) {
+  Widget _buildChooseStep(OdSaathiPalette palette) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -567,7 +567,7 @@ class _PreLoginAvailabilityScreenState
               const SizedBox(height: 6),
               Text(
                 _t(
-                  'Enter your 6-digit PIN code or use GPS to see if Abashyaka serves your locality.',
+                  'Enter your 6-digit PIN code or use GPS to see if OdSaathi serves your locality.',
                   'ଆବଶ୍ୟକ ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ସେବା ଦେଉଛି କି ନାହିଁ ଜାଣିବାକୁ ପିନ୍ କୋଡ୍ କିମ୍ବା GPS ବ୍ୟବହାର କରନ୍ତୁ।',
                 ),
                 textAlign: TextAlign.center,
@@ -663,7 +663,7 @@ class _PreLoginAvailabilityScreenState
     );
   }
 
-  Widget _buildPartialStep(AbashyakaPalette palette) {
+  Widget _buildPartialStep(OdSaathiPalette palette) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -698,7 +698,7 @@ class _PreLoginAvailabilityScreenState
     );
   }
 
-  Widget _buildAvailableStep(AbashyakaPalette palette) {
+  Widget _buildAvailableStep(OdSaathiPalette palette) {
     final enabledServices = <({IconData icon, String label})>[
       if (_capabilities['merchant_discovery'] == true) (icon: Icons.storefront_rounded, label: _t('Shopping', 'ସପିଂ')),
       if (_capabilities['food_delivery'] == true) (icon: Icons.restaurant_rounded, label: _t('Food', 'ଖାଦ୍ୟ')),
@@ -795,7 +795,7 @@ class _PreLoginAvailabilityScreenState
     );
   }
 
-  Widget _buildUnavailableStep(AbashyakaPalette palette) {
+  Widget _buildUnavailableStep(OdSaathiPalette palette) {
     final isComingSoon = _status == 'coming_soon';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -826,7 +826,7 @@ class _PreLoginAvailabilityScreenState
         const SizedBox(height: 8),
         Text(
           _t(
-            "Abashyaka hasn't reached your neighbourhood yet. We're working to bring local shopping, food, transport and everyday services closer to you.",
+            "OdSaathi hasn't reached your neighbourhood yet. We're working to bring local shopping, food, transport and everyday services closer to you.",
             'ଆବଶ୍ୟକ ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ପହଞ୍ଚିନାହିଁ। ଆମେ ଶୀଘ୍ର ଆପଣଙ୍କ ନିକଟରେ ସ୍ଥାନୀୟ ଦୋକାନ, ଖାଦ୍ୟ, ପରିବହନ ଓ ସେବା ଆଣିବୁ।',
           ),
           textAlign: TextAlign.center,
@@ -866,7 +866,7 @@ class _PreLoginAvailabilityScreenState
             ),
             child: Text(
               _t(
-                "Thank you! You're registered to receive a notification when Abashyaka launches here.",
+                "Thank you! You're registered to receive a notification when OdSaathi launches here.",
                 'ଧନ୍ୟବାଦ! ଏହି ଅଞ୍ଚଳରେ ଆରମ୍ଭ ହେବା ପରେ ଆପଣଙ୍କୁ ସୂଚନା ଦିଆଯିବ।',
               ),
               textAlign: TextAlign.center,
@@ -891,7 +891,7 @@ class _PreLoginAvailabilityScreenState
             onChanged: (v) => setState(() => _consentGiven = v ?? false),
             title: Text(
               _t(
-                'I consent to receive a one-time launch notification when Abashyaka becomes active in my area.',
+                'I consent to receive a one-time launch notification when OdSaathi becomes active in my area.',
                 'ମୋ ଅଞ୍ଚଳରେ ଆବଶ୍ୟକ ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ମୁଁ ସମ୍ମତି ଦେଉଛି।',
               ),
               style: TextStyle(fontSize: 12, color: palette.textSecondary),
@@ -928,7 +928,7 @@ class _PreLoginAvailabilityScreenState
     );
   }
 
-  Widget _buildNetworkErrorStep(AbashyakaPalette palette) {
+  Widget _buildNetworkErrorStep(OdSaathiPalette palette) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -973,7 +973,7 @@ class _PreviewBadge extends StatelessWidget {
   const _PreviewBadge({required this.icon, required this.label, required this.palette});
   final IconData icon;
   final String label;
-  final AbashyakaPalette palette;
+  final OdSaathiPalette palette;
 
   @override
   Widget build(BuildContext context) {

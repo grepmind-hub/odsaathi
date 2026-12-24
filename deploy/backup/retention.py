@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GFS retention for Abashyaka backup sets (Phase 9B.4, founder decision D5).
+"""GFS retention for OdSaathi backup sets (Phase 9B.4, founder decision D5).
 
 Policy defaults (production): keep daily sets for 30 days, the first set of
 each ISO week for 12 weeks, and the first set of each month for 12 months.

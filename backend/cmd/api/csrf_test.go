@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"abashyaka/backend/internal/auth"
+	"odsaathi/backend/internal/auth"
 )
 
 func csrfProbe(method, path string, cookies map[string]string, csrfHeader string) *httptest.ResponseRecorder {

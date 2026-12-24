@@ -23,7 +23,7 @@ async function merchantFetch(path: string, init?: RequestInit) {
     ...init,
     headers: {
       'Content-Type': 'application/json',
-      'X-Abashyaka-Client': 'web',
+      'X-OdSaathi-Client': 'web',
       ...(csrf ? { 'X-CSRF-Token': csrf } : {}),
       ...(init?.headers ?? {}),
     },
@@ -142,7 +142,7 @@ export default function HealthcareMerchantView({ businessId, businessName, edita
     const csrf = cookieValue('ab_csrf');
     const res = await fetch(`/api/v1/merchant/businesses/${businessId}/doctors/${doctorId}/photo`, {
       method: 'POST',
-      headers: { 'X-Abashyaka-Client': 'web', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) },
+      headers: { 'X-OdSaathi-Client': 'web', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) },
       body: form,
     });
     const body = await res.json().catch(() => ({}));

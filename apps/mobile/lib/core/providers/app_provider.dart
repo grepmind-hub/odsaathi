@@ -8,12 +8,12 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/constants/app_constants.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
+import 'package:odsaathi_mobile/core/constants/app_constants.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_manager.dart';
 
 const bool _qaOtpAutomation = bool.fromEnvironment(
   'QA_OTP_AUTOMATION',

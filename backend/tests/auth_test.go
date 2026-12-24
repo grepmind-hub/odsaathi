@@ -15,7 +15,7 @@ func TestGenerateAndValidateToken(t *testing.T) {
 	claims := jwt.RegisteredClaims{
 		Subject:   "test-user-id",
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(24 * time.Hour)),
-		Issuer:    "abashyaka",
+		Issuer:    "odsaathi",
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
@@ -55,8 +55,8 @@ func TestGenerateAndValidateToken(t *testing.T) {
 		t.Errorf("Subject mismatch: expected test-user-id, got %s", claimsObj.Subject)
 	}
 
-	if claimsObj.Issuer != "abashyaka" {
-		t.Errorf("Issuer mismatch: expected abashyaka, got %s", claimsObj.Issuer)
+	if claimsObj.Issuer != "odsaathi" {
+		t.Errorf("Issuer mismatch: expected odsaathi, got %s", claimsObj.Issuer)
 	}
 }
 
@@ -67,7 +67,7 @@ func TestJWTTokenExpiry(t *testing.T) {
 	claims := jwt.RegisteredClaims{
 		Subject:   "expired-user",
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(-time.Hour)), // 1 hour ago
-		Issuer:    "abashyaka",
+		Issuer:    "odsaathi",
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
@@ -94,7 +94,7 @@ func TestJWTInvalidSecret(t *testing.T) {
 	claims := jwt.RegisteredClaims{
 		Subject:   "test-user",
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
-		Issuer:    "abashyaka",
+		Issuer:    "odsaathi",
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)

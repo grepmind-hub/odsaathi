@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/lib/pq"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 // PushNotifier sends best-effort FCM/in-app notifications on booking transitions.
@@ -358,36 +358,36 @@ func (s *Service) CreateBooking(w http.ResponseWriter, r *http.Request, customer
 }
 
 type BookingView struct {
-	ID                  string     `db:"id" json:"id"`
-	ReferenceCode       string     `db:"reference_code" json:"reference_code"`
-	Segment             string     `db:"segment" json:"segment"`
-	CategorySlug        string     `db:"category_slug" json:"category_slug"`
-	CategoryName        string     `db:"category_name" json:"category_name"`
-	VehicleID           string     `db:"vehicle_id" json:"vehicle_id"`
-	MakeModel           string     `db:"make_model" json:"make_model"`
-	RegistrationRaw     string     `db:"registration_number" json:"-"`
-	VehiclePlate        string     `db:"-" json:"vehicle_plate"`
-	DriverUserID        string     `db:"driver_user_id" json:"driver_user_id"`
-	DriverName          string     `db:"driver_name" json:"driver_name"`
-	DriverPhone         string     `db:"driver_phone" json:"driver_phone"`
-	CustomerUserID      string     `db:"customer_user_id" json:"customer_user_id"`
-	PickupAddress       string     `db:"pickup_address" json:"pickup_address"`
-	PickupLocality      string     `db:"pickup_locality" json:"pickup_locality"`
-	DestinationAddress  string     `db:"destination_address" json:"destination_address"`
-	RequestedTime       time.Time  `db:"requested_time" json:"requested_time"`
-	PassengerCount      int        `db:"passenger_count" json:"passenger_count"`
-	GoodsType           string     `db:"goods_type" json:"goods_type"`
-	ApproxWeightKg      float64    `db:"approx_weight_kg" json:"approx_weight_kg"`
-	LoadDimensions      string     `db:"load_dimensions" json:"load_dimensions"`
-	LoadingAssistance   bool       `db:"loading_assistance" json:"loading_assistance"`
-	UnloadingAssistance bool       `db:"unloading_assistance" json:"unloading_assistance"`
-	Notes               string     `db:"notes" json:"notes"`
-	Status              string     `db:"status" json:"status"`
-	QuotedFareMinor     int64      `db:"quoted_fare_minor" json:"quoted_fare_minor"`
-	QuotationNotes      string     `db:"quotation_notes" json:"quotation_notes"`
-	CustomerRating      *int       `db:"customer_rating" json:"customer_rating,omitempty"`
-	CustomerReview      string     `db:"customer_review" json:"customer_review,omitempty"`
-	CreatedAt           time.Time  `db:"created_at" json:"created_at"`
+	ID                  string    `db:"id" json:"id"`
+	ReferenceCode       string    `db:"reference_code" json:"reference_code"`
+	Segment             string    `db:"segment" json:"segment"`
+	CategorySlug        string    `db:"category_slug" json:"category_slug"`
+	CategoryName        string    `db:"category_name" json:"category_name"`
+	VehicleID           string    `db:"vehicle_id" json:"vehicle_id"`
+	MakeModel           string    `db:"make_model" json:"make_model"`
+	RegistrationRaw     string    `db:"registration_number" json:"-"`
+	VehiclePlate        string    `db:"-" json:"vehicle_plate"`
+	DriverUserID        string    `db:"driver_user_id" json:"driver_user_id"`
+	DriverName          string    `db:"driver_name" json:"driver_name"`
+	DriverPhone         string    `db:"driver_phone" json:"driver_phone"`
+	CustomerUserID      string    `db:"customer_user_id" json:"customer_user_id"`
+	PickupAddress       string    `db:"pickup_address" json:"pickup_address"`
+	PickupLocality      string    `db:"pickup_locality" json:"pickup_locality"`
+	DestinationAddress  string    `db:"destination_address" json:"destination_address"`
+	RequestedTime       time.Time `db:"requested_time" json:"requested_time"`
+	PassengerCount      int       `db:"passenger_count" json:"passenger_count"`
+	GoodsType           string    `db:"goods_type" json:"goods_type"`
+	ApproxWeightKg      float64   `db:"approx_weight_kg" json:"approx_weight_kg"`
+	LoadDimensions      string    `db:"load_dimensions" json:"load_dimensions"`
+	LoadingAssistance   bool      `db:"loading_assistance" json:"loading_assistance"`
+	UnloadingAssistance bool      `db:"unloading_assistance" json:"unloading_assistance"`
+	Notes               string    `db:"notes" json:"notes"`
+	Status              string    `db:"status" json:"status"`
+	QuotedFareMinor     int64     `db:"quoted_fare_minor" json:"quoted_fare_minor"`
+	QuotationNotes      string    `db:"quotation_notes" json:"quotation_notes"`
+	CustomerRating      *int      `db:"customer_rating" json:"customer_rating,omitempty"`
+	CustomerReview      string    `db:"customer_review" json:"customer_review,omitempty"`
+	CreatedAt           time.Time `db:"created_at" json:"created_at"`
 }
 
 func (s *Service) ListCustomerBookings(w http.ResponseWriter, r *http.Request, customerUID string) {
@@ -1211,7 +1211,7 @@ func (s *Service) CompleteBooking(w http.ResponseWriter, r *http.Request, uid st
 	if s.notifier != nil {
 		s.notifier.NotifyUser(r.Context(), custUID,
 			"Trip completed",
-			"Thank you for riding with Abashyaka! Please rate your driver.",
+			"Thank you for riding with OdSaathi! Please rate your driver.",
 			map[string]string{"type": "transport_booking_completed", "booking_id": bookingID},
 		)
 	}

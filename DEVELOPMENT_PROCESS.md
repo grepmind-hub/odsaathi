@@ -1,11 +1,11 @@
-# Abashyaka — Development Process Reference
+# OdSaathi — Development Process Reference
 
 **Version:** 1.0  
 **Date:** 27 October 2026  
 **Owner:** Lead Android / Full-stack Developer  
 **Status:** Active
 
-This document is the single source of truth for how Abashyaka is developed. Every agent and contributor must follow it. It defines the work cycle, quality gates, tooling, commit conventions, and the order in which features are built.
+This document is the single source of truth for how OdSaathi is developed. Every agent and contributor must follow it. It defines the work cycle, quality gates, tooling, commit conventions, and the order in which features are built.
 
 ---
 
@@ -54,7 +54,7 @@ The full UI/UX specification (color palette, typography, spacing, component inve
 ## 2. Repository layout (source of truth)
 
 ```text
-abashyaka/
+odsaathi/
 ├── DEVELOPMENT_PROCESS.md          # this file
 ├── PRTS.md                         # product requirements & technical spec
 ├── README.md
@@ -357,7 +357,7 @@ If a task is ambiguous, conflicts with PRTS, or requires an architecture change,
   - Technology: Next.js 14, React 18, Tailwind CSS, Lucide icons, Docker standalone.
   - Multi-business switcher across cities (Bhubaneswar, Cuttack, Jajpur).
   - Modules: Dashboard Overview, Service Requests Pipeline, Catalog & Inventory, Operating Hours & Radius Coverage, Store Traffic Analytics.
-  - Access: Reverse-proxied via Nginx at `http://localhost/merchant/` and virtual host `merchant.near.abashyaka.com`.
+  - Access: Reverse-proxied via Nginx at `http://localhost/merchant/` and virtual host `merchant.near.odsaathi.com`.
 
 - **Merchant Team & Multi-User Access Management**:
   - Database Migration: `backend/migrations/004_business_members.sql` (`business_members` table with `owner`, `manager`, `staff` roles and backfill of existing store proprietors).
@@ -371,7 +371,7 @@ If a task is ambiguous, conflicts with PRTS, or requires an architecture change,
 - **Option 3: Admin Web Portal (`apps/admin-web`)**:
   - Reference: `ref-image/Admin web portal.png`
   - Technology: Next.js 14, React 18, Tailwind CSS, bespoke interactive SVG charts engine, Docker multi-stage build.
-  - Ports: Container exposed on port 3000, mapped to `http://localhost/admin/` and `admin.near.abashyaka.com`.
+  - Ports: Container exposed on port 3000, mapped to `http://localhost/admin/` and `admin.near.odsaathi.com`.
   - Modules:
     - Graphical Metrics Hub: Daily Request & Completion Trends (Area Chart), Multi-City Market Comparison (Grouped Bar Chart), Category Share (Donut Chart), Diurnal Peak Booking Histogram, and Unserved Location Demand Radar.
     - KYC & Listing Verification Queue: Multi-city moderation (Bhubaneswar, Cuttack, Puri) with Trade License, GSTIN, and Artisan credentials inspection modal (`KYCReviewModal.tsx`).
@@ -387,9 +387,9 @@ If a task is ambiguous, conflicts with PRTS, or requires an architecture change,
 - **Option 4: Direct Mobile & Web Photo Upload to MinIO (Completed & Verified)**:
   - Database: Applied `backend/migrations/006_media_uploads.sql` creating `media_uploads` tracking table with purpose, size, and URLs.
   - Go Backend: MinIO S3 integration in `backend/internal/media/service.go` using `minio-go/v7@v7.0.66` (compatible with Go 1.22 in Docker).
-  - Provisioning: Automatic `abashyaka` bucket verification and public read policy (`s3:GetObject`).
+  - Provisioning: Automatic `odsaathi` bucket verification and public read policy (`s3:GetObject`).
   - Endpoints: `POST /api/v1/media/upload` (multipart with MIME validation, 10MB limit, timestamped UUID keying) and `GET /api/v1/media`.
-  - Nginx Serving: `/media/` proxies to `http://minio:9000/abashyaka/`.
+  - Nginx Serving: `/media/` proxies to `http://minio:9000/odsaathi/`.
   - API Contract: Documented in `api/openapi.yaml` under `media` tag.
   - Flutter Mobile: Added `uploadMedia` network helper in `ApiClient` (`apps/mobile/lib/core/network/api_client.dart`).
   - Merchant Web Portal: Added `uploadMediaFile` in `apps/merchant-web/lib/api.ts` and interactive photo dropzone with preview in `CatalogManager.tsx`.

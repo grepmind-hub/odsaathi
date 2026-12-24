@@ -59,7 +59,7 @@ func BuildInvoicePDF(doc BillingDocument, lines []BillingDocumentLine) ([]byte, 
 		y -= 24
 	}
 
-	// Centered Abashyaka Logo Mark (Rounded-corner Dark Teal badge + white 'A' + orange crossbar) + Brand Title
+	// Centered OdSaathi Logo Mark (Rounded-corner Dark Teal badge + white 'A' + orange crossbar) + Brand Title
 	lx, ly, lw, lh, lr := 228.0, y-30.0, 26.0, 26.0, 5.0
 	c.WriteString(fmt.Sprintf("0.000 0.302 0.322 rg %.1f %.1f m %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c f\n",
 		lx+lr, ly,
@@ -70,7 +70,7 @@ func BuildInvoicePDF(doc BillingDocument, lines []BillingDocumentLine) ([]byte, 
 	c.WriteString(fmt.Sprintf("1.000 1.000 1.000 rg %.1f %.1f m %.1f %.1f l %.1f %.1f l %.1f %.1f l %.1f %.1f l %.1f %.1f l %.1f %.1f l f\n",
 		241.0, y-7.5, 233.0, y-25.5, 236.5, y-25.5, 241.0, y-14.5, 245.5, y-25.5, 249.0, y-25.5, 241.0, y-7.5))
 	drawRect(235.5, y-22.0, 11.0, 2.8, 1.000, 0.478, 0.000)
-	drawText("F2", 16, 262, y-22, 0.000, 0.302, 0.322, "Abashyaka")
+	drawText("F2", 16, 262, y-22, 0.000, 0.302, 0.322, "OdSaathi")
 	y -= 38
 	drawText("F1", 8.5, 238, y, 0.35, 0.40, 0.47, "Everything You Need, Locally.")
 	y -= 11
@@ -307,7 +307,7 @@ func BuildInvoicePDF(doc BillingDocument, lines []BillingDocumentLine) ([]byte, 
 
 	drawLine(40, 56, 555, 56, 0.85, 0.88, 0.88)
 	drawText("F2", 8.5, 225, 42, 0.000, 0.302, 0.322, "Thank you for shopping locally!")
-	drawText("F1", 7.5, 252, 30, 0.45, 0.50, 0.55, "www.abashyaka.com")
+	drawText("F1", 7.5, 252, 30, 0.45, 0.50, 0.55, "odsaathi.com")
 
 	stream := c.String()
 	objects := []string{
@@ -348,7 +348,7 @@ func billingMinIOClient() (*minio.Client, string, bool, error) {
 	useSSL := strings.EqualFold(strings.TrimSpace(os.Getenv("MINIO_USE_SSL")), "true")
 	bucket := strings.TrimSpace(os.Getenv("MINIO_BILLING_BUCKET"))
 	if bucket == "" {
-		bucket = "abashyaka-private-billing"
+		bucket = "odsaathi-private-billing"
 	}
 	client, err := minio.New(endpoint, &minio.Options{
 		Creds:  credentials.NewStaticV4(accessKey, secretKey, ""),
@@ -394,7 +394,7 @@ func storePrivatePDF(docID string, pdfBytes []byte) (string, error) {
 	}
 	baseDir := os.Getenv("BILLING_PRIVATE_STORAGE_DIR")
 	if baseDir == "" {
-		baseDir = filepath.Join(os.TempDir(), "abashyaka-private-billing")
+		baseDir = filepath.Join(os.TempDir(), "odsaathi-private-billing")
 	}
 	if err := os.MkdirAll(baseDir, 0o700); err != nil {
 		return "", err
@@ -431,7 +431,7 @@ func readPrivatePDF(docID string) ([]byte, error) {
 	}
 	baseDir := os.Getenv("BILLING_PRIVATE_STORAGE_DIR")
 	if baseDir == "" {
-		baseDir = filepath.Join(os.TempDir(), "abashyaka-private-billing")
+		baseDir = filepath.Join(os.TempDir(), "odsaathi-private-billing")
 	}
 	return os.ReadFile(filepath.Join(baseDir, docID+".pdf"))
 }

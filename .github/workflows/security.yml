@@ -1,4 +1,4 @@
-# Abashyaka scheduled security scans (Phase 9B.5 revision).
+# OdSaathi scheduled security scans (Phase 9B.5 revision).
 # Per-push gates live in ci.yml (govulncheck, gitleaks) and images.yml (Trivy
 # on built images). This workflow is the daily deep scan. The Phase-6 ZAP
 # job was removed: it depended on a job in another workflow file and scanned

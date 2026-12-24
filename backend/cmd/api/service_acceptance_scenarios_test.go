@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestConcurrentLastSlotBooking covers audit §16 scenario 9: two customers

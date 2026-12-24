@@ -8,10 +8,10 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestAdminExperience covers Phase 8C.9: aggregate overview counts,
@@ -117,9 +117,9 @@ func TestAdminExperience(t *testing.T) {
 	}
 	var anEnv struct {
 		Data struct {
-			Days          int                      `json:"days"`
-			Series        []map[string]interface{} `json:"series"`
-			TotalsByType  map[string]int64         `json:"totals_by_type"`
+			Days           int                      `json:"days"`
+			Series         []map[string]interface{} `json:"series"`
+			TotalsByType   map[string]int64         `json:"totals_by_type"`
 			TopSearchTerms []struct {
 				Term  string `json:"term"`
 				Count int64  `json:"count"`

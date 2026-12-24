@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
+import 'package:odsaathi_mobile/core/screens/onboarding_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
 
-/// Screen 2 of the Abashyaka Merchant App Collection:
-/// "Grow Your Business with Abashyaka"
+/// Screen 2 of the OdSaathi Merchant App Collection:
+/// "Grow Your Business with OdSaathi"
 ///
 /// Features value propositions, branded storefront artwork, and entry
 /// into merchant onboarding/login.
@@ -15,7 +15,7 @@ class MerchantWelcomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: SafeArea(
@@ -28,13 +28,13 @@ class MerchantWelcomeScreen extends ConsumerWidget {
               const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  AbashyakaLogoMark(size: 48),
+                  OdSaathiLogoMark(size: 48),
                   SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Abashyaka',
+                        'OdSaathi',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -60,7 +60,7 @@ class MerchantWelcomeScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: const Color(0xFFE8F5E9)),
                   boxShadow: const [
@@ -95,7 +95,7 @@ class MerchantWelcomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 20),
                     const Text(
-                      'Grow Your Business\nwith Abashyaka',
+                      'Grow Your Business\nwith OdSaathi',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 24,
@@ -177,7 +177,7 @@ class MerchantWelcomeScreen extends ConsumerWidget {
                       color: Color(0xFF0B6B4A),
                       width: 1.5,
                     ),
-                    backgroundColor: context.abashyaka.card,
+                    backgroundColor: context.odsaathi.card,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),

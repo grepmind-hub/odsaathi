@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 
 /// Shared EN/OR strings for the Phase 8B local-services surface.
 ///
@@ -50,7 +50,7 @@ class ServiceStrings {
     'professionals_near_you': 'Professionals near you',
     'see_all': 'See all',
     'retry': 'Retry',
-    'universal_search': 'Search Abashyaka',
+    'universal_search': 'Search OdSaathi',
     'search_hint': 'Search products, doctors, services...',
     'search_start_hint':
         'Search for products, shops, doctors or services near you.',
@@ -242,7 +242,7 @@ class ServiceStrings {
     'cancel_reason_4': 'Cost estimate higher than expected',
     'cancel_cannot': 'This request cannot be cancelled.',
     'keep_request': 'Keep My Request',
-    'support_heading': 'Abashyaka Help & Support',
+    'support_heading': 'OdSaathi Help & Support',
     'support_sub':
         'Need assistance with your booking or provider communication?',
     'support_report': 'Report a Problem',
@@ -375,7 +375,7 @@ class ServiceStrings {
     'professionals_near_you': 'ନିକଟରେ ବୃତ୍ତିମନ୍ତ',
     'see_all': 'ସମସ୍ତ ଦେଖନ୍ତୁ',
     'retry': 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
-    'universal_search': 'Abashyaka ଖୋଜନ୍ତୁ',
+    'universal_search': 'OdSaathi ଖୋଜନ୍ତୁ',
     'search_hint': 'ଉତ୍ପାଦ, ଡାକ୍ତର, ସେବା ଖୋଜନ୍ତୁ...',
     'search_start_hint': 'ନିକଟରେ ଉତ୍ପାଦ, ଦୋକାନ, ଡାକ୍ତର କିମ୍ବା ସେବା ଖୋଜନ୍ତୁ।',
     'search_failed': 'ଖୋଜ ବିଫଳ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
@@ -564,7 +564,7 @@ class ServiceStrings {
     'cancel_reason_4': 'ଅନୁମାନିତ ଖର୍ଚ୍ଚ ଅଧିକ',
     'cancel_cannot': 'ଏହି ଅନୁରୋଧ ବାତିଲ୍ ହୋଇପାରିବ ନାହିଁ।',
     'keep_request': 'ମୋ ଅନୁରୋଧ ରଖନ୍ତୁ',
-    'support_heading': 'Abashyaka ସାହାଯ୍ୟ ଓ ସମର୍ଥନ',
+    'support_heading': 'OdSaathi ସାହାଯ୍ୟ ଓ ସମର୍ଥନ',
     'support_sub': 'ଆପଣଙ୍କ ବୁକିଂ କିମ୍ବା ସେବା ଦାତା ଯୋଗାଯୋଗରେ ସାହାଯ୍ୟ ଦରକାର?',
     'support_report': 'ସମସ୍ୟା ଜଣାନ୍ତୁ',
     'support_report_sub': 'ଏହି ଅନୁରୋଧ ପାଇଁ ଅଭିଯୋଗ କିମ୍ବା ବିବାଦ ଉଠାନ୍ତୁ।',

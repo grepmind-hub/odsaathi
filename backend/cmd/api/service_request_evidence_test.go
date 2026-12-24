@@ -8,14 +8,14 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestMerchantEvidenceAndTechnicianAssignment covers Phase 8B.8 merchant
 // completion evidence, technician assignment, and the enriched merchant
-// request list. Requires ABASHYAKA_TEST_DATABASE_URL.
+// request list. Requires ODSAATHI_TEST_DATABASE_URL.
 func TestMerchantEvidenceAndTechnicianAssignment(t *testing.T) {
 	db, ownerID, memberID, customerID, _, businessID, _, _, _, _, _ := newAPISecurityFixture(t)
 

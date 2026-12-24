@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/widgets/compact_grocery_card.dart';
-import 'package:abashyaka_mobile/core/widgets/featured_neighborhood_card.dart';
-import 'package:abashyaka_mobile/core/widgets/food_item_card.dart';
-import 'package:abashyaka_mobile/core/widgets/local_business_discovery_card.dart';
-import 'package:abashyaka_mobile/core/widgets/service_pro_card.dart';
+import 'package:odsaathi_mobile/core/widgets/compact_grocery_card.dart';
+import 'package:odsaathi_mobile/core/widgets/featured_neighborhood_card.dart';
+import 'package:odsaathi_mobile/core/widgets/food_item_card.dart';
+import 'package:odsaathi_mobile/core/widgets/local_business_discovery_card.dart';
+import 'package:odsaathi_mobile/core/widgets/service_pro_card.dart';
 
 void main() {
   group('UI Phase 1 — Premium Cards Suite', () {

@@ -14,9 +14,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"github.com/minio/minio-go/v7"
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/internal/stage3ops"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/internal/stage3ops"
+	"odsaathi/backend/pkg/database"
 )
 
 func TestIndianFinancialYearTransitions(t *testing.T) {

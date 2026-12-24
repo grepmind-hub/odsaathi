@@ -3,22 +3,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_welcome_screen.dart';
-import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
-import 'package:abashyaka_mobile/features/branding/abashyaka_theme.dart';
+import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_welcome_screen.dart';
+import 'package:odsaathi_mobile/core/screens/role_selection_screen.dart';
+import 'package:odsaathi_mobile/features/branding/odsaathi_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/constants/app_constants.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_manager.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/constants/app_constants.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/main.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 
 /// Screen 04 & 05: Phone OTP Authentication and Login Screen.
@@ -320,7 +320,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
 
   @override
   Widget build(BuildContext context) => Theme(
-    data: AbashyakaTheme.theme(context),
+    data: OdSaathiTheme.theme(context),
     child: PopScope<Object?>(
       canPop: !_otpSent,
       onPopInvokedWithResult: (didPop, _) {
@@ -332,12 +332,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
 
   Widget _buildPage(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final tokens = context.abashyaka;
+    final tokens = context.odsaathi;
     final primaryText = tokens.textPrimary;
     final secondaryText = tokens.textSecondary;
     final accentColor = isDark
         ? const Color(0xFF2DD4BF)
-        : AbashyakaColors.metallicTeal;
+        : OdSaathiColors.metallicTeal;
 
     return Scaffold(
       backgroundColor: tokens.canvas,
@@ -437,19 +437,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           // Standalone Hero Artwork & Brand Name (Screens 04 & 05):
                           if (!keyboardOpen) ...[
                             const Center(
-                              child: AbashyakaLogoMark(
+                              child: OdSaathiLogoMark(
                                 key: Key('loginWelcomeImage'),
                                 size: 68,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'Abashyaka',
+                              'OdSaathi',
                               textAlign: TextAlign.center,
-                              style: AbashyakaTypography.brandWordmark(
+                              style: OdSaathiTypography.brandWordmark(
                                 color: isDark
                                     ? Colors.white
-                                    : AbashyakaColors.metallicTealDark,
+                                    : OdSaathiColors.metallicTealDark,
                               ).copyWith(
                                 fontSize: 24,
                                 letterSpacing: -0.3,
@@ -467,7 +467,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                                       ? 'Merchant Login'
                                       : 'Login to Continue'),
                             textAlign: TextAlign.center,
-                            style: AbashyakaTypography.displayHeading(
+                            style: OdSaathiTypography.displayHeading(
                               fontSize: 25,
                               color: primaryText,
                             ).copyWith(fontWeight: FontWeight.w800),
@@ -480,7 +480,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                                 ? 'Enter the 6-digit code sent to\n$_normalizedPhone'
                                 : 'Enter your mobile number to continue',
                             textAlign: TextAlign.center,
-                            style: AbashyakaTypography.supportingText(
+                            style: OdSaathiTypography.supportingText(
                               fontSize: 13.5,
                               color: secondaryText,
                             ),
@@ -528,7 +528,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                                   child: Text(
                                     'OR',
                                     textAlign: TextAlign.center,
-                                    style: AbashyakaTypography.supportingText(
+                                    style: OdSaathiTypography.supportingText(
                                       fontSize: 12.5,
                                       color: secondaryText,
                                     ),
@@ -587,7 +587,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           Text(
                             'By continuing, you agree to our',
                             textAlign: TextAlign.center,
-                            style: AbashyakaTypography.supportingText(
+                            style: OdSaathiTypography.supportingText(
                               fontSize: 12,
                               color: secondaryText,
                             ),
@@ -653,7 +653,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           errorBuilder: (_, _, _) => const Icon(
             Icons.security_rounded,
             size: 24,
-            color: AbashyakaColors.metallicTeal,
+            color: OdSaathiColors.metallicTeal,
           ),
         ),
         const SizedBox(height: 4),
@@ -666,7 +666,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
         ),
@@ -681,9 +681,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       children: [
         Container(
           decoration: BoxDecoration(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: AbashyakaShadows.card,
+            boxShadow: OdSaathiShadows.card,
           ),
           child: TextField(
             key: const Key('phoneInput'),
@@ -695,26 +695,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
             decoration: InputDecoration(
               labelText: 'Mobile number',
               hintText: '98765 43210',
               counterText: '',
               filled: true,
-              fillColor: context.abashyaka.card,
+              fillColor: context.odsaathi.card,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide(color: context.abashyaka.border),
+                borderSide: BorderSide(color: context.odsaathi.border),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide(color: context.abashyaka.border),
+                borderSide: BorderSide(color: context.odsaathi.border),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: const BorderSide(
-                  color: AbashyakaColors.metallicTeal,
+                  color: OdSaathiColors.metallicTeal,
                   width: 1.8,
                 ),
               ),
@@ -729,7 +729,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                       '+91',
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                         fontSize: 15,
                       ),
                     ),
@@ -737,7 +737,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                     Container(
                       width: 1,
                       height: 22,
-                      color: context.abashyaka.border,
+                      color: context.odsaathi.border,
                     ),
                   ],
                 ),
@@ -750,9 +750,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           constraints: const BoxConstraints(minHeight: 52),
           child: Container(
             decoration: BoxDecoration(
-              gradient: AbashyakaGradients.metallicButton,
-              borderRadius: BorderRadius.circular(AbashyakaRadius.button),
-              boxShadow: AbashyakaShadows.metallicButton,
+              gradient: OdSaathiGradients.metallicButton,
+              borderRadius: BorderRadius.circular(OdSaathiRadius.button),
+              boxShadow: OdSaathiShadows.metallicButton,
             ),
             child: ElevatedButton(
               key: const Key('sendOTPButton'),
@@ -761,7 +761,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                 shadowColor: Colors.transparent,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AbashyakaRadius.button),
+                  borderRadius: BorderRadius.circular(OdSaathiRadius.button),
                 ),
               ),
               onPressed: _sending ? null : _sendOTP,
@@ -798,7 +798,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 11.5,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
       ],
@@ -917,20 +917,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           height: 58,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: context.abashyaka.card,
+                            color: context.odsaathi.card,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: selected
-                                  ? AbashyakaColors.metallicTeal
+                                  ? OdSaathiColors.metallicTeal
                                   : (hasDigit
-                                        ? AbashyakaColors.metallicTealDark
-                                        : context.abashyaka.border),
+                                        ? OdSaathiColors.metallicTealDark
+                                        : context.odsaathi.border),
                               width: selected ? 2.0 : 1.2,
                             ),
                             boxShadow: selected
                                 ? [
                                     BoxShadow(
-                                      color: AbashyakaColors.metallicTeal
+                                      color: OdSaathiColors.metallicTeal
                                           .withValues(alpha: 0.18),
                                       blurRadius: 8,
                                       offset: const Offset(0, 2),
@@ -943,7 +943,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                             child: Text(
                               hasDigit ? digits[index] : '',
                               style: TextStyle(
-                                color: context.abashyaka.textPrimary,
+                                color: context.odsaathi.textPrimary,
                                 fontWeight: FontWeight.w800,
                                 fontSize: 22,
                               ),
@@ -1007,7 +1007,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                     Icon(
                       Icons.backspace_outlined,
                       size: 14,
-                      color: AbashyakaColors.secondaryText,
+                      color: OdSaathiColors.secondaryText,
                     ),
                     SizedBox(width: 4),
                     Text(
@@ -1015,7 +1015,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AbashyakaColors.secondaryText,
+                        color: OdSaathiColors.secondaryText,
                       ),
                     ),
                   ],
@@ -1029,9 +1029,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           constraints: const BoxConstraints(minHeight: 52),
           child: Container(
             decoration: BoxDecoration(
-              gradient: AbashyakaGradients.metallicButton,
-              borderRadius: BorderRadius.circular(AbashyakaRadius.button),
-              boxShadow: AbashyakaShadows.metallicButton,
+              gradient: OdSaathiGradients.metallicButton,
+              borderRadius: BorderRadius.circular(OdSaathiRadius.button),
+              boxShadow: OdSaathiShadows.metallicButton,
             ),
             child: ElevatedButton(
               key: const Key('verifyOTPButton'),
@@ -1040,7 +1040,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                 shadowColor: Colors.transparent,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AbashyakaRadius.button),
+                  borderRadius: BorderRadius.circular(OdSaathiRadius.button),
                 ),
               ),
               onPressed:
@@ -1086,8 +1086,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: _resendSeconds > 0
-                    ? AbashyakaColors.secondaryText
-                    : AbashyakaColors.metallicTeal,
+                    ? OdSaathiColors.secondaryText
+                    : OdSaathiColors.metallicTeal,
               ),
             ),
           ),
@@ -1098,7 +1098,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             child: const Text(
               'Use a different number',
               style: TextStyle(
-                color: AbashyakaColors.secondaryText,
+                color: OdSaathiColors.secondaryText,
                 fontWeight: FontWeight.w500,
               ),
             ),

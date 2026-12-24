@@ -80,21 +80,21 @@ type Config struct {
 
 	// Live payment gateway and bank payout provider configuration (disabled unless
 	// explicit provider selection and credentials are supplied).
-	PaymentProvider             string
-	RazorpayKeyID               string
-	RazorpayKeySecret           string
-	RazorpayWebhookSecret       string
-	CashfreeClientID            string
-	CashfreeClientSecret        string
-	CashfreeWebhookSecret       string
-	CashfreeBaseURL             string
-	PayoutProvider              string
-	RazorpayXAccountNumber      string
+	PaymentProvider              string
+	RazorpayKeyID                string
+	RazorpayKeySecret            string
+	RazorpayWebhookSecret        string
+	CashfreeClientID             string
+	CashfreeClientSecret         string
+	CashfreeWebhookSecret        string
+	CashfreeBaseURL              string
+	PayoutProvider               string
+	RazorpayXAccountNumber       string
 	RazorpayXPayoutWebhookSecret string
-	CashfreePayoutClientID      string
-	CashfreePayoutClientSecret  string
-	CashfreePayoutWebhookSecret string
-	CashfreePayoutBaseURL       string
+	CashfreePayoutClientID       string
+	CashfreePayoutClientSecret   string
+	CashfreePayoutWebhookSecret  string
+	CashfreePayoutBaseURL        string
 
 	CORSOrigins []string
 
@@ -156,9 +156,9 @@ func Load() *Config {
 
 		DBHost:         getenv("DB_HOST", "localhost"),
 		DBPort:         getenv("DB_PORT", "5432"),
-		DBUser:         getenv("DB_USER", "abashyaka"),
-		DBPassword:     getenv("DB_PASSWORD", "abashyaka_dev"),
-		DBName:         getenv("DB_NAME", "abashyaka"),
+		DBUser:         getenv("DB_USER", "odsaathi_app"),
+		DBPassword:     getenv("DB_PASSWORD", "odsaathi_dev"),
+		DBName:         getenv("DB_NAME", "odsaathi"),
 		DBSSLMode:      getenv("DB_SSLMODE", "disable"),
 		DBMaxOpenConns: parseInt(getenv("DB_MAX_OPEN_CONNS", "25")),
 		DBMaxIdleConns: parseInt(getenv("DB_MAX_IDLE_CONNS", "25")),
@@ -171,7 +171,7 @@ func Load() *Config {
 		OTPResendCooldown:      parseDuration(getenv("OTP_RESEND_COOLDOWN", "60s")),
 		OTPMaxAttempts:         parseInt(getenv("OTP_MAX_ATTEMPTS", "5")),
 		OTPProvider:            otpProvider,
-		OTPFrom:                getenv("OTP_FROM", "Abashyaka"),
+		OTPFrom:                getenv("OTP_FROM", "OdSaathi"),
 		Fast2SMSAPIKey:         getenv("FAST2SMS_API_KEY", ""),
 		Fast2SMSOTPTemplateID:  getenv("FAST2SMS_OTP_TEMPLATE_ID", ""),
 		Fast2SMSOTPVariables:   getenv("FAST2SMS_OTP_VARIABLES", ""),
@@ -187,15 +187,15 @@ func Load() *Config {
 
 		S3Endpoint:      getenv("S3_ENDPOINT", "http://localhost:9000"),
 		S3Region:        getenv("S3_REGION", "us-east-1"),
-		S3Bucket:        getenv("S3_BUCKET", "abashyaka"),
-		S3PrivateBucket: getenv("S3_PRIVATE_BUCKET", "abashyaka-private"),
+		S3Bucket:        getenv("S3_BUCKET", "odsaathi-media"),
+		S3PrivateBucket: getenv("S3_PRIVATE_BUCKET", "odsaathi-private-billing"),
 		S3AccessKey:     getenv("S3_ACCESS_KEY", "minioadmin"),
 		S3SecretKey:     getenv("S3_SECRET_KEY", "minioadmin"),
 		S3UseSSL:        getenv("S3_USE_SSL", "false") == "true",
 
 		// Firebase project identifier — must match the service-account
 		// project (google-services.json project_id); not branding.
-		FCMProjectID: getenv("FCM_PROJECT_ID", "abashyaka"),
+		FCMProjectID: getenv("FCM_PROJECT_ID", ""),
 
 		FCMServiceAccountPath: getenv("FCM_SERVICE_ACCOUNT_PATH", ""),
 		FCMHTTPTimeout:        parseDuration(getenv("FCM_HTTP_TIMEOUT", "10s")),
@@ -210,7 +210,7 @@ func Load() *Config {
 		RiderDispatchEnabled:   strings.EqualFold(getenv("RIDER_DISPATCH_ENABLED", "false"), "true"),
 		RiderOfferTimeout:      parseDuration(getenv("RIDER_OFFER_TIMEOUT", "60s")),
 		RiderAvailabilityLease: parseDuration(getenv("RIDER_AVAILABILITY_LEASE", "90s")),
-		// Compensation is fail-closed until Abashyaka approves a commercial policy.
+		// Compensation is fail-closed until OdSaathi approves a commercial policy.
 		// Synthetic policies are accepted only in explicitly isolated QA stacks.
 		RiderEarningsPostingEnabled: postingRequested && (syntheticAllowed || policyApproved),
 		RiderEarningsAllowSynthetic: syntheticAllowed,
@@ -244,7 +244,7 @@ func Load() *Config {
 		RateLimitAuth: getenv("RATE_LIMIT_AUTH", "5/min"),
 		RateLimitAPI:  getenv("RATE_LIMIT_API", "100/min"),
 
-		AdminDefaultEmail:    getenv("ADMIN_DEFAULT_EMAIL", "admin@abashyaka.local"),
+		AdminDefaultEmail:    getenv("ADMIN_DEFAULT_EMAIL", "admin@odsaathi.local"),
 		AdminDefaultPassword: getenv("ADMIN_DEFAULT_PASSWORD", "replace-me"),
 	}
 }

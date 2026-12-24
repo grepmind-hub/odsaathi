@@ -120,7 +120,7 @@ export function clearMerchantTokens() {
   if (typeof window !== 'undefined') {
     void fetch('/api/v1/auth/logout', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web', ...csrfHeaders() },
+      headers: { 'Content-Type': 'application/json', 'X-OdSaathi-Client': 'web', ...csrfHeaders() },
       body: JSON.stringify({}),
     }).catch(() => undefined);
   }
@@ -130,7 +130,7 @@ async function refreshAccessToken(): Promise<string | null> {
   if (refreshInFlight) return refreshInFlight;
   refreshInFlight = fetch('/api/v1/auth/refresh', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web', ...csrfHeaders() },
+    headers: { 'Content-Type': 'application/json', 'X-OdSaathi-Client': 'web', ...csrfHeaders() },
     body: JSON.stringify({}),
   }).then(async (response) => {
     if (!response.ok) throw new Error('Merchant session expired.');
@@ -144,7 +144,7 @@ async function refreshAccessToken(): Promise<string | null> {
 
 async function merchantResponse(path: string, init: RequestInit, retry: boolean): Promise<Response> {
   const headers = new Headers(init.headers);
-  headers.set('X-Abashyaka-Client', 'web');
+  headers.set('X-OdSaathi-Client', 'web');
   const method = (init.method ?? 'GET').toUpperCase();
   if (method !== 'GET' && method !== 'HEAD') {
     const csrf = cookieValue('ab_csrf');
@@ -181,7 +181,7 @@ export async function downloadMerchantFinanceReport(businessId: string, report: 
   const url = URL.createObjectURL(await response.blob());
   const link = document.createElement('a');
   link.href = url;
-  link.download = `abashyaka-${report}-TEST-DATA-NOT-FOR-STATUTORY-FILING.${format}`;
+  link.download = `odsaathi-${report}-TEST-DATA-NOT-FOR-STATUTORY-FILING.${format}`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -453,7 +453,7 @@ export function subscribeToEvents(
   let reconnect: ReturnType<typeof setTimeout> | undefined;
   const connect = async () => {
     try {
-      const response = await fetch(url, { headers: { 'X-Abashyaka-Client': 'web' }, signal: controller.signal });
+      const response = await fetch(url, { headers: { 'X-OdSaathi-Client': 'web' }, signal: controller.signal });
       if (response.status === 401 || response.status === 403) return;
       if (!response.ok || !response.body) throw new Error('Event stream unavailable');
       const reader = response.body.getReader();

@@ -5,8 +5,8 @@ test.describe('Merchant Portal entry and authentication', () => {
     await page.goto('');
 
     await expect(page.getByRole('heading', { name: 'Sign in to Merchant Web' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'Abashyaka' })).toBeVisible();
-    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/merchant/abashyaka_logo.png');
+    await expect(page.getByRole('img', { name: 'OdSaathi' })).toBeVisible();
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/merchant/odsaathi_logo.png');
     await expect(page.getByLabel('Username', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
@@ -14,9 +14,9 @@ test.describe('Merchant Portal entry and authentication', () => {
 
   test('does not expose the merchant workspace without a valid session', async ({ page }) => {
     await page.addInitScript(() => {
-      localStorage.removeItem('abashyaka_merchant_session');
-      localStorage.removeItem('abashyaka_merchant_token');
-      localStorage.removeItem('abashyaka_merchant_refresh_token');
+      localStorage.removeItem('odsaathi_merchant_session');
+      localStorage.removeItem('odsaathi_merchant_token');
+      localStorage.removeItem('odsaathi_merchant_refresh_token');
     });
     await page.goto('');
 
@@ -51,11 +51,11 @@ test.describe('Merchant Portal entry and authentication', () => {
     await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Set your password' })).toBeVisible();
-    expect(await page.evaluate(() => localStorage.getItem('abashyaka_merchant_token'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('odsaathi_merchant_token'))).toBeNull();
     await page.getByLabel('New password', { exact: true }).fill(newPassword);
     await page.getByLabel('Confirm new password', { exact: true }).fill(newPassword);
     await page.getByRole('button', { name: 'Save password and sign in' }).click();
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('abashyaka_merchant_token'))).toBe('fixture-access-token');
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('odsaathi_merchant_token'))).toBe('fixture-access-token');
     expect(submissions).toBe(2);
   });
 

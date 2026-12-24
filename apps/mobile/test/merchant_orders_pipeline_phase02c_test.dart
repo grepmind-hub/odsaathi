@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_platform_orders_screen.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_platform_orders_screen.dart';
 
 void main() {
   setUpAll(() {
@@ -19,7 +19,7 @@ void main() {
       final ordersList = [
         {
           'id': 'order-new-1',
-          'reference_code': 'AB-NEW-101',
+          'reference_code': 'ODS-NEW-101',
           'status': 'placed',
           'vertical': 'food',
           'delivery_locality': 'Kuanpal',
@@ -128,7 +128,7 @@ void main() {
 
       // Verify Title & Subtitle
       expect(find.text('Orders & Fulfillment'), findsOneWidget);
-      expect(find.text('Partner Orders Pipeline · Abashyaka'), findsOneWidget);
+      expect(find.text('Partner Orders Pipeline · OdSaathi'), findsOneWidget);
 
       // Verify TabBar with badge counts
       expect(find.widgetWithText(Tab, 'All'), findsOneWidget);
@@ -138,7 +138,7 @@ void main() {
       expect(find.widgetWithText(Tab, 'History'), findsOneWidget);
 
       // In "All" tab, all 4 orders are listed
-      expect(find.textContaining('AB-NEW-101'), findsOneWidget);
+      expect(find.textContaining('ODS-NEW-101'), findsOneWidget);
       expect(find.textContaining('AB-PREP-102'), findsOneWidget);
       expect(find.textContaining('AB-READY-103'), findsOneWidget);
       expect(find.textContaining('AB-DONE-104'), findsOneWidget);
@@ -147,7 +147,7 @@ void main() {
       await tester.tap(find.widgetWithText(Tab, 'New Orders'));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('AB-NEW-101'), findsOneWidget);
+      expect(find.textContaining('ODS-NEW-101'), findsOneWidget);
       expect(find.textContaining('AB-PREP-102'), findsNothing);
       expect(find.textContaining('AB-READY-103'), findsNothing);
 
@@ -156,7 +156,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('AB-PREP-102'), findsOneWidget);
-      expect(find.textContaining('AB-NEW-101'), findsNothing);
+      expect(find.textContaining('ODS-NEW-101'), findsNothing);
 
       // Switch to "Ready for Pickup" tab
       await tester.tap(find.widgetWithText(Tab, 'Ready for Pickup'));

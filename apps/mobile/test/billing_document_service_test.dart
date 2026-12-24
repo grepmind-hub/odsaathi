@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/services/billing_document_service.dart';
+import 'package:odsaathi_mobile/core/services/billing_document_service.dart';
 
 class _FakeAdapter implements HttpClientAdapter {
   _FakeAdapter(this._handler);

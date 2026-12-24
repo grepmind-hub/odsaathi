@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/customer_address_form_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/customer_address_form_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 void main() {
   setUpAll(() {
@@ -33,7 +33,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final scaffold = find.byType(Scaffold);
-      final palette = tester.element(scaffold).abashyaka;
+      final palette = tester.element(scaffold).odsaathi;
       expect(tester.widget<Scaffold>(scaffold).backgroundColor, palette.canvas);
       final pin = find.text('Add map pin (optional)');
       await tester.scrollUntilVisible(

@@ -2,7 +2,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Abashyaka';
+  static const String appName = 'OdSaathi';
   static const String appVersion = '1.0.0';
 
   // API base URL. Configure via --dart-define=API_BASE_URL=http://...
@@ -11,7 +11,7 @@ class AppConstants {
   // production builds should provide their reachable HTTPS URL with dart-define.
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://api.abashyaka.com',
+    defaultValue: 'https://api.odsaathi.com',
   );
   static const String apiVersion = '/api/v1';
 

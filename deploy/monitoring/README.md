@@ -1,4 +1,4 @@
-# Abashyaka monitoring templates (Phase 9B.8 — do not deploy in dev)
+# OdSaathi monitoring templates (Phase 9B.8 — do not deploy in dev)
 
 Prepared in Phase 9B.2. The running application exposes Prometheus-format
 metrics at `GET /metrics` (private callers only; not proxied by nginx).

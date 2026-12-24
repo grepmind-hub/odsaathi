@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../theme/abashyaka_palette.dart';
+import '../theme/odsaathi_palette.dart';
 import 'package:printing/printing.dart';
 
 import '../services/billing_document_service.dart';
@@ -90,7 +90,7 @@ class _BillingPdfViewerScreenState extends State<BillingPdfViewerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(

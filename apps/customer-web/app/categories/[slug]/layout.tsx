@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { curatedBySlug } from '@/lib/categories';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://abashyaka.com';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://odsaathi.com';
 
 export async function generateMetadata({
   params,
@@ -12,8 +12,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const cat = curatedBySlug(slug);
   const name = cat?.name ?? slug.replace(/_/g, ' ');
-  const title = `${name} | Abashyaka`;
-  const description = cat?.blurb || `Browse verified ${name} businesses and services near you on Abashyaka.`;
+  const title = `${name} | OdSaathi`;
+  const description = cat?.blurb || `Browse verified ${name} businesses and services near you on OdSaathi.`;
   const canonical = `${SITE}/customer/categories/${slug}`;
 
   return {
@@ -25,7 +25,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       type: 'website',
-      images: [{ url: `${SITE}/customer/abashyaka_logo.png` }],
+      images: [{ url: `${SITE}/customer/odsaathi_logo.png` }],
     },
   };
 }

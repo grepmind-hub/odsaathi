@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/appointment_history_screen.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
 
 class DoctorBookingScreen extends ConsumerStatefulWidget {
   final String doctorId;
@@ -121,7 +121,7 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(healthcareLocaleProvider);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final dateMap = <String, String>{};
     for (final s in _slots) {
       dateMap.putIfAbsent(s.localDate, () => s.localDateLabel);
@@ -138,8 +138,8 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  AbashyakaColors.darkOceanTeal,
-                  AbashyakaColors.signatureTeal,
+                  OdSaathiColors.darkOceanTeal,
+                  OdSaathiColors.signatureTeal,
                 ],
               ),
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
@@ -156,13 +156,13 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(
                     Icons.arrow_back,
-                    color: AbashyakaColors.pureWhite,
+                    color: OdSaathiColors.pureWhite,
                   ),
                 ),
                 Text(
                   HealthcareStrings.t(locale, 'book_appointment'),
                   style: const TextStyle(
-                    color: AbashyakaColors.pureWhite,
+                    color: OdSaathiColors.pureWhite,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
@@ -174,7 +174,7 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
             child: _loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                     ),
                   )
                 : _error != null
@@ -259,12 +259,12 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
                                       label: Text(entry.value),
                                       selected: selected,
                                       selectedColor:
-                                          AbashyakaColors.signatureTeal,
+                                          OdSaathiColors.signatureTeal,
                                       backgroundColor:
                                           palette.card,
                                       labelStyle: TextStyle(
                                         color: selected
-                                            ? AbashyakaColors.pureWhite
+                                            ? OdSaathiColors.pureWhite
                                             : palette.navActiveText,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -317,12 +317,12 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
                               final bg = !slot.isAvailable
                                   ? palette.cardElevated
                                   : isSelected
-                                      ? AbashyakaColors.signatureTeal
+                                      ? OdSaathiColors.signatureTeal
                                       : palette.card;
                               final fg = !slot.isAvailable
                                   ? palette.textMuted
                                   : isSelected
-                                      ? AbashyakaColors.pureWhite
+                                      ? OdSaathiColors.pureWhite
                                       : palette.navActiveText;
                               return InkWell(
                                 onTap: slot.isAvailable
@@ -338,7 +338,7 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                       color: isSelected
-                                          ? AbashyakaColors.signatureTeal
+                                          ? OdSaathiColors.signatureTeal
                                           : palette.border,
                                     ),
                                   ),
@@ -454,8 +454,8 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
                                       ? null
                                       : _submitAppointment,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AbashyakaColors.signatureTeal,
-                                foregroundColor: AbashyakaColors.pureWhite,
+                                backgroundColor: OdSaathiColors.signatureTeal,
+                                foregroundColor: OdSaathiColors.pureWhite,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(14),
                                 ),
@@ -466,7 +466,7 @@ class _DoctorBookingScreenState extends ConsumerState<DoctorBookingScreen> {
                                       height: 22,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: AbashyakaColors.pureWhite,
+                                        color: OdSaathiColors.pureWhite,
                                       ),
                                     )
                                   : Text(

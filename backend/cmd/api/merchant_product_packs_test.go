@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/operations"
+	"odsaathi/backend/internal/operations"
 )
 
 func TestMerchantPackCartPricing(t *testing.T) {

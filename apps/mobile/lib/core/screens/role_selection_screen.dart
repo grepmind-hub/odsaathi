@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_application_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_application_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/main.dart';
 
 /// Screen 06: Role Selection Screen (RBAC Portal Selection).
 ///
@@ -133,7 +133,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
     final user = authState.user;
 
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: FluidWaveBackground(
         variant: FluidWaveVariant.onboarding,
         child: SafeArea(
@@ -147,7 +147,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                   child: Column(
                     children: [
                       Text('Select Portal Experience'),
-                      Text('Welcome to Abashyaka'),
+                      Text('Welcome to OdSaathi'),
                     ],
                   ),
                 ),
@@ -179,17 +179,17 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                     const SizedBox(height: 4),
 
                     // Top Brand Logo (Option 2 Commerce-A)
-                    const Center(child: AbashyakaLogoMark(size: 68)),
+                    const Center(child: OdSaathiLogoMark(size: 68)),
                     const SizedBox(height: 6),
 
                     // Brand Name
                     Text(
-                      'Abashyaka',
+                      'OdSaathi',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.isDark
+                        color: context.odsaathi.isDark
                             ? const Color(0xFF55D6CD)
                             : const Color(0xFF0F766E),
                         letterSpacing: -0.3,
@@ -203,7 +203,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                         fontSize: 26,
                         letterSpacing: -0.5,
                       ),
@@ -212,10 +212,10 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
 
                     // Subtitle
                     Text(
-                      'Select how you want to use Abashyaka',
+                      'Select how you want to use OdSaathi',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w500,
                       ),
@@ -334,7 +334,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                           child: _buildRoleGridCard(
                             roleId: 'rider',
                             title: 'Rider',
-                            subtitle: 'Pick orders, deliver to customers and earn with Abashyaka.',
+                            subtitle: 'Pick orders, deliver to customers and earn with OdSaathi.',
                             imageAsset: 'assets/icons/roles/rider.png',
                             buttonBgColor: const Color(0xFFE0F2FE),
                             buttonBorderColor: const Color(0xFFBAE6FD),

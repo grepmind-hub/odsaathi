@@ -3,7 +3,7 @@
     {
       "ID": "expire-backup-sets-after-400d",
       "Status": "Enabled",
-      "Filter": { "Prefix": "abashyaka/backups/" },
+      "Filter": { "Prefix": "odsaathi/backups/" },
       "Expiration": { "Days": 400 }
     }
   ]

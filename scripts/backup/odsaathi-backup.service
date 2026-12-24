@@ -1,0 +1,9 @@
+[Unit]
+Description=OdSaathi Coordinated PostgreSQL and MinIO Backup
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/odsaathi/scripts/odsaathi-backup.sh
+Environment=BACKUP_ROOT=/opt/odsaathi/backups
+Environment=RETENTION_DAYS=7

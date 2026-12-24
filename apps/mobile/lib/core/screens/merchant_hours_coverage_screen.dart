@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/business.dart';
 import '../providers/app_provider.dart';
 import '../theme/app_theme.dart';
-import '../widgets/abashyaka_wave_header.dart';
+import '../widgets/odsaathi_wave_header.dart';
 import '../widgets/fluid_wave_painter.dart';
 import '../widgets/screen_illustration_card.dart';
 import '../widgets/premium_card.dart';
@@ -87,7 +87,7 @@ class _MerchantHoursCoverageScreenState
           data: Theme.of(context).copyWith(
             colorScheme: ColorScheme.light(
               primary: AppTheme.primary,
-              onSurface: context.abashyaka.textPrimary,
+              onSurface: context.odsaathi.textPrimary,
             ),
           ),
           child: child ?? const SizedBox(),
@@ -144,12 +144,12 @@ class _MerchantHoursCoverageScreenState
       }
     });
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Hours & Coverage',
             subtitle: state.businessName.isNotEmpty
                 ? state.businessName
@@ -243,7 +243,7 @@ class _MerchantHoursCoverageScreenState
                     'Set weekly store & booking hours. Customers see real-time "Open Now" or "Closed" statuses.',
                     style: TextStyle(
                       fontSize: 13,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                       height: 1.3,
                     ),
                   ),
@@ -270,7 +270,7 @@ class _MerchantHoursCoverageScreenState
                     horizontal: 12,
                   ),
                   side: const BorderSide(
-                    color: AbashyakaColors.aquaSilverBorder,
+                    color: OdSaathiColors.aquaSilverBorder,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -285,7 +285,7 @@ class _MerchantHoursCoverageScreenState
                     horizontal: 14,
                   ),
                   side: const BorderSide(
-                    color: AbashyakaColors.aquaSilverBorder,
+                    color: OdSaathiColors.aquaSilverBorder,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -301,7 +301,7 @@ class _MerchantHoursCoverageScreenState
                     horizontal: 14,
                   ),
                   side: const BorderSide(
-                    color: AbashyakaColors.aquaSilverBorder,
+                    color: OdSaathiColors.aquaSilverBorder,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -319,16 +319,16 @@ class _MerchantHoursCoverageScreenState
               width: double.infinity,
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: context.abashyaka.card,
+                color: context.odsaathi.card,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AbashyakaColors.aquaSilverBorder),
+                border: Border.all(color: OdSaathiColors.aquaSilverBorder),
               ),
               child: Column(
                 children: [
                   Icon(
                     Icons.schedule_outlined,
                     size: 32,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                   const SizedBox(height: 8),
                   const Text(
@@ -339,7 +339,7 @@ class _MerchantHoursCoverageScreenState
                   Text(
                     'Create a draft schedule, review it, then save it for customers.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: context.abashyaka.textSecondary),
+                    style: TextStyle(color: context.odsaathi.textSecondary),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton(
@@ -372,7 +372,7 @@ class _MerchantHoursCoverageScreenState
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const Spacer(),
@@ -398,7 +398,7 @@ class _MerchantHoursCoverageScreenState
                   'Override your standard weekly hours for festivals, national holidays, or planned shop maintenance.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                     height: 1.3,
                   ),
                 ),
@@ -433,11 +433,11 @@ class _MerchantHoursCoverageScreenState
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: hour.isClosed
-                ? AbashyakaColors.aquaSilverBorder
+                ? OdSaathiColors.aquaSilverBorder
                 : AppTheme.primary.withValues(alpha: 0.2),
           ),
           boxShadow: [
@@ -459,10 +459,10 @@ class _MerchantHoursCoverageScreenState
                   height: 34,
                   decoration: BoxDecoration(
                     color: hour.isClosed
-                        ? context.abashyaka.cardElevated
+                        ? context.odsaathi.cardElevated
                         : (isWeekend
                               ? AppTheme.merchantCoralLight
-                              : context.abashyaka.accentSurface),
+                              : context.odsaathi.accentSurface),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   alignment: Alignment.center,
@@ -472,8 +472,8 @@ class _MerchantHoursCoverageScreenState
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: hour.isClosed
-                          ? context.abashyaka.textSecondary
-                          : (isWeekend ? AppTheme.coral : context.abashyaka.navActiveText),
+                          ? context.odsaathi.textSecondary
+                          : (isWeekend ? AppTheme.coral : context.odsaathi.navActiveText),
                     ),
                   ),
                 ),
@@ -488,8 +488,8 @@ class _MerchantHoursCoverageScreenState
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: hour.isClosed
-                              ? context.abashyaka.textSecondary
-                              : context.abashyaka.textPrimary,
+                              ? context.odsaathi.textSecondary
+                              : context.odsaathi.textPrimary,
                         ),
                       ),
                       Text(
@@ -497,8 +497,8 @@ class _MerchantHoursCoverageScreenState
                         style: TextStyle(
                           fontSize: 12,
                           color: hour.isClosed
-                              ? context.abashyaka.danger
-                              : context.abashyaka.success,
+                              ? context.odsaathi.danger
+                              : context.odsaathi.success,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -524,14 +524,14 @@ class _MerchantHoursCoverageScreenState
                   Icon(
                     Icons.access_time,
                     size: 16,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Hours:',
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                   const Spacer(),
@@ -553,10 +553,10 @@ class _MerchantHoursCoverageScreenState
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.cardElevated,
+                        color: context.odsaathi.cardElevated,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: AbashyakaColors.aquaSilverBorder,
+                          color: OdSaathiColors.aquaSilverBorder,
                         ),
                       ),
                       child: Text(
@@ -564,7 +564,7 @@ class _MerchantHoursCoverageScreenState
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                     ),
@@ -575,7 +575,7 @@ class _MerchantHoursCoverageScreenState
                       'to',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ),
@@ -597,10 +597,10 @@ class _MerchantHoursCoverageScreenState
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.cardElevated,
+                        color: context.odsaathi.cardElevated,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: AbashyakaColors.aquaSilverBorder,
+                          color: OdSaathiColors.aquaSilverBorder,
                         ),
                       ),
                       child: Text(
@@ -608,7 +608,7 @@ class _MerchantHoursCoverageScreenState
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                     ),
@@ -676,7 +676,7 @@ class _MerchantHoursCoverageScreenState
                         'Base Service Hub',
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -686,7 +686,7 @@ class _MerchantHoursCoverageScreenState
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -694,7 +694,7 @@ class _MerchantHoursCoverageScreenState
                         'Lat: ${state.latitude.toStringAsFixed(4)}, Lon: ${state.longitude.toStringAsFixed(4)}',
                         style: TextStyle(
                           fontSize: 11,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     ],
@@ -719,7 +719,7 @@ class _MerchantHoursCoverageScreenState
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     Container(
@@ -747,7 +747,7 @@ class _MerchantHoursCoverageScreenState
                   'You will receive requests and appear to customers within ~$approxArea sq km.',
                   style: TextStyle(
                     fontSize: 13,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -759,7 +759,7 @@ class _MerchantHoursCoverageScreenState
                   max: 50000.0,
                   divisions: 49,
                   activeColor: AppTheme.coral,
-                  inactiveColor: AbashyakaColors.aquaSilverBorder,
+                  inactiveColor: OdSaathiColors.aquaSilverBorder,
                   onChanged: (val) {
                     notifier.setServiceRadius(val.toInt());
                   },
@@ -776,7 +776,7 @@ class _MerchantHoursCoverageScreenState
                       selected: isSelected,
                       selectedColor: AppTheme.coral,
                       labelStyle: TextStyle(
-                        color: isSelected ? Colors.white : context.abashyaka.textPrimary,
+                        color: isSelected ? Colors.white : context.odsaathi.textPrimary,
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
@@ -803,14 +803,14 @@ class _MerchantHoursCoverageScreenState
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     Text(
                       '${_localities.length} Areas',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ],
@@ -818,7 +818,7 @@ class _MerchantHoursCoverageScreenState
                 const SizedBox(height: 6),
                 Text(
                   'Primary localities within your configured delivery and service zone.',
-                  style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+                  style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
                 ),
                 const SizedBox(height: 14),
                 Wrap(
@@ -827,7 +827,7 @@ class _MerchantHoursCoverageScreenState
                   children: [
                     ..._localities.map(
                       (loc) => Chip(
-                        backgroundColor: AbashyakaColors.unavailableSurface,
+                        backgroundColor: OdSaathiColors.unavailableSurface,
                         avatar: const Icon(
                           Icons.check_circle,
                           size: 16,
@@ -875,15 +875,15 @@ class _MerchantHoursCoverageScreenState
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: state.acceptsRequests
-                        ? AbashyakaColors.success.withValues(alpha: 0.1)
-                        : AbashyakaColors.error.withValues(alpha: 0.1),
+                        ? OdSaathiColors.success.withValues(alpha: 0.1)
+                        : OdSaathiColors.error.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     state.acceptsRequests ? Icons.flash_on : Icons.flash_off,
                     color: state.acceptsRequests
-                        ? AbashyakaColors.success
-                        : AbashyakaColors.error,
+                        ? OdSaathiColors.success
+                        : OdSaathiColors.error,
                     size: 24,
                   ),
                 ),
@@ -897,7 +897,7 @@ class _MerchantHoursCoverageScreenState
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -907,7 +907,7 @@ class _MerchantHoursCoverageScreenState
                             : 'Currently paused for new service requests',
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     ],
@@ -938,9 +938,9 @@ class _MerchantHoursCoverageScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         border: const Border(
-          top: BorderSide(color: AbashyakaColors.aquaSilverBorder),
+          top: BorderSide(color: OdSaathiColors.aquaSilverBorder),
         ),
         boxShadow: [
           BoxShadow(
@@ -971,7 +971,7 @@ class _MerchantHoursCoverageScreenState
                     height: 24,
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
-                      color: context.abashyaka.card,
+                      color: context.odsaathi.card,
                     ),
                   )
                 : Text(

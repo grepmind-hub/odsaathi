@@ -6,15 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:dio/dio.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/screens/home_screen.dart';
-import 'package:abashyaka_mobile/core/screens/home_new_near_you_screen.dart';
-import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/utils/contact_actions.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/screens/home_screen.dart';
+import 'package:odsaathi_mobile/core/screens/home_new_near_you_screen.dart';
+import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/utils/contact_actions.dart';
 
 /// Real merchant catalog widgets + real HTTP persistence on the Android emulator.
 /// Authentication uses generated local OTP accounts; device secure storage is untouched.

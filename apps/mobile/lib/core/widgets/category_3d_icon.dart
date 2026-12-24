@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
+import '../theme/odsaathi_colors.dart';
 
 /// Renders a category icon with 3D styling or asset support.
-/// Maps all 18 Abashyaka Top-Level Categories to official 3D assets
+/// Maps all 18 OdSaathi Top-Level Categories to official 3D assets
 /// with graceful fallback to styled vector glyphs.
 class Category3DIcon extends StatelessWidget {
   final String categoryId;
@@ -94,11 +94,11 @@ class Category3DIcon extends StatelessWidget {
     if (lower.contains('beauty') ||
         lower.contains('salon') ||
         lower.contains('spa')) {
-      return 'assets/abashyaka/categories/cat_appointments_booking.png';
+      return 'assets/odsaathi/categories/cat_appointments_booking.png';
     }
     // 16. Events & Catering
     if (lower.contains('event') || lower.contains('cater')) {
-      return 'assets/abashyaka/categories/cat_events_local.png';
+      return 'assets/odsaathi/categories/cat_events_local.png';
     }
     // More / All
     if (lower.contains('more') || lower.contains('all')) {
@@ -111,7 +111,7 @@ class Category3DIcon extends StatelessWidget {
   Widget _buildFallbackIcon(String id) {
     final lower = id.toLowerCase();
     IconData iconData = Icons.category_rounded;
-    Color iconColor = AbashyakaColors.metallicTeal;
+    Color iconColor = OdSaathiColors.metallicTeal;
 
     if (lower.contains('food') || lower.contains('restaurant')) {
       iconData = Icons.lunch_dining_rounded;
@@ -130,7 +130,7 @@ class Category3DIcon extends StatelessWidget {
       iconColor = const Color(0xFFF4B942);
     } else if (lower.contains('serv')) {
       iconData = Icons.build_circle_rounded;
-      iconColor = AbashyakaColors.metallicTeal;
+      iconColor = OdSaathiColors.metallicTeal;
     } else if (lower.contains('electr')) {
       iconData = Icons.devices_rounded;
       iconColor = const Color(0xFF4F46E5);
@@ -142,7 +142,7 @@ class Category3DIcon extends StatelessWidget {
       iconColor = const Color(0xFFE11D48);
     } else if (lower.contains('hotel') || lower.contains('stay')) {
       iconData = Icons.hotel_rounded;
-      iconColor = AbashyakaColors.signatureTeal;
+      iconColor = OdSaathiColors.signatureTeal;
     } else if (lower.contains('fit') || lower.contains('gym')) {
       iconData = Icons.fitness_center_rounded;
       iconColor = const Color(0xFFD97706);
@@ -151,7 +151,7 @@ class Category3DIcon extends StatelessWidget {
       iconColor = const Color(0xFFDB2777);
     } else if (lower.contains('auto')) {
       iconData = Icons.directions_car_filled_rounded;
-      iconColor = AbashyakaColors.signatureTeal;
+      iconColor = OdSaathiColors.signatureTeal;
     } else if (lower.contains('edu') || lower.contains('school')) {
       iconData = Icons.school_rounded;
       iconColor = const Color(0xFF2563EB);
@@ -169,7 +169,7 @@ class Category3DIcon extends StatelessWidget {
       iconColor = const Color(0xFFB45309);
     } else if (lower.contains('more') || lower.contains('all')) {
       iconData = Icons.grid_view_rounded;
-      iconColor = AbashyakaColors.metallicTeal;
+      iconColor = OdSaathiColors.metallicTeal;
     }
 
     return Container(

@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/database"
 )
 
 const (
@@ -192,9 +192,9 @@ func handleAssignServiceTechnician(_ *notifications.Hub) authedHandler {
 
 		writeJSON(w, http.StatusOK, envelope{
 			"data": map[string]interface{}{
-				"id":                   reqID,
-				"assigned_member_id":   memberID,
-				"assigned_member_name": name,
+				"id":                    reqID,
+				"assigned_member_id":    memberID,
+				"assigned_member_name":  name,
 				"assigned_member_phone": phone,
 			},
 			"meta": map[string]string{"request_id": "assign-technician"},

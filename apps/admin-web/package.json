@@ -1,8 +1,8 @@
 {
-  "name": "abashyaka-admin-web",
+  "name": "odsaathi-admin-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Abashyaka administrator portal (Next.js + TypeScript + Tailwind)",
+  "description": "OdSaathi administrator portal (Next.js + TypeScript + Tailwind)",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

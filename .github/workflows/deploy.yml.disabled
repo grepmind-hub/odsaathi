@@ -1,4 +1,4 @@
-# Abashyaka deploy (Phase 9B.5 skeleton — ACTIVATION PENDING 9B.8).
+# OdSaathi deploy (Phase 9B.5 skeleton — ACTIVATION PENDING 9B.8).
 #
 # Safety properties (audit §11):
 # - Manual dispatch ONLY. Never auto-deploys on push.
@@ -38,12 +38,12 @@ jobs:
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           for svc in api customer merchant admin; do
-            docker pull "ghcr.io/${{ github.repository_owner }}/abashyaka-hub-${svc}:${{ inputs.image_sha }}"
+            docker pull "ghcr.io/${{ github.repository_owner }}/odsaathi-hub-${svc}:${{ inputs.image_sha }}"
           done
 
       # ACTIVATION (9B.8): replace the next step with the real rollout, e.g.
       #   ssh deploy@${{ vars.STAGING_HOST }} \
-      #     "cd /opt/abashyaka && docker compose pull && docker compose up -d --no-deps api customer merchant admin nginx"
+      #     "cd /opt/odsaathi && docker compose pull && docker compose up -d --no-deps api customer merchant admin nginx"
       # preceded by the standard pre-deploy backup + migration preflight.
       - name: Deploy to staging (pending 9B.8 wiring)
         run: |

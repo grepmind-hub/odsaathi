@@ -5,19 +5,19 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/models/customer_order.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/billing_pdf_viewer_screen.dart';
-import 'package:abashyaka_mobile/core/services/billing_document_service.dart';
-import 'package:abashyaka_mobile/core/network/customer_order_sse.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_payment_card.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/category_placeholder.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/models/customer_order.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/billing_pdf_viewer_screen.dart';
+import 'package:odsaathi_mobile/core/services/billing_document_service.dart';
+import 'package:odsaathi_mobile/core/network/customer_order_sse.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_payment_card.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
 
 part 'order_tracking/order_timeline_widgets.dart';
 
@@ -435,7 +435,7 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
     }
     final order = _order!;
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         leading: Navigator.canPop(context)
             ? IconButton(
@@ -446,8 +446,8 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
             : null,
         title: const Text('Order details'),
         elevation: 0,
-        backgroundColor: context.abashyaka.card,
-        foregroundColor: context.abashyaka.textPrimary,
+        backgroundColor: context.odsaathi.card,
+        foregroundColor: context.odsaathi.textPrimary,
         actions: [
           IconButton(
             onPressed: _loading ? null : () => _loadOrder(),
@@ -496,7 +496,7 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
                   onPressed: _showDeliveryCode,
                   style: FilledButton.styleFrom(
                     backgroundColor: AppTheme.emerald,
-                    foregroundColor: AbashyakaColors.pureWhite,
+                    foregroundColor: OdSaathiColors.pureWhite,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -553,7 +553,7 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
                 onPressed: _reordering ? null : () => _reorder(order),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppTheme.emerald,
-                  foregroundColor: AbashyakaColors.pureWhite,
+                  foregroundColor: OdSaathiColors.pureWhite,
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -564,7 +564,7 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
                         dimension: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                         ),
                       )
                     : const Icon(Icons.replay_rounded, size: 18),
@@ -578,9 +578,9 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
             OutlinedButton.icon(
               onPressed: _supportSubmitting ? null : _showSupportForm,
               style: OutlinedButton.styleFrom(
-                foregroundColor: context.abashyaka.textSecondary,
-                side: BorderSide(color: context.abashyaka.border),
-                backgroundColor: context.abashyaka.card,
+                foregroundColor: context.odsaathi.textSecondary,
+                side: BorderSide(color: context.odsaathi.border),
+                backgroundColor: context.odsaathi.card,
                 padding: const EdgeInsets.symmetric(vertical: 13),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -769,7 +769,7 @@ class _SummaryCard extends StatelessWidget {
       OrderType.platformOrder =>
         order.platformVertical == 'grocery'
             ? 'Grocery delivery'
-            : 'Abashyaka Food delivery',
+            : 'OdSaathi Food delivery',
       OrderType.tableReservation => 'Table reservation',
       OrderType.hotelBooking => 'Hotel stay',
       OrderType.serviceBooking => 'Service booking',
@@ -784,9 +784,9 @@ class _SummaryCard extends StatelessWidget {
       statusIcon,
     ) = switch (order.status) {
       OrderStatus.delivered || OrderStatus.completed => (
-        context.abashyaka.successSurface,
-        context.abashyaka.success.withValues(alpha: 0.25),
-        context.abashyaka.success,
+        context.odsaathi.successSurface,
+        context.odsaathi.success.withValues(alpha: 0.25),
+        context.odsaathi.success,
         Icons.check_circle_rounded,
       ),
       OrderStatus.cancelled || OrderStatus.rejected => (
@@ -798,15 +798,15 @@ class _SummaryCard extends StatelessWidget {
       OrderStatus.readyForPickup ||
       OrderStatus.preparing ||
       OrderStatus.accepted => (
-        context.abashyaka.warningSurface,
-        context.abashyaka.warning.withValues(alpha: 0.25),
-        context.abashyaka.warning,
+        context.odsaathi.warningSurface,
+        context.odsaathi.warning.withValues(alpha: 0.25),
+        context.odsaathi.warning,
         Icons.schedule_rounded,
       ),
       _ => (
-        context.abashyaka.successSurface,
-        context.abashyaka.success.withValues(alpha: 0.25),
-        context.abashyaka.success,
+        context.odsaathi.successSurface,
+        context.odsaathi.success.withValues(alpha: 0.25),
+        context.odsaathi.success,
         Icons.receipt_rounded,
       ),
     };
@@ -844,7 +844,7 @@ class _SummaryCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -852,7 +852,7 @@ class _SummaryCard extends StatelessWidget {
                       '$kind · $formattedDate',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -898,9 +898,9 @@ class _SummaryCard extends StatelessWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: context.abashyaka.cardElevated,
+                    color: context.odsaathi.cardElevated,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: context.abashyaka.border),
+                    border: Border.all(color: context.odsaathi.border),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -908,7 +908,7 @@ class _SummaryCard extends StatelessWidget {
                       Icon(
                         Icons.tag_rounded,
                         size: 13,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                       const SizedBox(width: 3),
                       Text(
@@ -916,7 +916,7 @@ class _SummaryCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                           letterSpacing: 0.4,
                         ),
                       ),
@@ -945,15 +945,15 @@ class _DeliveryTruthCard extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: context.abashyaka.successSurface,
+                color: context.odsaathi.successSurface,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: context.abashyaka.success.withValues(alpha: 0.25),
+                  color: context.odsaathi.success.withValues(alpha: 0.25),
                 ),
               ),
               child: Icon(
                 Icons.update_rounded,
-                color: context.abashyaka.success,
+                color: context.odsaathi.success,
                 size: 18,
               ),
             ),
@@ -963,7 +963,7 @@ class _DeliveryTruthCard extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 15,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
           ],
@@ -976,21 +976,21 @@ class _DeliveryTruthCard extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           'Live rider location is not available for this order.',
           style: TextStyle(
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
             fontSize: 12,
           ),
         ),
         if (order.deliveryAddress?.isNotEmpty == true) ...[
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Divider(height: 1, color: context.abashyaka.border),
+            child: Divider(height: 1, color: context.odsaathi.border),
           ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -999,12 +999,12 @@ class _DeliveryTruthCard extends StatelessWidget {
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: context.abashyaka.successSurface,
+                  color: context.odsaathi.successSurface,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
                   Icons.location_on_outlined,
-                  color: context.abashyaka.success,
+                  color: context.odsaathi.success,
                   size: 17,
                 ),
               ),
@@ -1018,7 +1018,7 @@ class _DeliveryTruthCard extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -1026,7 +1026,7 @@ class _DeliveryTruthCard extends StatelessWidget {
                       order.deliveryAddress!,
                       style: TextStyle(
                         fontSize: 13,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                         height: 1.35,
                       ),
                     ),
@@ -1059,15 +1059,15 @@ class _DispatchStatusCard extends StatelessWidget {
           width: 42,
           height: 42,
           decoration: BoxDecoration(
-            color: context.abashyaka.successSurface,
+            color: context.odsaathi.successSurface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: context.abashyaka.success.withValues(alpha: 0.25),
+              color: context.odsaathi.success.withValues(alpha: 0.25),
             ),
           ),
           child: Icon(
             Icons.delivery_dining_rounded,
-            color: context.abashyaka.success,
+            color: context.odsaathi.success,
             size: 24,
           ),
         ),
@@ -1081,7 +1081,7 @@ class _DispatchStatusCard extends StatelessWidget {
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 15,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
               const SizedBox(height: 5),
@@ -1093,7 +1093,7 @@ class _DispatchStatusCard extends StatelessWidget {
                 ),
                 style: TextStyle(
                   fontSize: 13,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   height: 1.35,
                 ),
               ),
@@ -1101,7 +1101,7 @@ class _DispatchStatusCard extends StatelessWidget {
               Text(
                 'Rider location and delivery time are not available yet.',
                 style: TextStyle(
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   fontSize: 11,
                 ),
               ),
@@ -1133,13 +1133,13 @@ class _LiveConnectionCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       decoration: BoxDecoration(
         color: isGood
-            ? context.abashyaka.successSurface
-            : context.abashyaka.warningSurface,
+            ? context.odsaathi.successSurface
+            : context.odsaathi.warningSurface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isGood
-              ? context.abashyaka.success.withValues(alpha: 0.25)
-              : context.abashyaka.warning.withValues(alpha: 0.25),
+              ? context.odsaathi.success.withValues(alpha: 0.25)
+              : context.odsaathi.warning.withValues(alpha: 0.25),
         ),
       ),
       child: Row(
@@ -1149,8 +1149,8 @@ class _LiveConnectionCard extends StatelessWidget {
             height: 28,
             decoration: BoxDecoration(
               color: isGood
-                  ? context.abashyaka.successSurface
-                  : context.abashyaka.warningSurface,
+                  ? context.odsaathi.successSurface
+                  : context.odsaathi.warningSurface,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -1161,8 +1161,8 @@ class _LiveConnectionCard extends StatelessWidget {
                   : Icons.sync_rounded,
               size: 16,
               color: isGood
-                  ? context.abashyaka.success
-                  : context.abashyaka.warning,
+                  ? context.odsaathi.success
+                  : context.odsaathi.warning,
             ),
           ),
           const SizedBox(width: 10),
@@ -1182,8 +1182,8 @@ class _LiveConnectionCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: isGood
-                        ? context.abashyaka.success
-                        : context.abashyaka.warning,
+                        ? context.odsaathi.success
+                        : context.odsaathi.warning,
                   ),
                 ),
                 if (lastUpdatedAt != null)
@@ -1191,8 +1191,8 @@ class _LiveConnectionCard extends StatelessWidget {
                     'Last checked ${TimeOfDay.fromDateTime(lastUpdatedAt!.toLocal()).format(context)}',
                     style: TextStyle(
                       color: isGood
-                          ? context.abashyaka.success.withValues(alpha: 0.8)
-                          : context.abashyaka.warning,
+                          ? context.odsaathi.success.withValues(alpha: 0.8)
+                          : context.odsaathi.warning,
                       fontSize: 11,
                     ),
                   ),
@@ -1221,9 +1221,9 @@ String customerDeliveryDispatchMessage({
   if (riderAssigned) return 'A rider has been assigned to your order.';
   return switch (state) {
     'pending_dispatch' ||
-    'offered' => 'Abashyaka is finding an approved rider for this locality.',
+    'offered' => 'OdSaathi is finding an approved rider for this locality.',
     'no_rider_available' =>
-      'A rider is not available yet. Abashyaka will retry when possible.',
+      'A rider is not available yet. OdSaathi will retry when possible.',
     'not_dispatched' || 'not_started' =>
       'Rider dispatch begins when the partner starts preparing your order.',
     'cancelled' => 'Delivery dispatch was cancelled with this order.',
@@ -1245,16 +1245,16 @@ class _OrderItemsCard extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: context.abashyaka.successSurface,
+                color: context.odsaathi.successSurface,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: context.abashyaka.success.withValues(alpha: 0.25),
+                  color: context.odsaathi.success.withValues(alpha: 0.25),
                 ),
               ),
               child: Icon(
                 Icons.receipt_long_rounded,
                 size: 18,
-                color: context.abashyaka.success,
+                color: context.odsaathi.success,
               ),
             ),
             const SizedBox(width: 10),
@@ -1263,14 +1263,14 @@ class _OrderItemsCard extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 15,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
             const Spacer(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: context.abashyaka.cardElevated,
+                color: context.odsaathi.cardElevated,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
@@ -1278,7 +1278,7 @@ class _OrderItemsCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: context.abashyaka.textMuted,
+                  color: context.odsaathi.textMuted,
                 ),
               ),
             ),
@@ -1296,16 +1296,16 @@ class _OrderItemsCard extends StatelessWidget {
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: context.abashyaka.cardElevated,
+                    color: context.odsaathi.cardElevated,
                     borderRadius: BorderRadius.circular(5),
-                    border: Border.all(color: context.abashyaka.border),
+                    border: Border.all(color: context.odsaathi.border),
                   ),
                   child: Text(
                     '${item.quantity}×',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 ),
@@ -1316,7 +1316,7 @@ class _OrderItemsCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                 ),
@@ -1325,7 +1325,7 @@ class _OrderItemsCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ],
@@ -1333,7 +1333,7 @@ class _OrderItemsCard extends StatelessWidget {
           ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Divider(height: 1, color: context.abashyaka.border),
+          child: Divider(height: 1, color: context.odsaathi.border),
         ),
         if (order.taxBreakdown case final tb?) ...[
           _MoneyRow(
@@ -1360,7 +1360,7 @@ class _OrderItemsCard extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Divider(height: 1, color: context.abashyaka.border),
+            child: Divider(height: 1, color: context.odsaathi.border),
           ),
           _MoneyRow(
             label: 'Taxable value',
@@ -1399,7 +1399,7 @@ class _OrderItemsCard extends StatelessWidget {
         ],
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Divider(height: 1, color: context.abashyaka.border),
+          child: Divider(height: 1, color: context.odsaathi.border),
         ),
         _MoneyRow(
           label: 'Total',
@@ -1416,7 +1416,7 @@ class _OrderItemsCard extends StatelessWidget {
               'Includes ₹${order.tax.toStringAsFixed(2)} in total GST. Inclusive GST is not charged twice.',
               style: TextStyle(
                 fontSize: 11.5,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           ),
@@ -1472,8 +1472,8 @@ class _MoneyRow extends StatelessWidget {
             fontSize: highlight ? 15 : 13,
             fontWeight: bold ? FontWeight.w800 : FontWeight.normal,
             color: highlight
-                ? context.abashyaka.textPrimary
-                : context.abashyaka.textSecondary,
+                ? context.odsaathi.textPrimary
+                : context.odsaathi.textSecondary,
           ),
         ),
         Text(
@@ -1482,8 +1482,8 @@ class _MoneyRow extends StatelessWidget {
             fontSize: highlight ? 16 : 13,
             fontWeight: bold ? FontWeight.w800 : FontWeight.normal,
             color: highlight
-                ? context.abashyaka.success
-                : context.abashyaka.textPrimary,
+                ? context.odsaathi.success
+                : context.odsaathi.textPrimary,
           ),
         ),
       ],
@@ -1498,9 +1498,9 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 14),
     decoration: BoxDecoration(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: context.abashyaka.border, width: 1.2),
+      border: Border.all(color: context.odsaathi.border, width: 1.2),
       boxShadow: [
         BoxShadow(
           color: Colors.black.withValues(alpha: 0.03),
@@ -1532,7 +1532,7 @@ class _LoadFailure extends StatelessWidget {
           Icon(
             notFound ? Icons.receipt_long_outlined : Icons.cloud_off_outlined,
             size: 48,
-            color: context.abashyaka.accent,
+            color: context.odsaathi.accent,
           ),
           const SizedBox(height: 12),
           Text(
@@ -1546,7 +1546,7 @@ class _LoadFailure extends StatelessWidget {
             FilledButton.icon(
               style: FilledButton.styleFrom(
                 backgroundColor: AppTheme.emerald,
-                foregroundColor: AbashyakaColors.pureWhite,
+                foregroundColor: OdSaathiColors.pureWhite,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),

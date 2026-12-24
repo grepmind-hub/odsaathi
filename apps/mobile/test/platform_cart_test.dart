@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/platform_catalog.dart';
-import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
+import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
+import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
 
 class _MemoryStorage implements PlatformCartStorage {
   final values = <String, String>{};

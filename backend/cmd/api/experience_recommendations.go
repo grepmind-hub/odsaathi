@@ -10,9 +10,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/lib/pq"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/experience"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/experience"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.5 — recommendation endpoint + admin settings/placements.

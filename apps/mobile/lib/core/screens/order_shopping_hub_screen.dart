@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/models/platform_catalog.dart';
-import 'package:abashyaka_mobile/core/models/customer_order.dart';
-import 'package:abashyaka_mobile/core/providers/platform_catalog_provider.dart';
-import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/screens/order_history_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
-import 'package:abashyaka_mobile/core/screens/platform_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/screens/platform_product_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/platform_cart_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
+import 'package:odsaathi_mobile/core/models/customer_order.dart';
+import 'package:odsaathi_mobile/core/providers/platform_catalog_provider.dart';
+import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/screens/order_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_tracking_screen.dart';
+import 'package:odsaathi_mobile/core/screens/platform_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/screens/platform_product_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/platform_cart_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
 
 class OrderShoppingHubScreen extends ConsumerStatefulWidget {
   const OrderShoppingHubScreen({super.key});
@@ -158,7 +158,7 @@ class _OrderShoppingHubScreenState
     final foodProducts = backendFoodState.valueOrNull?.products ?? const [];
     final groceryProducts = backendGroceryState.valueOrNull?.products ?? const [];
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       bottomNavigationBar: totalCartItems > 0
           ? Container(
               color: Colors.transparent,
@@ -363,14 +363,14 @@ class _OrderShoppingHubScreenState
                     const SizedBox(height: 12),
                     const Row(
                       children: [
-                        AbashyakaLogoMark(
+                        OdSaathiLogoMark(
                           size: 28,
-                          badgeColor: AbashyakaColors.pureWhite,
-                          letterColor: AbashyakaColors.signatureTeal,
+                          badgeColor: OdSaathiColors.pureWhite,
+                          letterColor: OdSaathiColors.signatureTeal,
                         ),
                         SizedBox(width: 8),
                         Text(
-                          'Order on Abashyaka',
+                          'Order on OdSaathi',
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
@@ -384,7 +384,7 @@ class _OrderShoppingHubScreenState
                       opacity: 0.0,
                       child: SizedBox(
                         height: 0,
-                        child: Text('Order on Abashyaka'),
+                        child: Text('Order on OdSaathi'),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -472,7 +472,7 @@ class _OrderShoppingHubScreenState
                         subtitle: 'Explore nearby restaurants',
                         bgColor: const Color(0xFFFFF3E8),
                         borderColor: const Color(0xFFFED7AA),
-                        imageAsset: 'assets/abashyaka/trending_restaurants.png',
+                        imageAsset: 'assets/odsaathi/trending_restaurants.png',
                         onTap: () => _openCatalog(context, 'food', location),
                       ),
                     ),
@@ -484,7 +484,7 @@ class _OrderShoppingHubScreenState
                         subtitle: 'Shop nearby stores',
                         bgColor: const Color(0xFFE8F5EF),
                         borderColor: const Color(0xFFA7F3D0),
-                        imageAsset: 'assets/abashyaka/trending_groceries.png',
+                        imageAsset: 'assets/odsaathi/trending_groceries.png',
                         onTap: () => _openCatalog(context, 'grocery', location),
                       ),
                     ),
@@ -498,10 +498,10 @@ class _OrderShoppingHubScreenState
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
                 child: Material(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(color: context.abashyaka.border),
+                    side: BorderSide(color: context.odsaathi.border),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: _HubAction(
@@ -603,10 +603,10 @@ class _OrderShoppingHubScreenState
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 22, 16, 32),
                 child: Material(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18),
-                    side: BorderSide(color: context.abashyaka.border),
+                    side: BorderSide(color: context.odsaathi.border),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Column(
@@ -622,7 +622,7 @@ class _OrderShoppingHubScreenState
                         height: 1,
                         indent: 18,
                         endIndent: 18,
-                        color: context.abashyaka.border,
+                        color: context.odsaathi.border,
                       ),
                       _HubAction(
                         keyName: 'orders_history_entry',
@@ -875,13 +875,13 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           title,
-          style: AbashyakaTypography.sectionTitle(
+          style: OdSaathiTypography.sectionTitle(
             color: palette.textPrimary,
             fontSize: 16.5,
           ),
@@ -900,7 +900,7 @@ class _SectionHeader extends StatelessWidget {
               children: [
                 Text(
                   'See all',
-                  style: AbashyakaTypography.categoryLabel(
+                  style: OdSaathiTypography.categoryLabel(
                     color: palette.accent,
                     fontSize: 12,
                   ).copyWith(fontWeight: FontWeight.w700),
@@ -1061,7 +1061,7 @@ class _FoodGridCard extends ConsumerWidget {
         ? product.imageUrls.first
         : null;
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final unitBadge = defaultVariant?.unitLabel.isNotEmpty == true
         ? defaultVariant!.unitLabel
         : '1 Serving';
@@ -1071,7 +1071,7 @@ class _FoodGridCard extends ConsumerWidget {
         color: palette.card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: palette.border),
-        boxShadow: palette.isDark ? null : AbashyakaShadows.card,
+        boxShadow: palette.isDark ? null : OdSaathiShadows.card,
       ),
       child: Material(
         color: Colors.transparent,
@@ -1154,8 +1154,8 @@ class _FoodGridCard extends ConsumerWidget {
                           ),
                           child: Text(
                             unitBadge,
-                            style: AbashyakaTypography.categoryLabel(
-                              color: AbashyakaColors.pureWhite,
+                            style: OdSaathiTypography.categoryLabel(
+                              color: OdSaathiColors.pureWhite,
                               fontSize: 9.5,
                             ),
                           ),
@@ -1174,7 +1174,7 @@ class _FoodGridCard extends ConsumerWidget {
                           child: const Icon(
                             Icons.local_fire_department_rounded,
                             size: 13,
-                            color: AbashyakaColors.metallicGold,
+                            color: OdSaathiColors.metallicGold,
                           ),
                         ),
                       ),
@@ -1191,7 +1191,7 @@ class _FoodGridCard extends ConsumerWidget {
                       product.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AbashyakaTypography.cardTitle(
+                      style: OdSaathiTypography.cardTitle(
                         color: palette.textPrimary,
                         fontSize: 13,
                       ).copyWith(fontWeight: FontWeight.w700),
@@ -1203,7 +1203,7 @@ class _FoodGridCard extends ConsumerWidget {
                           : 'Restaurant menu',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AbashyakaTypography.supportingText(
+                      style: OdSaathiTypography.supportingText(
                         color: palette.textMuted,
                         fontSize: 11,
                       ),
@@ -1214,7 +1214,7 @@ class _FoodGridCard extends ConsumerWidget {
                       children: [
                         Text(
                           '₹${(price / 100).toStringAsFixed(0)}',
-                          style: AbashyakaTypography.cardTitle(
+                          style: OdSaathiTypography.cardTitle(
                             color: palette.textPrimary,
                             fontSize: 14.5,
                           ).copyWith(fontWeight: FontWeight.w800),
@@ -1247,7 +1247,7 @@ class _FoodGridCard extends ConsumerWidget {
                               ),
                               child: Text(
                                 'ADD +',
-                                style: AbashyakaTypography.buttonText(
+                                style: OdSaathiTypography.buttonText(
                                   color: palette.accent,
                                   fontSize: 11,
                                 ),
@@ -1259,7 +1259,7 @@ class _FoodGridCard extends ConsumerWidget {
                             height: 28,
                             width: 72,
                             decoration: BoxDecoration(
-                              gradient: AbashyakaGradients.metallicButton,
+                              gradient: OdSaathiGradients.metallicButton,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Row(
@@ -1282,13 +1282,13 @@ class _FoodGridCard extends ConsumerWidget {
                                   },
                                   child: const Icon(
                                     Icons.remove,
-                                    color: AbashyakaColors.pureWhite,
+                                    color: OdSaathiColors.pureWhite,
                                     size: 14,
                                   ),
                                 ),
                                 Text(
                                   '$currentQty',
-                                  style: AbashyakaTypography.buttonText(
+                                  style: OdSaathiTypography.buttonText(
                                     fontSize: 12,
                                   ),
                                 ),
@@ -1306,7 +1306,7 @@ class _FoodGridCard extends ConsumerWidget {
                                   },
                                   child: const Icon(
                                     Icons.add,
-                                    color: AbashyakaColors.pureWhite,
+                                    color: OdSaathiColors.pureWhite,
                                     size: 14,
                                   ),
                                 ),
@@ -1367,14 +1367,14 @@ class _GroceryGridCard extends ConsumerWidget {
         ? product.imageUrls.first
         : null;
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
 
     return Container(
       decoration: BoxDecoration(
         color: palette.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: palette.border),
-        boxShadow: palette.isDark ? null : AbashyakaShadows.card,
+        boxShadow: palette.isDark ? null : OdSaathiShadows.card,
       ),
       child: Material(
         color: Colors.transparent,
@@ -1437,7 +1437,7 @@ class _GroceryGridCard extends ConsumerWidget {
                           ),
                           child: Text(
                             unitLabel,
-                            style: AbashyakaTypography.categoryLabel(
+                            style: OdSaathiTypography.categoryLabel(
                               color: palette.accent,
                               fontSize: 9,
                             ).copyWith(fontWeight: FontWeight.w700),
@@ -1457,7 +1457,7 @@ class _GroceryGridCard extends ConsumerWidget {
                       product.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AbashyakaTypography.cardTitle(
+                      style: OdSaathiTypography.cardTitle(
                         color: palette.textPrimary,
                         fontSize: 11.5,
                       ).copyWith(fontWeight: FontWeight.w700),
@@ -1465,7 +1465,7 @@ class _GroceryGridCard extends ConsumerWidget {
                     const SizedBox(height: 3),
                     Text(
                       '₹${(price / 100).toStringAsFixed(0)}',
-                      style: AbashyakaTypography.cardTitle(
+                      style: OdSaathiTypography.cardTitle(
                         color: palette.textPrimary,
                         fontSize: 13,
                       ).copyWith(fontWeight: FontWeight.w800),
@@ -1497,7 +1497,7 @@ class _GroceryGridCard extends ConsumerWidget {
                           ),
                           child: Text(
                             'ADD +',
-                            style: AbashyakaTypography.buttonText(
+                            style: OdSaathiTypography.buttonText(
                               color: palette.accent,
                               fontSize: 10.5,
                             ),
@@ -1509,7 +1509,7 @@ class _GroceryGridCard extends ConsumerWidget {
                         height: 27,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          gradient: AbashyakaGradients.metallicButton,
+                          gradient: OdSaathiGradients.metallicButton,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -1531,13 +1531,13 @@ class _GroceryGridCard extends ConsumerWidget {
                               },
                               child: const Icon(
                                 Icons.remove,
-                                color: AbashyakaColors.pureWhite,
+                                color: OdSaathiColors.pureWhite,
                                 size: 12,
                               ),
                             ),
                             Text(
                               '$currentQty',
-                              style: AbashyakaTypography.buttonText(
+                              style: OdSaathiTypography.buttonText(
                                 fontSize: 11,
                               ),
                             ),
@@ -1554,7 +1554,7 @@ class _GroceryGridCard extends ConsumerWidget {
                               },
                               child: const Icon(
                                 Icons.add,
-                                color: AbashyakaColors.pureWhite,
+                                color: OdSaathiColors.pureWhite,
                                 size: 12,
                               ),
                             ),
@@ -1589,7 +1589,7 @@ class _HubAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return ListTile(
       key: ValueKey(keyName),
       minVerticalPadding: 13,
@@ -1599,11 +1599,11 @@ class _HubAction extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: AbashyakaTypography.cardTitle(color: palette.textPrimary),
+        style: OdSaathiTypography.cardTitle(color: palette.textPrimary),
       ),
       subtitle: Text(
         subtitle,
-        style: AbashyakaTypography.supportingText(color: palette.textMuted),
+        style: OdSaathiTypography.supportingText(color: palette.textMuted),
       ),
       trailing: Icon(Icons.chevron_right_rounded, color: palette.textMuted),
       onTap: onTap,

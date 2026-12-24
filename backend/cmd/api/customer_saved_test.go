@@ -8,10 +8,10 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestCustomerSavedItemsFollowsRecentlyViewed covers Phase 8C.7: typed

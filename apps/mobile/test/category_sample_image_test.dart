@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/utils/category_sample_image.dart';
+import 'package:odsaathi_mobile/core/utils/category_sample_image.dart';
 
 void main() {
   test(

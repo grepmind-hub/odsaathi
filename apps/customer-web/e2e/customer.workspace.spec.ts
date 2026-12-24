@@ -20,7 +20,7 @@ test.describe('Customer Website entry', () => {
 
   test('login offers the mobile-number OTP flow without demo credentials', async ({ page }) => {
     await page.goto('login');
-    await expect(page.getByText('Sign in to Abashyaka')).toBeVisible();
+    await expect(page.getByText('Sign in to OdSaathi')).toBeVisible();
     await page.getByPlaceholder(/Enter 6-digit PIN code|୬-ଅଙ୍କ ପିନ୍ କୋଡ୍ ଦିଅନ୍ତୁ/).fill('754023');
     await page.getByRole('button', { name: /^Check$|^ଯାଞ୍ଚ$/ }).click();
     await expect(page.getByLabel('Mobile number')).toBeVisible({ timeout: 10000 });

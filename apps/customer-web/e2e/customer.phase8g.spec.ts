@@ -91,7 +91,7 @@ test.describe('Customer Website Phase 8G Acceptance', () => {
     page,
   }) => {
     await page.goto('login');
-    await expect(page.getByRole('heading', { name: /Sign in to Abashyaka/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Sign in to OdSaathi/i })).toBeVisible();
 
     const pinInput = page.getByPlaceholder(/Enter 6-digit PIN code|୬-ଅଙ୍କ ପିନ୍ କୋଡ୍ ଦିଅନ୍ତୁ/);
     await pinInput.fill('751001');

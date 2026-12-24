@@ -96,7 +96,7 @@ export function MerchantComplianceView({ businessId, canEdit }: { businessId: st
       });
       setLegalName('');
       setGstin('');
-      setNotice('Tax profile submitted for Abashyaka Admin verification.');
+      setNotice('Tax profile submitted for OdSaathi Admin verification.');
       await load();
     } catch (e: any) {
       setError(e?.message || 'Failed to submit tax profile.');
@@ -133,7 +133,7 @@ export function MerchantComplianceView({ businessId, canEdit }: { businessId: st
           <p className="text-xs font-bold uppercase tracking-[.14em] text-teal-700">Compliance · Stage 1</p>
           <h2 className="mt-1 text-2xl font-bold">Tax profile &amp; business licences</h2>
           <p className="mt-1 text-sm text-slateText-secondary">
-            Submissions are reviewed by Abashyaka Admin. Merchant entries cannot publish tax rules or override statutory liability.
+            Submissions are reviewed by OdSaathi Admin. Merchant entries cannot publish tax rules or override statutory liability.
           </p>
         </div>
         <button
@@ -240,7 +240,7 @@ export function MerchantComplianceView({ businessId, canEdit }: { businessId: st
                   onClick={async () => {
                     try {
                       const res = await fetch(`/api/v1/merchant/businesses/${businessId}/billing/documents/${d.id}/pdf`, {
-                        headers: { 'X-Abashyaka-Client': 'web' },
+                        headers: { 'X-OdSaathi-Client': 'web' },
                       });
                       if (!res.ok) throw new Error('PDF download failed');
                       const blob = await res.blob();

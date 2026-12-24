@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../theme/abashyaka_palette.dart';
+import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
 
 class AppointmentHistoryScreen extends ConsumerStatefulWidget {
   const AppointmentHistoryScreen({super.key});
@@ -86,7 +86,7 @@ class _AppointmentHistoryScreenState
       'AppointmentHistoryScreen build: loading=$_loading error=$_error items=${_items.length}',
     );
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -96,8 +96,8 @@ class _AppointmentHistoryScreenState
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    AbashyakaColors.darkOceanTeal,
-                    AbashyakaColors.signatureTeal,
+                    OdSaathiColors.darkOceanTeal,
+                    OdSaathiColors.signatureTeal,
                   ],
                 ),
                 borderRadius: BorderRadius.vertical(
@@ -116,14 +116,14 @@ class _AppointmentHistoryScreenState
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(
                       Icons.arrow_back,
-                      color: AbashyakaColors.pureWhite,
+                      color: OdSaathiColors.pureWhite,
                     ),
                   ),
                   Expanded(
                     child: Text(
                       HealthcareStrings.t(locale, 'my_appointments'),
                       style: const TextStyle(
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                       ),
@@ -133,7 +133,7 @@ class _AppointmentHistoryScreenState
                     onPressed: _load,
                     icon: const Icon(
                       Icons.refresh,
-                      color: AbashyakaColors.pureWhite,
+                      color: OdSaathiColors.pureWhite,
                     ),
                   ),
                 ],
@@ -144,7 +144,7 @@ class _AppointmentHistoryScreenState
             const SliverFillRemaining(
               child: Center(
                 child: CircularProgressIndicator(
-                  color: AbashyakaColors.signatureTeal,
+                  color: OdSaathiColors.signatureTeal,
                 ),
               ),
             )
@@ -194,9 +194,9 @@ class _AppointmentHistoryScreenState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,7 +210,7 @@ class _AppointmentHistoryScreenState
                   style: TextStyle(
                     fontSize: 15.5,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ),
@@ -228,7 +228,7 @@ class _AppointmentHistoryScreenState
                   style: const TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
-                    color: AbashyakaColors.signatureTeal,
+                    color: OdSaathiColors.signatureTeal,
                   ),
                 ),
               ),
@@ -239,7 +239,7 @@ class _AppointmentHistoryScreenState
             '${ap['specialization_name_en'] ?? ''} · ${ap['business_name'] ?? ''}',
             style: TextStyle(
               fontSize: 13,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
           if (ap['local_date_label'] != null)
@@ -250,7 +250,7 @@ class _AppointmentHistoryScreenState
                 style: const TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: AbashyakaColors.metallicTeal,
+                  color: OdSaathiColors.metallicTeal,
                 ),
               ),
             ),
@@ -259,7 +259,7 @@ class _AppointmentHistoryScreenState
             '₹${(feeMinor / 100).round()} · ${HealthcareStrings.t(locale, 'pay_at_location')}',
             style: TextStyle(
               fontSize: 12.5,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
           if (status == 'requested' ||
@@ -277,8 +277,8 @@ class _AppointmentHistoryScreenState
                           onPressed: () => _confirmReschedule(id),
                           style: ElevatedButton.styleFrom(
                             minimumSize: const Size(0, 44),
-                            backgroundColor: AbashyakaColors.signatureTeal,
-                            foregroundColor: AbashyakaColors.pureWhite,
+                            backgroundColor: OdSaathiColors.signatureTeal,
+                            foregroundColor: OdSaathiColors.pureWhite,
                           ),
                           child: Text(
                             HealthcareStrings.t(locale, 'confirm_reschedule'),

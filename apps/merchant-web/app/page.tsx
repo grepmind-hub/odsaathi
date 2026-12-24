@@ -128,7 +128,7 @@ export default function MerchantWorkspacePage() {
     const ownMembership = mappedTeam.find(m => m.userId === user.userId);
     const nextSession = { ...user, role: profile.can_edit_profile ? 'owner' : ownMembership?.role ?? 'staff' };
     setSession(nextSession);
-    localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify(nextSession));
+    localStorage.setItem('odsaathi_merchant_web_session', JSON.stringify(nextSession));
     setCurrentBusiness(mappedBusiness);
     setBusinesses(previous => [mappedBusiness, ...previous.filter(item => item.id !== mappedBusiness.id)]);
     setRequests(mappedRequests);
@@ -168,18 +168,18 @@ export default function MerchantWorkspacePage() {
   }, [applySnapshot]);
 
   useEffect(() => {
-    const saved = localStorage.getItem('abashyaka_merchant_web_session');
+    const saved = localStorage.getItem('odsaathi_merchant_web_session');
     queueMicrotask(() => {
       if (saved && document.cookie.split('; ').some((c) => c.startsWith('ab_signed_in='))) {
         try { const parsed = JSON.parse(saved) as MerchantSession; setSession(parsed); void loadWorkspace(parsed); }
-        catch { localStorage.removeItem('abashyaka_merchant_web_session'); }
-      } else if (localStorage.getItem('abashyaka_merchant_session')) {
-        localStorage.removeItem('abashyaka_merchant_session');
+        catch { localStorage.removeItem('odsaathi_merchant_web_session'); }
+      } else if (localStorage.getItem('odsaathi_merchant_session')) {
+        localStorage.removeItem('odsaathi_merchant_session');
         clearMerchantTokens();
       }
       setIsInitializing(false);
     });
-    const expire = () => { localStorage.removeItem('abashyaka_merchant_web_session'); setSession(null); setCurrentBusiness(null); setShowNewStoreModal(false); showToast('Your secure session expired. Sign in again.'); };
+    const expire = () => { localStorage.removeItem('odsaathi_merchant_web_session'); setSession(null); setCurrentBusiness(null); setShowNewStoreModal(false); showToast('Your secure session expired. Sign in again.'); };
     window.addEventListener('merchant-session-expired', expire);
     return () => window.removeEventListener('merchant-session-expired', expire);
   }, [loadWorkspace, showToast]);
@@ -253,14 +253,14 @@ export default function MerchantWorkspacePage() {
   };
 
   const handleLogin = (newSession: MerchantSession) => {
-    localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify(newSession));
+    localStorage.setItem('odsaathi_merchant_web_session', JSON.stringify(newSession));
     setSession(newSession);
     void loadWorkspace(newSession);
   };
 
   const handleLogout = async () => {
     try { await logoutMerchant(); } catch { /* local credentials are cleared by the API helper */ }
-    localStorage.removeItem('abashyaka_merchant_web_session');
+    localStorage.removeItem('odsaathi_merchant_web_session');
     setSession(null); setCurrentBusiness(null); setRequests([]); setProducts([]); setServices([]); setHours([]); setTeam([]); setOffers([]); setNotifications([]); setActiveTab('overview');
     showToast('Signed out securely.');
   };

@@ -12,8 +12,8 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/api/idtoken"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/devices"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/devices"
 )
 
 type googleVerifyRequest struct {
@@ -31,7 +31,7 @@ type googleVerifyResponse struct {
 	IsNewUser    bool                   `json:"is_new_user"`
 }
 
-// handleGoogleSignIn verifies a Google ID token and issues Abashyaka session tokens.
+// handleGoogleSignIn verifies a Google ID token and issues OdSaathi session tokens.
 // It does not use Firebase Authentication as a second identity system.
 func handleGoogleSignIn(w http.ResponseWriter, r *http.Request, authSvc *auth.Service, deviceSvc *devices.Service, expectedAudience string) {
 	if expectedAudience == "" {

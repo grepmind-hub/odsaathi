@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/screens/order_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_history_screen.dart';
 
 /// Keeps tracking and booking details inside the Orders workspace.
 class OrdersTabNavigator extends StatefulWidget {

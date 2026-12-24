@@ -52,7 +52,7 @@ export function PlatformCatalogView() {
 
   return <section className="space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-4">
-      <div><p className="text-xs font-bold uppercase tracking-[.16em] text-blue-700">Commerce foundation</p><h1 className="mt-1 text-2xl font-bold text-slate-900">Platform catalog</h1><p className="mt-1 max-w-2xl text-sm text-slate-500">Manage Abashyaka-owned Food and Grocery products, prices, service areas, and approved fulfillment partners.</p></div>
+      <div><p className="text-xs font-bold uppercase tracking-[.16em] text-blue-700">Commerce foundation</p><h1 className="mt-1 text-2xl font-bold text-slate-900">Platform catalog</h1><p className="mt-1 max-w-2xl text-sm text-slate-500">Manage OdSaathi-owned Food and Grocery products, prices, service areas, and approved fulfillment partners.</p></div>
       <button className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700" onClick={() => void refresh()}><RefreshCw size={16}/> Refresh</button>
     </header>
     <div className="grid gap-3 sm:grid-cols-3">

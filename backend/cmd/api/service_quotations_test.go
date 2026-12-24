@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestValidateQuotationLines(t *testing.T) {
@@ -45,7 +45,7 @@ func TestValidateQuotationLines(t *testing.T) {
 func quoteTestToken(t *testing.T, secret, subject string) string {
 	t.Helper()
 	tok, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-		Subject: subject, Issuer: "abashyaka",
+		Subject: subject, Issuer: "odsaathi",
 		IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 	}).SignedString([]byte(secret))
 	if err != nil {
@@ -61,7 +61,7 @@ func quoteFixtureTables(t *testing.T, db interface {
 }
 
 // TestServiceQuotationLifecycle exercises create → submit → approve → reject paths
-// against an isolated schema when ABASHYAKA_TEST_DATABASE_URL is configured.
+// against an isolated schema when ODSAATHI_TEST_DATABASE_URL is configured.
 func TestServiceQuotationLifecycle(t *testing.T) {
 	db, _, _, customerID, _, _, _, _, _, _, _ := newAPISecurityFixture(t)
 	var ownerID string

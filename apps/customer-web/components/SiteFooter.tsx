@@ -4,7 +4,7 @@ export function SiteFooter() {
       <div className="page-container grid gap-8 py-10 sm:grid-cols-4">
         <div className="sm:col-span-2">
           <p className="text-base font-extrabold text-teal-deep dark:text-teal-200">
-            Abashyaka <span className="font-bold opacity-80">| ଆବଶ୍ୟକ</span>
+            OdSaathi <span className="font-bold opacity-80">| ଆବଶ୍ୟକ</span>
           </p>
           <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
             Everything nearby. One tap away. Local shops, food, doctors, transport vehicles, services and verified offers across Odisha.
@@ -30,7 +30,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400 dark:border-slate-800">
-        © {new Date().getFullYear()} Abashyaka. Built for neighbourhoods in Odisha.
+        © {new Date().getFullYear()} OdSaathi. Built for neighbourhoods in Odisha.
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://abashyaka.com';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://odsaathi.com';
 const API_BASE = process.env.API_PROXY_TARGET || 'http://api:8080/api/v1';
 
 type DocMeta = {
@@ -33,13 +33,13 @@ export async function generateMetadata({
   const { id } = await params;
   const doc = await fetchDoctorMeta(id);
   const title = doc?.full_name
-    ? `${doc.full_name}${doc.specialization_name_en ? ` — ${doc.specialization_name_en}` : ''} | Abashyaka`
-    : 'Doctor & Clinic | Abashyaka';
+    ? `${doc.full_name}${doc.specialization_name_en ? ` — ${doc.specialization_name_en}` : ''} | OdSaathi`
+    : 'Doctor & Clinic | OdSaathi';
   const description =
     [doc?.specialization_name_en, doc?.qualifications].filter(Boolean).join(' · ') ||
-    'Verified doctor consultation locations & schedules on Abashyaka.';
+    'Verified doctor consultation locations & schedules on OdSaathi.';
   const canonical = `${SITE}/customer/doctors/${id}`;
-  const ogImage = doc?.profile_photo_url?.trim() || `${SITE}/customer/abashyaka_logo.png`;
+  const ogImage = doc?.profile_photo_url?.trim() || `${SITE}/customer/odsaathi_logo.png`;
 
   return {
     title,

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
 
 void main() {
   group('Business Action & Service Classification Tests', () {

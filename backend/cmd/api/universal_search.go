@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Universal search (Phase 8C.2): one grouped response across businesses,

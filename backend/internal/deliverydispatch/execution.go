@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/platformfulfillment"
+	"odsaathi/backend/internal/platformfulfillment"
 )
 
 const verificationTTL = 5 * time.Minute
@@ -379,7 +379,7 @@ func (s *Service) ConfirmDelivery(w http.ResponseWriter, r *http.Request, riderI
 		writeJSON(w, 200, map[string]any{"data": map[string]any{"job_id": jobID, "state": "delivered", "idempotent": true}})
 		return
 	}
-	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.delivered", "Order Delivered", "Your Abashyaka order has been delivered.")
+	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.delivered", "Order Delivered", "Your OdSaathi order has been delivered.")
 	writeJSON(w, 200, map[string]string{"job_id": jobID, "state": "delivered"})
 }
 
@@ -439,7 +439,7 @@ func (s *Service) ReportException(w http.ResponseWriter, r *http.Request, riderI
 		writeFailure(w, err)
 		return
 	}
-	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.exception", "Delivery exception", "The rider reported an issue; Abashyaka operations will review it.")
+	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.exception", "Delivery exception", "The rider reported an issue; OdSaathi operations will review it.")
 	writeJSON(w, 201, map[string]string{"job_id": jobID, "state": in.Type})
 }
 
@@ -507,7 +507,7 @@ func (s *Service) ConfirmReturn(w http.ResponseWriter, r *http.Request, userID s
 		return
 	}
 	if !idempotent {
-		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.return_received", "Return received", "The partner confirmed receipt. Abashyaka is reviewing the order and inventory disposition.")
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.return_received", "Return received", "The partner confirmed receipt. OdSaathi is reviewing the order and inventory disposition.")
 	}
 	writeJSON(w, 200, map[string]any{"data": map[string]any{"job_id": jobID, "order_id": orderID, "state": state, "order_status": orderStatus, "inventory_disposition": inventoryDisposition, "disposition_pending": orderStatus != "returned", "idempotent": idempotent}})
 }
@@ -668,7 +668,7 @@ func (s *Service) ResolveException(w http.ResponseWriter, r *http.Request, admin
 		return
 	}
 	if !replay {
-		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.exception_resolved", "Delivery issue reviewed", "Abashyaka operations recorded a resolution for the delivery issue.")
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.exception_resolved", "Delivery issue reviewed", "OdSaathi operations recorded a resolution for the delivery issue.")
 	}
 	writeJSON(w, 200, map[string]any{"data": response, "idempotent": replay})
 }

@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_manager.dart';
 
 /// Lightweight in-app notification item populated from live FCM foreground messages.
 class InAppNotificationItem {
@@ -34,7 +34,7 @@ class InAppNotificationsNotifier
   InAppNotificationsNotifier() : super(const []);
 
   void addMessage(dynamic payload) {
-    String title = 'Abashyaka Update';
+    String title = 'OdSaathi Update';
     String body = 'You have a new notification.';
     if (payload is Map) {
       title = (payload['title'] ?? payload['notification']?['title'] ?? title)

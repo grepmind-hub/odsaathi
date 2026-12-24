@@ -1,6 +1,6 @@
 # Isolated QA replay for migration 091
 
-`../replay_migrations_091_qa.py` is an **isolated QA-only** replay tool for the pinned 001–116 baseline. It does not apply migrations to an existing development or production database and does not alter the historical 091 file. The policy enrollment in the original 091 is not reproduced; any synthetic policy must be separately provisioned with an approval reference.
+`../replay_migrations_091_qa.py` is an **isolated QA-only** replay tool for the pinned 001–117 baseline. It does not apply migrations to an existing development or production database and does not alter the historical 091 file. The policy enrollment in the original 091 is not reproduced; any synthetic policy must be separately provisioned with an approval reference.
 
 The tool verifies the inventory and SHA-256 of every numbered migration, the historical 091 and its replacement before connecting. It rejects additional, missing or modified migrations. It accepts only the pinned PostGIS image in a specifically named and labeled, unprivileged, tmpfs-backed container with no binds, published ports or external networks. The database must be named `m091_replay_qa`, use a separate strong password, and contain no prior application or replay state. The cluster must contain no other non-template application databases or custom roles.
 

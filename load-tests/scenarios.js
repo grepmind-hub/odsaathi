@@ -2,7 +2,7 @@
 //
 // SAFETY: target ONLY an isolated stack (loopback port of a disposable
 // compose project restored from a dev backup). Never point BASE_URL at
-// api.abashyaka.com or the shared development deployment. See README.md.
+// api.odsaathi.com or the shared development deployment. See README.md.
 //
 // Baseline (executed in 9B.2): read_mix at 25 VU.
 // Prepared but NOT executed by default: SSE hold, quote/order writes,
@@ -11,7 +11,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 const BASE = __ENV.BASE_URL || 'http://127.0.0.1:18089';
-const HOST = { Host: 'api.abashyaka.com' };
+const HOST = { Host: 'api.odsaathi.com' };
 const VUS = parseInt(__ENV.LOAD_VUS || '25', 10);
 const SSE_VUS = parseInt(__ENV.SSE_VUS || '0', 10);
 

@@ -1,17 +1,17 @@
-# Abashyaka alert rules (Phase 9B.2; syntax-validated, delivery deferred to 9B.8).
+# OdSaathi alert rules (Phase 9B.2; syntax-validated, delivery deferred to 9B.8).
 # Metric names are limited to this app's /metrics (9B.2), node-exporter, and
 # Prometheus self-metrics — postgres-exporter series names must be verified
 # against the deployed exporter version at 9B.8 before enabling PG-specific rules.
 groups:
-  - name: abashyaka-api
+  - name: odsaathi-api
     rules:
       - alert: ApiDown
-        expr: up{job="abashyaka-api"} == 0
+        expr: up{job="odsaathi-api"} == 0
         for: 2m
         labels:
           severity: critical
         annotations:
-          summary: "Abashyaka API scrape target down"
+          summary: "OdSaathi API scrape target down"
 
       - alert: HighErrorRate
         expr: |
@@ -57,7 +57,7 @@ groups:
         annotations:
           summary: "Last successful backup older than 26h"
 
-  - name: abashyaka-host
+  - name: odsaathi-host
     rules:
       - alert: CpuSaturation
         expr: 1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) > 0.9

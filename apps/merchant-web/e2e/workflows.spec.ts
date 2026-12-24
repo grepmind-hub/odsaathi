@@ -11,8 +11,8 @@ test('submits an ownership claim, updates custom categories, and reschedules to 
   let categories: { id: string; name: string }[] = [];
   let exceptions: { opens_at: string; closes_at: string; is_closed: boolean }[] = [];
   await page.addInitScript(() => {
-    localStorage.setItem('abashyaka_merchant_token', 'fixture-browser-token');
-    localStorage.setItem('abashyaka_merchant_web_session', JSON.stringify({
+    localStorage.setItem('odsaathi_merchant_token', 'fixture-browser-token');
+    localStorage.setItem('odsaathi_merchant_web_session', JSON.stringify({
       userId: 'owner', name: 'Fixture Owner', phone: '+919900000001', role: 'owner',
     }));
   });

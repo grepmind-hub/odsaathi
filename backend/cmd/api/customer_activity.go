@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.8 — customer convenience: Buy Again / Book Again revalidation

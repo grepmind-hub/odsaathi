@@ -34,10 +34,10 @@ Use `D:\abashyaka-hub` as the preserved source and `D:\odsaathi-code` as the des
 
 ## Preparation checklist
 
-- [ ] Use `ODS-` for newly generated OdSaathi order references. Preserve existing references when reading or displaying orders, and verify both formats in order lookup and display during migration testing.
+- [x] Use `ODS-` for newly generated OdSaathi order references. Existing references remain readable. Include both formats in runtime acceptance.
 - [x] Reconcile Dev 16 and Dev 17 for the source baseline. The Dev 17 SQL changes follow the Dev 16 chain as migrations 113–116.
 - [x] Verify an encrypted recovery copy of the original PostgreSQL database and roles. MinIO backup is outside the Phase 00 completion criteria. See the [Phase 00 recovery inventory](docs/migration/phase-00-source-inventory.md#recovery-inventory).
 - [x] Import the reviewed files into the clean repository with their dependency manifests, lockfiles and applicable licences.
-- [ ] Apply OdSaathi technical and product identifiers. Verify that ABASHYAKA remains the registered legal business name in GST and TCS registrations, bank account records, statutory invoice issuer details, payment gateway KYC, DLT entity registration and legal agreements.
+- [x] Apply OdSaathi technical and product identifiers in source. Preserve ABASHYAKA in statutory issuer and legal identity fields. Verify external registrations during integration and acceptance.
 - [ ] Replay migrations on an isolated fresh database. Check reference data, permissions, finance controls and the absence of imported QA transactions.
 - [ ] Build and test the Flutter app, Go backend and all three web apps. Record any runtime acceptance still pending before publishing the baseline.

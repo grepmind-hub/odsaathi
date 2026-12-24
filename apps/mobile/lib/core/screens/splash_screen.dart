@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
-import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/features/onboarding/introduction_screen.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
+import 'package:odsaathi_mobile/core/screens/role_selection_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/features/onboarding/introduction_screen.dart';
+import 'package:odsaathi_mobile/main.dart';
 
 /// Screen 01 & 02: Opening & Splash Screen.
 ///
@@ -80,11 +80,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final dark = widget.isDark;
-    final canvas = dark ? const Color(0xFF0B1320) : AbashyakaColors.pearlWhite;
-    final primaryText = dark ? AbashyakaColors.pureWhite : AbashyakaColors.signatureTeal;
+    final canvas = dark ? const Color(0xFF0B1320) : OdSaathiColors.pearlWhite;
+    final primaryText = dark ? OdSaathiColors.pureWhite : OdSaathiColors.signatureTeal;
     final subtitleText = dark
         ? const Color(0xFF94A3B8)
-        : AbashyakaColors.graphiteCharcoal;
+        : OdSaathiColors.graphiteCharcoal;
 
     return Scaffold(
       backgroundColor: canvas,
@@ -130,7 +130,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                   ).createShader(rect),
                   blendMode: BlendMode.dstIn,
                   child: Image.asset(
-                    'assets/abashyaka/splash_landscape.png',
+                    'assets/backgrounds/premium/onboarding_background.webp',
                     width: double.infinity,
                     fit: BoxFit.fitWidth,
                     alignment: Alignment.bottomCenter,
@@ -153,19 +153,19 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    AbashyakaLogoMark(
+                    OdSaathiLogoMark(
                       size: 96,
                       badgeColor: dark
                           ? const Color(0xFF152232)
-                          : AbashyakaColors.signatureTeal,
+                          : OdSaathiColors.signatureTeal,
                       borderColor: dark
                           ? const Color(0xFF243447)
                           : Colors.white.withValues(alpha: 0.35),
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'Abashyaka',
-                      style: AbashyakaTypography.brandWordmark(
+                      'OdSaathi',
+                      style: OdSaathiTypography.brandWordmark(
                         color: primaryText,
                       ).copyWith(
                         fontSize: 36,
@@ -187,7 +187,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                         border: Border.all(
                           color: dark
                               ? const Color(0xFF243447)
-                              : AbashyakaColors.metallicTeal.withValues(
+                              : OdSaathiColors.metallicTeal.withValues(
                                   alpha: 0.25,
                                 ),
                         ),
@@ -199,7 +199,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                           fontWeight: FontWeight.w700,
                           color: dark
                               ? const Color(0xFF55D6CD)
-                              : AbashyakaColors.signatureTeal,
+                              : OdSaathiColors.signatureTeal,
                         ),
                       ),
                     ),
@@ -208,7 +208,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       width: 44,
                       height: 3,
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.saffronOrange,
+                        color: OdSaathiColors.saffronOrange,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -239,7 +239,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     _SplashLoadingDots(
                       color: dark
                           ? const Color(0xFF55D6CD)
-                          : AbashyakaColors.deepMetallicTeal,
+                          : OdSaathiColors.deepMetallicTeal,
                     ),
                   ],
                 ),
@@ -284,7 +284,7 @@ class _SplashLoadingDotsState extends State<_SplashLoadingDots>
 
   @override
   Widget build(BuildContext context) {
-    final baseColor = widget.color ?? AbashyakaColors.aquaGlow;
+    final baseColor = widget.color ?? OdSaathiColors.aquaGlow;
 
     return AnimatedBuilder(
       animation: _controller,

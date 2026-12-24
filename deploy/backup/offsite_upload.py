@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offsite backup adapter for Abashyaka (Phase 9B.4 Stage 4).
+"""Offsite backup adapter for OdSaathi (Phase 9B.4 Stage 4).
 
 S3-compatible uploads/downloads for Cloudflare R2 / AWS S3 / local MinIO,
 using boto3. Prepared in 9B.4; NO cloud activation without founder approval
@@ -10,7 +10,7 @@ Config (environment):
   OFFSITE_ENDPOINT_URL   e.g. https://<account>.r2.cloudflarestorage.com
                          (unset = AWS S3 default; http://127.0.0.1:19002 for local MinIO tests)
   OFFSITE_BUCKET         required bucket name (private)
-  OFFSITE_PREFIX         key prefix, default "abashyaka/backups"
+  OFFSITE_PREFIX         key prefix, default "odsaathi/backups"
   OFFSITE_ACCESS_KEY_ID / OFFSITE_SECRET_ACCESS_KEY
                          restricted credentials (fallback: AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY)
   OFFSITE_REGION         default "auto" (R2) — ignored harmlessly by MinIO
@@ -25,7 +25,7 @@ Commands:
   prune-gfs [--apply]           retention.classify over remote sets (dry-run default)
 
 Upload encrypted sets only in production flow (age-encrypted artifacts from
-abashyaka-backup.sh when BACKUP_AGE_RECIPIENT is set on the host).
+odsaathi-backup.sh when BACKUP_AGE_RECIPIENT is set on the host).
 """
 import argparse
 import hashlib
@@ -71,7 +71,7 @@ def bucket():
 
 
 def prefix():
-    return os.getenv("OFFSITE_PREFIX", "abashyaka/backups").strip("/")
+    return os.getenv("OFFSITE_PREFIX", "odsaathi/backups").strip("/")
 
 
 def with_retries(fn, attempts=3, what="operation"):

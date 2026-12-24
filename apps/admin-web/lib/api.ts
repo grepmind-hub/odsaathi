@@ -16,7 +16,7 @@ export const api: AxiosInstance = axios.create({
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
-    'X-Abashyaka-Client': 'web',
+    'X-OdSaathi-Client': 'web',
   },
 });
 
@@ -49,7 +49,7 @@ api.interceptors.response.use((response) => response, async (error) => {
   original._retried = true;
   refreshInFlight ??= axios.post(`${baseURL}/auth/refresh`, {}, {
     withCredentials: true,
-    headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web', ...csrfHeaders() },
+    headers: { 'Content-Type': 'application/json', 'X-OdSaathi-Client': 'web', ...csrfHeaders() },
   }).then(() => true).catch(() => false).finally(() => { refreshInFlight = null; });
   const ok = await refreshInFlight;
   if (!ok) {

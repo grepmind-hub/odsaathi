@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Verification / open-status badge chip.
 class StatusChip extends StatelessWidget {

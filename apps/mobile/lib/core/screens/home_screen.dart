@@ -1,35 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/models/customer_order.dart';
-import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_provider.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
-import 'package:abashyaka_mobile/core/screens/explore_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_directory_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/screens/search_results_screen.dart';
-import 'package:abashyaka_mobile/core/screens/universal_search_screen.dart';
-import 'package:abashyaka_mobile/core/screens/home_new_near_you_screen.dart';
-import 'package:abashyaka_mobile/core/screens/category_destination.dart';
-import 'package:abashyaka_mobile/core/screens/grocery_shopping_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:abashyaka_mobile/core/widgets/category_outline_icon.dart';
-import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
-import 'package:abashyaka_mobile/core/widgets/discovery_controls.dart';
-import 'package:abashyaka_mobile/core/widgets/home_campaign_carousel.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/models/customer_order.dart';
+import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_provider.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_tracking_screen.dart';
+import 'package:odsaathi_mobile/core/screens/explore_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_directory_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/screens/search_results_screen.dart';
+import 'package:odsaathi_mobile/core/screens/universal_search_screen.dart';
+import 'package:odsaathi_mobile/core/screens/home_new_near_you_screen.dart';
+import 'package:odsaathi_mobile/core/screens/category_destination.dart';
+import 'package:odsaathi_mobile/core/screens/grocery_shopping_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
+import 'package:odsaathi_mobile/core/widgets/category_outline_icon.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
+import 'package:odsaathi_mobile/core/widgets/discovery_controls.dart';
+import 'package:odsaathi_mobile/core/widgets/home_campaign_carousel.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
 /// Customer Home is a live local feed: current offers, categories and approved
 /// businesses are loaded from the API for the selected supported city.
@@ -127,7 +127,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           (sum, line) => sum + line.priceHintMinor * line.quantity,
         );
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: SafeArea(
         child: Stack(
           children: [
@@ -448,7 +448,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 right: 16,
                 bottom: 84,
                 child: Material(
-                  color: AbashyakaColors.signatureTeal,
+                  color: OdSaathiColors.signatureTeal,
                   borderRadius: BorderRadius.circular(18),
                   elevation: 8,
                   shadowColor: Colors.black.withValues(alpha: 0.24),
@@ -494,7 +494,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     fontSize: 14,
                                     fontWeight: FontWeight.w800,
                                     fontFeatures:
-                                        AbashyakaTypography.tabularFigures,
+                                        OdSaathiTypography.tabularFigures,
                                   ),
                                 ),
                                 if (cart.businessName != null &&
@@ -528,7 +528,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 Text(
                                   'View Cart',
                                   style: TextStyle(
-                                    color: AbashyakaColors.signatureTeal,
+                                    color: OdSaathiColors.signatureTeal,
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -537,7 +537,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 Icon(
                                   Icons.arrow_forward_rounded,
                                   size: 14,
-                                  color: AbashyakaColors.signatureTeal,
+                                  color: OdSaathiColors.signatureTeal,
                                 ),
                               ],
                             ),
@@ -624,7 +624,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
               child: Text(
                 emptyMessage,
-                style: TextStyle(color: context.abashyaka.textSecondary),
+                style: TextStyle(color: context.odsaathi.textSecondary),
               ),
             )
           : SizedBox(
@@ -681,7 +681,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   Icon(
                     Icons.auto_awesome_outlined,
                     size: 18,
-                    color: context.abashyaka.accent,
+                    color: context.odsaathi.accent,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -689,7 +689,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       'New discoveries are on the way — recently published items from approved Cuttack and Jajpur businesses will appear here.',
                       style: TextStyle(
                         fontSize: 12.5,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                   ),
@@ -793,10 +793,10 @@ class _HeaderCardState extends State<_HeaderCard> {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: AbashyakaColors.pureWhite,
+                          color: OdSaathiColors.pureWhite,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: AbashyakaColors.silverGlass,
+                            color: OdSaathiColors.silverGlass,
                             width: 1.2,
                           ),
                           boxShadow: const [
@@ -808,10 +808,10 @@ class _HeaderCardState extends State<_HeaderCard> {
                           ],
                         ),
                         padding: const EdgeInsets.all(2),
-                        child: const AbashyakaLogoMark(
+                        child: const OdSaathiLogoMark(
                           size: 38,
-                          badgeColor: AbashyakaColors.pureWhite,
-                          letterColor: AbashyakaColors.signatureTeal,
+                          badgeColor: OdSaathiColors.pureWhite,
+                          letterColor: OdSaathiColors.signatureTeal,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -826,18 +826,18 @@ class _HeaderCardState extends State<_HeaderCard> {
                               child: Row(
                                 children: [
                                   Text(
-                                    'Abashyaka',
-                                    style: AbashyakaTypography.brandWordmark(
+                                    'OdSaathi',
+                                    style: OdSaathiTypography.brandWordmark(
                                       fontSize: 21,
-                                      color: AbashyakaColors.pureWhite,
+                                      color: OdSaathiColors.pureWhite,
                                     ).copyWith(fontWeight: FontWeight.w800),
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
                                     'ଆବଶ୍ୟକ',
-                                    style: AbashyakaTypography.odiaScript(
+                                    style: OdSaathiTypography.odiaScript(
                                       fontSize: 13,
-                                      color: AbashyakaColors.metallicGold,
+                                      color: OdSaathiColors.metallicGold,
                                     ),
                                   ),
                                 ],
@@ -846,9 +846,9 @@ class _HeaderCardState extends State<_HeaderCard> {
                             const SizedBox(height: 1),
                             Text(
                               'Everything nearby, one tap away',
-                              style: AbashyakaTypography.supportingText(
+                              style: OdSaathiTypography.supportingText(
                                 fontSize: 11,
-                                color: AbashyakaColors.pureWhite.withValues(
+                                color: OdSaathiColors.pureWhite.withValues(
                                   alpha: 0.9,
                                 ),
                               ),
@@ -870,10 +870,10 @@ class _HeaderCardState extends State<_HeaderCard> {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: context.abashyaka.card,
+                                color: context.odsaathi.card,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: context.abashyaka.border,
+                                  color: context.odsaathi.border,
                                 ),
                                 boxShadow: const [
                                   BoxShadow(
@@ -888,7 +888,7 @@ class _HeaderCardState extends State<_HeaderCard> {
                                 children: [
                                   Icon(
                                     Icons.notifications_none_rounded,
-                                    color: context.abashyaka.textPrimary,
+                                    color: context.odsaathi.textPrimary,
                                     size: 22,
                                   ),
                                   if (hasUnread)
@@ -899,7 +899,7 @@ class _HeaderCardState extends State<_HeaderCard> {
                                         width: 7,
                                         height: 7,
                                         decoration: const BoxDecoration(
-                                          color: AbashyakaColors.saffronOrange,
+                                          color: OdSaathiColors.saffronOrange,
                                           shape: BoxShape.circle,
                                         ),
                                       ),
@@ -918,7 +918,7 @@ class _HeaderCardState extends State<_HeaderCard> {
                     alignment: AlignmentDirectional.centerStart,
                     child: DiscoveryLocationButton(
                       label: displayLocation,
-                      foregroundColor: AbashyakaColors.pureWhite,
+                      foregroundColor: OdSaathiColors.pureWhite,
                       onPressed: widget.onChooseLocation,
                     ),
                   ),
@@ -987,7 +987,7 @@ class _HomeCategoryRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final configured = categories;
     final items = configured == null
         ? _items
@@ -1040,7 +1040,7 @@ class _HomeCategoryRail extends StatelessWidget {
                         Text(
                           label,
                           textAlign: TextAlign.center,
-                          style: AbashyakaTypography.categoryLabel(
+                          style: OdSaathiTypography.categoryLabel(
                             fontSize: 11,
                             color: selected == slug
                                 ? palette.navActiveText
@@ -1160,9 +1160,9 @@ class _HealthcareNearYouSectionState
                           width: 312,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: context.abashyaka.card,
+                            color: context.odsaathi.card,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: context.abashyaka.border),
+                            border: Border.all(color: context.odsaathi.border),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.04),
@@ -1180,7 +1180,7 @@ class _HealthcareNearYouSectionState
                                   CircleAvatar(
                                     radius: 22,
                                     backgroundColor:
-                                        context.abashyaka.accentSurface,
+                                        context.odsaathi.accentSurface,
                                     backgroundImage:
                                         doc.profilePhotoUrl.isNotEmpty
                                         ? NetworkImage(doc.profilePhotoUrl)
@@ -1189,7 +1189,7 @@ class _HealthcareNearYouSectionState
                                         ? Icon(
                                             Icons.medical_services_outlined,
                                             size: 18,
-                                            color: context.abashyaka.accent,
+                                            color: context.odsaathi.accent,
                                           )
                                         : null,
                                   ),
@@ -1207,7 +1207,7 @@ class _HealthcareNearYouSectionState
                                             fontSize: 15.5,
                                             fontWeight: FontWeight.w800,
                                             color:
-                                                context.abashyaka.textPrimary,
+                                                context.odsaathi.textPrimary,
                                           ),
                                         ),
                                         Text(
@@ -1216,7 +1216,7 @@ class _HealthcareNearYouSectionState
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             fontSize: 11.5,
-                                            color: context.abashyaka.textMuted,
+                                            color: context.odsaathi.textMuted,
                                           ),
                                         ),
                                       ],
@@ -1229,7 +1229,7 @@ class _HealthcareNearYouSectionState
                                   Icon(
                                     Icons.local_hospital_outlined,
                                     size: 14,
-                                    color: context.abashyaka.textMuted,
+                                    color: context.odsaathi.textMuted,
                                   ),
                                   const SizedBox(width: 5),
                                   Expanded(
@@ -1240,7 +1240,7 @@ class _HealthcareNearYouSectionState
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: context.abashyaka.textPrimary,
+                                        color: context.odsaathi.textPrimary,
                                       ),
                                     ),
                                   ),
@@ -1258,7 +1258,7 @@ class _HealthcareNearYouSectionState
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
-                                        color: context.abashyaka.accent,
+                                        color: context.odsaathi.accent,
                                       ),
                                     ),
                                   ),
@@ -1269,7 +1269,7 @@ class _HealthcareNearYouSectionState
                                       vertical: 8,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: context.abashyaka.accentSurface,
+                                      color: context.odsaathi.accentSurface,
                                       borderRadius: BorderRadius.circular(999),
                                     ),
                                     child: Text(
@@ -1277,7 +1277,7 @@ class _HealthcareNearYouSectionState
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
-                                        color: context.abashyaka.accent,
+                                        color: context.odsaathi.accent,
                                       ),
                                     ),
                                   ),
@@ -1301,9 +1301,9 @@ class _HealthcareNearYouSectionState
                 child: Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: context.abashyaka.card,
+                    color: context.odsaathi.card,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: context.abashyaka.border),
+                    border: Border.all(color: context.odsaathi.border),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.04),
@@ -1318,13 +1318,13 @@ class _HealthcareNearYouSectionState
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: context.abashyaka.accentSurface,
+                          color: context.odsaathi.accentSurface,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Center(
                           child: Icon(
                             Icons.health_and_safety_rounded,
-                            color: context.abashyaka.accent,
+                            color: context.odsaathi.accent,
                             size: 24,
                           ),
                         ),
@@ -1339,7 +1339,7 @@ class _HealthcareNearYouSectionState
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
-                                color: context.abashyaka.textPrimary,
+                                color: context.odsaathi.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -1347,7 +1347,7 @@ class _HealthcareNearYouSectionState
                               'Find registered clinics and healthcare centres',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: context.abashyaka.textMuted,
+                                color: context.odsaathi.textMuted,
                               ),
                             ),
                           ],
@@ -1355,7 +1355,7 @@ class _HealthcareNearYouSectionState
                       ),
                       Icon(
                         Icons.chevron_right_rounded,
-                        color: context.abashyaka.textMuted,
+                        color: context.odsaathi.textMuted,
                         size: 22,
                       ),
                     ],
@@ -1396,7 +1396,7 @@ class _SectionHeading extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                   letterSpacing: -0.3,
                 ),
               ),
@@ -1406,7 +1406,7 @@ class _SectionHeading extends StatelessWidget {
                   subtitle!,
                   style: TextStyle(
                     fontSize: 12,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -1428,14 +1428,14 @@ class _SectionHeading extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: context.abashyaka.accent,
+                      color: context.odsaathi.accent,
                     ),
                   ),
                   const SizedBox(width: 2),
                   Icon(
                     Icons.arrow_forward_rounded,
                     size: 14,
-                    color: context.abashyaka.accent,
+                    color: context.odsaathi.accent,
                   ),
                 ],
               ),
@@ -1462,9 +1462,9 @@ class _OfferRailSkeleton extends StatelessWidget {
         width: 344,
         height: 154,
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
         ),
         padding: const EdgeInsets.all(16),
         child: const Column(
@@ -1499,9 +1499,9 @@ class _BusinessRailSkeleton extends StatelessWidget {
         height: 100,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
         ),
         child: const Row(
           children: [
@@ -1543,9 +1543,9 @@ class _NewArrivalRailSkeleton extends StatelessWidget {
         width: 288,
         height: 210,
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
         ),
         child: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1681,7 +1681,7 @@ class _OfferCard extends StatelessWidget {
     return SizedBox(
       width: 344,
       child: Material(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(20),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -1689,7 +1689,7 @@ class _OfferCard extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: context.abashyaka.border),
+              border: Border.all(color: context.odsaathi.border),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.04),
@@ -1701,7 +1701,7 @@ class _OfferCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                ColoredBox(color: context.abashyaka.card),
+                ColoredBox(color: context.odsaathi.card),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: ClipPath(
@@ -1730,13 +1730,13 @@ class _OfferCard extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: context.abashyaka.warning,
+                          color: context.odsaathi.warning,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
                           'LIVE OFFER',
                           style: TextStyle(
-                            color: AbashyakaColors.primaryText,
+                            color: OdSaathiColors.primaryText,
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
                             letterSpacing: .4,
@@ -1751,7 +1751,7 @@ class _OfferCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -1761,7 +1761,7 @@ class _OfferCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                       if (offer.discountPercent != null) ...[
@@ -1772,13 +1772,13 @@ class _OfferCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: context.abashyaka.warningSurface,
+                            color: context.odsaathi.warningSurface,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             '${offer.discountPercent}% OFF',
                             style: TextStyle(
-                              color: context.abashyaka.warning,
+                              color: context.odsaathi.warning,
                               fontWeight: FontWeight.w800,
                               fontSize: 12,
                             ),
@@ -1817,16 +1817,16 @@ class _OfferPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       gradient: LinearGradient(
-        colors: context.abashyaka.isDark
-            ? [context.abashyaka.cardElevated, context.abashyaka.accentSurface]
+        colors: context.odsaathi.isDark
+            ? [context.odsaathi.cardElevated, context.odsaathi.accentSurface]
             : const [Color(0xFFE5EDFF), Color(0xFFE5F4F1)],
       ),
     ),
     child: Center(
       child: Icon(
         Icons.local_offer_outlined,
-        color: context.abashyaka.isDark
-            ? context.abashyaka.accentSoft
+        color: context.odsaathi.isDark
+            ? context.odsaathi.accentSoft
             : AppTheme.primary,
         size: 42,
       ),
@@ -1846,7 +1846,7 @@ class _BusinessTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: context.abashyaka.card,
+    color: context.odsaathi.card,
     borderRadius: BorderRadius.circular(16),
     child: InkWell(
       onTap: onTap,
@@ -1855,7 +1855,7 @@ class _BusinessTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -1907,8 +1907,8 @@ class _BusinessTile extends StatelessWidget {
                             : Icons.schedule_rounded,
                         size: 12,
                         color: serviceStyle || business.isOpenNow
-                            ? context.abashyaka.success
-                            : context.abashyaka.textSecondary,
+                            ? context.odsaathi.success
+                            : context.odsaathi.textSecondary,
                       ),
                       const SizedBox(width: 5),
                       Text(
@@ -1916,7 +1916,7 @@ class _BusinessTile extends StatelessWidget {
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                       if (business.distanceText.isNotEmpty) ...[
@@ -1924,7 +1924,7 @@ class _BusinessTile extends StatelessWidget {
                         Icon(
                           Icons.near_me_outlined,
                           size: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                         const SizedBox(width: 3),
                         Text(
@@ -1939,7 +1939,7 @@ class _BusinessTile extends StatelessWidget {
             ),
             Icon(
               Icons.chevron_right_rounded,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ],
         ),
@@ -1967,7 +1967,7 @@ class _NewArrivalCard extends StatelessWidget {
         : '₹${item.price!.toStringAsFixed(0)}';
     final isProduct = item.type == 'product';
     return Material(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1975,7 +1975,7 @@ class _NewArrivalCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: context.abashyaka.border),
+            border: Border.all(color: context.odsaathi.border),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04),
@@ -2028,19 +2028,19 @@ class _NewArrivalCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: item.sponsored
-                              ? context.abashyaka.card.withValues(alpha: 0.92)
+                              ? context.odsaathi.card.withValues(alpha: 0.92)
                               : isProduct
-                              ? context.abashyaka.successSurface
-                              : context.abashyaka.warningSurface,
+                              ? context.odsaathi.successSurface
+                              : context.odsaathi.warningSurface,
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(
                             color: item.sponsored
-                                ? context.abashyaka.border
+                                ? context.odsaathi.border
                                 : isProduct
-                                ? context.abashyaka.success.withValues(
+                                ? context.odsaathi.success.withValues(
                                     alpha: 0.3,
                                   )
-                                : context.abashyaka.warning.withValues(
+                                : context.odsaathi.warning.withValues(
                                     alpha: 0.3,
                                   ),
                             width: 0.8,
@@ -2054,10 +2054,10 @@ class _NewArrivalCard extends StatelessWidget {
                               : 'NEW SERVICE',
                           style: TextStyle(
                             color: item.sponsored
-                                ? context.abashyaka.textSecondary
+                                ? context.odsaathi.textSecondary
                                 : isProduct
-                                ? context.abashyaka.success
-                                : context.abashyaka.warning,
+                                ? context.odsaathi.success
+                                : context.odsaathi.warning,
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             letterSpacing: .3,
@@ -2080,7 +2080,7 @@ class _NewArrivalCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -2090,7 +2090,7 @@ class _NewArrivalCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     if (price != null) ...[
@@ -2098,7 +2098,7 @@ class _NewArrivalCard extends StatelessWidget {
                       Text(
                         price,
                         style: TextStyle(
-                          color: context.abashyaka.success,
+                          color: context.odsaathi.success,
                           fontWeight: FontWeight.w900,
                           fontSize: 15,
                         ),
@@ -2120,15 +2120,15 @@ class _BusinessPlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: context.abashyaka.isDark
-          ? context.abashyaka.cardElevated
+      color: context.odsaathi.isDark
+          ? context.odsaathi.cardElevated
           : AppTheme.surfaceVariant,
     ),
     child: Center(
       child: Icon(
         Icons.storefront_outlined,
-        color: context.abashyaka.isDark
-            ? context.abashyaka.accentSoft
+        color: context.odsaathi.isDark
+            ? context.odsaathi.accentSoft
             : AppTheme.secondary,
         size: 26,
       ),
@@ -2153,9 +2153,9 @@ class _InlineState extends StatelessWidget {
     margin: const EdgeInsets.fromLTRB(20, 0, 20, 18),
     padding: const EdgeInsets.all(18),
     decoration: BoxDecoration(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: context.abashyaka.border),
+      border: Border.all(color: context.odsaathi.border),
     ),
     child: Row(
       children: [
@@ -2196,7 +2196,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
 
   showModalBottomSheet<void>(
     context: context,
-    backgroundColor: context.abashyaka.card,
+    backgroundColor: context.odsaathi.card,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
@@ -2213,7 +2213,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: sheetCtx.abashyaka.border,
+                    color: sheetCtx.odsaathi.border,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -2223,7 +2223,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                 children: [
                   Icon(
                     Icons.notifications_active_rounded,
-                    color: sheetCtx.abashyaka.accent,
+                    color: sheetCtx.odsaathi.accent,
                     size: 22,
                   ),
                   const SizedBox(width: 8),
@@ -2232,7 +2232,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: sheetCtx.abashyaka.textPrimary,
+                      color: sheetCtx.odsaathi.textPrimary,
                     ),
                   ),
                 ],
@@ -2243,16 +2243,16 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: sheetCtx.abashyaka.canvas,
+                    color: sheetCtx.odsaathi.canvas,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: sheetCtx.abashyaka.border),
+                    border: Border.all(color: sheetCtx.odsaathi.border),
                   ),
                   child: Column(
                     children: [
                       Icon(
                         Icons.notifications_none_rounded,
                         size: 36,
-                        color: sheetCtx.abashyaka.textSecondary,
+                        color: sheetCtx.odsaathi.textSecondary,
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -2260,7 +2260,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: sheetCtx.abashyaka.textPrimary,
+                          color: sheetCtx.odsaathi.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -2269,7 +2269,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 12.5,
-                          color: sheetCtx.abashyaka.textSecondary,
+                          color: sheetCtx.odsaathi.textSecondary,
                         ),
                       ),
                     ],
@@ -2287,9 +2287,9 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                       return Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: sheetCtx.abashyaka.canvas,
+                          color: sheetCtx.odsaathi.canvas,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: sheetCtx.abashyaka.border),
+                          border: Border.all(color: sheetCtx.odsaathi.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2299,7 +2299,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
-                                color: sheetCtx.abashyaka.textPrimary,
+                                color: sheetCtx.odsaathi.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -2307,7 +2307,7 @@ void _showNotificationsSheet(BuildContext context, WidgetRef ref) {
                               item.body,
                               style: TextStyle(
                                 fontSize: 12.5,
-                                color: sheetCtx.abashyaka.textSecondary,
+                                color: sheetCtx.odsaathi.textSecondary,
                               ),
                             ),
                           ],
@@ -2332,7 +2332,7 @@ class _LiveOrderMiniTracker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final (step, label, icon) = switch (order.status) {
       OrderStatus.placed => (1, 'Order Placed · Waiting for store', Icons.receipt_long_rounded),
       OrderStatus.accepted => (2, 'Accepted by store', Icons.check_circle_outline_rounded),
@@ -2349,7 +2349,7 @@ class _LiveOrderMiniTracker extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
           side: BorderSide(
-            color: AbashyakaColors.signatureTeal.withValues(alpha: 0.35),
+            color: OdSaathiColors.signatureTeal.withValues(alpha: 0.35),
           ),
         ),
         child: InkWell(
@@ -2365,7 +2365,7 @@ class _LiveOrderMiniTracker extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.signatureTeal.withValues(
+                        color: OdSaathiColors.signatureTeal.withValues(
                           alpha: palette.isDark ? 0.22 : 0.12,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -2406,7 +2406,7 @@ class _LiveOrderMiniTracker extends StatelessWidget {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.signatureTeal,
+                        color: OdSaathiColors.signatureTeal,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Text(
@@ -2430,7 +2430,7 @@ class _LiveOrderMiniTracker extends StatelessWidget {
                           height: 4,
                           decoration: BoxDecoration(
                             color: i <= step
-                                ? AbashyakaColors.signatureTeal
+                                ? OdSaathiColors.signatureTeal
                                 : palette.border,
                             borderRadius: BorderRadius.circular(4),
                           ),

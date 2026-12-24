@@ -3,16 +3,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/customer_addresses_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
-import 'package:abashyaka_mobile/core/widgets/screen_illustration_card.dart';
+import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/customer_addresses_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/widgets/screen_illustration_card.dart';
 
 /// Service request submission with address, problem photos, and pre-submit review.
 class ServiceRequestScreen extends ConsumerStatefulWidget {
@@ -621,7 +621,7 @@ class _ServiceRequestScreenState extends ConsumerState<ServiceRequestScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: context.abashyaka.successSurface,
+            color: context.odsaathi.successSurface,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Text(

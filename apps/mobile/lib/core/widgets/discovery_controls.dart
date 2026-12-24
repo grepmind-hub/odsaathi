@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Shared single-surface search field for customer discovery screens.
 class DiscoverySearchField extends StatelessWidget {
@@ -18,7 +18,7 @@ class DiscoverySearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final radius = BorderRadius.circular(24);
     return TextField(
       controller: controller,
@@ -70,7 +70,7 @@ class DiscoveryLocationButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = foregroundColor ?? context.abashyaka.textPrimary;
+    final color = foregroundColor ?? context.odsaathi.textPrimary;
     return TextButton.icon(
       key: const ValueKey('discovery_location_button'),
       onPressed: onPressed,

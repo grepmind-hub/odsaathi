@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_activity_provider.dart';
-import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
-import 'package:abashyaka_mobile/core/screens/billing_pdf_viewer_screen.dart';
-import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
-import 'package:abashyaka_mobile/core/services/billing_document_service.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_activity_provider.dart';
+import 'package:odsaathi_mobile/core/screens/appointment_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/billing_pdf_viewer_screen.dart';
+import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_tracking_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart';
+import 'package:odsaathi_mobile/core/services/billing_document_service.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
 /// Phase 8C.8 — My Activity: revalidated Buy Again / Book Again with fresh
 /// confirmation, plus the unified orders/services/appointments timeline.
@@ -44,7 +44,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   @override
   Widget build(BuildContext context) {
     _locale = resolveExperienceLocale(ref);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final state = ref.watch(customerActivityProvider);
     return Scaffold(
       backgroundColor: palette.canvas,
@@ -59,7 +59,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
             ? IconButton(
                 icon: const Icon(
                   Icons.arrow_back_rounded,
-                  color: AbashyakaColors.pureWhite,
+                  color: OdSaathiColors.pureWhite,
                 ),
                 tooltip: 'Back',
                 onPressed: () => Navigator.of(context).pop(),
@@ -68,7 +68,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
         title: Text(
           ExperienceStrings.t(_locale, 'my_activity'),
           style: const TextStyle(
-            color: AbashyakaColors.pureWhite,
+            color: OdSaathiColors.pureWhite,
             fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
@@ -87,7 +87,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
               ),
             )
           : RefreshIndicator(
-              color: AbashyakaColors.metallicTeal,
+              color: OdSaathiColors.metallicTeal,
               backgroundColor: palette.card,
               onRefresh: () =>
                   ref.read(customerActivityProvider.notifier).load(),
@@ -101,7 +101,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Widget _errorState(String error) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
@@ -129,7 +129,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Widget _emptyState() {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
@@ -190,7 +190,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Widget _sectionHeading(String title, String? subtitle) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Column(
@@ -217,7 +217,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Widget _buyAgainRail(List<BuyAgainItem> items) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SizedBox(
       height: scaledRailHeight(context, 188),
       child: ListView.separated(
@@ -315,7 +315,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Widget _bookAgainRail(List<BookAgainItem> items) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SizedBox(
       height: scaledRailHeight(context, 150),
       child: ListView.separated(
@@ -385,7 +385,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Widget _timelineCard(ActivityItem item) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final (icon, kindLabel) = switch (item.kind) {
       'order' => (Icons.receipt_long_rounded, 'Order'),
       'appointment' => (Icons.medical_services_outlined, 'Appointment'),
@@ -576,7 +576,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Future<void> _confirmBuyAgain(BuyAgainItem item) async {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final userId = ref.read(authProvider).user?.id;
     var quantity = 1;
     await showModalBottomSheet<void>(
@@ -772,7 +772,7 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
   }
 
   Future<void> _confirmBookAgain(BookAgainItem item) async {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     await showModalBottomSheet<void>(
       context: context,
       backgroundColor: palette.card,

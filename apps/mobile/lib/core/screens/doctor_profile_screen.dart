@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/saved_items_provider.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_booking_screen.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/saved_items_provider.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_booking_screen.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
 
 class DoctorProfileScreen extends ConsumerStatefulWidget {
   final String doctorId;
@@ -66,7 +66,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final locale = ref.watch(healthcareLocaleProvider);
     final profile = _profile;
 
@@ -75,7 +75,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
       body: _loading
           ? const Center(
               child: CircularProgressIndicator(
-                color: AbashyakaColors.signatureTeal,
+                color: OdSaathiColors.signatureTeal,
               ),
             )
           : _error != null || profile == null
@@ -101,8 +101,8 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          AbashyakaColors.darkOceanTeal,
-                          AbashyakaColors.signatureTeal,
+                          OdSaathiColors.darkOceanTeal,
+                          OdSaathiColors.signatureTeal,
                         ],
                       ),
                       borderRadius: BorderRadius.vertical(
@@ -124,14 +124,14 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                               onPressed: () => Navigator.of(context).pop(),
                               icon: const Icon(
                                 Icons.arrow_back,
-                                color: AbashyakaColors.pureWhite,
+                                color: OdSaathiColors.pureWhite,
                               ),
                             ),
                             Expanded(
                               child: Text(
                                 HealthcareStrings.t(locale, 'doctor_profile'),
                                 style: const TextStyle(
-                                  color: AbashyakaColors.pureWhite,
+                                  color: OdSaathiColors.pureWhite,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -142,8 +142,8 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                             SavedToggleButton(
                               entityType: 'doctor',
                               entityId: widget.doctorId,
-                              iconColor: AbashyakaColors.pureWhite,
-                              savedColor: AbashyakaColors.pureWhite,
+                              iconColor: OdSaathiColors.pureWhite,
+                              savedColor: OdSaathiColors.pureWhite,
                             ),
                           ],
                         ),
@@ -155,7 +155,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                               width: 82,
                               height: 92,
                               decoration: BoxDecoration(
-                                color: AbashyakaColors.pearlWhite,
+                                color: OdSaathiColors.pearlWhite,
                                 borderRadius: BorderRadius.circular(14),
                                 image: profile.profilePhotoUrl.isNotEmpty
                                     ? DecorationImage(
@@ -170,7 +170,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                                   ? const Icon(
                                       Icons.person_outline,
                                       size: 40,
-                                      color: AbashyakaColors.signatureTeal,
+                                      color: OdSaathiColors.signatureTeal,
                                     )
                                   : null,
                             ),
@@ -182,7 +182,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                                   Text(
                                     profile.fullName,
                                     style: const TextStyle(
-                                      color: AbashyakaColors.pureWhite,
+                                      color: OdSaathiColors.pureWhite,
                                       fontSize: 19,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -205,7 +205,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                                         ? profile.specializationNameOr
                                         : profile.specializationNameEn,
                                     style: const TextStyle(
-                                      color: AbashyakaColors.pureWhite,
+                                      color: OdSaathiColors.pureWhite,
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -260,7 +260,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -311,9 +311,9 @@ class _ConsultationLocationCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -322,7 +322,7 @@ class _ConsultationLocationCard extends StatelessWidget {
             children: [
               Icon(
                 Icons.location_on_outlined,
-                color: context.abashyaka.navActiveText,
+                color: context.odsaathi.navActiveText,
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -332,7 +332,7 @@ class _ConsultationLocationCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15.5,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ),
@@ -346,7 +346,7 @@ class _ConsultationLocationCard extends StatelessWidget {
                 firstSched.displayDays,
                 style: TextStyle(
                   fontSize: 13.5,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                 ),
               ),
             ),
@@ -358,7 +358,7 @@ class _ConsultationLocationCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: context.abashyaka.navActiveText,
+                  color: context.odsaathi.navActiveText,
                 ),
               ),
             ),
@@ -372,7 +372,7 @@ class _ConsultationLocationCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
               InkWell(
@@ -391,14 +391,14 @@ class _ConsultationLocationCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: context.abashyaka.navActiveText,
+                          color: context.odsaathi.navActiveText,
                         ),
                       ),
                       const SizedBox(width: 2),
                       Icon(
                         Icons.chevron_right,
                         size: 18,
-                        color: context.abashyaka.navActiveText,
+                        color: context.odsaathi.navActiveText,
                       ),
                     ],
                   ),

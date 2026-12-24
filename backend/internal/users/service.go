@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 type Service struct {

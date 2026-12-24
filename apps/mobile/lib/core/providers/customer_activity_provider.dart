@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Phase 8C.8 — customer convenience data: revalidated Buy Again / Book
 /// Again lists and the unified activity timeline. All endpoints are
@@ -250,7 +250,7 @@ class PriceAlertToggleButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final locale = resolveExperienceLocale(ref);
     final active = ref.watch(
       priceAlertsProvider.select((ids) => ids.contains(productId)),

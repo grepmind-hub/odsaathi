@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/lib/pq"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.1 — customer preferences + validated engagement events.
@@ -24,7 +24,7 @@ var engagementEventTypes = map[string]bool{
 	"service_viewed": true, "category_selected": true,
 	"favorite_added": true, "favorite_removed": true,
 	"recommendation_selected": true,
-	"order_completed": true, "booking_completed": true,
+	"order_completed":         true, "booking_completed": true,
 }
 
 var engagementEntityTypes = map[string]bool{
@@ -64,12 +64,12 @@ func (l *engagementRateLimiter) allow(userID string) bool {
 }
 
 type customerPreferences struct {
-	FavoriteCategories     []string               `json:"favorite_categories"`
-	PersonalizationOptOut  bool                   `json:"personalization_opt_out"`
-	MarketingOptIn         bool                   `json:"marketing_opt_in"`
-	QuietHours             map[string]interface{} `json:"quiet_hours"`
-	PreferredLanguage      string                 `json:"preferred_language"`
-	NotificationPreferences map[string]bool       `json:"notification_preferences"`
+	FavoriteCategories      []string               `json:"favorite_categories"`
+	PersonalizationOptOut   bool                   `json:"personalization_opt_out"`
+	MarketingOptIn          bool                   `json:"marketing_opt_in"`
+	QuietHours              map[string]interface{} `json:"quiet_hours"`
+	PreferredLanguage       string                 `json:"preferred_language"`
+	NotificationPreferences map[string]bool        `json:"notification_preferences"`
 }
 
 func getCustomerPreferences(_ *auth.Service, db *database.DB, w http.ResponseWriter, r *http.Request, userID string) {
@@ -114,12 +114,12 @@ func getCustomerPreferences(_ *auth.Service, db *database.DB, w http.ResponseWri
 
 func patchCustomerPreferences(_ *auth.Service, db *database.DB, w http.ResponseWriter, r *http.Request, userID string) {
 	var input struct {
-		FavoriteCategories      *[]string                `json:"favorite_categories"`
-		PersonalizationOptOut   *bool                    `json:"personalization_opt_out"`
-		MarketingOptIn          *bool                    `json:"marketing_opt_in"`
-		QuietHours              *map[string]interface{}  `json:"quiet_hours"`
-		PreferredLanguage       *string                  `json:"preferred_language"`
-		NotificationPreferences *map[string]bool         `json:"notification_preferences"`
+		FavoriteCategories      *[]string               `json:"favorite_categories"`
+		PersonalizationOptOut   *bool                   `json:"personalization_opt_out"`
+		MarketingOptIn          *bool                   `json:"marketing_opt_in"`
+		QuietHours              *map[string]interface{} `json:"quiet_hours"`
+		PreferredLanguage       *string                 `json:"preferred_language"`
+		NotificationPreferences *map[string]bool        `json:"notification_preferences"`
 	}
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16*1024))
 	decoder.DisallowUnknownFields()
@@ -229,10 +229,10 @@ func patchCustomerPreferences(_ *auth.Service, db *database.DB, w http.ResponseW
 
 func postEngagementEvent(_ *auth.Service, db *database.DB, w http.ResponseWriter, r *http.Request, userID string) {
 	var input struct {
-		EventType   string  `json:"event_type"`
-		EntityType  string  `json:"entity_type"`
-		EntityID    string  `json:"entity_id"`
-		LocalityID  *string `json:"locality_id"`
+		EventType  string  `json:"event_type"`
+		EntityType string  `json:"entity_type"`
+		EntityID   string  `json:"entity_id"`
+		LocalityID *string `json:"locality_id"`
 	}
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4*1024))
 	decoder.DisallowUnknownFields()

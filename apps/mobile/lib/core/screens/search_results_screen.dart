@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/business_card.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
-import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
+import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/business_card.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
+import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
 
 /// Screen 9: Search & Filter Results
-/// Designed according to Abashyaka Premium UI Standard:
+/// Designed according to OdSaathi Premium UI Standard:
 /// - Metallic Teal (#007D80) & Signature Teal (#00545B)
 /// - Pearl White (#F5FAFA) & Pure White (#FFFFFF)
 /// - Premium Obsidian (#101820) primary typography
@@ -123,7 +123,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
   void _showRadiusSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -143,7 +143,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                   children: [
                     Icon(
                       Icons.radar_rounded,
-                      color: context.abashyaka.accent,
+                      color: context.odsaathi.accent,
                       size: 22,
                     ),
                     const SizedBox(width: 10),
@@ -152,14 +152,14 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                         letterSpacing: -0.3,
                       ),
                     ),
                   ],
                 ),
               ),
-              Divider(height: 1, color: context.abashyaka.border),
+              Divider(height: 1, color: context.odsaathi.border),
               const SizedBox(height: 8),
               ...[1000, 2000, 5000, 10000, 20000].map((r) {
                 final km = r ~/ 1000;
@@ -169,16 +169,16 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                   leading: Icon(
                     isSel ? Icons.radio_button_checked : Icons.radio_button_off,
                     color: isSel
-                        ? context.abashyaka.accent
-                        : context.abashyaka.textMuted,
+                        ? context.odsaathi.accent
+                        : context.odsaathi.textMuted,
                   ),
                   title: Text(
                     'Within $km km',
                     style: TextStyle(
                       fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
                       color: isSel
-                          ? context.abashyaka.accent
-                          : context.abashyaka.textSecondary,
+                          ? context.odsaathi.accent
+                          : context.odsaathi.textSecondary,
                     ),
                   ),
                   onTap: () {
@@ -198,7 +198,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
   void _showSortSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -218,7 +218,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                   children: [
                     Icon(
                       Icons.swap_vert_rounded,
-                      color: context.abashyaka.accent,
+                      color: context.odsaathi.accent,
                       size: 22,
                     ),
                     const SizedBox(width: 10),
@@ -227,14 +227,14 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                         letterSpacing: -0.3,
                       ),
                     ),
                   ],
                 ),
               ),
-              Divider(height: 1, color: context.abashyaka.border),
+              Divider(height: 1, color: context.odsaathi.border),
               const SizedBox(height: 8),
               _buildSortOption(
                 'distance',
@@ -264,14 +264,14 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 24),
       leading: Icon(
         isSel ? Icons.radio_button_checked : Icons.radio_button_off,
-        color: isSel ? context.abashyaka.accent : context.abashyaka.textMuted,
+        color: isSel ? context.odsaathi.accent : context.odsaathi.textMuted,
       ),
       title: Row(
         children: [
           Icon(
             icon,
             size: 18,
-            color: isSel ? context.abashyaka.accent : AbashyakaColors.mutedText,
+            color: isSel ? context.odsaathi.accent : OdSaathiColors.mutedText,
           ),
           const SizedBox(width: 8),
           Text(
@@ -279,8 +279,8 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
             style: TextStyle(
               fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
               color: isSel
-                  ? context.abashyaka.accent
-                  : context.abashyaka.textSecondary,
+                  ? context.odsaathi.accent
+                  : context.odsaathi.textSecondary,
             ),
           ),
         ],
@@ -339,7 +339,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
       items = items.where((b) => b.isOpenNow).toList();
     }
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
@@ -352,7 +352,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_rounded,
-            color: AbashyakaColors.pureWhite,
+            color: OdSaathiColors.pureWhite,
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -637,7 +637,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
             child: state.isLoading && items.isEmpty
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                     ),
                   )
                 : items.isEmpty
@@ -651,12 +651,12 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                             width: 72,
                             height: 72,
                             decoration: BoxDecoration(
-                              color: AbashyakaColors.iceAquaWhite,
+                              color: OdSaathiColors.iceAquaWhite,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Icon(
                               Icons.search_off_rounded,
-                              color: AbashyakaColors.signatureTeal,
+                              color: OdSaathiColors.signatureTeal,
                               size: 36,
                             ),
                           ),
@@ -702,14 +702,14 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
-                                    AbashyakaColors.signatureTeal,
-                                    AbashyakaColors.metallicTeal,
+                                    OdSaathiColors.signatureTeal,
+                                    OdSaathiColors.metallicTeal,
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(14),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AbashyakaColors.signatureTeal
+                                    color: OdSaathiColors.signatureTeal
                                         .withValues(alpha: 0.25),
                                     blurRadius: 8,
                                     offset: const Offset(0, 3),
@@ -719,7 +719,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                               child: const Text(
                                 'Reset Filters & Show All',
                                 style: TextStyle(
-                                  color: AbashyakaColors.pureWhite,
+                                  color: OdSaathiColors.pureWhite,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14,
                                 ),
@@ -732,7 +732,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                   )
                 : RefreshIndicator(
                     onRefresh: () async => _executeSearch(),
-                    color: AbashyakaColors.signatureTeal,
+                    color: OdSaathiColors.signatureTeal,
                     child: SafeArea(
                       top: false,
                       child: ListView.separated(
@@ -763,7 +763,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
     required bool isActive,
     required VoidCallback onTap,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),

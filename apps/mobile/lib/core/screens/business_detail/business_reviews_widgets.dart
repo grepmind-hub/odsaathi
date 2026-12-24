@@ -15,7 +15,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
-            final palette = context.abashyaka;
+            final palette = context.odsaathi;
             return Container(
               padding: EdgeInsets.only(
                 bottom: MediaQuery.of(context).viewInsets.bottom + 20,
@@ -51,7 +51,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                             children: [
                               Text(
                                 'Write a Review',
-                                style: AbashyakaTypography.sectionTitle(
+                                style: OdSaathiTypography.sectionTitle(
                                   color: palette.textPrimary,
                                 ).copyWith(fontWeight: FontWeight.w800),
                               ),
@@ -103,7 +103,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                                         ? Icons.star_rounded
                                         : Icons.star_outline_rounded,
                                     size: 28,
-                                    color: AbashyakaColors.ratingStar,
+                                    color: OdSaathiColors.ratingStar,
                                   ),
                                 ),
                               ),
@@ -249,7 +249,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              backgroundColor: AbashyakaColors.signatureTeal,
+                              backgroundColor: OdSaathiColors.signatureTeal,
                               content: Text(
                                 'Thank you! Your review has been published.',
                               ),
@@ -265,8 +265,8 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AbashyakaColors.signatureTeal,
-                          foregroundColor: AbashyakaColors.pureWhite,
+                          backgroundColor: OdSaathiColors.signatureTeal,
+                          foregroundColor: OdSaathiColors.pureWhite,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
@@ -285,7 +285,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
   }
 
   Widget _buildReviewsTab(Business biz) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final allReviews = _getAllReviews(biz);
     final count = (biz.reviewCount ?? 0) + _customReviews.length;
     final ratingVal = biz.rating ?? 4.8;
@@ -319,7 +319,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                       (index) => const Icon(
                         Icons.star_rounded,
                         size: 17,
-                        color: AbashyakaColors.ratingStar,
+                        color: OdSaathiColors.ratingStar,
                       ),
                     ),
                   ),
@@ -396,14 +396,14 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                 const SizedBox(height: 12),
                 Text(
                   'No reviews yet',
-                  style: AbashyakaTypography.sectionTitle(
+                  style: OdSaathiTypography.sectionTitle(
                     color: palette.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Be the first to review this business',
-                  style: AbashyakaTypography.bodyMedium(
+                  style: OdSaathiTypography.bodyMedium(
                     color: palette.textSecondary,
                   ),
                 ),
@@ -424,7 +424,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
   }
 
   Widget _buildRatingBar(String stars, double pct) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
@@ -441,7 +441,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
                 value: pct,
                 backgroundColor: palette.border,
                 valueColor: const AlwaysStoppedAnimation(
-                  AbashyakaColors.ratingStar,
+                  OdSaathiColors.ratingStar,
                 ),
                 minHeight: 6,
               ),
@@ -458,7 +458,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
     int stars,
     String comment,
   ) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
@@ -501,7 +501,7 @@ extension _BusinessReviewsSection on _BusinessDetailScreenState {
               (index) => const Icon(
                 Icons.star_rounded,
                 size: 15,
-                color: AbashyakaColors.ratingStar,
+                color: OdSaathiColors.ratingStar,
               ),
             ),
           ),

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strings"
 
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/pkg/config"
 )
 
 // routingOTPProvider delivers OTPs by client type (Phase 9B.6 follow-up):

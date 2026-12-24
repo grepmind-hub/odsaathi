@@ -8,9 +8,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestRecommendationsEngine covers Phase 8C.5: weighted ranking with

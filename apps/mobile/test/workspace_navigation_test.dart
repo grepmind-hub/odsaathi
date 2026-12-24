@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
-import 'package:abashyaka_mobile/core/screens/orders_tab_navigator.dart';
-import 'package:abashyaka_mobile/core/screens/order_history_screen.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
+import 'package:odsaathi_mobile/core/screens/orders_tab_navigator.dart';
+import 'package:odsaathi_mobile/core/screens/order_history_screen.dart';
+import 'package:odsaathi_mobile/main.dart';
 
 void main() {
   const customer = AppUser(

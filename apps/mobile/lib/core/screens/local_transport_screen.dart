@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/transport_driver_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/transport_driver_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 const _kTransportTeal = Color(0xFF0F766E);
 
@@ -15,7 +15,7 @@ class LocalTransportScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final location = ref.watch(appLocationProvider);
     final pickupLabel = location.localityName.isNotEmpty
         ? '${location.localityName}, ${location.cityName}'
@@ -185,7 +185,7 @@ class _SegmentCard extends StatelessWidget {
   final String subtitle;
   final String ctaLabel;
   final IconData icon;
-  final AbashyakaPalette palette;
+  final OdSaathiPalette palette;
   final VoidCallback onTap;
 
   @override
@@ -507,7 +507,7 @@ class _TransportDiscoveryScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final isGoods = widget.segment == 'goods';
     return Scaffold(
       backgroundColor: palette.canvas,
@@ -857,7 +857,7 @@ class _TransportCustomerBookingsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(

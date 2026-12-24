@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class _CatalogWithProductCode extends MerchantCatalogNotifier {
   @override
@@ -51,7 +51,7 @@ void main() {
       expect(code, findsOneWidget);
       expect(
         tester.widget<Text>(code).style?.color,
-        tester.element(code).abashyaka.textSecondary,
+        tester.element(code).odsaathi.textSecondary,
       );
     });
   }

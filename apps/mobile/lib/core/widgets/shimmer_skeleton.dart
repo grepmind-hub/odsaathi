@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Lightweight, dependency-free shimmer bone for Light and Dark mode loading states.
-class AbashyakaShimmerBox extends StatefulWidget {
+class OdSaathiShimmerBox extends StatefulWidget {
   final double? width;
   final double height;
   final double borderRadius;
 
-  const AbashyakaShimmerBox({
+  const OdSaathiShimmerBox({
     super.key,
     this.width,
     required this.height,
@@ -15,10 +15,10 @@ class AbashyakaShimmerBox extends StatefulWidget {
   });
 
   @override
-  State<AbashyakaShimmerBox> createState() => _AbashyakaShimmerBoxState();
+  State<OdSaathiShimmerBox> createState() => _OdSaathiShimmerBoxState();
 }
 
-class _AbashyakaShimmerBoxState extends State<AbashyakaShimmerBox>
+class _OdSaathiShimmerBoxState extends State<OdSaathiShimmerBox>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
@@ -39,7 +39,7 @@ class _AbashyakaShimmerBoxState extends State<AbashyakaShimmerBox>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.abashyaka.isDark;
+    final isDark = context.odsaathi.isDark;
     final base = isDark ? const Color(0xFF152436) : const Color(0xFFE5ECEE);
     final highlight =
         isDark ? const Color(0xFF22364E) : const Color(0xFFF6FAFA);
@@ -66,29 +66,29 @@ class _AbashyakaShimmerBoxState extends State<AbashyakaShimmerBox>
 }
 
 /// Reusable dashboard skeleton matching Partner (Merchant / Rider) layouts.
-class AbashyakaDashboardSkeleton extends StatelessWidget {
-  const AbashyakaDashboardSkeleton({super.key});
+class OdSaathiDashboardSkeleton extends StatelessWidget {
+  const OdSaathiDashboardSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
       children: const [
-        AbashyakaShimmerBox(height: 92, borderRadius: 20),
+        OdSaathiShimmerBox(height: 92, borderRadius: 20),
         SizedBox(height: 14),
-        AbashyakaShimmerBox(height: 80, borderRadius: 18),
+        OdSaathiShimmerBox(height: 80, borderRadius: 18),
         SizedBox(height: 16),
         Row(
           children: [
-            Expanded(child: AbashyakaShimmerBox(height: 96, borderRadius: 16)),
+            Expanded(child: OdSaathiShimmerBox(height: 96, borderRadius: 16)),
             SizedBox(width: 12),
-            Expanded(child: AbashyakaShimmerBox(height: 96, borderRadius: 16)),
+            Expanded(child: OdSaathiShimmerBox(height: 96, borderRadius: 16)),
           ],
         ),
         SizedBox(height: 16),
-        AbashyakaShimmerBox(height: 132, borderRadius: 18),
+        OdSaathiShimmerBox(height: 132, borderRadius: 18),
         SizedBox(height: 12),
-        AbashyakaShimmerBox(height: 110, borderRadius: 18),
+        OdSaathiShimmerBox(height: 110, borderRadius: 18),
       ],
     );
   }

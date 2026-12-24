@@ -17,7 +17,7 @@ class ReplayTests(unittest.TestCase):
         cls.files = runner.load_inputs()
 
     def test_pinned_inventory_and_atomic_receipt(self):
-        self.assertEqual(len(self.files), 116)
+        self.assertEqual(len(self.files), 117)
         sql = runner.build_script(self.files)
         self.assertIn('pg_advisory_lock(910091,110)', sql)
         start = sql.index('Applying 091_')
@@ -50,7 +50,7 @@ class ReplayTests(unittest.TestCase):
             migrations = Path(td)
             for path in runner.MIGRATIONS.glob('[0-9][0-9][0-9]_*.sql'):
                 shutil.copyfile(path, migrations / path.name)
-            (migrations / '117_unreviewed.sql').write_text('SELECT 1;')
+            (migrations / '118_unreviewed.sql').write_text('SELECT 1;')
             with mock.patch.object(runner, 'MIGRATIONS', migrations):
                 with self.assertRaises(runner.Refusal): runner.load_inputs()
 

@@ -49,7 +49,7 @@ test('Phase 4D merchant sees both reconciled isolated QA settlements', async ({ 
   await expect(page.locator('article').filter({ hasText: 'Pending payable' })).toContainText('₹0.00');
   await expect(page.locator('article').filter({ hasText: 'Simulated / reconciled settlements' })).toContainText('₹440.00');
   const protectedStatuses = await page.evaluate(async (otherBusiness: string) => {
-    const token = localStorage.getItem('abashyaka_merchant_token');
+    const token = localStorage.getItem('odsaathi_merchant_token');
     if (!token) throw new Error('Authenticated Merchant session token is absent.');
     const getStatus = async (path: string) => (await fetch(`/api/v1${path}`, { headers: { Authorization: `Bearer ${token}` } })).status;
     const business = encodeURIComponent(otherBusiness);

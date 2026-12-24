@@ -27,7 +27,7 @@ export function AuthLoginView({ onLoginSuccess }: {
     try {
       const response = await fetch('/api/v1/auth/merchant-web/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Abashyaka-Client': 'web' },
+        headers: { 'Content-Type': 'application/json', 'X-OdSaathi-Client': 'web' },
         body: JSON.stringify({
           username, password, ...(changingPassword ? { new_password: newPassword } : {}),
         }),
@@ -64,7 +64,7 @@ export function AuthLoginView({ onLoginSuccess }: {
         <p className="mt-2 text-sm text-slateText-secondary">
           {changingPassword
             ? 'Choose a new password with at least 8 characters.'
-            : 'Use the credentials issued by your Abashyaka team.'}
+            : 'Use the credentials issued by your OdSaathi team.'}
         </p>
         <form onSubmit={submit} className="mt-6 space-y-4" aria-busy={pending}>
           <label className="block text-sm font-semibold">
@@ -103,7 +103,7 @@ export function AuthLoginView({ onLoginSuccess }: {
               className="text-sm font-semibold text-primary">Back to sign in</button>
           )}
         </form>
-        {!changingPassword && <p className="mt-5 text-sm text-slateText-secondary">Need access or a reset? Contact the Abashyaka team.</p>}
+        {!changingPassword && <p className="mt-5 text-sm text-slateText-secondary">Need access or a reset? Contact the OdSaathi team.</p>}
       </section>
     </main>
   );

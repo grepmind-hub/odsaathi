@@ -2,14 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_directory_screen.dart';
-import 'package:abashyaka_mobile/core/screens/home_screen.dart';
-import 'package:abashyaka_mobile/core/screens/local_transport_screen.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_directory_screen.dart';
+import 'package:odsaathi_mobile/core/screens/home_screen.dart';
+import 'package:odsaathi_mobile/core/screens/local_transport_screen.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class _QuietCategoriesNotifier extends CategoriesNotifier {
   @override
@@ -198,11 +198,11 @@ void main() {
       await tester.pumpAndSettle();
 
       final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-      expect(scaffold.backgroundColor, AbashyakaPalette.dark.canvas);
+      expect(scaffold.backgroundColor, OdSaathiPalette.dark.canvas);
       expect(find.text('Dr. A. Mohanty'), findsOneWidget);
       // Doctor name renders in the dark palette's primary text color.
       final nameWidget = tester.widget<Text>(find.text('Dr. A. Mohanty'));
-      expect(nameWidget.style?.color, AbashyakaPalette.dark.textPrimary);
+      expect(nameWidget.style?.color, OdSaathiPalette.dark.textPrimary);
       expect(tester.takeException(), isNull);
     });
   });

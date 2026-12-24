@@ -561,7 +561,7 @@ func (s *Service) PublicCheckServiceability(w http.ResponseWriter, r *http.Reque
 				Serviceable: false,
 				Status:      "outside_service_area",
 				PinCode:     req.PinCode,
-				Message:     "We're on our way! Abashyaka hasn't reached your neighbourhood yet.",
+				Message:     "We're on our way! OdSaathi hasn't reached your neighbourhood yet.",
 			},
 		})
 		return
@@ -592,7 +592,7 @@ func (s *Service) PublicCheckServiceability(w http.ResponseWriter, r *http.Reque
 				StateName:    match.StateName,
 				PinCode:      pinOut,
 				DistanceKm:   distKm,
-				Message:      "We're on our way! Abashyaka is launching soon in your area.",
+				Message:      "We're on our way! OdSaathi is launching soon in your area.",
 			},
 		})
 		return
@@ -682,7 +682,7 @@ func (s *Service) PublicNotifyInterest(w http.ResponseWriter, r *http.Request) {
 		Data: map[string]string{
 			"id":      id,
 			"status":  "recorded",
-			"message": "You're on the list! We will notify you as soon as Abashyaka launches in your area.",
+			"message": "You're on the list! We will notify you as soon as OdSaathi launches in your area.",
 		},
 	})
 }

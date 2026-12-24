@@ -70,4 +70,4 @@ printf 'Running Phase 3G-B PostgreSQL acceptance against isolated tmpfs PostGIS 
 cd "$repo_root/backend"
 export TEST_DATABASE_DSN="host=127.0.0.1 port=$port user=qa3g password=qa3g_disposable_only dbname=$database_name sslmode=disable"
 go test -count=1 ./internal/deliverydispatch -run 'TestDispatchPrepareOfferAcceptAndIsolation|TestChhatiaDeliveryTimelineAndLocalityIsolation' -v
-ABASHYAKA_TEST_DATABASE_URL="postgres://qa3g:qa3g_disposable_only@127.0.0.1:$port/$database_name?sslmode=disable" go test -count=1 ./cmd/api -run TestAdminUserAccessRoleBoundaries -v
+ODSAATHI_TEST_DATABASE_URL="postgres://qa3g:qa3g_disposable_only@127.0.0.1:$port/$database_name?sslmode=disable" go test -count=1 ./cmd/api -run TestAdminUserAccessRoleBoundaries -v

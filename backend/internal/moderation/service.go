@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
 	"github.com/jackc/pgx/v5/pgconn"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 var gstinPattern = regexp.MustCompile(`^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$`)
@@ -596,7 +596,7 @@ func (s *Service) ApproveBusiness(w http.ResponseWriter, r *http.Request, adminU
 		return
 	}
 	if s.businessNotifPublisher != nil {
-		s.businessNotifPublisher(r.Context(), id, "business.approved", "Store Approved & Live!", "Your Abashyaka business listing has been approved by Admin and is now live for customers.")
+		s.businessNotifPublisher(r.Context(), id, "business.approved", "Store Approved & Live!", "Your OdSaathi business listing has been approved by Admin and is now live for customers.")
 	}
 
 	writeJSON(w, http.StatusOK, envelope{

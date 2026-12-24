@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/merchant_finance.dart';
-import 'package:abashyaka_mobile/core/providers/merchant_finance_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_earnings_screen.dart';
+import 'package:odsaathi_mobile/core/models/merchant_finance.dart';
+import 'package:odsaathi_mobile/core/providers/merchant_finance_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_earnings_screen.dart';
 
 class _FakeMerchantFinanceRepository implements MerchantFinanceRepository {
   _FakeMerchantFinanceRepository(this.data, {this.failFirst = false});

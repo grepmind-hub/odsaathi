@@ -18,7 +18,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-const merchantWebAudience = "abashyaka-merchant-web"
+const merchantWebAudience = "odsaathi-merchant-web"
 
 const merchantWebEligibleSQL = `EXISTS (
 	SELECT 1 FROM users u JOIN businesses b ON b.status='approved'

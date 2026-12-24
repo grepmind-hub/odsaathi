@@ -26,9 +26,9 @@ import (
 	"github.com/jmoiron/sqlx"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
 	"image/png"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 type owner struct {
@@ -726,7 +726,7 @@ func (r *runner) uploadFixtureImage(slug, sourceURL string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	request.Header.Set("User-Agent", "Abashyaka-Near-Local-QA/1.0")
+	request.Header.Set("User-Agent", "OdSaathi-Near-Local-QA/1.0")
 	response, err := r.client.Do(request)
 	if err != nil {
 		return "", fmt.Errorf("download category image: %w", err)

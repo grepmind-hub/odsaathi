@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 func TestCustomerHubReadsPostgres(t *testing.T) {

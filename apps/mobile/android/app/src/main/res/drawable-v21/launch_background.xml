@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/abashyaka_launch_background" />
+    <item android:drawable="@color/odsaathi_launch_background" />
     <item android:width="144dp" android:height="144dp" android:gravity="center">
-        <bitmap android:gravity="fill" android:src="@drawable/abashyaka_splash_emblem" />
+        <bitmap android:gravity="fill" android:src="@drawable/odsaathi_splash_emblem" />
     </item>
 </layer-list>

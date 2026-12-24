@@ -6,9 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 const _kTransportTeal = Color(0xFF0F766E);
 
@@ -460,7 +460,7 @@ class _TransportDriverWorkspaceScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
@@ -497,7 +497,7 @@ class _TransportDriverWorkspaceScreenState
     );
   }
 
-  Widget _photoUploadTile(String label, String slot, String currentPath, AbashyakaPalette palette) {
+  Widget _photoUploadTile(String label, String slot, String currentPath, OdSaathiPalette palette) {
     final fullUrl = _resolveMediaUrl(currentPath);
     final uploading = _uploadingSlot == slot;
     return InkWell(
@@ -546,7 +546,7 @@ class _TransportDriverWorkspaceScreenState
     );
   }
 
-  Widget _buildOnboardingForm(AbashyakaPalette palette) {
+  Widget _buildOnboardingForm(OdSaathiPalette palette) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -639,7 +639,7 @@ class _TransportDriverWorkspaceScreenState
     );
   }
 
-  Widget _buildWorkspace(AbashyakaPalette palette) {
+  Widget _buildWorkspace(OdSaathiPalette palette) {
     final driverStatus = (_driver?['verification_status'] ?? 'pending').toString();
     final v = _activeVehicle;
     final avail = (v?['availability_status'] ?? 'offline').toString();
@@ -793,7 +793,7 @@ class _TransportDriverWorkspaceScreenState
     );
   }
 
-  Widget _buildBookingCard(Map<String, dynamic> b, AbashyakaPalette palette) {
+  Widget _buildBookingCard(Map<String, dynamic> b, OdSaathiPalette palette) {
     final status = (b['status'] ?? '').toString();
     final id = b['id'].toString();
     final quotedMinor = (b['quoted_fare_minor'] as num?)?.toInt() ?? 0;
@@ -907,7 +907,7 @@ class _StatTile extends StatelessWidget {
   const _StatTile({required this.label, required this.value, required this.palette});
   final String label;
   final String value;
-  final AbashyakaPalette palette;
+  final OdSaathiPalette palette;
 
   @override
   Widget build(BuildContext context) {

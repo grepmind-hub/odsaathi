@@ -10,37 +10,37 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 
-	"abashyaka/backend/internal/fcm"
+	"odsaathi/backend/internal/fcm"
 )
 
 var (
-	errDeviceNotFound   = errors.New("device registration not found")
-	errDeviceMismatch   = errors.New("device registration does not belong to the authenticated user")
-	errInvalidPlatform  = errors.New("invalid platform")
+	errDeviceNotFound     = errors.New("device registration not found")
+	errDeviceMismatch     = errors.New("device registration does not belong to the authenticated user")
+	errInvalidPlatform    = errors.New("invalid platform")
 	errInvalidEnvironment = errors.New("invalid environment")
 )
 
 type Registration struct {
-	ID                        string     `json:"id" db:"id"`
-	UserID                    *string    `json:"user_id,omitempty" db:"user_id"`
-	InstallationID            string     `json:"installation_id" db:"installation_id"`
-	FCMToken                  string     `json:"-" db:"fcm_token"`
-	Platform                  string     `json:"platform" db:"platform"`
-	Environment               string     `json:"environment" db:"environment"`
-	NotificationPermission    bool       `json:"notification_permission" db:"notification_permission"`
-	LastSeen                  time.Time  `json:"last_seen" db:"last_seen"`
-	Active                    bool       `json:"active" db:"active"`
-	RevokedAt                 *time.Time `json:"revoked_at,omitempty" db:"revoked_at"`
-	CreatedAt                 time.Time  `json:"created_at" db:"created_at"`
-	UpdatedAt                 time.Time  `json:"updated_at" db:"updated_at"`
+	ID                     string     `json:"id" db:"id"`
+	UserID                 *string    `json:"user_id,omitempty" db:"user_id"`
+	InstallationID         string     `json:"installation_id" db:"installation_id"`
+	FCMToken               string     `json:"-" db:"fcm_token"`
+	Platform               string     `json:"platform" db:"platform"`
+	Environment            string     `json:"environment" db:"environment"`
+	NotificationPermission bool       `json:"notification_permission" db:"notification_permission"`
+	LastSeen               time.Time  `json:"last_seen" db:"last_seen"`
+	Active                 bool       `json:"active" db:"active"`
+	RevokedAt              *time.Time `json:"revoked_at,omitempty" db:"revoked_at"`
+	CreatedAt              time.Time  `json:"created_at" db:"created_at"`
+	UpdatedAt              time.Time  `json:"updated_at" db:"updated_at"`
 }
 
 type registerRequest struct {
-	InstallationID            string `json:"installation_id"`
-	FCMToken                  string `json:"fcm_token"`
-	Platform                  string `json:"platform"`
-	Environment               string `json:"environment"`
-	NotificationPermission    bool   `json:"notification_permission"`
+	InstallationID         string `json:"installation_id"`
+	FCMToken               string `json:"fcm_token"`
+	Platform               string `json:"platform"`
+	Environment            string `json:"environment"`
+	NotificationPermission bool   `json:"notification_permission"`
 }
 
 type revokeRequest struct {

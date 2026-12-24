@@ -8,12 +8,12 @@ import (
 )
 
 var (
-	ErrProviderUnavailable    = errors.New("payout provider is not configured")
-	ErrInvalidProviderRequest = errors.New("invalid payout provider request")
-	ErrBeneficiaryUnverified  = errors.New("bank beneficiary is not verified")
-	ErrAttemptInFlight        = errors.New("a transfer attempt is currently in flight or unresolved")
+	ErrProviderUnavailable     = errors.New("payout provider is not configured")
+	ErrInvalidProviderRequest  = errors.New("invalid payout provider request")
+	ErrBeneficiaryUnverified   = errors.New("bank beneficiary is not verified")
+	ErrAttemptInFlight         = errors.New("a transfer attempt is currently in flight or unresolved")
 	ErrRealMoneyPayoutDisabled = errors.New("real-money payouts are disabled by operational fail-closed policy")
-	ErrProviderTimeout        = errors.New("provider response timed out; transfer outcome is pending reconciliation")
+	ErrProviderTimeout         = errors.New("provider response timed out; transfer outcome is pending reconciliation")
 )
 
 type PayoutProvider interface {
@@ -41,7 +41,7 @@ type BeneficiaryValidationResult struct {
 }
 
 type TransferRequest struct {
-	TransferID     string // Abashyaka internal UUID
+	TransferID     string // OdSaathi internal UUID
 	AttemptNumber  int
 	IdempotencyKey string
 	BeneficiaryID  string

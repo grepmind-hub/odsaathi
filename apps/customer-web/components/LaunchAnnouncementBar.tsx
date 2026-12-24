@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Sparkles, X } from 'lucide-react';
 import { useAppUI } from '@/lib/store';
 
-const DISMISS_KEY = 'abashyaka_launch_strip_dismissed';
+const DISMISS_KEY = 'odsaathi_launch_strip_dismissed';
 
 export function LaunchAnnouncementBar() {
   const { setLocationModalOpen, t } = useAppUI();

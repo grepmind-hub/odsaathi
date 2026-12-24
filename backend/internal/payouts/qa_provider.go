@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-const QAProviderName = "abashyaka_qa_payout"
+const QAProviderName = "odsaathi_qa_payout"
 
 type IsolatedQAPayoutProvider struct {
 	secret    []byte
@@ -139,7 +139,7 @@ func (p *IsolatedQAPayoutProvider) FetchTransfer(_ context.Context, providerTran
 }
 
 func (p *IsolatedQAPayoutProvider) VerifyWebhook(_ context.Context, headers http.Header, rawBody []byte) (VerifiedPayoutEvent, error) {
-	sig := headers.Get("X-Abashyaka-Payout-Signature")
+	sig := headers.Get("X-OdSaathi-Payout-Signature")
 	if sig == "" {
 		return VerifiedPayoutEvent{}, fmt.Errorf("missing payout signature header")
 	}

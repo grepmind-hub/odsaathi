@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestServiceRequestNotificationMatrix pins the audited FCM policy: the

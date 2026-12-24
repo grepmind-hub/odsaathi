@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/providers/saved_items_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/providers/saved_items_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
 /// Screen 16: Saved / Bookmarked Businesses.
 ///
-/// Fully aligned with the 2026 Abashyaka Premium UI Design Standard:
+/// Fully aligned with the 2026 OdSaathi Premium UI Design Standard:
 /// - Metallic Teal Fluid Wave header art (assets/backgrounds/premium/home_background.webp)
 /// - Premium Obsidian (#101820) headings and Graphite Charcoal (#374151) subtitles
 /// - Admin-approved service places (Chhatia, Kuanpal, Jagatpur, Tangi, Chandikhol)
@@ -59,7 +59,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         exp.recentlyViewed.isEmpty &&
         exp.follows.isEmpty;
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
@@ -73,7 +73,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             ? IconButton(
                 icon: const Icon(
                   Icons.arrow_back_rounded,
-                  color: AbashyakaColors.pureWhite,
+                  color: OdSaathiColors.pureWhite,
                 ),
                 tooltip: 'Back',
                 onPressed: () => Navigator.of(context).pop(),
@@ -85,8 +85,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           children: [
             Text(
               'Saved Places',
-              style: AbashyakaTypography.pageTitle(
-                color: AbashyakaColors.pureWhite,
+              style: OdSaathiTypography.pageTitle(
+                color: OdSaathiColors.pureWhite,
                 fontSize: 18,
               ).copyWith(fontWeight: FontWeight.w800),
             ),
@@ -95,8 +95,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               combinedEmpty
                   ? 'Chhatia, Kuanpal & nearby'
                   : '${state.items.length + typedCount} saved',
-              style: AbashyakaTypography.supportingText(
-                color: AbashyakaColors.pureWhite.withValues(alpha: 0.88),
+              style: OdSaathiTypography.supportingText(
+                color: OdSaathiColors.pureWhite.withValues(alpha: 0.88),
                 fontSize: 12,
               ),
             ),
@@ -107,7 +107,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             IconButton(
               icon: const Icon(
                 Icons.delete_outline_rounded,
-                color: AbashyakaColors.pureWhite,
+                color: OdSaathiColors.pureWhite,
               ),
               onPressed: _showClearDialog,
               tooltip: 'Clear all',
@@ -120,11 +120,11 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               itemCount: 4,
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (_, _) =>
-                  const SkeletonLoader(height: 108, radius: AbashyakaRadius.md),
+                  const SkeletonLoader(height: 108, radius: OdSaathiRadius.md),
             )
           : RefreshIndicator(
-              color: AbashyakaColors.metallicTeal,
-              backgroundColor: context.abashyaka.card,
+              color: OdSaathiColors.metallicTeal,
+              backgroundColor: context.odsaathi.card,
               onRefresh: () async {
                 await ref.read(favoritesProvider.notifier).load();
                 await ref.read(savedExperienceProvider.notifier).load();
@@ -178,7 +178,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     int totalSavedCount,
     SavedExperienceState exp,
   ) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
@@ -327,7 +327,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         style: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w800,
-          color: context.abashyaka.textPrimary,
+          color: context.odsaathi.textPrimary,
         ),
       ),
     );
@@ -370,7 +370,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   }
 
   Widget _recentlyViewedCard(HomeCatalogItem item) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final imageUrl = item.imageUrl?.trim() ?? '';
     return SizedBox(
       width: 150,
@@ -463,7 +463,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     required VoidCallback onTap,
     required VoidCallback onRemove,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final imageUrl = item.imageUrl?.trim() ?? '';
     return Card(
       margin: EdgeInsets.zero,
@@ -526,7 +526,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   }
 
   Widget _followingCard(HomeCatalogItem item) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return SizedBox(
       width: 170,
       child: Card(
@@ -586,7 +586,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   };
 
   Future<void> _confirmClearHistory() async {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -658,18 +658,18 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? AbashyakaColors.signatureTeal
-                    : context.abashyaka.card,
+                    ? OdSaathiColors.signatureTeal
+                    : context.odsaathi.card,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: isSelected
-                      ? AbashyakaColors.signatureTeal
-                      : context.abashyaka.border,
+                      ? OdSaathiColors.signatureTeal
+                      : context.odsaathi.border,
                 ),
                 boxShadow: isSelected
                     ? [
                         BoxShadow(
-                          color: AbashyakaColors.signatureTeal.withValues(
+                          color: OdSaathiColors.signatureTeal.withValues(
                             alpha: 0.2,
                           ),
                           blurRadius: 6,
@@ -684,8 +684,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   fontSize: 12.5,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                   color: isSelected
-                      ? AbashyakaColors.pureWhite
-                      : context.abashyaka.textSecondary,
+                      ? OdSaathiColors.pureWhite
+                      : context.odsaathi.textSecondary,
                 ),
               ),
             ),
@@ -704,9 +704,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: context.abashyaka.border),
+              border: Border.all(color: context.odsaathi.border),
               boxShadow: [
                 BoxShadow(
                   color: const Color(0xFF00545B).withValues(alpha: 0.04),
@@ -721,10 +721,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    color: context.abashyaka.accentSurface,
+                    color: context.odsaathi.accentSurface,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AbashyakaColors.signatureTeal.withValues(
+                      color: OdSaathiColors.signatureTeal.withValues(
                         alpha: 0.2,
                       ),
                       width: 2,
@@ -733,7 +733,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   child: const Icon(
                     Icons.favorite_rounded,
                     size: 36,
-                    color: AbashyakaColors.signatureTeal,
+                    color: OdSaathiColors.signatureTeal,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -742,7 +742,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -753,15 +753,15 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.4,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 20),
                 FilledButton.icon(
                   key: const ValueKey('explore_nearby_button'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AbashyakaColors.signatureTeal,
-                    foregroundColor: context.abashyaka.card,
+                    backgroundColor: OdSaathiColors.signatureTeal,
+                    foregroundColor: context.odsaathi.card,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -804,9 +804,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: context.abashyaka.border),
+            border: Border.all(color: context.odsaathi.border),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04),
@@ -841,7 +841,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -850,7 +850,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                     ? 'Sign in to sync your saved businesses and services across all your devices.'
                     : 'Please check your connection and tap retry to refresh your saved places.',
                 style: TextStyle(
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   fontSize: 13,
                   height: 1.4,
                 ),
@@ -859,8 +859,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               const SizedBox(height: 20),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: AbashyakaColors.signatureTeal,
-                  foregroundColor: context.abashyaka.card,
+                  backgroundColor: OdSaathiColors.signatureTeal,
+                  foregroundColor: context.odsaathi.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -917,14 +917,14 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
           ),
         ),
         content: Text(
           'This will remove all bookmarked businesses and services from your list.',
           style: TextStyle(
             fontSize: 13.5,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         actions: [
@@ -932,12 +932,12 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Cancel',
-              style: TextStyle(color: context.abashyaka.textSecondary),
+              style: TextStyle(color: context.odsaathi.textSecondary),
             ),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: AbashyakaColors.error,
+              backgroundColor: OdSaathiColors.error,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -990,9 +990,9 @@ class _SavedBusinessCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
           boxShadow: [
             BoxShadow(
               color: const Color(0xFF00545B).withValues(alpha: 0.04),
@@ -1031,7 +1031,7 @@ class _SavedBusinessCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15.5,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                           letterSpacing: -0.2,
                         ),
                         maxLines: 1,
@@ -1065,7 +1065,7 @@ class _SavedBusinessCard extends StatelessWidget {
                           Icon(
                             Icons.location_on_rounded,
                             size: 13,
-                            color: context.abashyaka.textMuted,
+                            color: context.odsaathi.textMuted,
                           ),
                           const SizedBox(width: 2),
                           Flexible(
@@ -1074,7 +1074,7 @@ class _SavedBusinessCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -1111,7 +1111,7 @@ class _SavedBusinessCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Divider(height: 1, color: context.abashyaka.border),
+            Divider(height: 1, color: context.odsaathi.border),
             const SizedBox(height: 10),
             // Bottom Row: Rating / Distance + Action CTA Button
             Row(
@@ -1126,7 +1126,7 @@ class _SavedBusinessCard extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.warningSurface,
+                        color: context.odsaathi.warningSurface,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Row(
@@ -1135,7 +1135,7 @@ class _SavedBusinessCard extends StatelessWidget {
                           Icon(
                             Icons.star_rounded,
                             size: 13,
-                            color: context.abashyaka.warning,
+                            color: context.odsaathi.warning,
                           ),
                           const SizedBox(width: 3),
                           Text(
@@ -1145,7 +1145,7 @@ class _SavedBusinessCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w800,
-                              color: context.abashyaka.warning,
+                              color: context.odsaathi.warning,
                             ),
                           ),
                         ],
@@ -1157,7 +1157,7 @@ class _SavedBusinessCard extends StatelessWidget {
                         business.distanceText,
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textMuted,
+                          color: context.odsaathi.textMuted,
                         ),
                       ),
                     ],
@@ -1173,7 +1173,7 @@ class _SavedBusinessCard extends StatelessWidget {
                       vertical: 6.5,
                     ),
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
@@ -1182,7 +1182,7 @@ class _SavedBusinessCard extends StatelessWidget {
                         Icon(
                           _getActionIcon(business.categorySlug),
                           size: 14,
-                          color: context.abashyaka.card,
+                          color: context.odsaathi.card,
                         ),
                         const SizedBox(width: 5),
                         Text(
@@ -1190,7 +1190,7 @@ class _SavedBusinessCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: context.abashyaka.card,
+                            color: context.odsaathi.card,
                           ),
                         ),
                       ],
@@ -1210,7 +1210,7 @@ class _SavedBusinessCard extends StatelessWidget {
     switch (slug) {
       case 'cab_auto':
       case 'transport':
-        return AbashyakaColors.warning; // Amber
+        return OdSaathiColors.warning; // Amber
       case 'doctors':
       case 'healthcare':
       case 'medicines':
@@ -1222,11 +1222,11 @@ class _SavedBusinessCard extends StatelessWidget {
       case 'beauty_salon':
         return const Color(0xFFDB2777); // Pink
       case 'fitness_wellness':
-        return AbashyakaColors.success; // Emerald
+        return OdSaathiColors.success; // Emerald
       case 'hotels_stays':
         return const Color(0xFF7C3AED); // Purple
       default:
-        return AbashyakaColors.signatureTeal;
+        return OdSaathiColors.signatureTeal;
     }
   }
 

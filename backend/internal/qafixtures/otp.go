@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/qaotpinbox"
+	"odsaathi/backend/internal/qaotpinbox"
 )
 
 var (

@@ -69,7 +69,7 @@ function FinanceTotalsCard({ refresh }: { refresh: number }) {
     <section className="rounded-2xl border border-[#EAECF0] bg-white p-5 shadow-xs space-y-4">
       <div>
         <h3 className="text-base font-semibold text-[#101828]">Marketplace &amp; platform totals</h3>
-        <p className="text-xs text-[#475467]">Non-synthetic issued documents and recorded payables. Marketplace turnover is not Abashyaka revenue; drill into GST &amp; Financial Reports for registers.</p>
+        <p className="text-xs text-[#475467]">Non-synthetic issued documents and recorded payables. Marketplace turnover is not ABASHYAKA revenue; drill into GST &amp; Financial Reports for registers.</p>
       </div>
       {error && <p className="text-sm text-rose-700">{error}</p>}
       {!summary && !error && <p role="status" className="text-sm text-[#667085]">Loading totals…</p>}

@@ -19,8 +19,8 @@ export function imageUrl(url?: string | null): string | undefined {
   if (!url) return undefined;
   const trimmed = url.trim();
   if (trimmed === '') return undefined;
-  if (trimmed.startsWith('https://api.abashyaka.com/api/v1/')) {
-    return trimmed.replace('https://api.abashyaka.com', '');
+  if (trimmed.startsWith('https://api.odsaathi.com/api/v1/')) {
+    return trimmed.replace('https://api.odsaathi.com', '');
   }
   if (trimmed.startsWith('http://api:8080/api/v1/')) {
     return trimmed.replace('http://api:8080', '');

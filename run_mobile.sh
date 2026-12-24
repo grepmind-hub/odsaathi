@@ -35,7 +35,7 @@ echo "API base URL: $API_BASE_URL"
 adb version
 adb devices -l
 
-cd /mnt/d/abashyaka/apps/mobile
+cd /mnt/d/odsaathi/apps/mobile
 "$FLUTTER_ROOT/bin/flutter" run \
   --dart-define="API_BASE_URL=$API_BASE_URL" \
   -d "$ANDROID_DEVICE_ID" 2>&1 | tee /tmp/phase4_build.log

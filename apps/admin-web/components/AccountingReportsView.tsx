@@ -146,7 +146,7 @@ export function AccountingReportsView() {
       const url = window.URL.createObjectURL(res.data);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `abashyaka-${register}-${scope}${scope === 'non_synthetic' ? '' : '-TEST-DATA-NOT-FOR-STATUTORY-FILING'}.${format}`;
+      a.download = `odsaathi-${register}-${scope}${scope === 'non_synthetic' ? '' : '-TEST-DATA-NOT-FOR-STATUTORY-FILING'}.${format}`;
       a.click();
       window.URL.revokeObjectURL(url);
     } catch {

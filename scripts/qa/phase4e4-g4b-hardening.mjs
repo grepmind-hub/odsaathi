@@ -330,7 +330,7 @@ async function main() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Abashyaka-Payout-Signature': sig,
+        'X-OdSaathi-Payout-Signature': sig,
       },
       body: raw,
     });

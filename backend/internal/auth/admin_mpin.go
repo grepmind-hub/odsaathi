@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	adminDeviceCookie    = "__Host-abashyaka-admin-device"
+	adminDeviceCookie    = "__Host-odsaathi-admin-device"
 	adminMPINLifetime    = 30 * 24 * time.Hour
 	adminMPINMaxFailures = 5
 )

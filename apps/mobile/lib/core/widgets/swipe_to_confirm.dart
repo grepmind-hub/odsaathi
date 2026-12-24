@@ -1,35 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Uber/Zomato-style slide-to-confirm control for critical rider delivery actions.
 /// Prevents accidental taps while riding and provides tactile haptic confirmation.
-class AbashyakaSwipeConfirm extends StatefulWidget {
+class OdSaathiSwipeConfirm extends StatefulWidget {
   final String label;
   final IconData icon;
   final Color color;
   final bool busy;
   final VoidCallback? onConfirmed;
 
-  const AbashyakaSwipeConfirm({
+  const OdSaathiSwipeConfirm({
     super.key,
     required this.label,
     required this.onConfirmed,
     this.icon = Icons.arrow_forward_rounded,
-    this.color = AbashyakaColors.signatureTeal,
+    this.color = OdSaathiColors.signatureTeal,
     this.busy = false,
   });
 
   @override
-  State<AbashyakaSwipeConfirm> createState() => _AbashyakaSwipeConfirmState();
+  State<OdSaathiSwipeConfirm> createState() => _OdSaathiSwipeConfirmState();
 }
 
-class _AbashyakaSwipeConfirmState extends State<AbashyakaSwipeConfirm> {
+class _OdSaathiSwipeConfirmState extends State<OdSaathiSwipeConfirm> {
   double _dragX = 0;
   bool _triggered = false;
 
   @override
-  void didUpdateWidget(covariant AbashyakaSwipeConfirm oldWidget) {
+  void didUpdateWidget(covariant OdSaathiSwipeConfirm oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!widget.busy && oldWidget.busy) {
       _dragX = 0;
@@ -94,7 +94,7 @@ class _AbashyakaSwipeConfirmState extends State<AbashyakaSwipeConfirm> {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.isDark
+                        color: context.odsaathi.isDark
                             ? Colors.white
                             : widget.color,
                       ),

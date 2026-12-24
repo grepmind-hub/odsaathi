@@ -156,7 +156,7 @@ export function AdminPaymentTracking({ initialReference = '', onViewHistory }: {
             <div key="identity"><strong>#{attempt.attempt_number}</strong><code className="mt-1 block max-w-40 break-all text-xs text-[#667085]">{attempt.id}</code></div>,
             <div key="provider">{label(attempt.provider)}<span className="block text-xs text-[#667085]">{paymentClassification(attempt.provider)}</span></div>,
             money(attempt), label(attempt.status),
-            attempt.capture_posted ? 'Posted' : attempt.provider === 'abashyaka_sandbox' && attempt.capture_posted === false ? 'No posted capture' : 'Unavailable',
+            attempt.capture_posted ? 'Posted' : ['odsaathi_sandbox', 'abashyaka_sandbox'].includes(attempt.provider) && attempt.capture_posted === false ? 'No posted capture' : 'Unavailable',
             date(attempt.updated_at), historyButton(attempt, data.order),
           ],
         }))}

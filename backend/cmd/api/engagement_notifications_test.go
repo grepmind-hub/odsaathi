@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestEngagementNotifications covers Phase 8C.10: offer fanout gating
@@ -62,9 +62,9 @@ func TestEngagementNotifications(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, seed := range []struct {
-		user                         string
-		marketing, optOut            bool
-		quietStart, quietEnd         string
+		user                 string
+		marketing, optOut    bool
+		quietStart, quietEnd string
 	}{
 		{customerA, false, false, "", ""},
 		{customerB, true, false, quietStart, quietEnd},

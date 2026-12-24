@@ -7,10 +7,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:abashyaka_mobile/core/constants/app_constants.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_channels.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_permission.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/constants/app_constants.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_channels.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_permission.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 /// Payload of an FCM data message carrying an OTP code for test delivery.
 /// Data-only messages do not display on the lock screen; the app renders
@@ -85,7 +85,7 @@ class FcmMessagePayload {
   factory FcmMessagePayload.fromMap(Map<String, dynamic> map) {
     return FcmMessagePayload(
       type: map['type'] as String? ?? 'notification',
-      title: map['title'] as String? ?? 'Abashyaka',
+      title: map['title'] as String? ?? 'OdSaathi',
       body: map['body'] as String? ?? '',
       data: Map<String, dynamic>.from(map['data'] ?? const {}),
     );
@@ -288,7 +288,7 @@ class NotificationManager {
       title:
           data['title'] as String? ??
           message.notification?.title ??
-          'Abashyaka',
+          'OdSaathi',
       body: data['body'] as String? ?? message.notification?.body ?? '',
       data: Map<String, dynamic>.from(data),
     );
@@ -315,9 +315,9 @@ class NotificationManager {
       const platformDetails = NotificationDetails(android: androidDetails);
       await _localNotifications.show(
         id: _otpNotificationId,
-        title: 'Abashyaka verification code',
+        title: 'OdSaathi verification code',
         body:
-            'Your Abashyaka one-time code is ${payload.otpCode}. '
+            'Your OdSaathi one-time code is ${payload.otpCode}. '
             'It expires at ${payload.expiresAt.toLocal().toString().substring(11, 16)}.',
         notificationDetails: platformDetails,
         payload: jsonEncode(<String, String>{

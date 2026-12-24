@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/models/merchant_finance.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/merchant_finance_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_billing_documents_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_statements_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/luxe_components.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/models/merchant_finance.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/merchant_finance_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_billing_documents_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_statements_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/luxe_components.dart';
 
 class MerchantEarningsScreen extends ConsumerStatefulWidget {
   const MerchantEarningsScreen({super.key, this.businessId});
@@ -72,17 +72,17 @@ class _MerchantEarningsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Earnings & Payouts',
             subtitle: 'Read-only settlement & payable ledger',
             variant: FluidWaveVariant.merchant,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 tooltip: 'Refresh financial records',
                 onPressed: _refresh,
                 icon: Icons.refresh_rounded,
@@ -253,7 +253,7 @@ class _MerchantFinanceBodyState extends ConsumerState<_MerchantFinanceBody> {
               const _EmptyCard(
                 icon: Icons.receipt_long_outlined,
                 title: 'No payable records for this period',
-                subtitle: 'Eligible order payables will appear here when recorded by Abashyaka.',
+                subtitle: 'Eligible order payables will appear here when recorded by OdSaathi.',
               )
             else
               for (final row in payables)
@@ -330,7 +330,7 @@ class _MerchantFinanceBodyState extends ConsumerState<_MerchantFinanceBody> {
         const SizedBox(height: 4),
         Text(
           'Amounts are read from this business’s authorized financial records.',
-          style: TextStyle(color: context.abashyaka.textSecondary, fontSize: 13),
+          style: TextStyle(color: context.odsaathi.textSecondary, fontSize: 13),
         ),
         const SizedBox(height: 12),
         LayoutBuilder(
@@ -350,7 +350,7 @@ class _MerchantFinanceBodyState extends ConsumerState<_MerchantFinanceBody> {
             padding: const EdgeInsets.only(top: 10),
             child: Text(
               'No amount is available for withdrawal. Real payouts are disabled.',
-              style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+              style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
             ),
           ),
       ],
@@ -368,7 +368,7 @@ class _MerchantFinanceBodyState extends ConsumerState<_MerchantFinanceBody> {
   );
 
   Widget _filterChip(String label, int? days) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final isSelected = _historyDays == days;
     return ChoiceChip(
       label: Text(
@@ -574,7 +574,7 @@ class _MerchantBeneficiarySectionState
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -612,7 +612,7 @@ class _MerchantBeneficiarySectionState
                 const SizedBox(height: 6),
                 Text(
                   'Account details will be verified via automated penny-drop validation before platform settlements.',
-                  style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+                  style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -759,7 +759,7 @@ class _MerchantBeneficiarySectionState
         onEdit: _openAddBankSheet,
       );
     }
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -791,13 +791,13 @@ class _MerchantBeneficiarySectionState
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'Register your bank details for verified settlements.',
-                  style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+                  style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
                 ),
               ],
             ),
@@ -838,7 +838,7 @@ class _Metric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       constraints: const BoxConstraints(minHeight: 116),
       padding: const EdgeInsets.all(14),
@@ -880,7 +880,7 @@ class _PayableTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Card(
       color: palette.card,
       margin: const EdgeInsets.only(bottom: 8),
@@ -933,7 +933,7 @@ class _SettlementTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Card(
       color: palette.card,
       margin: const EdgeInsets.only(bottom: 8),
@@ -1002,7 +1002,7 @@ class _DetailsSheet extends StatelessWidget {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
-          Text(subtitle, style: TextStyle(color: context.abashyaka.textSecondary)),
+          Text(subtitle, style: TextStyle(color: context.odsaathi.textSecondary)),
           const SizedBox(height: 14),
           for (final row in rows)
             Padding(
@@ -1035,7 +1035,7 @@ class _DetailsSheet extends StatelessWidget {
           const Divider(height: 22),
           Text(
             disclosure,
-            style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+            style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
           ),
         ],
       ),
@@ -1062,7 +1062,7 @@ class _EmptyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -1101,7 +1101,7 @@ class _ErrorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
@@ -1188,7 +1188,7 @@ class _SevenDayEarningsSparkline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final days = List.generate(7, (i) => today.subtract(Duration(days: 6 - i)));
@@ -1239,7 +1239,7 @@ class _SevenDayEarningsSparkline extends StatelessWidget {
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
                         color: palette.textPrimary,
-                        fontFeatures: AbashyakaTypography.tabularFigures,
+                        fontFeatures: OdSaathiTypography.tabularFigures,
                       ),
                     ),
                   ],
@@ -1251,7 +1251,7 @@ class _SevenDayEarningsSparkline extends StatelessWidget {
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.signatureTeal.withValues(
+                  color: OdSaathiColors.signatureTeal.withValues(
                     alpha: palette.isDark ? 0.22 : 0.11,
                   ),
                   borderRadius: BorderRadius.circular(20),
@@ -1288,7 +1288,7 @@ class _SevenDayEarningsSparkline extends StatelessWidget {
                               fontSize: 9.5,
                               fontWeight: FontWeight.w700,
                               color: palette.textSecondary,
-                              fontFeatures: AbashyakaTypography.tabularFigures,
+                              fontFeatures: OdSaathiTypography.tabularFigures,
                             ),
                           ),
                         const SizedBox(height: 4),
@@ -1299,8 +1299,8 @@ class _SevenDayEarningsSparkline extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: dailyMinor[i] > 0
                                 ? (i == 6
-                                    ? AbashyakaColors.signatureTeal
-                                    : AbashyakaColors.signatureTeal.withValues(
+                                    ? OdSaathiColors.signatureTeal
+                                    : OdSaathiColors.signatureTeal.withValues(
                                         alpha: palette.isDark ? 0.65 : 0.45,
                                       ))
                                 : palette.border,

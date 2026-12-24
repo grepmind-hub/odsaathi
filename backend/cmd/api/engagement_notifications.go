@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/lib/pq"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.10 — customer engagement notifications on the existing

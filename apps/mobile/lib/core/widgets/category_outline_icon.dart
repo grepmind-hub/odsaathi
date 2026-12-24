@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
 
 IconData categoryOutlineIcon(String slug) =>
     switch (CategoryListingsData.canonicalSlug(slug)) {

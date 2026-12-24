@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_manager.dart';
-import 'package:abashyaka_mobile/core/notifications/otp_notification_banner.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_manager.dart';
+import 'package:odsaathi_mobile/core/notifications/otp_notification_banner.dart';
 
 void main() {
   testWidgets('copy fills the active field without submitting authentication', (

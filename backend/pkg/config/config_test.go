@@ -237,7 +237,7 @@ func TestValidateProductionGuardsFailClosed(t *testing.T) {
 }
 
 func TestLoadParsesCORSOriginsAllowlist(t *testing.T) {
-	t.Setenv("CORS_ORIGINS", "https://customer.abashyaka.com, https://admin.abashyaka.com ,*,")
+	t.Setenv("CORS_ORIGINS", "https://odsaathi.com, https://admin.odsaathi.com ,*,")
 	cfg := Load()
 	if len(cfg.CORSOrigins) != 2 {
 		t.Fatalf("CORSOrigins = %v, want the 2 explicit origins (wildcard dropped)", cfg.CORSOrigins)

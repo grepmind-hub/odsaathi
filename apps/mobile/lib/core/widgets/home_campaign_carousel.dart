@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 
 final homeUIProvider = FutureProvider.autoDispose.family<HomeUI?, String>((
   ref,
@@ -181,7 +181,7 @@ class _HomeCampaignCarouselState extends State<HomeCampaignCarousel> {
     final slides = _active;
     if (slides.isEmpty) return const SizedBox.shrink();
     final index = _index.clamp(0, slides.length - 1);
-    final colors = context.abashyaka;
+    final colors = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
       child: Column(

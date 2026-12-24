@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_palette.dart';
-import 'package:abashyaka_mobile/features/branding/abashyaka_theme.dart';
-import 'package:abashyaka_mobile/features/location/serviceability_service.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
+import 'package:odsaathi_mobile/features/branding/odsaathi_theme.dart';
+import 'package:odsaathi_mobile/features/location/serviceability_service.dart';
 
 class LocationSelectionSheet extends ConsumerStatefulWidget {
   const LocationSelectionSheet({super.key});
@@ -81,12 +81,12 @@ class _LocationSelectionSheetState
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AbashyakaTheme.lightMint,
+                color: OdSaathiTheme.lightMint,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
                 Icons.my_location_rounded,
-                color: AbashyakaTheme.actionGreen,
+                color: OdSaathiTheme.actionGreen,
                 size: 22,
               ),
             ),
@@ -97,14 +97,14 @@ class _LocationSelectionSheetState
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: AbashyakaTheme.carbon,
+                  color: OdSaathiTheme.carbon,
                 ),
               ),
             ),
           ],
         ),
         content: const Text(
-          'Abashyaka uses your location to discover nearby local merchants, show real-time delivery estimates, and connect you with verified local service professionals.',
+          'OdSaathi uses your location to discover nearby local merchants, show real-time delivery estimates, and connect you with verified local service professionals.',
           style: TextStyle(fontSize: 13, color: Color(0xFF4B5563), height: 1.4),
         ),
         actions: [
@@ -122,7 +122,7 @@ class _LocationSelectionSheetState
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AbashyakaTheme.vibrantGreen,
+              backgroundColor: OdSaathiTheme.vibrantGreen,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
@@ -254,7 +254,7 @@ class _LocationSelectionSheetState
                 ),
               ],
             ),
-            backgroundColor: AbashyakaTheme.actionGreen,
+            backgroundColor: OdSaathiTheme.actionGreen,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -380,7 +380,7 @@ class _LocationSelectionSheetState
     return Container(
       height: MediaQuery.of(context).size.height * 0.78,
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -393,7 +393,7 @@ class _LocationSelectionSheetState
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: context.abashyaka.border,
+                color: context.odsaathi.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -410,14 +410,14 @@ class _LocationSelectionSheetState
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                     letterSpacing: -0.2,
                   ),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close_rounded, size: 22),
                   onPressed: () => Navigator.pop(context),
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                 ),
@@ -457,15 +457,15 @@ class _LocationSelectionSheetState
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
-              color: context.abashyaka.cardElevated,
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: context.abashyaka.border),
+              border: Border.all(color: context.odsaathi.border),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.search_rounded,
-                  color: context.abashyaka.textMuted,
+                  color: context.odsaathi.textMuted,
                   size: 20,
                 ),
                 const SizedBox(width: 10),
@@ -483,7 +483,7 @@ class _LocationSelectionSheetState
                       hintText: 'Enter 6-digit PIN code or locality...',
                       hintStyle: TextStyle(
                         fontSize: 13,
-                        color: context.abashyaka.textMuted,
+                        color: context.odsaathi.textMuted,
                       ),
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
@@ -503,7 +503,7 @@ class _LocationSelectionSheetState
                     },
                     child: Icon(
                       Icons.cancel_rounded,
-                      color: context.abashyaka.textMuted,
+                      color: context.odsaathi.textMuted,
                       size: 18,
                     ),
                   ),
@@ -526,7 +526,7 @@ class _LocationSelectionSheetState
                     width: 38,
                     height: 38,
                     decoration: BoxDecoration(
-                      color: context.abashyaka.accentSurface,
+                      color: context.odsaathi.accentSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: _checkingGps
@@ -536,13 +536,13 @@ class _LocationSelectionSheetState
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: context.abashyaka.accent,
+                                color: context.odsaathi.accent,
                               ),
                             ),
                           )
                         : Icon(
                             Icons.my_location_rounded,
-                            color: context.abashyaka.accent,
+                            color: context.odsaathi.accent,
                             size: 20,
                           ),
                   ),
@@ -556,7 +556,7 @@ class _LocationSelectionSheetState
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 1),
@@ -564,7 +564,7 @@ class _LocationSelectionSheetState
                           'High-accuracy GPS location detection',
                           style: TextStyle(
                             fontSize: 11,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ],
@@ -572,7 +572,7 @@ class _LocationSelectionSheetState
                   ),
                   Icon(
                     Icons.chevron_right_rounded,
-                    color: context.abashyaka.textMuted,
+                    color: context.odsaathi.textMuted,
                     size: 20,
                   ),
                 ],
@@ -581,7 +581,7 @@ class _LocationSelectionSheetState
           ),
         ),
 
-        Divider(color: context.abashyaka.border, height: 1),
+        Divider(color: context.odsaathi.border, height: 1),
 
         // Locality List Section
         Padding(
@@ -594,7 +594,7 @@ class _LocationSelectionSheetState
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   letterSpacing: 0.3,
                 ),
               ),
@@ -603,7 +603,7 @@ class _LocationSelectionSheetState
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
-                  color: context.abashyaka.textMuted,
+                  color: context.odsaathi.textMuted,
                 ),
               ),
             ],
@@ -615,7 +615,7 @@ class _LocationSelectionSheetState
               ? Center(
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: context.abashyaka.accent,
+                    color: context.odsaathi.accent,
                   ),
                 )
               : _locationsUnavailable
@@ -630,7 +630,7 @@ class _LocationSelectionSheetState
                         Icon(
                           Icons.location_off_outlined,
                           size: 44,
-                          color: context.abashyaka.textMuted,
+                          color: context.odsaathi.textMuted,
                         ),
                         const SizedBox(height: 12),
                         Text(
@@ -640,7 +640,7 @@ class _LocationSelectionSheetState
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -648,7 +648,7 @@ class _LocationSelectionSheetState
                           'Try searching another locality or PIN code.',
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ],
@@ -662,7 +662,7 @@ class _LocationSelectionSheetState
                   ),
                   itemCount: filtered.length,
                   separatorBuilder: (_, _) =>
-                      Divider(color: context.abashyaka.border, height: 1),
+                      Divider(color: context.odsaathi.border, height: 1),
                   itemBuilder: (context, index) {
                     final loc = filtered[index];
                     final isSelected =
@@ -679,8 +679,8 @@ class _LocationSelectionSheetState
                         height: 36,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? context.abashyaka.accentSurface
-                              : context.abashyaka.cardElevated,
+                              ? context.odsaathi.accentSurface
+                              : context.odsaathi.cardElevated,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
@@ -688,8 +688,8 @@ class _LocationSelectionSheetState
                               ? Icons.check_circle_rounded
                               : Icons.location_on_outlined,
                           color: isSelected
-                              ? context.abashyaka.accent
-                              : context.abashyaka.textSecondary,
+                              ? context.odsaathi.accent
+                              : context.odsaathi.textSecondary,
                           size: 20,
                         ),
                       ),
@@ -702,7 +702,7 @@ class _LocationSelectionSheetState
                               fontWeight: isSelected
                                   ? FontWeight.w800
                                   : FontWeight.w600,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -713,7 +713,7 @@ class _LocationSelectionSheetState
                                 vertical: 1.5,
                               ),
                               decoration: BoxDecoration(
-                                color: context.abashyaka.accentSurface,
+                                color: context.odsaathi.accentSurface,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
@@ -721,7 +721,7 @@ class _LocationSelectionSheetState
                                 style: TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.w700,
-                                  color: context.abashyaka.accent,
+                                  color: context.odsaathi.accent,
                                 ),
                               ),
                             )
@@ -754,13 +754,13 @@ class _LocationSelectionSheetState
                         '${loc.districtName}, Odisha · ${loc.pinCodes.isNotEmpty ? loc.pinCodes.join(", ") : "Postal Zone"}',
                         style: TextStyle(
                           fontSize: 11.5,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                       trailing: isSelected
                           ? Icon(
                               Icons.check_rounded,
-                              color: context.abashyaka.accent,
+                              color: context.odsaathi.accent,
                               size: 20,
                             )
                           : null,
@@ -798,9 +798,9 @@ class _LocationSelectionSheetState
             width: double.infinity,
             height: 180,
             decoration: BoxDecoration(
-              color: context.abashyaka.cardElevated,
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: context.abashyaka.border),
+              border: Border.all(color: context.odsaathi.border),
             ),
             child: Stack(
               alignment: Alignment.center,
@@ -810,7 +810,7 @@ class _LocationSelectionSheetState
                     width: 90,
                     height: 90,
                     decoration: const BoxDecoration(
-                      color: AbashyakaTheme.warmPeach,
+                      color: OdSaathiTheme.warmPeach,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -834,7 +834,7 @@ class _LocationSelectionSheetState
                       child: Icon(
                         Icons.storefront_rounded,
                         size: 48,
-                        color: context.abashyaka.accent,
+                        color: context.odsaathi.accent,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -844,10 +844,10 @@ class _LocationSelectionSheetState
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.warningSurface,
+                        color: context.odsaathi.warningSurface,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: context.abashyaka.warning.withValues(
+                          color: context.odsaathi.warning.withValues(
                             alpha: 0.25,
                           ),
                         ),
@@ -858,7 +858,7 @@ class _LocationSelectionSheetState
                           Icon(
                             Icons.location_on,
                             size: 14,
-                            color: context.abashyaka.warning,
+                            color: context.odsaathi.warning,
                           ),
                           const SizedBox(width: 4),
                           Text(
@@ -866,7 +866,7 @@ class _LocationSelectionSheetState
                             style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.warning,
+                              color: context.odsaathi.warning,
                             ),
                           ),
                         ],
@@ -884,7 +884,7 @@ class _LocationSelectionSheetState
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-              color: context.abashyaka.warningSurface,
+              color: context.odsaathi.warningSurface,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -892,7 +892,7 @@ class _LocationSelectionSheetState
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                color: context.abashyaka.warning,
+                color: context.odsaathi.warning,
               ),
             ),
           ),
@@ -905,7 +905,7 @@ class _LocationSelectionSheetState
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
               letterSpacing: -0.3,
             ),
             textAlign: TextAlign.center,
@@ -915,10 +915,10 @@ class _LocationSelectionSheetState
 
           // Body text
           Text(
-            'Abashyaka is growing neighbourhood by neighbourhood. We’re working to bring trusted local shops and convenient services closer to you.',
+            'OdSaathi is growing neighbourhood by neighbourhood. We’re working to bring trusted local shops and convenient services closer to you.',
             style: TextStyle(
               fontSize: 13,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
               height: 1.45,
             ),
             textAlign: TextAlign.center,
@@ -931,9 +931,9 @@ class _LocationSelectionSheetState
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: context.abashyaka.border),
+              border: Border.all(color: context.odsaathi.border),
             ),
             child: Row(
               children: [
@@ -941,12 +941,12 @@ class _LocationSelectionSheetState
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: context.abashyaka.cardElevated,
+                    color: context.odsaathi.cardElevated,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     Icons.location_on_outlined,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                     size: 20,
                   ),
                 ),
@@ -959,7 +959,7 @@ class _LocationSelectionSheetState
                         'Your selected location',
                         style: TextStyle(
                           fontSize: 11,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -970,7 +970,7 @@ class _LocationSelectionSheetState
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                     ],
@@ -990,8 +990,8 @@ class _LocationSelectionSheetState
               onPressed: _notified || _notifying ? null : _handleNotifyLead,
               style: ElevatedButton.styleFrom(
                 backgroundColor: _notified
-                    ? AbashyakaTheme.actionGreen
-                    : AbashyakaTheme.vibrantGreen,
+                    ? OdSaathiTheme.actionGreen
+                    : OdSaathiTheme.vibrantGreen,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(28),
@@ -1033,7 +1033,7 @@ class _LocationSelectionSheetState
                 });
               },
               style: OutlinedButton.styleFrom(
-                foregroundColor: AbashyakaTheme.actionGreen,
+                foregroundColor: OdSaathiTheme.actionGreen,
                 side: const BorderSide(color: Color(0xFFD1D5DB)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(28),

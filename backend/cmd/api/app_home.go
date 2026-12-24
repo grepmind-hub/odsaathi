@@ -14,8 +14,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 const appHomeID = "a6b4ffbb-3f61-414b-96bf-77229724c68a"

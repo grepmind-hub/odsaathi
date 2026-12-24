@@ -18,36 +18,36 @@ import (
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/jmoiron/sqlx"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/billing"
-	"abashyaka/backend/internal/businessclaims"
-	"abashyaka/backend/internal/codcash"
-	"abashyaka/backend/internal/deliverydispatch"
-	"abashyaka/backend/internal/devices"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/fcm"
-	"abashyaka/backend/internal/financecompliance"
-	"abashyaka/backend/internal/financialaccess"
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/internal/healthcare"
-	"abashyaka/backend/internal/media"
-	"abashyaka/backend/internal/merchantanalytics"
-	"abashyaka/backend/internal/merchantfinance"
-	"abashyaka/backend/internal/moderation"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/internal/operations"
-	"abashyaka/backend/internal/payments"
-	"abashyaka/backend/internal/payouts"
-	"abashyaka/backend/internal/platformcatalog"
-	"abashyaka/backend/internal/platformcommerce"
-	"abashyaka/backend/internal/platformfulfillment"
-	"abashyaka/backend/internal/riderearnings"
-	"abashyaka/backend/internal/riders"
-	"abashyaka/backend/internal/stage3ops"
-	"abashyaka/backend/internal/transport"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/billing"
+	"odsaathi/backend/internal/businessclaims"
+	"odsaathi/backend/internal/codcash"
+	"odsaathi/backend/internal/deliverydispatch"
+	"odsaathi/backend/internal/devices"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/fcm"
+	"odsaathi/backend/internal/financecompliance"
+	"odsaathi/backend/internal/financialaccess"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/internal/healthcare"
+	"odsaathi/backend/internal/media"
+	"odsaathi/backend/internal/merchantanalytics"
+	"odsaathi/backend/internal/merchantfinance"
+	"odsaathi/backend/internal/moderation"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/internal/operations"
+	"odsaathi/backend/internal/payments"
+	"odsaathi/backend/internal/payouts"
+	"odsaathi/backend/internal/platformcatalog"
+	"odsaathi/backend/internal/platformcommerce"
+	"odsaathi/backend/internal/platformfulfillment"
+	"odsaathi/backend/internal/riderearnings"
+	"odsaathi/backend/internal/riders"
+	"odsaathi/backend/internal/stage3ops"
+	"odsaathi/backend/internal/transport"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
+	"odsaathi/backend/pkg/logger"
 )
 
 func main() {
@@ -240,7 +240,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 			notifHub.Publish(ctx, notifications.Event{
 				Type: "order.status", UserID: customerID, BusinessID: businessID,
 				Title:      title,
-				Body:       "Your Abashyaka order is now " + strings.ReplaceAll(status, "_", " ") + ".",
+				Body:       "Your OdSaathi order is now " + strings.ReplaceAll(status, "_", " ") + ".",
 				Payload:    map[string]interface{}{"order_id": orderID, "status": status},
 				SendFCM:    allowedCustomerFCM,
 				FCMChannel: "orders",
@@ -268,7 +268,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 					mBody := fmt.Sprintf("Order #%s · %d items · ₹%.2f (%s)", meta.RefCode, meta.ItemCount, float64(meta.TotalMinor)/100.0, meta.PaymentMethod)
 					notifHub.Publish(ctx, notifications.Event{
 						Type: "platform.order.assigned", UserID: meta.OwnerID, BusinessID: businessID,
-						Title: "New Abashyaka Order", Body: mBody,
+						Title: "New OdSaathi Order", Body: mBody,
 						Payload: map[string]interface{}{
 							"order_id":       orderID,
 							"order_number":   meta.RefCode,
@@ -335,7 +335,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 				payload["order_number"] = refCode
 			}
 			title := "Partner Accepted"
-			customerBody := "Your Abashyaka order is " + labels[status] + "."
+			customerBody := "Your OdSaathi order is " + labels[status] + "."
 			if refCode != "" && status == "accepted" {
 				customerBody = "Your order #" + refCode + " has been accepted by your local partner."
 			}
@@ -405,11 +405,11 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 					WHERE o.id=$1`, orderID)
 				merchantBody := fmt.Sprintf("Order #%s · %d items · ₹%.2f (%s)", meta.RefCode, meta.ItemCount, float64(meta.TotalMinor)/100.0, meta.PaymentMethod)
 				if meta.RefCode == "" {
-					merchantBody = "A new Abashyaka order is awaiting your response."
+					merchantBody = "A new OdSaathi order is awaiting your response."
 				}
 				notifHub.Publish(ctx, notifications.Event{
 					Type: "platform.order.assigned", UserID: meta.OwnerID, BusinessID: businessID,
-					Title: "New Abashyaka Order", Body: merchantBody,
+					Title: "New OdSaathi Order", Body: merchantBody,
 					Payload: map[string]interface{}{
 						"order_id":       orderID,
 						"order_number":   meta.RefCode,
@@ -422,9 +422,9 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 					SendFCM:    meta.OwnerID != "",
 					FCMChannel: "merchant_operations",
 				})
-				custBody := "Your Abashyaka order is awaiting partner acceptance."
+				custBody := "Your OdSaathi order is awaiting partner acceptance."
 				if meta.RefCode != "" {
-					custBody = "Your Abashyaka order #" + meta.RefCode + " has been placed."
+					custBody = "Your OdSaathi order #" + meta.RefCode + " has been placed."
 				}
 				notifHub.Publish(ctx, notifications.Event{
 					Type: "order.status", UserID: customerID,
@@ -850,7 +850,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 		}))
 	}
 
-	// Abashyaka-owned catalog. These routes are separate from merchant-owned
+	// OdSaathi-owned catalog. These routes are separate from merchant-owned
 	// products and the existing customer_orders workflows.
 	mux.HandleFunc("GET /api/v1/catalog/locations", catalogSvc.ListDeliveryLocations)
 	mux.HandleFunc("GET /api/v1/serviceability/locations", catalogSvc.ListDeliveryLocations)
@@ -4394,7 +4394,7 @@ func handleCreateServiceRequest(notifHub *notifications.Hub) authedHandler {
 					customer_user_id, business_id, service_id, slot_id, description, requested_for,
 					status, created_at, updated_at, problem_media_urls, service_address, reference_code
 				) VALUES ($1,$2,$3,$4,$5,$6,'requested',now(),now(),$7::jsonb,$8::jsonb,
-					'AB-SVC-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8))
+					'ODS-SVC-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8))
 				)
 				RETURNING id, created_at, reference_code
 			`, customerUserID, bizID, req.ServiceID, req.SlotID, req.Description, requestedFor,
@@ -4718,7 +4718,7 @@ func handleRecordUnservedLocation(authSvc *auth.Service, db *database.DB) http.H
 			"data": map[string]interface{}{
 				"id":      id,
 				"status":  "recorded",
-				"message": "We have recorded your location interest. Abashyaka is expanding here soon!",
+				"message": "We have recorded your location interest. OdSaathi is expanding here soon!",
 			},
 			"meta": map[string]string{"request_id": "unserved-location-recorded"},
 		})

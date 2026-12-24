@@ -1,4 +1,6 @@
-# Abashyaka — Docker Compose for Testing
+name: odsaathi-test
+
+# OdSaathi — Docker Compose for Testing
 # Used by CI/CD pipeline for automated testing
 
 version: "3.8"
@@ -6,11 +8,11 @@ version: "3.8"
 services:
   postgres:
     image: postgis/postgis:16-3.4
-    container_name: abashyaka_test_postgres
+    container_name: odsaathi_test_postgres
     environment:
-      POSTGRES_USER: abashyaka_test
-      POSTGRES_PASSWORD: abashyaka_test
-      POSTGRES_DB: abashyaka_test
+      POSTGRES_USER: odsaathi_test
+      POSTGRES_PASSWORD: odsaathi_test
+      POSTGRES_DB: odsaathi_test
       PGDATA: /var/lib/postgresql/data
     volumes:
       - postgres_test_data:/var/lib/postgresql/data
@@ -18,12 +20,12 @@ services:
     ports:
       - "5432:5432"
     networks:
-      - abashyaka_test
+      - odsaathi_test
     restart: unless-stopped
 
   minio:
     image: elestio/minio:latest
-    container_name: abashyaka_test_minio
+    container_name: odsaathi_test_minio
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin
@@ -33,14 +35,14 @@ services:
     volumes:
       - minio_test_data:/data
     networks:
-      - abashyaka_test
+      - odsaathi_test
     restart: unless-stopped
 
   api:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: abashyaka_test_api
+    container_name: odsaathi_test_api
     depends_on:
       postgres:
         condition: service_healthy
@@ -50,29 +52,29 @@ services:
       APP_ENV: ${APP_ENV:-local}
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_USER: abashyaka_test
-      DB_PASSWORD: abashyaka_test
-      DB_NAME: abashyaka_test
-      DATABASE_URL: postgres://abashyaka_test:abashyaka_test@postgres:5432/abashyaka_test?sslmode=disable
+      DB_USER: odsaathi_test
+      DB_PASSWORD: odsaathi_test
+      DB_NAME: odsaathi_test
+      DATABASE_URL: postgres://odsaathi_test:odsaathi_test@postgres:5432/odsaathi_test?sslmode=disable
       JWT_SECRET: test-secret-key-min-32-chars-long
       OTP_PROVIDER: stub
       OTP_TTL: 10m
-      OTP_FROM: Abashyaka
+      OTP_FROM: OdSaathi
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
-      S3_BUCKET: abashyaka-test
+      S3_BUCKET: odsaathi-test
       S3_ACCESS_KEY: minioadmin
       S3_SECRET_KEY: minioadmin
       S3_USE_SSL: "false"
-      FCM_PROJECT_ID: abashyaka-test
+      FCM_PROJECT_ID: odsaathi-test
     ports:
       - "8080:8080"
     networks:
-      - abashyaka_test
+      - odsaathi_test
     restart: unless-stopped
 
 networks:
-  abashyaka_test:
+  odsaathi_test:
     driver: bridge
 
 volumes:

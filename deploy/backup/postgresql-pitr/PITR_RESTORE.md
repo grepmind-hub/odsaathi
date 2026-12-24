@@ -6,7 +6,7 @@ PostgreSQL version matching the source major version.
 
 1. Stop the target cluster; provision an empty data dir / fresh volume.
 2. Restore the base backup:
-   - pg_dump -Fc path: `pg_restore -d <db> abashyaka.dump` into a scratch DB,
+   - pg_dump -Fc path: `pg_restore -d <db> odsaathi.dump` into a scratch DB,
      then replay WAL from a restored data directory is NOT possible from a
      plain dump — PITR requires a physical base backup (pg_basebackup).
      If only logical dumps exist, recovery granularity is dump-time (RPO = daily).

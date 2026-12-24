@@ -4,7 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// A presentation preference, separate from authentication and saved roles.
 class IntroductionPreferences {
   const IntroductionPreferences();
-  static const _key = 'abashyaka_intro_completed_v1';
+  static const _key = 'odsaathi_intro_completed_v1';
   static const _storage = FlutterSecureStorage();
 
   Future<bool> isComplete() async => await _storage.read(key: _key) == 'true';

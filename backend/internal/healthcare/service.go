@@ -11,16 +11,16 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgconn"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 const defaultHealthcareTimeZone = "Asia/Kolkata"
 
 // Service implements Phase 8A Doctors & Healthcare endpoints on top of
-// Abashyaka's existing booking, business membership, and notification engines.
+// OdSaathi's existing booking, business membership, and notification engines.
 type Service struct {
 	db  *database.DB
 	hub *notifications.Hub

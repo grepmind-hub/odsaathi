@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/profile_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/profile_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
 
 void main() {
   const user = AppUser(
     id: '12345678-1234-5678-9012-123456789012',
     phoneE164: '+919876543210',
-    displayName: 'A Abashyaka Customer With A Long Name',
+    displayName: 'A OdSaathi Customer With A Long Name',
     status: 'active',
     preferredLanguage: 'en',
     roles: ['customer'],
@@ -88,7 +88,7 @@ void main() {
       expect(find.text('Personal Details'), findsOneWidget);
       expect(find.text('Full Name'), findsOneWidget);
       expect(
-        find.text('A Abashyaka Customer With A Long Name'),
+        find.text('A OdSaathi Customer With A Long Name'),
         findsNWidgets(2), // header + personal details
       );
       expect(find.text('Mobile Phone'), findsOneWidget);

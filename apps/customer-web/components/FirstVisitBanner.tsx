@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Compass, MapPin, X } from 'lucide-react';
 import { useAppUI } from '@/lib/store';
 
-const BANNER_DISMISSED_KEY = 'abashyaka_web_loc_banner_seen';
+const BANNER_DISMISSED_KEY = 'odsaathi_web_loc_banner_seen';
 
 export function FirstVisitBanner() {
   const { location, setLocationModalOpen, t } = useAppUI();

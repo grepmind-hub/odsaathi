@@ -8,14 +8,14 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestCustomerRescheduleReviewAndSupport covers Phase 8B.7 customer actions:
 // reschedule (free-form and slot swap), one-time review after completion, and
-// support/dispute filing. Requires ABASHYAKA_TEST_DATABASE_URL.
+// support/dispute filing. Requires ODSAATHI_TEST_DATABASE_URL.
 func TestCustomerRescheduleReviewAndSupport(t *testing.T) {
 	db, ownerID, _, customerID, otherCustomerID, businessID, _, _, _, _, _ := newAPISecurityFixture(t)
 

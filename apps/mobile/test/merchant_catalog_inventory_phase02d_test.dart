@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 
 void main() {
   setUpAll(() {

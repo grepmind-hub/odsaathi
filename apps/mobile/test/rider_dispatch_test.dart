@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/rider_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/widgets/swipe_to_confirm.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/rider_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/widgets/swipe_to_confirm.dart';
 
 void main() {
   setUpAll(() => apiClient.init(baseUrl: 'https://rider.test/api/v1'));
@@ -228,7 +228,7 @@ void main() {
     expect(find.text('Swipe · Verify partner handover'), findsOneWidget);
     expect(find.text('Swipe · Start delivery'), findsNothing);
     final swipe = find.widgetWithText(
-      AbashyakaSwipeConfirm,
+      OdSaathiSwipeConfirm,
       'Swipe · Verify partner handover',
     );
     await tester.ensureVisible(swipe);

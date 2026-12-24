@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Merchant Workspace | Abashyaka',
-  description: 'Manage your storefront, orders, catalog, and availability on Abashyaka.',
-  icons: { icon: '/merchant/abashyaka_logo.png' },
+  title: 'Merchant Workspace | OdSaathi',
+  description: 'Manage your storefront, orders, catalog, and availability on OdSaathi.',
+  icons: { icon: '/merchant/odsaathi_logo.png' },
 };
 
 export default function RootLayout({

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 
-/// Base container for Abashyaka Local Luxe design language.
+/// Base container for OdSaathi Local Luxe design language.
 /// 20px radius, 1px subtle neutral border, soft elevation.
 class LuxeCard extends StatelessWidget {
   const LuxeCard({

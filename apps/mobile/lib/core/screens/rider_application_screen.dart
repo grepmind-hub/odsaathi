@@ -2,11 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
 class RiderApplicationScreen extends ConsumerStatefulWidget {
   const RiderApplicationScreen({super.key});
@@ -213,7 +213,7 @@ class _RiderApplicationScreenState
       await _save(submit: false);
       if (_application == null || !mounted) return;
     }
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
       backgroundColor: palette.card,
@@ -325,14 +325,14 @@ class _RiderApplicationScreenState
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final status = _application?['status'] as String?;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          const AbashyakaWaveHeader(
+          const OdSaathiWaveHeader(
             title: 'Rider Application',
-            subtitle: 'Apply to deliver with Abashyaka',
+            subtitle: 'Apply to deliver with OdSaathi',
             variant: FluidWaveVariant.rider,
           ),
           Expanded(
@@ -346,7 +346,7 @@ class _RiderApplicationScreenState
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: AppTheme.riderAmberBorder),
                 ),
@@ -598,7 +598,7 @@ class _RiderApplicationScreenState
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
                                   color: isDone
-                                      ? AbashyakaColors.success
+                                      ? OdSaathiColors.success
                                           .withValues(alpha: 0.45)
                                       : palette.border,
                                 ),
@@ -610,7 +610,7 @@ class _RiderApplicationScreenState
                                         ? Icons.check_circle_rounded
                                         : Icons.badge_outlined,
                                     color: isDone
-                                        ? AbashyakaColors.success
+                                        ? OdSaathiColors.success
                                         : palette.accent,
                                   ),
                                   const SizedBox(width: 10),
@@ -637,7 +637,7 @@ class _RiderApplicationScreenState
                                           style: TextStyle(
                                             fontSize: 12,
                                             color: isDone
-                                                ? AbashyakaColors.success
+                                                ? OdSaathiColors.success
                                                 : palette.textSecondary,
                                             fontWeight: isDone
                                                 ? FontWeight.w600
@@ -697,7 +697,7 @@ class _RiderApplicationScreenState
                             height: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: context.abashyaka.card,
+                              color: context.odsaathi.card,
                             ),
                           )
                         : const Text(
@@ -789,7 +789,7 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       borderRadius: BorderRadius.circular(18),
       border: Border.all(color: const Color(0xFFE4EAF2)),
     ),
@@ -813,7 +813,7 @@ class _ErrorBanner extends StatelessWidget {
   final VoidCallback onRetry;
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Material(
       color: palette.isDark
           ? const Color(0xFF3A1A1E)

@@ -2,16 +2,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/models/healthcare_models.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_booking_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_directory_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_healthcare_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/visiting_doctors_section.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/appointment_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_booking_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_directory_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_healthcare_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/visiting_doctors_section.dart';
 
 void main() {
   test('VisitingDoctorsSection supports healthcare categories only', () {

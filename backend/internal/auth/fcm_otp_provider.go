@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/devices"
-	"abashyaka/backend/internal/fcm"
+	"odsaathi/backend/internal/devices"
+	"odsaathi/backend/internal/fcm"
 )
 
 // fcmOTPDeliveryProvider sends OTP codes via FCM data messages.

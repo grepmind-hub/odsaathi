@@ -4,16 +4,16 @@ import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/screens/checkout_review_screen.dart';
-import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/screens/checkout_review_screen.dart';
+import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
 enum _ShoppingCategory {
   grocery('Grocery', 'groceries'),
@@ -371,7 +371,7 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
       useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       builder: (_) => _LocalProductDetails(
         item: item,
         onChange: (product, delta) => _changeQuantity((
@@ -646,7 +646,7 @@ class _LocalProductRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: styles.bodySmall?.copyWith(
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                         if (product.description?.trim().isNotEmpty == true) ...[
@@ -656,7 +656,7 @@ class _LocalProductRow extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: styles.bodySmall?.copyWith(
-                              color: context.abashyaka.textMuted,
+                              color: context.odsaathi.textMuted,
                               height: 1.3,
                             ),
                           ),
@@ -680,7 +680,7 @@ class _LocalProductRow extends StatelessWidget {
                         vertical: 7,
                       ),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.priceHighlight.withValues(
+                        color: context.odsaathi.priceHighlight.withValues(
                           alpha: 0.14,
                         ),
                         borderRadius: BorderRadius.circular(999),
@@ -692,7 +692,7 @@ class _LocalProductRow extends StatelessWidget {
                         style: styles.titleMedium?.copyWith(
                           fontWeight: FontWeight.w800,
                           height: 1.2,
-                          color: context.abashyaka.warning,
+                          color: context.odsaathi.warning,
                         ),
                       ),
                     ),
@@ -705,14 +705,14 @@ class _LocalProductRow extends StatelessWidget {
                     _price((product.mrp! * 100).round(), product.currency),
                     style: styles.bodySmall?.copyWith(
                       decoration: TextDecoration.lineThrough,
-                      color: context.abashyaka.textMuted,
+                      color: context.odsaathi.textMuted,
                     ),
                   ),
                   const SizedBox(width: 6),
                   Text(
                     '$discount% off',
                     style: styles.labelSmall?.copyWith(
-                      color: context.abashyaka.success,
+                      color: context.odsaathi.success,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -858,7 +858,7 @@ class _LocalProductDetailsState extends ConsumerState<_LocalProductDetails> {
                   ),
                   Text(
                     '$discount% off',
-                    style: TextStyle(color: context.abashyaka.success),
+                    style: TextStyle(color: context.odsaathi.success),
                   ),
                 ],
               ),
@@ -949,11 +949,11 @@ class _LocalProductPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final url = product.imageUrl;
     final placeholder = ColoredBox(
-      color: context.abashyaka.cardElevated,
+      color: context.odsaathi.cardElevated,
       child: Center(
         child: Icon(
           Icons.shopping_basket_outlined,
-          color: context.abashyaka.accent,
+          color: context.odsaathi.accent,
         ),
       ),
     );

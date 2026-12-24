@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/moderation"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/internal/operations"
-	"abashyaka/backend/internal/platformcommerce"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/moderation"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/internal/operations"
+	"odsaathi/backend/internal/platformcommerce"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestMerchantWebPasswordLifecycle(t *testing.T) {

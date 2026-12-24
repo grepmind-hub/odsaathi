@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-const sandboxProviderName = "abashyaka_sandbox"
+const sandboxProviderName = "odsaathi_sandbox"
 
 var ErrInvalidWebhook = errors.New("provider webhook verification failed")
 
@@ -97,10 +97,10 @@ func (p *SandboxProvider) CreateSession(_ context.Context, request CreateSession
 }
 
 func (p *SandboxProvider) VerifyWebhook(_ context.Context, headers http.Header, rawBody []byte) (VerifiedProviderEvent, error) {
-	if len(rawBody) == 0 || len(rawBody) > 16*1024 || len(headers.Get("X-Abashyaka-Sandbox-Signature")) > 512 {
+	if len(rawBody) == 0 || len(rawBody) > 16*1024 || len(headers.Get("X-OdSaathi-Sandbox-Signature")) > 512 {
 		return VerifiedProviderEvent{}, ErrInvalidWebhook
 	}
-	parts := strings.Split(headers.Get("X-Abashyaka-Sandbox-Signature"), ",")
+	parts := strings.Split(headers.Get("X-OdSaathi-Sandbox-Signature"), ",")
 	var timestamp, signature, keyID string
 	for _, part := range parts {
 		k, v, ok := strings.Cut(strings.TrimSpace(part), "=")

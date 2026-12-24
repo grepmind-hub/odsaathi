@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/platform_catalog.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/platform_catalog_provider.dart';
-import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/platform_cart_screen.dart';
-import 'package:abashyaka_mobile/core/screens/platform_product_detail_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/sticky_cart_summary_bar.dart';
+import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/platform_catalog_provider.dart';
+import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/platform_cart_screen.dart';
+import 'package:odsaathi_mobile/core/screens/platform_product_detail_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/sticky_cart_summary_bar.dart';
 
 class PlatformCatalogScreen extends ConsumerStatefulWidget {
   final String vertical;
@@ -109,7 +109,7 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
           )
         : ref.watch(platformCatalogProductsProvider(_query));
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       bottomNavigationBar: StickyCartSummaryBar(scope: cartScope),
       appBar: AppBar(
         title: Text(title),
@@ -614,7 +614,7 @@ class _ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final image = product.imageUrls.isEmpty ? null : product.imageUrls.first;
     final amount = product.lowestPriceMinor;
     final unitBadge = product.variants.isNotEmpty
@@ -664,8 +664,8 @@ class _ProductCard extends StatelessWidget {
                           ),
                           child: Text(
                             unitBadge,
-                            style: AbashyakaTypography.categoryLabel(
-                              color: AbashyakaColors.pureWhite,
+                            style: OdSaathiTypography.categoryLabel(
+                              color: OdSaathiColors.pureWhite,
                               fontSize: 10,
                             ),
                           ),
@@ -700,7 +700,7 @@ class _ProductCard extends StatelessWidget {
                       product.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: AbashyakaTypography.cardTitle(
+                      style: OdSaathiTypography.cardTitle(
                         color: palette.textPrimary,
                         fontSize: 14,
                       ),
@@ -710,7 +710,7 @@ class _ProductCard extends StatelessWidget {
                       product.categoryName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AbashyakaTypography.supportingText(
+                      style: OdSaathiTypography.supportingText(
                         color: palette.textMuted,
                         fontSize: 11.5,
                       ),
@@ -728,7 +728,7 @@ class _ProductCard extends StatelessWidget {
                         ),
                         child: Text(
                           'From ₹${(amount / 100).toStringAsFixed(2)}',
-                          style: AbashyakaTypography.ratingText(
+                          style: OdSaathiTypography.ratingText(
                             color: palette.accent,
                             fontSize: 12.5,
                           ),
@@ -737,7 +737,7 @@ class _ProductCard extends StatelessWidget {
                     else
                       Text(
                         'View available options',
-                        style: AbashyakaTypography.supportingText(
+                        style: OdSaathiTypography.supportingText(
                           color: palette.textMuted,
                         ),
                       ),
@@ -782,13 +782,13 @@ class _CategoryChip extends StatelessWidget {
     selected: selected,
     onSelected: (_) => onTap(),
     selectedColor: AppTheme.emerald,
-    backgroundColor: context.abashyaka.card,
+    backgroundColor: context.odsaathi.card,
     labelStyle: TextStyle(
-      color: selected ? Colors.white : context.abashyaka.textPrimary,
+      color: selected ? Colors.white : context.odsaathi.textPrimary,
       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
     ),
     side: BorderSide(
-      color: selected ? AppTheme.emerald : context.abashyaka.border,
+      color: selected ? AppTheme.emerald : context.odsaathi.border,
     ),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
   );

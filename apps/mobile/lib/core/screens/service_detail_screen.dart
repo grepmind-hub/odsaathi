@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/booking_scheduler_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/booking_scheduler_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 
 /// Phase 8B service details (Task 7 item 7).
 ///
@@ -141,7 +141,7 @@ class _ServiceDetailScreenState extends ConsumerState<ServiceDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final service = _service;
     final biz = widget.business;
 

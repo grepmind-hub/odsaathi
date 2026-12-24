@@ -7,8 +7,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Categories are always resolved inside the authenticated merchant's business.

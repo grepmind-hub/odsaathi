@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/local_listings_provider.dart';
-import 'package:abashyaka_mobile/core/screens/categories_screen.dart';
-import 'package:abashyaka_mobile/core/screens/explore_screen.dart';
-import 'package:abashyaka_mobile/core/screens/nearby_map_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/local_listings_provider.dart';
+import 'package:odsaathi_mobile/core/screens/categories_screen.dart';
+import 'package:odsaathi_mobile/core/screens/explore_screen.dart';
+import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class _QuietCategories extends CategoriesNotifier {
   @override
@@ -46,7 +46,7 @@ void main() {
         expect(foodIcon, findsOneWidget);
         expect(
           tester.widget<Icon>(foodIcon).color,
-          tester.element(foodIcon).abashyaka.accent,
+          tester.element(foodIcon).odsaathi.accent,
         );
         expect(find.textContaining('Fresh Groceries'), findsNothing);
         await tester.tap(find.text('Map'));
@@ -61,7 +61,7 @@ void main() {
         expect(drawer, findsOneWidget);
         expect(
           tester.widget<Drawer>(drawer).backgroundColor,
-          tester.element(drawer).abashyaka.card,
+          tester.element(drawer).odsaathi.card,
         );
         await tester.tap(find.byTooltip('Close filters'));
         await tester.pump();

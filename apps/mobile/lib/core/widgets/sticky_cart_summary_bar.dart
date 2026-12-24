@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
-import 'package:abashyaka_mobile/core/screens/platform_cart_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
+import 'package:odsaathi_mobile/core/screens/platform_cart_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Floating persistent cart summary bar appearing when items exist in the customer cart.
 /// Floats above the bottom navigation bar or at the screen footer, showing item count,

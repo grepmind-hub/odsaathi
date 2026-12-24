@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 // TestDeclinedRiderNotReofferedSameJob is the regression for the observed
@@ -78,7 +78,7 @@ func TestDeclinedRiderNotReofferedSameJob(t *testing.T) {
 		{`INSERT INTO rider_availability_sessions(rider_user_id,is_online,lease_expires_at,last_heartbeat_at) VALUES($1,true,now()+interval '10 minutes',now())`, []any{riderID}},
 		{`INSERT INTO customer_addresses(id,customer_user_id,label,recipient_name,address_line1,locality,city,state,postal_code,contact_phone,is_default,delivery_locality_id) VALUES($1,$2,'QA','QA Customer','QA House 1','Kuanpal','Cuttack','Odisha','754082',$3,true,$4)`, []any{addressID, customerID, "+91" + phoneSuffix(), localityID}},
 		{`INSERT INTO platform_checkout_quotes(id,customer_user_id,vertical,locality_id,service_date,address_id,address_updated_at,partner_business_id,items,item_subtotal_minor,delivery_fee_minor,tax_minor,grand_total_minor,expires_at) SELECT $1,$2,'food',$3,CURRENT_DATE,$4,updated_at,$5,'[{}]'::jsonb,10000,0,0,10000,now()+interval '5 minutes' FROM customer_addresses WHERE id=$4`, []any{quoteID, customerID, localityID, addressID, businessID}},
-		{`INSERT INTO customer_orders(id,customer_user_id,business_id,order_type,status,fulfillment_type,item_total,grand_total,reference_code,order_source,platform_vertical,delivery_locality_id,platform_checkout_quote_id,delivery_address_snapshot) VALUES($1,$2,$3,'platform_order','placed','delivery',100,100,$4,'platform_catalog','food',$5,$6,'{"address_line1":"QA House","locality":"Kuanpal","city":"Cuttack","state":"Odisha","postal_code":"754082","recipient_name":"QA Customer"}'::jsonb)`, []any{orderID, customerID, businessID, "QA-REOFFER-"+uuid.NewString(), localityID, quoteID}},
+		{`INSERT INTO customer_orders(id,customer_user_id,business_id,order_type,status,fulfillment_type,item_total,grand_total,reference_code,order_source,platform_vertical,delivery_locality_id,platform_checkout_quote_id,delivery_address_snapshot) VALUES($1,$2,$3,'platform_order','placed','delivery',100,100,$4,'platform_catalog','food',$5,$6,'{"address_line1":"QA House","locality":"Kuanpal","city":"Cuttack","state":"Odisha","postal_code":"754082","recipient_name":"QA Customer"}'::jsonb)`, []any{orderID, customerID, businessID, "QA-REOFFER-" + uuid.NewString(), localityID, quoteID}},
 		{`INSERT INTO platform_catalog_products(id,sku,category_id,name,status) SELECT $1,$2,id,'QA Reoffer Dish','active' FROM platform_catalog_categories WHERE vertical='food' AND slug='food'`, []any{productID, "qa-reoffer-" + uuid.NewString()}},
 		{`INSERT INTO platform_catalog_variants(id,product_id,sku,name,unit_label,price_minor) VALUES($1,$2,$3,'QA Portion','1 serving',10000)`, []any{variantID, productID, "qa-reoffer-variant-" + uuid.NewString()}},
 		{`INSERT INTO platform_customer_order_items(order_id,product_id,variant_id,vertical,product_name,variant_name,unit_label,unit_price_minor,quantity,price_revision) VALUES($1,$2,$3,'food','QA Reoffer Dish','QA Portion','1 serving',10000,1,1)`, []any{orderID, productID, variantID}},

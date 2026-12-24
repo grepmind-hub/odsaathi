@@ -19,14 +19,14 @@ import (
 	"github.com/google/uuid"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/media"
-	"abashyaka/backend/internal/moderation"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/internal/operations"
-	"abashyaka/backend/internal/platformcommerce"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/media"
+	"odsaathi/backend/internal/moderation"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/internal/operations"
+	"odsaathi/backend/internal/platformcommerce"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestAdminMerchantProductImage(t *testing.T) {
@@ -67,7 +67,7 @@ func TestAdminMerchantProductImage(t *testing.T) {
 		mediaSvc, notifications.NewHub(db.DB), operations.NewService(db), platformcommerce.NewService(db))
 	token := func(subject string) string {
 		t.Helper()
-		claims := jwt.RegisteredClaims{Subject: subject, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
+		claims := jwt.RegisteredClaims{Subject: subject, Issuer: "odsaathi", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
 		value, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(cfg.JWTSecret))
 		if err != nil {
 			t.Fatal(err)

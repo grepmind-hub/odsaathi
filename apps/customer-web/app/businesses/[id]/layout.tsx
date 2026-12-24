@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://abashyaka.com';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://odsaathi.com';
 const API_BASE = process.env.API_PROXY_TARGET || 'http://api:8080/api/v1';
 
 type BizMeta = {
@@ -36,14 +36,14 @@ export async function generateMetadata({
   const { id } = await params;
   const biz = await fetchBusinessMeta(id);
   const title = biz?.name
-    ? `${biz.name}${biz.locality ? ` · ${biz.locality}` : ''} | Abashyaka`
-    : 'Local Business | Abashyaka';
+    ? `${biz.name}${biz.locality ? ` · ${biz.locality}` : ''} | OdSaathi`
+    : 'Local Business | OdSaathi';
   const description =
     biz?.description?.trim() ||
     [biz?.category_name, biz?.locality, biz?.city].filter(Boolean).join(' · ') ||
-    'Discover verified local shops, products and services on Abashyaka.';
+    'Discover verified local shops, products and services on OdSaathi.';
   const canonical = `${SITE}/customer/businesses/${id}`;
-  const ogImage = biz?.cover_photo_url?.trim() || `${SITE}/customer/abashyaka_logo.png`;
+  const ogImage = biz?.cover_photo_url?.trim() || `${SITE}/customer/odsaathi_logo.png`;
 
   return {
     title,

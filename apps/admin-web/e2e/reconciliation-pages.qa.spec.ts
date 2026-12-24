@@ -148,7 +148,7 @@ test('linked queue history and filters paginate past 50 live records', async ({ 
   await expect(page.getByRole('button', { name: 'Back to Admin dashboard' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Apply filters' })).toBeInViewport();
   await expect(history.getByRole('link', { name: resolved.reference_code })).toBeInViewport();
-  await expect(page.getByText('Abashyaka', { exact: true })).toBeInViewport();
+  await expect(page.getByText('OdSaathi', { exact: true })).toBeInViewport();
   const scrollArea = page.getByRole('region', { name: 'Recorded history table scroll area' });
   expect(await scrollArea.evaluate((node) => node.scrollWidth > node.clientWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('history-mobile.png'), fullPage: true });

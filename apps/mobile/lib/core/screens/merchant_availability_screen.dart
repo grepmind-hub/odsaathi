@@ -132,7 +132,7 @@ class _MerchantAvailabilityScreenState
           child: Container(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             ),
             child: Column(
@@ -162,7 +162,7 @@ class _MerchantAvailabilityScreenState
                 const SizedBox(height: 4),
                 Text(
                   'Local time • $_timeZone',
-                  style: TextStyle(color: context.abashyaka.textSecondary),
+                  style: TextStyle(color: context.odsaathi.textSecondary),
                 ),
                 const SizedBox(height: 16),
                 TextField(
@@ -325,7 +325,7 @@ class _MerchantAvailabilityScreenState
           child: Container(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             ),
             child: Column(
@@ -340,7 +340,7 @@ class _MerchantAvailabilityScreenState
                 const SizedBox(height: 4),
                 Text(
                   DateFormat('EEEE, d MMMM yyyy').format(_selectedDate),
-                  style: TextStyle(color: context.abashyaka.textSecondary),
+                  style: TextStyle(color: context.odsaathi.textSecondary),
                 ),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
@@ -463,7 +463,7 @@ class _MerchantAvailabilityScreenState
   Widget build(BuildContext context) {
     final exception = _exceptionForSelectedDate;
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -474,7 +474,7 @@ class _MerchantAvailabilityScreenState
                   Icon(
                     Icons.event_busy,
                     size: 40,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                   const SizedBox(height: 12),
                   Text(_error!, textAlign: TextAlign.center),
@@ -498,7 +498,7 @@ class _MerchantAvailabilityScreenState
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.public, color: context.abashyaka.navActiveText),
+                            Icon(Icons.public, color: context.odsaathi.navActiveText),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
@@ -509,7 +509,7 @@ class _MerchantAvailabilityScreenState
                             Text(
                               _timeZone,
                               style: TextStyle(
-                                color: context.abashyaka.navActiveText,
+                                color: context.odsaathi.navActiveText,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -519,7 +519,7 @@ class _MerchantAvailabilityScreenState
                         Text(
                           'Appointment times are shown in your local business time and stored safely as UTC.',
                           style: TextStyle(
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                             height: 1.35,
                           ),
                         ),
@@ -550,12 +550,12 @@ class _MerchantAvailabilityScreenState
                             duration: const Duration(milliseconds: 160),
                             width: 56,
                             decoration: BoxDecoration(
-                              color: selected ? AppTheme.primary : context.abashyaka.card,
+                              color: selected ? AppTheme.primary : context.odsaathi.card,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
                                 color: selected
                                     ? AppTheme.primary
-                                    : context.abashyaka.border,
+                                    : context.odsaathi.border,
                               ),
                             ),
                             child: Column(
@@ -566,7 +566,7 @@ class _MerchantAvailabilityScreenState
                                   style: TextStyle(
                                     color: selected
                                         ? Colors.white70
-                                        : context.abashyaka.textSecondary,
+                                        : context.odsaathi.textSecondary,
                                     fontSize: 12,
                                   ),
                                 ),
@@ -576,7 +576,7 @@ class _MerchantAvailabilityScreenState
                                   style: TextStyle(
                                     color: selected
                                         ? Colors.white
-                                        : context.abashyaka.textPrimary,
+                                        : context.odsaathi.textPrimary,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -637,7 +637,7 @@ class _MerchantAvailabilityScreenState
                           Icon(
                             Icons.event_available_outlined,
                             size: 34,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                           const SizedBox(height: 8),
                           const Text(
@@ -648,7 +648,7 @@ class _MerchantAvailabilityScreenState
                           Text(
                             'Create real bookable times for customers.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: context.abashyaka.textSecondary),
+                            style: TextStyle(color: context.odsaathi.textSecondary),
                           ),
                           const SizedBox(height: 12),
                           OutlinedButton.icon(
@@ -708,7 +708,7 @@ class _MerchantAvailabilityScreenState
                 status == 'open' ? Icons.event_available : Icons.event_busy,
                 color: status == 'open'
                     ? AppTheme.coral
-                    : context.abashyaka.textSecondary,
+                    : context.odsaathi.textSecondary,
               ),
             ),
             const SizedBox(width: 12),
@@ -724,7 +724,7 @@ class _MerchantAvailabilityScreenState
                   Text(
                     '$booked of $capacity booked • ${status == 'open' ? 'Open' : 'Closed'}',
                     style: TextStyle(
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                       fontSize: 12,
                     ),
                   ),
@@ -757,7 +757,7 @@ class _MerchantAvailabilityScreenState
                 child: Icon(
                   Icons.lock_outline,
                   size: 18,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                 ),
               ),
           ],

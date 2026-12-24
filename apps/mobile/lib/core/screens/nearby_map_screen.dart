@@ -1,4 +1,4 @@
-import 'package:abashyaka_mobile/features/location/serviceability_service.dart';
+import 'package:odsaathi_mobile/features/location/serviceability_service.dart';
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -6,22 +6,22 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_profile_screen.dart';
-import 'package:abashyaka_mobile/core/screens/service_pro_screen.dart';
-import 'package:abashyaka_mobile/core/screens/categories_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_logo_mark.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/utils/category_sample_image.dart';
-import 'package:abashyaka_mobile/core/widgets/category_placeholder.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
+import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
+import 'package:odsaathi_mobile/core/screens/categories_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_logo_mark.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/utils/category_sample_image.dart';
+import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -563,7 +563,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
     });
     final businesses = _filteredBusinesses;
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       key: _scaffoldKey,
       drawerEnableOpenDragGesture: false,
@@ -596,10 +596,10 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Row(
                   children: [
-                    const AbashyakaLogoMark(
+                    const OdSaathiLogoMark(
                       size: 30,
-                      badgeColor: AbashyakaColors.pureWhite,
-                      letterColor: AbashyakaColors.signatureTeal,
+                      badgeColor: OdSaathiColors.pureWhite,
+                      letterColor: OdSaathiColors.signatureTeal,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -611,7 +611,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                               letterSpacing: -0.3,
                             ),
                           ),
@@ -622,7 +622,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 11,
-                              color: AbashyakaColors.pureWhite.withValues(
+                              color: OdSaathiColors.pureWhite.withValues(
                                 alpha: 0.88,
                               ),
                               fontWeight: FontWeight.w500,
@@ -639,7 +639,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                 IconButton(
                   icon: Icon(
                     _useRadarView ? Icons.map_rounded : Icons.radar_rounded,
-                    color: AbashyakaColors.pureWhite,
+                    color: OdSaathiColors.pureWhite,
                   ),
                   tooltip: _useRadarView ? 'Show Map Tiles' : 'Show Radar View',
                   onPressed: () {
@@ -649,7 +649,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                 IconButton(
                   icon: const Icon(
                     Icons.my_location_rounded,
-                    color: AbashyakaColors.pureWhite,
+                    color: OdSaathiColors.pureWhite,
                   ),
                   onPressed: _centerOnUser,
                   tooltip: 'Center on Me',
@@ -765,7 +765,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
   }
 
   Widget _buildCompactControls(int count) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final filtersActive =
         _typeFilter != 'all' ||
         _selectedCategorySlug != 'all' ||
@@ -937,21 +937,21 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? (context.abashyaka.isDark
-                          ? context.abashyaka.accentSurface
+                    ? (context.odsaathi.isDark
+                          ? context.odsaathi.accentSurface
                           : const Color(0xFFE6F7F7))
-                    : context.abashyaka.card,
+                    : context.odsaathi.card,
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
                   color: isSelected
-                      ? context.abashyaka.accent
-                      : context.abashyaka.border,
+                      ? context.odsaathi.accent
+                      : context.odsaathi.border,
                   width: isSelected ? 1.5 : 1.0,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: isSelected
-                        ? AbashyakaColors.signatureTeal.withValues(alpha: 0.15)
+                        ? OdSaathiColors.signatureTeal.withValues(alpha: 0.15)
                         : Colors.black.withValues(alpha: 0.04),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
@@ -966,8 +966,8 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                       icon,
                       size: 15,
                       color: isSelected
-                          ? context.abashyaka.accent
-                          : context.abashyaka.textSecondary,
+                          ? context.odsaathi.accent
+                          : context.odsaathi.textSecondary,
                     ),
                     const SizedBox(width: 5),
                   ],
@@ -979,8 +979,8 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                           ? FontWeight.w700
                           : FontWeight.w600,
                       color: isSelected
-                          ? context.abashyaka.accent
-                          : context.abashyaka.textPrimary,
+                          ? context.odsaathi.accent
+                          : context.odsaathi.textPrimary,
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -1007,8 +1007,8 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
           height: 38,
           padding: const EdgeInsets.only(left: 8, right: 4),
           decoration: BoxDecoration(
-            color: context.abashyaka.card,
-            border: Border.all(color: context.abashyaka.border),
+            color: context.odsaathi.card,
+            border: Border.all(color: context.odsaathi.border),
             borderRadius: BorderRadius.circular(19),
             boxShadow: [
               BoxShadow(
@@ -1027,9 +1027,9 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
               icon: Icon(
                 Icons.keyboard_arrow_down,
                 size: 18,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
-              dropdownColor: context.abashyaka.card,
+              dropdownColor: context.odsaathi.card,
               selectedItemBuilder: (context) => [
                 for (final radius in const [1, 3, 5, 10, 20, 50])
                   Row(
@@ -1038,13 +1038,13 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                       Icon(
                         Icons.radar_rounded,
                         size: 17,
-                        color: context.abashyaka.accent,
+                        color: context.odsaathi.accent,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         'Within $radius km',
                         style: TextStyle(
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1070,8 +1070,8 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
             alignment: Alignment.centerLeft,
             padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
-              border: Border.all(color: context.abashyaka.border),
+              color: context.odsaathi.card,
+              border: Border.all(color: context.odsaathi.border),
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
@@ -1086,7 +1086,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
               ),
@@ -1104,9 +1104,9 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
             _showResultsList ? Icons.map_outlined : Icons.list_rounded,
           ),
           style: IconButton.styleFrom(
-            backgroundColor: context.abashyaka.card,
-            foregroundColor: context.abashyaka.accent,
-            side: BorderSide(color: context.abashyaka.border),
+            backgroundColor: context.odsaathi.card,
+            foregroundColor: context.odsaathi.accent,
+            side: BorderSide(color: context.odsaathi.border),
           ),
         ),
       ],
@@ -1115,7 +1115,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
 
   Widget _buildResultsList(List<Business> businesses) {
     return Container(
-      color: context.abashyaka.canvas,
+      color: context.odsaathi.canvas,
       child: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
         itemCount: businesses.length,
@@ -1123,7 +1123,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
         itemBuilder: (context, index) {
           final business = businesses[index];
           final isService = business.shouldOpenServiceProfile;
-          final palette = context.abashyaka;
+          final palette = context.odsaathi;
           return Card(
             margin: EdgeInsets.zero,
             elevation: 0,
@@ -1328,14 +1328,14 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: isSelected
-                      ? AbashyakaColors.metallicTeal
+                      ? OdSaathiColors.metallicTeal
                       : const Color(0xFFE2E8F0),
                   width: isSelected ? 1.5 : 1.0,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: isSelected
-                        ? AbashyakaColors.signatureTeal.withValues(alpha: 0.15)
+                        ? OdSaathiColors.signatureTeal.withValues(alpha: 0.15)
                         : Colors.black.withValues(alpha: 0.04),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
@@ -1349,9 +1349,9 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                     cat['icon'] as IconData,
                     size: 16,
                     color: isSelected
-                        ? AbashyakaColors.signatureTeal
+                        ? OdSaathiColors.signatureTeal
                         : (slug == 'all'
-                              ? AbashyakaColors.signatureTeal
+                              ? OdSaathiColors.signatureTeal
                               : CategoriesScreen.getCategoryColor(slug)),
                   ),
                   const SizedBox(width: 6),
@@ -1361,8 +1361,8 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: isSelected
-                          ? AbashyakaColors.signatureTeal
-                          : AbashyakaColors.graphiteCharcoal,
+                          ? OdSaathiColors.signatureTeal
+                          : OdSaathiColors.graphiteCharcoal,
                     ),
                   ),
                 ],
@@ -1455,7 +1455,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
     final reviewCount = biz.reviewCount;
     final distanceText = biz.distanceText;
     final categoryName = biz.categoryName ?? biz.categorySlug;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
 
     return Container(
       decoration: BoxDecoration(
@@ -1542,7 +1542,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                         const Icon(
                           Icons.star_rounded,
                           size: 15,
-                          color: AbashyakaColors.metallicGold,
+                          color: OdSaathiColors.metallicGold,
                         ),
                         const SizedBox(width: 3),
                         Text(
@@ -1594,7 +1594,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                             color: const Color(0xFFE6F7F7),
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
-                              color: AbashyakaColors.metallicTeal.withValues(
+                              color: OdSaathiColors.metallicTeal.withValues(
                                 alpha: 0.25,
                               ),
                             ),
@@ -1604,7 +1604,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              color: AbashyakaColors.signatureTeal,
+                              color: OdSaathiColors.signatureTeal,
                             ),
                           ),
                         ),
@@ -1626,8 +1626,8 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
                               color: biz.isOpenNow
-                                  ? AbashyakaColors.signatureTeal
-                                  : AbashyakaColors.graphiteCharcoal,
+                                  ? OdSaathiColors.signatureTeal
+                                  : OdSaathiColors.graphiteCharcoal,
                             ),
                           ),
                         ),
@@ -1708,14 +1708,14 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [
-                            AbashyakaColors.signatureTeal,
-                            AbashyakaColors.metallicTeal,
+                            OdSaathiColors.signatureTeal,
+                            OdSaathiColors.metallicTeal,
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: AbashyakaColors.signatureTeal.withValues(
+                            color: OdSaathiColors.signatureTeal.withValues(
                               alpha: 0.25,
                             ),
                             blurRadius: 6,
@@ -1778,12 +1778,12 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                 width: 22,
                 height: 22,
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.signatureTeal,
+                  color: OdSaathiColors.signatureTeal,
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.white, width: 3),
                   boxShadow: [
                     BoxShadow(
-                      color: AbashyakaColors.signatureTeal.withValues(
+                      color: OdSaathiColors.signatureTeal.withValues(
                         alpha: 0.4,
                       ),
                       blurRadius: 10,
@@ -1836,7 +1836,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                         ),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AbashyakaColors.signatureTeal
+                              ? OdSaathiColors.signatureTeal
                               : Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
@@ -1877,7 +1877,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                                 fontWeight: FontWeight.w800,
                                 color: isSelected
                                     ? Colors.white
-                                    : AbashyakaColors.premiumObsidian,
+                                    : OdSaathiColors.premiumObsidian,
                               ),
                             ),
                           ],
@@ -1889,7 +1889,7 @@ class _NearbyMapScreenState extends ConsumerState<NearbyMapScreen>
                         height: 6,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AbashyakaColors.signatureTeal
+                              ? OdSaathiColors.signatureTeal
                               : CategoriesScreen.getCategoryColor(
                                   biz.categorySlug,
                                 ),
@@ -1952,14 +1952,14 @@ class _RadarMapPainter extends CustomPainter {
       crosshairPaint,
     );
 
-    // Radar beam sweep with Abashyaka Metallic Teal
+    // Radar beam sweep with OdSaathi Metallic Teal
     final sweepAngle = sweepProgress * 2 * math.pi;
     final sweepPaint = Paint()
       ..shader = SweepGradient(
         center: FractionalOffset.center,
         colors: [
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.0),
-          AbashyakaColors.metallicTeal.withValues(alpha: 0.18),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.0),
+          OdSaathiColors.metallicTeal.withValues(alpha: 0.18),
         ],
         stops: const [0.85, 1.0],
         transform: GradientRotation(sweepAngle),
@@ -2010,7 +2010,7 @@ class _NearbyFiltersDrawerState extends State<_NearbyFiltersDrawer> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final category = widget.categories.any((item) => item.slug == _category)
         ? _category
         : 'all';

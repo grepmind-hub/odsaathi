@@ -4,23 +4,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:abashyaka_mobile/core/l10n/service_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_catalog_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_earnings_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_tax_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_healthcare_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_hours_coverage_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_platform_orders_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:abashyaka_mobile/core/screens/notifications_inbox_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/widgets/shimmer_skeleton.dart';
+import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_catalog_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_earnings_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_tax_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_healthcare_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_hours_coverage_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_platform_orders_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/screens/notifications_inbox_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/shimmer_skeleton.dart';
 
 /// Merchant Workspace Screen - Main dashboard for business owners.
 /// Shows business profile, service requests, and management tools.
@@ -171,7 +171,7 @@ class _MerchantWorkspaceScreenState
         _loadPlatformOrders(businessId);
       });
     }
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final businessTitle = (profileState.profile?['business_name'] ??
             profileState.profile?['name'])
         ?.toString()
@@ -189,7 +189,7 @@ class _MerchantWorkspaceScreenState
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Merchant Workspace',
             subtitle: (businessTitle != null && businessTitle.isNotEmpty)
                 ? 'Merchant Workspace · $businessTitle'
@@ -201,7 +201,7 @@ class _MerchantWorkspaceScreenState
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  AbashyakaWaveActionButton(
+                  OdSaathiWaveActionButton(
                     icon: _unreadNotificationsCount > 0
                         ? Icons.notifications_active_rounded
                         : Icons.notifications_none_rounded,
@@ -227,14 +227,14 @@ class _MerchantWorkspaceScreenState
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: AbashyakaColors.saffronOrange,
+                          color: OdSaathiColors.saffronOrange,
                           shape: BoxShape.circle,
                         ),
                       ),
                     ),
                 ],
               ),
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 icon: Icons.refresh_outlined,
                 tooltip: 'Refresh',
                 onPressed: () {
@@ -282,7 +282,7 @@ class _MerchantWorkspaceScreenState
     MerchantAnalyticsState analytics,
   ) {
     if (state.isLoading) {
-      return const AbashyakaDashboardSkeleton();
+      return const OdSaathiDashboardSkeleton();
     }
     if (state.error != null) {
       return _buildErrorState(
@@ -435,7 +435,7 @@ class _MerchantWorkspaceScreenState
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     fontFeatures:
-                                        AbashyakaTypography.tabularFigures,
+                                        OdSaathiTypography.tabularFigures,
                                   ),
                                 ),
                               ],
@@ -528,19 +528,19 @@ class _MerchantWorkspaceScreenState
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: AbashyakaColors.signatureTeal.withValues(
-                      alpha: context.abashyaka.isDark ? 0.22 : 0.12,
+                    color: OdSaathiColors.signatureTeal.withValues(
+                      alpha: context.odsaathi.isDark ? 0.22 : 0.12,
                     ),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: AbashyakaColors.signatureTeal.withValues(
+                      color: OdSaathiColors.signatureTeal.withValues(
                         alpha: 0.28,
                       ),
                     ),
                   ),
                   child: Icon(
                     Icons.store_outlined,
-                    color: context.abashyaka.accent,
+                    color: context.odsaathi.accent,
                     size: 30,
                   ),
                 ),
@@ -566,7 +566,7 @@ class _MerchantWorkspaceScreenState
                         style: TextStyle(
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -576,7 +576,7 @@ class _MerchantWorkspaceScreenState
                             : 'Manage your business and service requests',
                         style: TextStyle(
                           fontSize: 14,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     ],
@@ -596,8 +596,8 @@ class _MerchantWorkspaceScreenState
                     height: 44,
                     decoration: BoxDecoration(
                       color: (isAcceptingOrders
-                              ? context.abashyaka.success
-                              : context.abashyaka.warning)
+                              ? context.odsaathi.success
+                              : context.odsaathi.warning)
                           .withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -606,8 +606,8 @@ class _MerchantWorkspaceScreenState
                           ? Icons.storefront_rounded
                           : Icons.pause_circle_outline_rounded,
                       color: isAcceptingOrders
-                          ? context.abashyaka.success
-                          : context.abashyaka.warning,
+                          ? context.odsaathi.success
+                          : context.odsaathi.warning,
                       size: 24,
                     ),
                   ),
@@ -623,7 +623,7 @@ class _MerchantWorkspaceScreenState
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -635,7 +635,7 @@ class _MerchantWorkspaceScreenState
                                     : 'Enabled — active during your scheduled hours'),
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ],
@@ -650,7 +650,7 @@ class _MerchantWorkspaceScreenState
                   else
                     Switch.adaptive(
                       value: isAcceptingOrders,
-                      activeThumbColor: context.abashyaka.success,
+                      activeThumbColor: context.odsaathi.success,
                       onChanged: (val) async {
                         HapticFeedback.lightImpact();
                         setState(() => _updatingStoreStatus = true);
@@ -790,7 +790,7 @@ class _MerchantWorkspaceScreenState
               'Unique signed-in customer views. Repeat visits count once per day.',
               style: TextStyle(
                 fontSize: 12,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           ],
@@ -809,21 +809,21 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.request_quote_outlined,
                 'View Requests',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => _tabController.animateTo(1),
                 key: const Key('merchant_view_requests'),
               ),
               _actionButton(
                 Icons.edit_outlined,
                 'Edit Profile',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => _tabController.animateTo(2),
                 key: const Key('merchant_edit_profile'),
               ),
               _actionButton(
                 Icons.inventory_2_outlined,
                 'Manage Catalog',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -834,7 +834,7 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.add_circle_outline,
                 '+ Add Item',
-                AbashyakaColors.saffronOrange,
+                OdSaathiColors.saffronOrange,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -845,7 +845,7 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.schedule,
                 'Hours & Coverage',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -856,7 +856,7 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.radar,
                 'Service Radius',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -867,7 +867,7 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.medical_services_outlined,
                 'Visiting Doctors',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -878,7 +878,7 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.payments_outlined,
                 'Earnings & Payouts',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -890,7 +890,7 @@ class _MerchantWorkspaceScreenState
               _actionButton(
                 Icons.account_balance_outlined,
                 'Bank Beneficiary',
-                AbashyakaColors.signatureTeal,
+                OdSaathiColors.signatureTeal,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -908,7 +908,7 @@ class _MerchantWorkspaceScreenState
                 child: _actionButton(
                   Icons.receipt_long_outlined,
                   'Tax & Licences',
-                  AbashyakaColors.signatureTeal,
+                  OdSaathiColors.signatureTeal,
                   () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -945,7 +945,7 @@ class _MerchantWorkspaceScreenState
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -953,7 +953,7 @@ class _MerchantWorkspaceScreenState
                     'Customers will send service requests here',
                     style: TextStyle(
                       fontSize: 14,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 ],
@@ -967,7 +967,7 @@ class _MerchantWorkspaceScreenState
 
   Widget _buildRequestsTab(MerchantRequestState state) {
     if (state.isLoading) {
-      return const AbashyakaDashboardSkeleton();
+      return const OdSaathiDashboardSkeleton();
     }
     if (state.error != null) {
       return _buildErrorState(
@@ -994,13 +994,13 @@ class _MerchantWorkspaceScreenState
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Customers will send service requests here',
-                    style: TextStyle(color: context.abashyaka.textSecondary),
+                    style: TextStyle(color: context.odsaathi.textSecondary),
                   ),
                 ],
               ),
@@ -1018,7 +1018,7 @@ class _MerchantWorkspaceScreenState
 
   Widget _buildProfileTab(MerchantProfileState state) {
     if (state.isLoading) {
-      return const AbashyakaDashboardSkeleton();
+      return const OdSaathiDashboardSkeleton();
     }
     if (state.error != null) {
       return _buildErrorState(
@@ -1072,7 +1072,7 @@ class _MerchantWorkspaceScreenState
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1084,7 +1084,7 @@ class _MerchantWorkspaceScreenState
                       : _extractString(profile['category_slug']),
                   style: TextStyle(
                     fontSize: 14,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
               ],
@@ -1130,8 +1130,8 @@ class _MerchantWorkspaceScreenState
                 key: Key('merchant_edit_business_profile'),
                 icon: const Icon(Icons.edit_outlined),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AbashyakaColors.signatureTeal,
-                  foregroundColor: AbashyakaColors.pureWhite,
+                  backgroundColor: OdSaathiColors.signatureTeal,
+                  foregroundColor: OdSaathiColors.pureWhite,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -1145,7 +1145,7 @@ class _MerchantWorkspaceScreenState
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
                 'Only the business owner can edit this profile.',
-                style: TextStyle(color: context.abashyaka.textSecondary),
+                style: TextStyle(color: context.odsaathi.textSecondary),
               ),
             ),
           const SizedBox(height: 12),
@@ -1204,7 +1204,7 @@ class _MerchantWorkspaceScreenState
             style: TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.w800,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
               height: 1.1,
             ),
           ),
@@ -1214,7 +1214,7 @@ class _MerchantWorkspaceScreenState
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
         ],
@@ -1230,7 +1230,7 @@ class _MerchantWorkspaceScreenState
     Key? key,
     IconData? icon,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final resolvedIcon = icon ??
         switch (label) {
           'New' || 'Pending' => Icons.mark_email_unread_outlined,
@@ -1263,15 +1263,15 @@ class _MerchantWorkspaceScreenState
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w700,
-              color: context.abashyaka.textPrimary,
-              fontFeatures: AbashyakaTypography.tabularFigures,
+              color: context.odsaathi.textPrimary,
+              fontFeatures: OdSaathiTypography.tabularFigures,
             ),
           ),
           Text(
             label,
             style: TextStyle(
               fontSize: 12,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
           ),
         ],
@@ -1286,12 +1286,12 @@ class _MerchantWorkspaceScreenState
     VoidCallback onTap, {
     Key? key,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Material(
       key: key,
       color: palette.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AbashyakaRadius.md),
+        borderRadius: BorderRadius.circular(OdSaathiRadius.md),
         side: BorderSide(color: palette.border),
       ),
       child: InkWell(
@@ -1310,7 +1310,7 @@ class _MerchantWorkspaceScreenState
                 ),
                 child: Icon(
                   icon,
-                  color: palette.isDark && color == AbashyakaColors.signatureTeal
+                  color: palette.isDark && color == OdSaathiColors.signatureTeal
                       ? palette.accent
                       : color,
                   size: 22,
@@ -1343,7 +1343,7 @@ class _MerchantWorkspaceScreenState
         style: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w700,
-          color: context.abashyaka.textPrimary,
+          color: context.odsaathi.textPrimary,
         ),
       ),
     );
@@ -1373,7 +1373,7 @@ class _MerchantWorkspaceScreenState
                   r.customerName,
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -1381,7 +1381,7 @@ class _MerchantWorkspaceScreenState
                   r.description,
                   style: TextStyle(
                     fontSize: 13,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -1425,7 +1425,7 @@ class _MerchantWorkspaceScreenState
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ),
@@ -1453,7 +1453,7 @@ class _MerchantWorkspaceScreenState
               'Service: ${r.serviceName}',
               style: TextStyle(
                 fontSize: 13,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           const SizedBox(height: 4),
@@ -1461,7 +1461,7 @@ class _MerchantWorkspaceScreenState
             r.description,
             style: TextStyle(
               fontSize: 14,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
           const SizedBox(height: 8),
@@ -1470,7 +1470,7 @@ class _MerchantWorkspaceScreenState
               'Requested for: ${r.requestedFor}',
               style: TextStyle(
                 fontSize: 12,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           if (r.referenceCode != null && r.referenceCode!.isNotEmpty ||
@@ -1639,7 +1639,7 @@ class _MerchantWorkspaceScreenState
               ),
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
               decoration: const BoxDecoration(
-                color: AbashyakaColors.pureWhite,
+                color: OdSaathiColors.pureWhite,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
               child: Column(
@@ -1651,7 +1651,7 @@ class _MerchantWorkspaceScreenState
                       width: 42,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: AbashyakaColors.aquaSilverBorder,
+                        color: OdSaathiColors.aquaSilverBorder,
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
@@ -1664,7 +1664,7 @@ class _MerchantWorkspaceScreenState
                   const SizedBox(height: 4),
                   Text(
                     DateFormat('EEEE, d MMMM').format(selectedDate),
-                    style: TextStyle(color: context.abashyaka.textSecondary),
+                    style: TextStyle(color: context.odsaathi.textSecondary),
                   ),
                   const SizedBox(height: 12),
                   Flexible(
@@ -1692,7 +1692,7 @@ class _MerchantWorkspaceScreenState
                                   : Icons.radio_button_unchecked,
                               color: selectedSlotId == id
                                   ? AppTheme.primary
-                                  : context.abashyaka.textSecondary,
+                                  : context.odsaathi.textSecondary,
                             ),
                             title: Text('$startLabel – $endLabel'),
                             subtitle: Text(
@@ -1971,7 +1971,7 @@ class _MerchantWorkspaceScreenState
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: context.abashyaka.textPrimary,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
             ],
@@ -2022,7 +2022,7 @@ class _MerchantWorkspaceScreenState
           'Status: ${r.status}',
           style: TextStyle(
             fontSize: 12,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
       );
@@ -2286,7 +2286,7 @@ class _MerchantWorkspaceScreenState
                 ),
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
                 decoration: const BoxDecoration(
-                  color: AbashyakaColors.pureWhite,
+                  color: OdSaathiColors.pureWhite,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                 ),
                 child: Column(
@@ -2298,7 +2298,7 @@ class _MerchantWorkspaceScreenState
                         width: 42,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: AbashyakaColors.aquaSilverBorder,
+                          color: OdSaathiColors.aquaSilverBorder,
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -2317,7 +2317,7 @@ class _MerchantWorkspaceScreenState
                           : 'Request ${r.id.substring(0, 8)}',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -2398,7 +2398,7 @@ class _MerchantWorkspaceScreenState
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                       ],
@@ -2409,7 +2409,7 @@ class _MerchantWorkspaceScreenState
                         paymentDisclosure,
                         style: TextStyle(
                           fontSize: 11,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     const SizedBox(height: 14),
@@ -2419,7 +2419,7 @@ class _MerchantWorkspaceScreenState
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                     const SizedBox(height: 10),
@@ -2617,7 +2617,7 @@ class _MerchantWorkspaceScreenState
                 ),
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
                 decoration: const BoxDecoration(
-                  color: AbashyakaColors.pureWhite,
+                  color: OdSaathiColors.pureWhite,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                 ),
                 child: Column(
@@ -2629,7 +2629,7 @@ class _MerchantWorkspaceScreenState
                         width: 42,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: AbashyakaColors.aquaSilverBorder,
+                          color: OdSaathiColors.aquaSilverBorder,
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -2647,7 +2647,7 @@ class _MerchantWorkspaceScreenState
                       _t('m_completion_sub'),
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -2831,7 +2831,7 @@ class _MerchantWorkspaceScreenState
                 ),
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
                 decoration: const BoxDecoration(
-                  color: AbashyakaColors.pureWhite,
+                  color: OdSaathiColors.pureWhite,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                 ),
                 child: Column(
@@ -2843,7 +2843,7 @@ class _MerchantWorkspaceScreenState
                         width: 42,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: AbashyakaColors.aquaSilverBorder,
+                          color: OdSaathiColors.aquaSilverBorder,
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -2861,7 +2861,7 @@ class _MerchantWorkspaceScreenState
                       'Choose the owner or team member responsible for this job.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -2956,7 +2956,7 @@ class _MerchantWorkspaceScreenState
                             '${member['phone'] ?? member['phone_e164'] ?? ''} · ${member['role'] ?? 'staff'}',
                             style: TextStyle(
                               fontSize: 11,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                           trailing: alreadyAssigned
@@ -3044,7 +3044,7 @@ class _MerchantWorkspaceScreenState
               label,
               style: TextStyle(
                 fontSize: 13,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           ),
@@ -3054,7 +3054,7 @@ class _MerchantWorkspaceScreenState
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
           ),
@@ -3114,7 +3114,7 @@ class _MerchantWorkspaceScreenState
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -3127,7 +3127,7 @@ class _MerchantWorkspaceScreenState
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
                 height: 1.4,
               ),
             ),
@@ -3135,8 +3135,8 @@ class _MerchantWorkspaceScreenState
             if (isNotFound)
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AbashyakaColors.signatureTeal,
-                  foregroundColor: AbashyakaColors.pureWhite,
+                  backgroundColor: OdSaathiColors.signatureTeal,
+                  foregroundColor: OdSaathiColors.pureWhite,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
                     vertical: 12,
@@ -3159,8 +3159,8 @@ class _MerchantWorkspaceScreenState
             else if (isAuthError)
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AbashyakaColors.signatureTeal,
-                  foregroundColor: AbashyakaColors.pureWhite,
+                  backgroundColor: OdSaathiColors.signatureTeal,
+                  foregroundColor: OdSaathiColors.pureWhite,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
                     vertical: 12,
@@ -3178,8 +3178,8 @@ class _MerchantWorkspaceScreenState
             else
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AbashyakaColors.signatureTeal,
-                  foregroundColor: AbashyakaColors.pureWhite,
+                  backgroundColor: OdSaathiColors.signatureTeal,
+                  foregroundColor: OdSaathiColors.pureWhite,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
                     vertical: 12,

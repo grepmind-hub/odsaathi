@@ -6,15 +6,15 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"abashyaka/backend/internal/discovery"
 	"log"
 	"net/http"
+	"odsaathi/backend/internal/discovery"
 	"strconv"
 	"strings"
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 type Service struct {

@@ -2,35 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'abashyaka_colors.dart';
-import 'abashyaka_palette.dart';
-import 'abashyaka_tokens.dart';
-import 'abashyaka_typography.dart';
+import 'odsaathi_colors.dart';
+import 'odsaathi_palette.dart';
+import 'odsaathi_tokens.dart';
+import 'odsaathi_typography.dart';
 
-export 'abashyaka_colors.dart';
-export 'abashyaka_gradients.dart';
-export 'abashyaka_palette.dart';
-export 'abashyaka_tokens.dart';
-export 'abashyaka_typography.dart';
+export 'odsaathi_colors.dart';
+export 'odsaathi_gradients.dart';
+export 'odsaathi_palette.dart';
+export 'odsaathi_tokens.dart';
+export 'odsaathi_typography.dart';
 
-/// Abashyaka Premium Theme — Metallic Teal & Pearl White Glossy UI.
+/// OdSaathi Premium Theme — Metallic Teal & Pearl White Glossy UI.
 class AppTheme {
   AppTheme._();
 
   // Official Metallic Teal Palette
-  static const Color vibrantGreen = AbashyakaColors.brightTeal;
-  static const Color actionGreen = AbashyakaColors.metallicTeal;
-  static const Color deepEmerald = AbashyakaColors.deepMetallicTeal;
-  static const Color freshLeaf = AbashyakaColors.aquaGlow;
-  static const Color softLime = AbashyakaColors.lightAqua;
-  static const Color lightMint = AbashyakaColors.lightAqua;
-  static const Color pearlGreen = AbashyakaColors.pearlWhite;
-  static const Color signatureOrange = AbashyakaColors.warning;
+  static const Color vibrantGreen = OdSaathiColors.brightTeal;
+  static const Color actionGreen = OdSaathiColors.metallicTeal;
+  static const Color deepEmerald = OdSaathiColors.deepMetallicTeal;
+  static const Color freshLeaf = OdSaathiColors.aquaGlow;
+  static const Color softLime = OdSaathiColors.lightAqua;
+  static const Color lightMint = OdSaathiColors.lightAqua;
+  static const Color pearlGreen = OdSaathiColors.pearlWhite;
+  static const Color signatureOrange = OdSaathiColors.warning;
   static const Color warmPeach = Color(0xFFFFE4D1);
-  static const Color skyBlue = AbashyakaColors.information;
-  static const Color pureWhite = AbashyakaColors.pureWhite;
-  static const Color carbon = AbashyakaColors.inkBlack;
-  static const Color mutedSlate = AbashyakaColors.secondaryText;
+  static const Color skyBlue = OdSaathiColors.information;
+  static const Color pureWhite = OdSaathiColors.pureWhite;
+  static const Color carbon = OdSaathiColors.inkBlack;
+  static const Color mutedSlate = OdSaathiColors.secondaryText;
 
   // Core & Semantic Aliases
   static const Color signatureEmerald = actionGreen;
@@ -41,7 +41,7 @@ class AppTheme {
   static const Color emerald = actionGreen;
   static const Color emeraldDark = deepEmerald;
   static const Color forest = deepEmerald;
-  static const Color forestDark = AbashyakaColors.darkOceanTeal;
+  static const Color forestDark = OdSaathiColors.darkOceanTeal;
   static const Color mint = actionGreen;
   static const Color mintLight = lightMint;
   static const Color canvas = pureWhite;
@@ -56,7 +56,7 @@ class AppTheme {
   static const Color merchantCoralContainer = Color(0xFFFFF7ED);
   static const Color merchantCoralBorder = Color(0xFFFED7AA);
   static const Color plum = deepEmerald;
-  static const Color plumDark = AbashyakaColors.darkOceanTeal;
+  static const Color plumDark = OdSaathiColors.darkOceanTeal;
   static const Color plumLight = lightMint;
   static const Color plumBorder = Color(0xFFE2E8F0);
   static const Color premiumGreen = vibrantGreen;
@@ -74,7 +74,7 @@ class AppTheme {
   // Brand Surfaces & Layout
   static const Color brandMint = lightMint;
   static const Color brandCanvas = pearlGreen;
-  static const Color brandBorder = AbashyakaColors.silverGlass;
+  static const Color brandBorder = OdSaathiColors.silverGlass;
   static const Color brandText = carbon;
   static const Color brandTextMuted = mutedSlate;
 
@@ -90,21 +90,21 @@ class AppTheme {
   static const Color textPrimary = mainText;
   static const Color secondaryText = mutedSlate;
   static const Color textSecondary = secondaryText;
-  static const Color hintText = AbashyakaColors.placeholderText;
-  static const Color textMuted = AbashyakaColors.mutedText;
-  static const Color border = AbashyakaColors.silverGlass;
+  static const Color hintText = OdSaathiColors.placeholderText;
+  static const Color textMuted = OdSaathiColors.mutedText;
+  static const Color border = OdSaathiColors.silverGlass;
   static const Color divider = Color(0xFFE2E8F0);
-  static const Color success = AbashyakaColors.success;
-  static const Color successContainer = AbashyakaColors.successSurface;
-  static const Color warning = AbashyakaColors.warning;
-  static const Color warningContainer = AbashyakaColors.warningSurface;
-  static const Color error = AbashyakaColors.error;
-  static const Color errorContainer = AbashyakaColors.errorSurface;
+  static const Color success = OdSaathiColors.success;
+  static const Color successContainer = OdSaathiColors.successSurface;
+  static const Color warning = OdSaathiColors.warning;
+  static const Color warningContainer = OdSaathiColors.warningSurface;
+  static const Color error = OdSaathiColors.error;
+  static const Color errorContainer = OdSaathiColors.errorSurface;
   static const Color onPrimary = Color(0xFFFFFFFF);
-  static const Color onSecondary = AbashyakaColors.primaryText;
-  static const Color onSurface = AbashyakaColors.primaryText;
-  static const double cardRadius = AbashyakaRadius.categoryCard;
-  static const double buttonRadius = AbashyakaRadius.button;
+  static const Color onSecondary = OdSaathiColors.primaryText;
+  static const Color onSurface = OdSaathiColors.primaryText;
+  static const double cardRadius = OdSaathiRadius.categoryCard;
+  static const double buttonRadius = OdSaathiRadius.button;
 
   // Typography
   static TextTheme _textTheme(BuildContext context) {
@@ -116,16 +116,16 @@ class AppTheme {
       jakartaBase = baseTheme.apply(fontFamily: 'sans-serif');
     }
     return jakartaBase.copyWith(
-      displayLarge: AbashyakaTypography.displayHeading(fontSize: 32),
-      displayMedium: AbashyakaTypography.displayHeading(),
-      headlineLarge: AbashyakaTypography.pageTitle(),
-      headlineMedium: AbashyakaTypography.sectionTitle(),
-      headlineSmall: AbashyakaTypography.cardTitle(fontSize: 18),
-      titleLarge: AbashyakaTypography.cardTitle(),
-      titleMedium: AbashyakaTypography.cardTitle(fontSize: 14),
-      bodyLarge: AbashyakaTypography.bodyLarge(),
-      bodyMedium: AbashyakaTypography.bodyMedium(),
-      bodySmall: AbashyakaTypography.supportingText(),
+      displayLarge: OdSaathiTypography.displayHeading(fontSize: 32),
+      displayMedium: OdSaathiTypography.displayHeading(),
+      headlineLarge: OdSaathiTypography.pageTitle(),
+      headlineMedium: OdSaathiTypography.sectionTitle(),
+      headlineSmall: OdSaathiTypography.cardTitle(fontSize: 18),
+      titleLarge: OdSaathiTypography.cardTitle(),
+      titleMedium: OdSaathiTypography.cardTitle(fontSize: 14),
+      bodyLarge: OdSaathiTypography.bodyLarge(),
+      bodyMedium: OdSaathiTypography.bodyMedium(),
+      bodySmall: OdSaathiTypography.supportingText(),
     );
   }
 
@@ -133,7 +133,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      extensions: const [AbashyakaPalette.light],
+      extensions: const [OdSaathiPalette.light],
       scaffoldBackgroundColor: background,
       colorScheme: const ColorScheme.light(
         primary: primary,
@@ -142,7 +142,7 @@ class AppTheme {
         onSecondary: onSecondary,
         secondaryContainer: secondaryContainer,
         onSurface: onSurface,
-        onSurfaceVariant: AbashyakaColors.secondaryText,
+        onSurfaceVariant: OdSaathiColors.secondaryText,
         surfaceContainerHighest: surfaceVariant,
         outline: border,
         error: error,
@@ -189,7 +189,7 @@ class AppTheme {
           borderSide: const BorderSide(color: error),
         ),
         hintStyle: const TextStyle(
-          color: AbashyakaColors.mutedText,
+          color: OdSaathiColors.mutedText,
           fontSize: 14,
         ),
         labelStyle: const TextStyle(
@@ -275,7 +275,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.dark,
         iconTheme: const IconThemeData(color: mainText),
-        titleTextStyle: AbashyakaTypography.pageTitle(fontSize: 18),
+        titleTextStyle: OdSaathiTypography.pageTitle(fontSize: 18),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: secondary,
@@ -288,13 +288,13 @@ class AppTheme {
 
   /// Option 2: Midnight Slate & Luminous Aqua Dark Mode theme.
   static ThemeData darkTheme(BuildContext context) {
-    const p = AbashyakaPalette.dark;
+    const p = OdSaathiPalette.dark;
     final baseText = _textTheme(context)
         .apply(bodyColor: p.textPrimary, displayColor: p.textPrimary);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      extensions: const [AbashyakaPalette.dark],
+      extensions: const [OdSaathiPalette.dark],
       scaffoldBackgroundColor: p.canvas,
       colorScheme: ColorScheme.dark(
         primary: const Color(0xFF008C95),
@@ -311,7 +311,7 @@ class AppTheme {
         outline: p.border,
         error: p.danger,
         errorContainer: p.dangerSurface,
-        onErrorContainer: AbashyakaColors.errorSurface,
+        onErrorContainer: OdSaathiColors.errorSurface,
       ),
       textTheme: baseText,
       primaryColor: p.accent,
@@ -435,7 +435,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.light,
         iconTheme: IconThemeData(color: p.textPrimary),
-        titleTextStyle: AbashyakaTypography.pageTitle(
+        titleTextStyle: OdSaathiTypography.pageTitle(
           color: p.textPrimary,
           fontSize: 18,
         ),

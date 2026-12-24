@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/main.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/main.dart';
 
 const _qaCustomerNationalNumber = '9990000171';
 const _qaProductName = 'Phase 3E QA Chicken Biryani';
@@ -25,7 +25,7 @@ Future<void> _waitFor(
 }
 
 Future<void> _loginAsCustomer(WidgetTester tester) async {
-  await tester.pumpWidget(const ProviderScope(child: AbashyakaNearApp()));
+  await tester.pumpWidget(const ProviderScope(child: OdSaathiApp()));
   await _waitFor(tester, find.byKey(const Key('phoneInput')));
   await tester.enterText(
     find.byKey(const Key('phoneInput')),
@@ -46,7 +46,7 @@ Future<void> _loginAsCustomer(WidgetTester tester) async {
       .onError((_, _) => false)) {
     await tester.tap(roleChoice);
   }
-  await _waitFor(tester, find.text('Order on Abashyaka'));
+  await _waitFor(tester, find.text('Order on OdSaathi'));
 }
 
 void main() {
@@ -59,7 +59,7 @@ void main() {
       await _loginAsCustomer(tester);
 
       await tester.tap(find.text('Orders').last);
-      await _waitFor(tester, find.text('Order on Abashyaka'));
+      await _waitFor(tester, find.text('Order on OdSaathi'));
       await tester.tap(find.byKey(const ValueKey('orders_food_catalog')));
       await _waitFor(tester, find.text(_qaProductName));
       await tester.tap(find.text(_qaProductName).first);
@@ -95,7 +95,7 @@ void main() {
 
       await tester.tap(find.text('View My Orders'));
       await _waitFor(tester, find.text('Orders & bookings'));
-      final orderRow = find.textContaining('Abashyaka Food order');
+      final orderRow = find.textContaining('OdSaathi Food order');
       await _waitFor(tester, orderRow);
       await tester.tap(orderRow.first);
       await _waitFor(tester, find.text('Live order updates connected'));

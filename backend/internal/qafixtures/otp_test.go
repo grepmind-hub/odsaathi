@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/internal/qaotpinbox"
+	"odsaathi/backend/internal/qaotpinbox"
 )
 
 func TestScopedOTPLoginConsumesChallenge(t *testing.T) {

@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/pkg/database"
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/pkg/database"
 )
 
 type Service struct {
@@ -184,7 +184,7 @@ func IssueDocumentsForOrderTx(ctx context.Context, tx *sqlx.Tx, orderID, orderSo
 			Scan(&merchantClass, &merchantLegalName, &merchantAddr)
 	}
 	if merchantLegalName == "" {
-		merchantLegalName = "Abashyaka Partner"
+		merchantLegalName = "ABASHYAKA Partner"
 		merchantAddr = "Odisha, India"
 	}
 
@@ -197,7 +197,7 @@ func IssueDocumentsForOrderTx(ctx context.Context, tx *sqlx.Tx, orderID, orderSo
 		return nil, err
 	}
 	if platLegalName == "" {
-		platLegalName = "Abashyaka Platform (Draft)"
+		platLegalName = "ABASHYAKA Platform (Draft)"
 		platAddr = "Cuttack, Odisha, India"
 	}
 

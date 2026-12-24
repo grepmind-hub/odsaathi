@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/pkg/config"
 )
 
 const (
@@ -387,7 +387,7 @@ func (p *CashfreeProvider) CreateSession(ctx context.Context, req CreateSessionR
 		"order_id":       req.IntentID,
 		"order_amount":   float64(req.AmountMinor) / 100.0,
 		"order_currency": req.Currency,
-		"order_note":     "Abashyaka order " + req.OrderID,
+		"order_note":     "OdSaathi order " + req.OrderID,
 	}
 	if _, err := doJSONRequest(ctx, p.client, http.MethodPost, p.baseURL+"/orders", headers, payload, &res); err != nil {
 		return ProviderSession{}, err

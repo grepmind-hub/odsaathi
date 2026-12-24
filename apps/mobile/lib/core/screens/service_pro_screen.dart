@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/saved_items_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/screen_illustration_card.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_screen.dart';
-import 'package:abashyaka_mobile/core/screens/booking_scheduler_screen.dart';
-import 'package:abashyaka_mobile/core/utils/contact_actions.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/saved_items_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/screen_illustration_card.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_screen.dart';
+import 'package:odsaathi_mobile/core/screens/booking_scheduler_screen.dart';
+import 'package:odsaathi_mobile/core/utils/contact_actions.dart';
 
 /// Screen 13: Service Professional Profile
-/// Matching Abashyaka UI/UX Showcase Screen 13 & Service request.png.
+/// Matching OdSaathi UI/UX Showcase Screen 13 & Service request.png.
 class ServiceProScreen extends ConsumerStatefulWidget {
   final Business business;
 

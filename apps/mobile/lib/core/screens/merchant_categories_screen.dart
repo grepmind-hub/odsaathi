@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
 /// Merchant-owned catalog categories persisted by the API.
 class MerchantCategoriesScreen extends StatefulWidget {
@@ -147,7 +147,7 @@ class _MerchantCategoriesScreenState extends State<MerchantCategoriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       floatingActionButton: FloatingActionButton.extended(
@@ -157,12 +157,12 @@ class _MerchantCategoriesScreenState extends State<MerchantCategoriesScreen> {
       ),
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Catalog Categories',
             subtitle: 'Organize products & services',
             variant: FluidWaveVariant.merchant,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 tooltip: 'Refresh categories',
                 onPressed: _saving ? null : _load,
                 icon: Icons.refresh,

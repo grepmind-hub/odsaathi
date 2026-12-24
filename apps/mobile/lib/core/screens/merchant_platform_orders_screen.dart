@@ -4,11 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
 /// Screen 9: Orders Hub & Fulfillment Pipeline
 /// Screen 10: Order Detail & Kitchen Ticket
@@ -234,11 +234,11 @@ class _MerchantPlatformOrdersScreenState
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          backgroundColor: context.abashyaka.card,
+          backgroundColor: context.odsaathi.card,
           scrollable: true,
           icon: const Icon(
             Icons.verified_user_outlined,
-            color: AbashyakaColors.signatureTeal,
+            color: OdSaathiColors.signatureTeal,
           ),
           title: const Text('Issue pickup code?'),
           content: Text(
@@ -251,8 +251,8 @@ class _MerchantPlatformOrdersScreenState
             ),
             FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: AbashyakaColors.signatureTeal,
-                foregroundColor: AbashyakaColors.inverseText,
+                backgroundColor: OdSaathiColors.signatureTeal,
+                foregroundColor: OdSaathiColors.inverseText,
                 minimumSize: const Size(0, 48),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
@@ -376,7 +376,7 @@ class _MerchantPlatformOrdersScreenState
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: AbashyakaColors.error,
+              backgroundColor: OdSaathiColors.error,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -438,18 +438,18 @@ class _MerchantPlatformOrdersScreenState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
 
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Orders & Fulfillment',
-            subtitle: 'Partner Orders Pipeline · Abashyaka',
+            subtitle: 'Partner Orders Pipeline · OdSaathi',
             variant: FluidWaveVariant.merchant,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 icon: Icons.refresh_rounded,
                 tooltip: 'Refresh orders',
                 onPressed: _loading ? null : _refresh,
@@ -535,7 +535,7 @@ class _MerchantPlatformOrdersScreenState
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: context.abashyaka.textPrimary,
+                                  color: context.odsaathi.textPrimary,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -590,9 +590,9 @@ class _MerchantPlatformOrdersScreenState
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
-                        side: const BorderSide(color: AbashyakaColors.error),
+                        side: const BorderSide(color: OdSaathiColors.error),
                       ),
-                      color: AbashyakaColors.errorSurface,
+                      color: OdSaathiColors.errorSurface,
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
@@ -601,7 +601,7 @@ class _MerchantPlatformOrdersScreenState
                               _error!,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                color: AbashyakaColors.error,
+                                color: OdSaathiColors.error,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -621,11 +621,11 @@ class _MerchantPlatformOrdersScreenState
                       padding: const EdgeInsets.only(top: 8),
                       child: Card(
                         elevation: 0,
-                        color: AbashyakaColors.warningSurface,
+                        color: OdSaathiColors.warningSurface,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                           side: const BorderSide(
-                            color: AbashyakaColors.warningSurface,
+                            color: OdSaathiColors.warningSurface,
                           ),
                         ),
                         child: Padding(
@@ -635,7 +635,7 @@ class _MerchantPlatformOrdersScreenState
                               const Icon(
                                 Icons.warning_amber_rounded,
                                 size: 18,
-                                color: AbashyakaColors.warning,
+                                color: OdSaathiColors.warning,
                               ),
                               const SizedBox(width: 8),
                               Expanded(
@@ -643,7 +643,7 @@ class _MerchantPlatformOrdersScreenState
                                   _dispatchError!,
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: AbashyakaColors.warning,
+                                    color: OdSaathiColors.warning,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
@@ -673,7 +673,7 @@ class _MerchantPlatformOrdersScreenState
                             width: 72,
                             height: 72,
                             decoration: const BoxDecoration(
-                              color: AbashyakaColors.verifiedSurface,
+                              color: OdSaathiColors.verifiedSurface,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
@@ -688,18 +688,18 @@ class _MerchantPlatformOrdersScreenState
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 6),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 24),
                             child: Text(
-                              'New orders will appear after Abashyaka assigns your business to fulfill the complete basket.',
+                              'New orders will appear after OdSaathi assigns your business to fulfill the complete basket.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 13,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                           ),
@@ -723,7 +723,7 @@ class _MerchantPlatformOrdersScreenState
   }
 
   Widget _buildTab(String label, int count) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Tab(
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -785,7 +785,7 @@ class _MerchantPlatformOrdersScreenState
         .where((event) => event['status'] is String)
         .toList();
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Card(
       color: palette.card,
       margin: const EdgeInsets.only(top: 12),
@@ -802,15 +802,15 @@ class _MerchantPlatformOrdersScreenState
           height: 44,
           decoration: BoxDecoration(
             color: isGrocery
-                ? AbashyakaColors.informationSurface
-                : AbashyakaColors.verifiedSurface,
+                ? OdSaathiColors.informationSurface
+                : OdSaathiColors.verifiedSurface,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
             isGrocery
                 ? Icons.shopping_basket_outlined
                 : Icons.restaurant_outlined,
-            color: isGrocery ? AbashyakaColors.information : AppTheme.emerald,
+            color: isGrocery ? OdSaathiColors.information : AppTheme.emerald,
             size: 22,
           ),
         ),
@@ -824,7 +824,7 @@ class _MerchantPlatformOrdersScreenState
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 15,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
             _buildStatusPill(status, statusLabel),
@@ -836,7 +836,7 @@ class _MerchantPlatformOrdersScreenState
             '${order['reference_code'] ?? 'Platform order'} · ${order['delivery_locality'] ?? ''}, ${order['delivery_district'] ?? ''}\n$statusLabel',
             style: TextStyle(
               fontSize: 12,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
               height: 1.3,
             ),
           ),
@@ -852,7 +852,7 @@ class _MerchantPlatformOrdersScreenState
                   : 'Order details · $fulfillment',
               style: TextStyle(
                 fontWeight: FontWeight.w800,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
           ),
@@ -865,13 +865,13 @@ class _MerchantPlatformOrdersScreenState
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.iceAquaWhite,
+                  color: OdSaathiColors.iceAquaWhite,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.person_pin_circle_outlined,
                   size: 18,
-                  color: AbashyakaColors.signatureTeal,
+                  color: OdSaathiColors.signatureTeal,
                 ),
               ),
               title: Text(
@@ -885,7 +885,7 @@ class _MerchantPlatformOrdersScreenState
                       order['delivery_address'] as String,
                       style: TextStyle(
                         fontSize: 12,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     )
                   : null,
@@ -899,13 +899,13 @@ class _MerchantPlatformOrdersScreenState
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: AbashyakaColors.unavailableSurface,
+                color: OdSaathiColors.unavailableSurface,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
                 Icons.payments_outlined,
                 size: 18,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
             title: Text(
@@ -916,7 +916,7 @@ class _MerchantPlatformOrdersScreenState
               _paymentDetail(order),
               style: TextStyle(
                 fontSize: 12,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           ),
@@ -945,7 +945,7 @@ class _MerchantPlatformOrdersScreenState
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: AbashyakaColors.verifiedSurface,
+                      color: OdSaathiColors.verifiedSurface,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -967,7 +967,7 @@ class _MerchantPlatformOrdersScreenState
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                         ),
                         if ((item['variant_name'] ?? item['unit_label']) !=
@@ -976,7 +976,7 @@ class _MerchantPlatformOrdersScreenState
                             '${item['variant_name'] ?? ''} · ${item['unit_label'] ?? ''}',
                             style: TextStyle(
                               fontSize: 11,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                       ],
@@ -991,9 +991,9 @@ class _MerchantPlatformOrdersScreenState
               margin: const EdgeInsets.symmetric(vertical: 8),
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AbashyakaColors.warningSurface,
+                color: OdSaathiColors.warningSurface,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AbashyakaColors.warningSurface),
+                border: Border.all(color: OdSaathiColors.warningSurface),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1001,7 +1001,7 @@ class _MerchantPlatformOrdersScreenState
                   const Icon(
                     Icons.note_alt_outlined,
                     size: 16,
-                    color: AbashyakaColors.warning,
+                    color: OdSaathiColors.warning,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -1010,7 +1010,7 @@ class _MerchantPlatformOrdersScreenState
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: AbashyakaColors.warning,
+                        color: OdSaathiColors.warning,
                       ),
                     ),
                   ),
@@ -1028,8 +1028,8 @@ class _MerchantPlatformOrdersScreenState
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AbashyakaColors.error,
-                      side: const BorderSide(color: AbashyakaColors.error),
+                      foregroundColor: OdSaathiColors.error,
+                      side: const BorderSide(color: OdSaathiColors.error),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1065,7 +1065,7 @@ class _MerchantPlatformOrdersScreenState
                   'UPI payment must be verified before this order can be accepted.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AbashyakaColors.error,
+                    color: OdSaathiColors.error,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -1099,7 +1099,7 @@ class _MerchantPlatformOrdersScreenState
                   'UPI payment must remain verified before preparation.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AbashyakaColors.error,
+                    color: OdSaathiColors.error,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -1128,9 +1128,9 @@ class _MerchantPlatformOrdersScreenState
             const SizedBox(height: 8),
             DecoratedBox(
               decoration: BoxDecoration(
-                color: context.abashyaka.cardElevated,
+                color: context.odsaathi.cardElevated,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: context.abashyaka.border),
+                border: Border.all(color: context.odsaathi.border),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(12),
@@ -1141,7 +1141,7 @@ class _MerchantPlatformOrdersScreenState
                       'Rider handover',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -1149,7 +1149,7 @@ class _MerchantPlatformOrdersScreenState
                       'Delivery progress: ${(dispatch['execution_state'] as String? ?? 'unavailable').replaceAll('_', ' ')}',
                       style: TextStyle(
                         fontSize: 13,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     if (dispatch['rider_assigned'] != true) ...[
@@ -1157,9 +1157,9 @@ class _MerchantPlatformOrdersScreenState
                       OutlinedButton.icon(
                         key: ValueKey('retry_dispatch_${order['id']}'),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: context.abashyaka.navActiveText,
+                          foregroundColor: context.odsaathi.navActiveText,
                           side: BorderSide(
-                            color: context.abashyaka.border,
+                            color: context.odsaathi.border,
                           ),
                           minimumSize: const Size(0, 48),
                           shape: RoundedRectangleBorder(
@@ -1179,8 +1179,8 @@ class _MerchantPlatformOrdersScreenState
                       FilledButton.icon(
                         key: ValueKey('issue_pickup_code_${order['id']}'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: AbashyakaColors.signatureTeal,
-                          foregroundColor: AbashyakaColors.inverseText,
+                          backgroundColor: OdSaathiColors.signatureTeal,
+                          foregroundColor: OdSaathiColors.inverseText,
                           minimumSize: const Size(0, 48),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -1227,7 +1227,7 @@ class _MerchantPlatformOrdersScreenState
                       'Recorded reason: ${event['reason']}',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: AbashyakaColors.error,
+                        color: OdSaathiColors.error,
                         fontStyle: FontStyle.italic,
                       ),
                     ),
@@ -1252,7 +1252,7 @@ class _MerchantPlatformOrdersScreenState
 
   Widget _orderTimeline(List<Map<String, dynamic>> events, String status) {
     final localizations = MaterialLocalizations.of(context);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
@@ -1322,30 +1322,30 @@ class _MerchantPlatformOrdersScreenState
     Color fg;
     switch (status) {
       case 'placed':
-        bg = AbashyakaColors.warningSurface;
-        fg = AbashyakaColors.warning;
+        bg = OdSaathiColors.warningSurface;
+        fg = OdSaathiColors.warning;
         break;
       case 'accepted':
       case 'preparing':
-        bg = AbashyakaColors.informationSurface;
-        fg = AbashyakaColors.information;
+        bg = OdSaathiColors.informationSurface;
+        fg = OdSaathiColors.information;
         break;
       case 'ready_for_pickup':
-        bg = AbashyakaColors.verifiedSurface;
-        fg = AbashyakaColors.success;
+        bg = OdSaathiColors.verifiedSurface;
+        fg = OdSaathiColors.success;
         break;
       case 'delivered':
-        bg = AbashyakaColors.successSurface;
-        fg = AbashyakaColors.success;
+        bg = OdSaathiColors.successSurface;
+        fg = OdSaathiColors.success;
         break;
       case 'rejected':
       case 'cancelled':
-        bg = AbashyakaColors.errorSurface;
-        fg = AbashyakaColors.error;
+        bg = OdSaathiColors.errorSurface;
+        fg = OdSaathiColors.error;
         break;
       default:
-        bg = AbashyakaColors.unavailableSurface;
-        fg = context.abashyaka.textSecondary;
+        bg = OdSaathiColors.unavailableSurface;
+        fg = context.odsaathi.textSecondary;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -1371,7 +1371,7 @@ class _MerchantPlatformOrdersScreenState
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1386,7 +1386,7 @@ class _MerchantPlatformOrdersScreenState
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AbashyakaColors.verifiedSurface,
+                    color: OdSaathiColors.verifiedSurface,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(
@@ -1405,14 +1405,14 @@ class _MerchantPlatformOrdersScreenState
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.2,
-                          color: context.abashyaka.textPrimary,
+                          color: context.odsaathi.textPrimary,
                         ),
                       ),
                       Text(
                         '$vertical · $reference',
                         style: TextStyle(
                           fontSize: 12,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                       ),
                     ],
@@ -1430,7 +1430,7 @@ class _MerchantPlatformOrdersScreenState
                 Icon(
                   Icons.location_on_outlined,
                   size: 16,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -1448,16 +1448,16 @@ class _MerchantPlatformOrdersScreenState
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
                 letterSpacing: 1.0,
               ),
             ),
             const SizedBox(height: 8),
             Container(
               decoration: BoxDecoration(
-                color: context.abashyaka.cardElevated,
+                color: context.odsaathi.cardElevated,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: context.abashyaka.border),
+                border: Border.all(color: context.odsaathi.border),
               ),
               child: Column(
                 children: [
@@ -1475,7 +1475,7 @@ class _MerchantPlatformOrdersScreenState
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: AbashyakaColors.verifiedSurface,
+                              color: OdSaathiColors.verifiedSurface,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -1511,7 +1511,7 @@ class _MerchantPlatformOrdersScreenState
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: context.abashyaka.textSecondary,
+                  color: context.odsaathi.textSecondary,
                   letterSpacing: 1.0,
                 ),
               ),
@@ -1520,16 +1520,16 @@ class _MerchantPlatformOrdersScreenState
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AbashyakaColors.warningSurface,
+                  color: OdSaathiColors.warningSurface,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AbashyakaColors.warningSurface),
+                  border: Border.all(color: OdSaathiColors.warningSurface),
                 ),
                 child: Text(
                   order['special_instructions'],
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AbashyakaColors.warning,
+                    color: OdSaathiColors.warning,
                   ),
                 ),
               ),
@@ -1572,7 +1572,7 @@ class _MerchantPlatformOrdersScreenState
     }
     if (method == 'upi') {
       return status == 'paid'
-          ? 'Payment verified by Abashyaka backend.'
+          ? 'Payment verified by OdSaathi backend.'
           : 'Payment is not verified; fulfillment actions are blocked.';
     }
     return 'Payment details are unavailable for this legacy order.';
@@ -1621,7 +1621,7 @@ class _PickupCodeDialogState extends State<_PickupCodeDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    backgroundColor: context.abashyaka.card,
+    backgroundColor: context.odsaathi.card,
     scrollable: true,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     title: const Row(
@@ -1643,23 +1643,23 @@ class _PickupCodeDialogState extends State<_PickupCodeDialog> {
           'Share this code only with the assigned rider collecting ${widget.reference}.',
           style: TextStyle(
             fontSize: 13,
-            color: context.abashyaka.textSecondary,
+            color: context.odsaathi.textSecondary,
           ),
         ),
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           decoration: BoxDecoration(
-            color: AbashyakaColors.verifiedSurface,
+            color: OdSaathiColors.verifiedSurface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AbashyakaColors.aquaSilverBorder),
+            border: Border.all(color: OdSaathiColors.aquaSilverBorder),
           ),
           child: SelectableText(
             widget.code,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w800,
               letterSpacing: 2,
-              color: AbashyakaColors.signatureTeal,
+              color: OdSaathiColors.signatureTeal,
             ),
           ),
         ),
@@ -1671,14 +1671,14 @@ class _PickupCodeDialogState extends State<_PickupCodeDialog> {
             Icon(
               Icons.timer_outlined,
               size: 14,
-              color: context.abashyaka.textSecondary,
+              color: context.odsaathi.textSecondary,
             ),
             const SizedBox(width: 4),
             Text(
               'Expires in $_remaining seconds.',
               style: TextStyle(
                 fontSize: 12,
-                color: context.abashyaka.textSecondary,
+                color: context.odsaathi.textSecondary,
               ),
             ),
           ],
@@ -1688,8 +1688,8 @@ class _PickupCodeDialogState extends State<_PickupCodeDialog> {
     actions: [
       FilledButton(
         style: FilledButton.styleFrom(
-          backgroundColor: AbashyakaColors.signatureTeal,
-          foregroundColor: AbashyakaColors.inverseText,
+          backgroundColor: OdSaathiColors.signatureTeal,
+          foregroundColor: OdSaathiColors.inverseText,
           minimumSize: const Size(0, 48),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),

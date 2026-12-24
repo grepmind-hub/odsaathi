@@ -16,9 +16,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/billing"
-	"abashyaka/backend/internal/financialledger"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/internal/billing"
+	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/pkg/logger"
 )
 
 type refundRow struct {
@@ -147,7 +147,7 @@ func (s *Service) RequestRefund(w http.ResponseWriter, r *http.Request, userID s
 		var captured, remaining int64
 		e = tx.QueryRowxContext(r.Context(), `SELECT i.id::text,a.id::text,a.currency,a.amount_minor,a.provider_reference,
 			a.amount_minor-COALESCE((SELECT sum(amount_minor) FROM payment_refunds WHERE payment_attempt_id=a.id AND status IN ('requested','approved','processing','failed','succeeded','reconciliation_required')),0)
-			FROM payment_intents i JOIN payment_attempts a ON a.payment_intent_id=i.id WHERE i.order_id=$1 AND i.customer_user_id=$2 AND a.status='succeeded' AND a.provider='abashyaka_sandbox' ORDER BY a.attempt_number DESC LIMIT 1 FOR UPDATE OF i,a`, orderID.String(), userID).Scan(&intentID, &attemptID, &currency, &captured, &paymentRef, &remaining)
+			FROM payment_intents i JOIN payment_attempts a ON a.payment_intent_id=i.id WHERE i.order_id=$1 AND i.customer_user_id=$2 AND a.status='succeeded' AND a.provider IN ('odsaathi_sandbox','abashyaka_sandbox') ORDER BY a.attempt_number DESC LIMIT 1 FOR UPDATE OF i,a`, orderID.String(), userID).Scan(&intentID, &attemptID, &currency, &captured, &paymentRef, &remaining)
 		if errors.Is(e, sql.ErrNoRows) {
 			return &apiFailure{409, "REFUND_NOT_ELIGIBLE", "No verified sandbox capture is available to refund."}
 		}
@@ -343,7 +343,7 @@ func (s *Service) ReviewRefund(w http.ResponseWriter, r *http.Request, userID st
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"refund_id": refundID.String(), "status": "processing", "provider": "abashyaka_sandbox", "sandbox": true}})
+	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"refund_id": refundID.String(), "status": "processing", "provider": "odsaathi_sandbox", "sandbox": true}})
 }
 
 func (s *Service) ListAdminRefunds(w http.ResponseWriter, r *http.Request, userID string) {

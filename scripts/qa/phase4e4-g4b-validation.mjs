@@ -701,7 +701,7 @@ async function main() {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Abashyaka-Payout-Signature': hmacSig,
+      'X-OdSaathi-Payout-Signature': hmacSig,
     },
     body: reversePayload,
   });
@@ -719,7 +719,7 @@ async function main() {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Abashyaka-Payout-Signature': hmacSig,
+      'X-OdSaathi-Payout-Signature': hmacSig,
     },
     body: reversePayload,
   });

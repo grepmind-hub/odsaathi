@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/pkg/logger"
 )
 
 // Phase 9B.2 application observability (zero new dependencies).
@@ -218,11 +218,11 @@ func sortedKeys[V any](m map[string]V) []string {
 }
 
 // backupFreshness reads the enforced backup status file (written by
-// abashyaka-backup.sh). Returns (lastSuccessUnix, ageSeconds, ok).
+// odsaathi-backup.sh). Returns (lastSuccessUnix, ageSeconds, ok).
 func backupFreshness() (int64, float64, bool) {
 	path := os.Getenv("BACKUP_STATUS_FILE")
 	if path == "" {
-		path = "/opt/abashyaka/backup-status/status.json"
+		path = "/opt/odsaathi/backup-status/status.json"
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {

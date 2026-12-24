@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 abstract class PaymentRepository {
   Future<Map<String, dynamic>> getPayment(String orderId);

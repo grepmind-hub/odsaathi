@@ -1,4 +1,4 @@
-# abashyaka_mobile
+# odsaathi_mobile
 
 A new Flutter project.
 

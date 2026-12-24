@@ -18,7 +18,7 @@ export const api: AxiosInstance = axios.create({
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
-    'X-Abashyaka-Client': 'web',
+    'X-OdSaathi-Client': 'web',
   },
 });
 
@@ -74,7 +74,7 @@ api.interceptors.response.use(
         withCredentials: true,
         headers: {
           'Content-Type': 'application/json',
-          'X-Abashyaka-Client': 'web',
+          'X-OdSaathi-Client': 'web',
           ...(cookieValue('ab_csrf') ? { 'X-CSRF-Token': cookieValue('ab_csrf') as string } : {}),
         },
       })

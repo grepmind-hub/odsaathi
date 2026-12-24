@@ -26,7 +26,7 @@ func TestFast2SMSUsesServerGeneratedOTPAndCurrentTemplateContract(t *testing.T) 
 		if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
 			t.Errorf("decode provider request: %v", err)
 		}
-		if payload.Mobile != "9876543210" || payload.OTPTemplateID != "approved-template" || payload.OTP != "012345" || payload.OTPLength != 6 || payload.OTPExpiry != 2 || payload.VariablesValues != "{otp}|Abashyaka" || payload.UserDefined1 != "9d43b8e0-0000-4000-8000-000000000001" {
+		if payload.Mobile != "9876543210" || payload.OTPTemplateID != "approved-template" || payload.OTP != "012345" || payload.OTPLength != 6 || payload.OTPExpiry != 2 || payload.VariablesValues != "{otp}|OdSaathi" || payload.UserDefined1 != "9d43b8e0-0000-4000-8000-000000000001" {
 			t.Errorf("provider payload did not preserve configured template and generated challenge: %+v", payload)
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -35,7 +35,7 @@ func TestFast2SMSUsesServerGeneratedOTPAndCurrentTemplateContract(t *testing.T) 
 	defer server.Close()
 
 	provider := newFast2SMSOTPProviderForTest(server.URL+"/dev/otp/send", "test-server-api-key", "approved-template", server.Client())
-	provider.variables = "{otp}|Abashyaka"
+	provider.variables = "{otp}|OdSaathi"
 	delivery := OTPDelivery{
 		ChallengeID: "9d43b8e0-0000-4000-8000-000000000001",
 		PhoneE164:   "+919876543210",

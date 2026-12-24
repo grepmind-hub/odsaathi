@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class FixtureBusinessDetailNotifier extends BusinessDetailNotifier {
   final BusinessDetail fixtureBusiness;
@@ -169,7 +169,7 @@ void main() {
       final reviewLabel = tester.widget<Text>(
         find.text('Give Review · Write Your Feedback'),
       );
-      expect(reviewLabel.style?.color, AbashyakaPalette.dark.accent);
+      expect(reviewLabel.style?.color, OdSaathiPalette.dark.accent);
       final ratingSummary = find.ancestor(
         of: find.text('190 verified reviews'),
         matching: find.byWidgetPredicate(
@@ -177,7 +177,7 @@ void main() {
               widget is Container &&
               widget.decoration is BoxDecoration &&
               (widget.decoration! as BoxDecoration).color ==
-                  AbashyakaPalette.dark.cardElevated,
+                  OdSaathiPalette.dark.cardElevated,
         ),
       );
       expect(ratingSummary, findsWidgets);
@@ -189,7 +189,7 @@ void main() {
       );
       expect(
         tester.widget<Text>(emptyReviews).style?.color,
-        AbashyakaPalette.dark.textPrimary,
+        OdSaathiPalette.dark.textPrimary,
       );
 
       // 4. Tap "Give Review" to open modal
@@ -208,7 +208,7 @@ void main() {
       final input = tester.widget<TextField>(
         find.byKey(const ValueKey('review_comment_input')),
       );
-      expect(input.decoration?.fillColor, AbashyakaPalette.dark.cardElevated);
+      expect(input.decoration?.fillColor, OdSaathiPalette.dark.cardElevated);
 
       // 5. Fill and submit review
       final commentField = find.byKey(const ValueKey('review_comment_input'));

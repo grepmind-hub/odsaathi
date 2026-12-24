@@ -16,9 +16,9 @@ import (
 	"regexp"
 	"strings"
 
-	"abashyaka/backend/internal/financialledger"
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/financialledger"
 )
 
 var (

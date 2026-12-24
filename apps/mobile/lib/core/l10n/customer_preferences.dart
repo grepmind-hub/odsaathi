@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
 
 /// Customer personalization preferences (Phase 8C.1).
 ///

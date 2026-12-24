@@ -17,8 +17,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 var (
@@ -177,7 +177,7 @@ func (s *Service) parseSessionToken(token string) (*sessionClaims, error) {
 		return nil, errInvalidToken
 	}
 	now := s.now()
-	if claims.Subject == "" || claims.Issuer != "abashyaka" || claims.ExpiresAt == nil ||
+	if claims.Subject == "" || claims.Issuer != "odsaathi" || claims.ExpiresAt == nil ||
 		!claims.VerifyExpiresAt(now, true) || !claims.VerifyNotBefore(now, false) ||
 		claims.IssuedAt == nil || !claims.VerifyIssuedAt(now.Add(5*time.Second), true) {
 		return nil, errInvalidToken
@@ -225,7 +225,7 @@ func (s *Service) issueScopedTokensTx(ctx context.Context, tx *sqlx.Tx, userID, 
 		SessionID: sessionID,
 		RegisteredClaims: jwt.RegisteredClaims{
 			Subject: userID, IssuedAt: jwt.NewNumericDate(now),
-			ExpiresAt: jwt.NewNumericDate(now.Add(s.cfg.JWTAccessTTL)), Issuer: "abashyaka",
+			ExpiresAt: jwt.NewNumericDate(now.Add(s.cfg.JWTAccessTTL)), Issuer: "odsaathi",
 		},
 	}
 	if merchantWebVersion != "" {

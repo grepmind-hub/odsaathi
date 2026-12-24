@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_tracking_screen.dart';
 
 void main() {
   test('delivery timeline timestamps use a concise human-readable format', () {

@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/database"
 )
 
 // handleCustomerRescheduleRequest lets the customer who owns a request propose
@@ -376,8 +376,8 @@ func handleListBusinessReviews(_ *notifications.Hub) authedHandler {
 		writeJSON(w, http.StatusOK, envelope{
 			"data": items,
 			"meta": map[string]interface{}{
-				"request_id":    "business-reviews",
-				"count":         len(items),
+				"request_id":     "business-reviews",
+				"count":          len(items),
 				"average_rating": average,
 			},
 		})

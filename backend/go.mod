@@ -1,4 +1,4 @@
-module abashyaka/backend
+module odsaathi/backend
 
 go 1.26.12
 

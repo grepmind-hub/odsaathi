@@ -5310,9 +5310,9 @@ paths:
         - in: path
           name: provider
           required: true
-          schema: {type: string, enum: [abashyaka_sandbox]}
+          schema: {type: string, enum: [odsaathi_sandbox]}
         - in: header
-          name: X-Abashyaka-Sandbox-Signature
+          name: X-OdSaathi-Sandbox-Signature
           required: true
           description: "t=<unix-seconds>,kid=<key-id>,v1=<hex HMAC-SHA256 of `t + '.' + raw body>"
           schema: {type: string, maxLength: 512}
@@ -5325,7 +5325,7 @@ paths:
               required: [provider, event_id, provider_reference, status, amount_minor, currency, event_at]
               properties:
                 object_type: {type: string, enum: [payment, refund], default: payment}
-                provider: {type: string, enum: [abashyaka_sandbox]}
+                provider: {type: string, enum: [odsaathi_sandbox]}
                 event_id: {type: string, minLength: 1, maxLength: 180}
                 provider_reference: {type: string, minLength: 1, maxLength: 180}
                 status: {type: string, enum: [pending, succeeded, failed, expired]}
@@ -8825,7 +8825,7 @@ components:
           type: string
         reference_code:
           type: string
-          description: Readable AB-SVC-XXXXXXXX reference; present on detail and history listings.
+          description: Readable ODS-SVC-XXXXXXXX reference for new requests (older references retain their original prefix); present on detail and history listings.
         quotation_total_minor:
           type: integer
           format: int64

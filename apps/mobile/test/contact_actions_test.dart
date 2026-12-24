@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/utils/contact_actions.dart';
+import 'package:odsaathi_mobile/core/utils/contact_actions.dart';
 
 void main() {
   group('ContactActions', () {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/qaotpinbox"
+	"odsaathi/backend/internal/qaotpinbox"
 )
 
 func main() {

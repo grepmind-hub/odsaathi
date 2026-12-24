@@ -11,9 +11,9 @@ import (
 
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestAdminMerchantCatalog(t *testing.T) {
@@ -41,7 +41,7 @@ func TestAdminMerchantCatalog(t *testing.T) {
 			r.Header.Set("Idempotency-Key", creationKey)
 		}
 		if user != "" {
-			claims := jwt.RegisteredClaims{Subject: user, Issuer: "abashyaka", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
+			claims := jwt.RegisteredClaims{Subject: user, Issuer: "odsaathi", IssuedAt: jwt.NewNumericDate(time.Now()), ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}
 			token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(cfg.JWTSecret))
 			if err != nil {
 				t.Fatal(err)

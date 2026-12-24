@@ -10,8 +10,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestMerchantProductCodes(t *testing.T) {

@@ -10,10 +10,10 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/operations"
-	"abashyaka/backend/internal/platformfulfillment"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/operations"
+	"odsaathi/backend/internal/platformfulfillment"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestLocalRetailPickup(t *testing.T) {

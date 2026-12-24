@@ -4,12 +4,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/screens/customer_addresses_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/screens/customer_addresses_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class CheckoutReviewScreen extends ConsumerStatefulWidget {
   const CheckoutReviewScreen({
@@ -269,7 +269,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
   Widget build(BuildContext context) {
     final cart = ref.watch(cartProvider);
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(title: const Text('Review order')),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -315,16 +315,16 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
           if (_delivery) ...[
             const SizedBox(height: 12),
             Card(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                side: BorderSide(color: context.abashyaka.border),
+                side: BorderSide(color: context.odsaathi.border),
               ),
               child: ListTile(
                 leading: Icon(
                   Icons.location_on_outlined,
-                  color: context.abashyaka.accent,
+                  color: context.odsaathi.accent,
                 ),
                 title: Text(_address?.label ?? 'Choose delivery address'),
                 subtitle: Text(
@@ -338,7 +338,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
           ],
           const SizedBox(height: 18),
           Card(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -370,7 +370,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                                     'GST ${tl['is_tax_inclusive'] == true ? 'inclusive' : 'exclusive'} · ${(((tl['gst_rate_bps'] as num?) ?? 0) / 100).toStringAsFixed(((tl['gst_rate_bps'] as num?) ?? 0) % 100 == 0 ? 0 : 2)}%',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: context.abashyaka.textMuted,
+                                      color: context.odsaathi.textMuted,
                                     ),
                                   ),
                               ],
@@ -425,7 +425,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                 final itemGstMinor = (totalGstMinor - feeTaxMinor)
                     .clamp(0, totalGstMinor);
                 return Card(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
@@ -484,7 +484,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                               'Includes ${_money(totalGstMinor)} in total GST. Inclusive GST is not charged twice.',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                           ),
@@ -494,7 +494,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                             child: Text(
                               'Merchant minimum: ${_money(_amount('minimum_order_minor'))}',
                               style: TextStyle(
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                           ),
@@ -505,14 +505,14 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                               .toString(),
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                         Text(
                           'Quote valid until ${_quote?['expires_at'] ?? ''}',
                           style: TextStyle(
                             fontSize: 12,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                       ],
@@ -559,7 +559,7 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
               contentPadding: EdgeInsets.zero,
               leading: Icon(
                 Icons.payments_outlined,
-                color: context.abashyaka.accent,
+                color: context.odsaathi.accent,
               ),
               title: Text(
                 _paymentMethod == 'upi'

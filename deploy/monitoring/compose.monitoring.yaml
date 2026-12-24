@@ -7,7 +7,7 @@ services:
   prometheus:
     profiles: [monitoring]
     image: prom/prometheus:v3.1.0 # CHANGE_ME: pin digest at 9B.8
-    container_name: abashyaka-prometheus
+    container_name: odsaathi-prometheus
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus-data
@@ -27,7 +27,7 @@ services:
   alertmanager:
     profiles: [monitoring]
     image: prom/alertmanager:v0.28.1 # CHANGE_ME: pin digest at 9B.8
-    container_name: abashyaka-alertmanager
+    container_name: odsaathi-alertmanager
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
       - --storage.path=/alertmanager-data
@@ -40,7 +40,7 @@ services:
   grafana:
     profiles: [monitoring]
     image: grafana/grafana:12.3.0 # CHANGE_ME: pin digest at 9B.8
-    container_name: abashyaka-grafana
+    container_name: odsaathi-grafana
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?set in prod env}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set in prod env}
@@ -59,7 +59,7 @@ services:
   node-exporter:
     profiles: [monitoring]
     image: prom/node-exporter:v1.9.1 # CHANGE_ME: pin digest at 9B.8
-    container_name: abashyaka-node-exporter
+    container_name: odsaathi-node-exporter
     command:
       - --path.rootfs=/host
     pid: host
@@ -71,10 +71,10 @@ services:
   postgres-exporter:
     profiles: [monitoring]
     image: prometheuscommunity/postgres-exporter:v0.17.2 # CHANGE_ME: pin digest at 9B.8
-    container_name: abashyaka-postgres-exporter
+    container_name: odsaathi-postgres-exporter
     environment:
       # Restricted monitoring role (see monitoring/README.md). Never the app user.
-      DATA_SOURCE_NAME: ${MONITORING_PG_DSN:?postgresql://monitoring_exporter:***@postgres:5432/abashyaka?sslmode=require}
+      DATA_SOURCE_NAME: ${MONITORING_PG_DSN:?postgresql://monitoring_exporter:***@postgres:5432/odsaathi?sslmode=require}
     networks: [monitoring_net]
     mem_limit: 128m
 

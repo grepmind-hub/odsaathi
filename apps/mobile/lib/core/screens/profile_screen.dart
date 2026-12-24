@@ -5,31 +5,31 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:abashyaka_mobile/core/notifications/notification_permission_card.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_premium_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_card.dart';
-import 'package:abashyaka_mobile/core/widgets/screen_illustration_card.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
-import 'package:abashyaka_mobile/core/screens/admin_portal_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_history_screen.dart';
-import 'package:abashyaka_mobile/core/screens/my_activity_screen.dart';
-import 'package:abashyaka_mobile/core/screens/saved_screen.dart';
-import 'package:abashyaka_mobile/core/screens/customer_addresses_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_application_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/rider_earnings_screen.dart';
-import 'package:abashyaka_mobile/core/screens/about_abashyaka_screen.dart';
-import 'package:abashyaka_mobile/core/screens/appointment_history_screen.dart';
-import 'package:abashyaka_mobile/core/screens/doctor_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/notifications/notification_permission_card.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_premium_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/widgets/screen_illustration_card.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/screens/role_selection_screen.dart';
+import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/my_activity_screen.dart';
+import 'package:odsaathi_mobile/core/screens/saved_screen.dart';
+import 'package:odsaathi_mobile/core/screens/customer_addresses_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_application_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/rider_earnings_screen.dart';
+import 'package:odsaathi_mobile/core/screens/about_odsaathi_screen.dart';
+import 'package:odsaathi_mobile/core/screens/appointment_history_screen.dart';
+import 'package:odsaathi_mobile/core/screens/doctor_workspace_screen.dart';
 
 /// Cached Riverpod provider for customer delivery addresses, keyed by user ID.
 final customerAddressesProvider = FutureProvider.autoDispose
@@ -130,10 +130,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final profileCard = _buildProfileHeader(user, activeRole);
 
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         title: const Text('My Profile'),
-        systemOverlayStyle: context.abashyaka.isDark
+        systemOverlayStyle: context.odsaathi.isDark
             ? SystemUiOverlayStyle.light
             : SystemUiOverlayStyle.dark,
         actions: [
@@ -146,30 +146,30 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _loadProfileDetails,
-        color: AbashyakaColors.signatureTeal,
+        color: OdSaathiColors.signatureTeal,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (isCustomer)
-                AbashyakaPremiumHeader(
+                OdSaathiPremiumHeader(
                   variant: FluidWaveVariant.profile,
                   bottom: profileCard,
                 ),
               Padding(
-                padding: const EdgeInsets.all(AbashyakaSpacing.md),
+                padding: const EdgeInsets.all(OdSaathiSpacing.md),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (!isCustomer) ...[
                       profileCard,
-                      const SizedBox(height: AbashyakaSpacing.lg),
+                      const SizedBox(height: OdSaathiSpacing.lg),
                     ],
                     _buildProfileInfo(user, activeRole),
-                    const SizedBox(height: AbashyakaSpacing.lg),
+                    const SizedBox(height: OdSaathiSpacing.lg),
                     _buildAccountSection(context, activeRole, user),
-                    const SizedBox(height: AbashyakaSpacing.lg),
+                    const SizedBox(height: OdSaathiSpacing.lg),
                     _buildActions(context, ref, isCustomer: isCustomer),
                   ],
                 ),
@@ -199,7 +199,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: LinearGradient(
-                        colors: AbashyakaGradients.metallicButton.colors,
+                        colors: OdSaathiGradients.metallicButton.colors,
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -207,10 +207,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         BoxShadow(
                           color:
                               (isRider
-                                      ? AbashyakaColors.rider
+                                      ? OdSaathiColors.rider
                                       : (isMerchant
                                             ? AppTheme.coral
-                                            : AbashyakaColors.signatureTeal))
+                                            : OdSaathiColors.signatureTeal))
                                   .withValues(alpha: 0.25),
                           blurRadius: 10,
                           offset: const Offset(0, 3),
@@ -219,14 +219,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                     child: CircleAvatar(
                       radius: 36,
-                      backgroundColor: AbashyakaColors.pureWhite,
+                      backgroundColor: OdSaathiColors.pureWhite,
                       child: CircleAvatar(
                         radius: 33,
                         backgroundColor: isRider
-                            ? AbashyakaColors.riderSurface
+                            ? OdSaathiColors.riderSurface
                             : (isMerchant
-                                  ? AbashyakaColors.merchantSurface
-                                  : AbashyakaColors.iceAquaWhite),
+                                  ? OdSaathiColors.merchantSurface
+                                  : OdSaathiColors.iceAquaWhite),
                         backgroundImage: photoUrl == null
                             ? null
                             : CachedNetworkImageProvider(photoUrl),
@@ -235,10 +235,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 Icons.person_rounded,
                                 size: 36,
                                 color: isRider
-                                    ? AbashyakaColors.rider
+                                    ? OdSaathiColors.rider
                                     : (isMerchant
                                           ? AppTheme.coral
-                                          : AbashyakaColors.signatureTeal),
+                                          : OdSaathiColors.signatureTeal),
                               )
                             : null,
                       ),
@@ -255,8 +255,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onTap: _savingPhoto ? null : _chooseProfilePhoto,
                         borderRadius: BorderRadius.circular(24),
                         child: SizedBox(
-                          width: AbashyakaSpacing.touchTargetMin,
-                          height: AbashyakaSpacing.touchTargetMin,
+                          width: OdSaathiSpacing.touchTargetMin,
+                          height: OdSaathiSpacing.touchTargetMin,
                           child: Align(
                             alignment: Alignment.bottomRight,
                             child: Container(
@@ -264,13 +264,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               height: 26,
                               decoration: BoxDecoration(
                                 color: isRider
-                                    ? AbashyakaColors.rider
+                                    ? OdSaathiColors.rider
                                     : (isMerchant
                                           ? AppTheme.coral
-                                          : AbashyakaColors.signatureTeal),
+                                          : OdSaathiColors.signatureTeal),
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: context.abashyaka.card,
+                                  color: context.odsaathi.card,
                                   width: 2,
                                 ),
                               ),
@@ -286,7 +286,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     : const Icon(
                                         Icons.camera_alt_outlined,
                                         size: 13,
-                                        color: AbashyakaColors.pureWhite,
+                                        color: OdSaathiColors.pureWhite,
                                       ),
                               ),
                             ),
@@ -311,14 +311,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                         letterSpacing: -0.3,
                       ),
                     ),
                     const SizedBox(height: 5),
                     Wrap(
-                      spacing: AbashyakaSpacing.xs,
-                      runSpacing: AbashyakaSpacing.xxs,
+                      spacing: OdSaathiSpacing.xs,
+                      runSpacing: OdSaathiSpacing.xxs,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
@@ -326,7 +326,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                         ),
                         Container(
@@ -335,10 +335,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: AbashyakaColors.iceAquaWhite,
+                            color: OdSaathiColors.iceAquaWhite,
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
-                              color: AbashyakaColors.aquaSilverBorder,
+                              color: OdSaathiColors.aquaSilverBorder,
                             ),
                           ),
                           child: const Row(
@@ -347,7 +347,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               Icon(
                                 Icons.check_circle_rounded,
                                 size: 12,
-                                color: AbashyakaColors.success,
+                                color: OdSaathiColors.success,
                               ),
                               SizedBox(width: 3),
                               Text(
@@ -355,7 +355,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: AbashyakaColors.signatureTeal,
+                                  color: OdSaathiColors.signatureTeal,
                                 ),
                               ),
                             ],
@@ -365,7 +365,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                     const SizedBox(height: 10),
                     Wrap(
-                      spacing: AbashyakaSpacing.xs,
+                      spacing: OdSaathiSpacing.xs,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
@@ -375,10 +375,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: isRider
-                                ? AbashyakaColors.riderSurface
+                                ? OdSaathiColors.riderSurface
                                 : (isMerchant
-                                      ? AbashyakaColors.merchantSurface
-                                      : AbashyakaColors.iceAquaWhite),
+                                      ? OdSaathiColors.merchantSurface
+                                      : OdSaathiColors.iceAquaWhite),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -400,13 +400,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           style: TextButton.styleFrom(
                             minimumSize: const Size(
                               0,
-                              AbashyakaSpacing.touchTargetMin,
+                              OdSaathiSpacing.touchTargetMin,
                             ),
                             foregroundColor: isRider
-                                ? AbashyakaColors.rider
+                                ? OdSaathiColors.rider
                                 : (isMerchant
                                       ? AppTheme.coral
-                                      : context.abashyaka.accent),
+                                      : context.odsaathi.accent),
                           ),
                           icon: const Icon(Icons.edit_outlined, size: 16),
                           label: const Text('Edit Profile'),
@@ -506,19 +506,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 Icons.badge_outlined,
                 size: 20,
                 color: isRider
-                    ? AbashyakaColors.rider
+                    ? OdSaathiColors.rider
                     : (isMerchant
                           ? AppTheme.coral
-                          : AbashyakaColors.signatureTeal),
+                          : OdSaathiColors.signatureTeal),
               ),
-              const SizedBox(width: AbashyakaSpacing.xs),
+              const SizedBox(width: OdSaathiSpacing.xs),
               Expanded(
                 child: Text(
                   'Personal Details',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ),
@@ -526,19 +526,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 onPressed: () => _showEditDialog(context, user),
                 style: TextButton.styleFrom(
                   minimumSize: const Size.square(
-                    AbashyakaSpacing.touchTargetMin,
+                    OdSaathiSpacing.touchTargetMin,
                   ),
                   foregroundColor: isRider
-                      ? AbashyakaColors.rider
+                      ? OdSaathiColors.rider
                       : (isMerchant
                             ? AppTheme.coral
-                            : AbashyakaColors.signatureTeal),
+                            : OdSaathiColors.signatureTeal),
                 ),
                 child: const Text('Edit'),
               ),
             ],
           ),
-          const SizedBox(height: AbashyakaSpacing.xs),
+          const SizedBox(height: OdSaathiSpacing.xs),
           _buildDetailRow(
             icon: Icons.person_outline,
             label: 'Full Name',
@@ -561,10 +561,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
                 color: isRider
-                    ? AbashyakaColors.riderSurface
+                    ? OdSaathiColors.riderSurface
                     : (isMerchant
-                          ? AbashyakaColors.merchantSurface
-                          : AbashyakaColors.iceAquaWhite),
+                          ? OdSaathiColors.merchantSurface
+                          : OdSaathiColors.iceAquaWhite),
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
@@ -573,10 +573,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
                   color: isRider
-                      ? AbashyakaColors.rider
+                      ? OdSaathiColors.rider
                       : (isMerchant
                             ? AppTheme.coral
-                            : AbashyakaColors.signatureTeal),
+                            : OdSaathiColors.signatureTeal),
                 ),
               ),
             ),
@@ -629,16 +629,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 height: 36,
                 decoration: BoxDecoration(
                   color: isRider
-                      ? AbashyakaColors.riderSurface
+                      ? OdSaathiColors.riderSurface
                       : (isMerchant
-                            ? AbashyakaColors.merchantSurface
-                            : AbashyakaColors.iceAquaWhite),
+                            ? OdSaathiColors.merchantSurface
+                            : OdSaathiColors.iceAquaWhite),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   Icons.tag_rounded,
                   color: isRider
-                      ? AbashyakaColors.rider
+                      ? OdSaathiColors.rider
                       : (isMerchant ? AppTheme.coral : AppTheme.emerald),
                   size: 18,
                 ),
@@ -653,7 +653,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: context.abashyaka.textSecondary,
+                        color: context.odsaathi.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -667,7 +667,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -722,9 +722,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         constraints: const BoxConstraints(
-          minHeight: AbashyakaSpacing.touchTargetMin,
+          minHeight: OdSaathiSpacing.touchTargetMin,
         ),
-        padding: const EdgeInsets.symmetric(vertical: AbashyakaSpacing.xxs),
+        padding: const EdgeInsets.symmetric(vertical: OdSaathiSpacing.xxs),
         child: Row(
           children: [
             Container(
@@ -732,16 +732,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               height: 36,
               decoration: BoxDecoration(
                 color: isRider
-                    ? AbashyakaColors.riderSurface
+                    ? OdSaathiColors.riderSurface
                     : (isMerchant
-                          ? AbashyakaColors.merchantSurface
-                          : AbashyakaColors.iceAquaWhite),
+                          ? OdSaathiColors.merchantSurface
+                          : OdSaathiColors.iceAquaWhite),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
                 icon,
                 color: isRider
-                    ? AbashyakaColors.rider
+                    ? OdSaathiColors.rider
                     : (isMerchant ? AppTheme.coral : AppTheme.emerald),
                 size: 18,
               ),
@@ -756,7 +756,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -770,12 +770,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ? FontWeight.w400
                           : FontWeight.w600,
                       color: isPlaceholder
-                          ? context.abashyaka.accentSoft
-                          : context.abashyaka.textPrimary,
+                          ? context.odsaathi.accentSoft
+                          : context.odsaathi.textPrimary,
                     ),
                   ),
                   if (badge != null) ...[
-                    const SizedBox(height: AbashyakaSpacing.xxs),
+                    const SizedBox(height: OdSaathiSpacing.xxs),
                     badge,
                   ],
                 ],
@@ -840,8 +840,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.receipt_long_rounded,
         title: 'My Orders & Bookings',
         subtitle: 'Track active food deliveries, table reservations & stays',
-        iconColor: AbashyakaColors.signatureTeal,
-        iconBgColor: AbashyakaColors.iceAquaWhite,
+        iconColor: OdSaathiColors.signatureTeal,
+        iconBgColor: OdSaathiColors.iceAquaWhite,
         onTap: () => Navigator.of(
           context,
         ).push(MaterialPageRoute(builder: (_) => const OrderHistoryScreen())),
@@ -852,8 +852,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.history_rounded,
         title: 'My Activity',
         subtitle: 'Buy again, book again & your full activity timeline',
-        iconColor: AbashyakaColors.signatureTeal,
-        iconBgColor: AbashyakaColors.iceAquaWhite,
+        iconColor: OdSaathiColors.signatureTeal,
+        iconBgColor: OdSaathiColors.iceAquaWhite,
         onTap: () => Navigator.of(context)
             .push(MaterialPageRoute(builder: (_) => const MyActivityScreen())),
       ),
@@ -862,8 +862,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.calendar_month_outlined,
         title: 'My Appointments',
         subtitle: 'View upcoming & past doctor consultations',
-        iconColor: AbashyakaColors.signatureTeal,
-        iconBgColor: AbashyakaColors.iceAquaWhite,
+        iconColor: OdSaathiColors.signatureTeal,
+        iconBgColor: OdSaathiColors.iceAquaWhite,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const AppointmentHistoryScreen()),
         ),
@@ -874,8 +874,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.medical_services_outlined,
         title: 'Doctor Workspace',
         subtitle: 'Manage doctor profile, invitations, schedules & visits',
-        iconColor: AbashyakaColors.signatureTeal,
-        iconBgColor: AbashyakaColors.iceAquaWhite,
+        iconColor: OdSaathiColors.signatureTeal,
+        iconBgColor: OdSaathiColors.iceAquaWhite,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const DoctorWorkspaceScreen()),
         ),
@@ -889,10 +889,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ? 'Become a delivery partner'
               : 'Rider application',
           subtitle: user.riderStatus == null
-              ? 'Apply to join the Abashyaka rider network'
+              ? 'Apply to join the OdSaathi rider network'
               : 'Application status: ${user.riderStatus!.replaceAll('_', ' ')}',
-          iconColor: AbashyakaColors.metallicTeal,
-          iconBgColor: AbashyakaColors.iceAquaWhite,
+          iconColor: OdSaathiColors.metallicTeal,
+          iconBgColor: OdSaathiColors.iceAquaWhite,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const RiderApplicationScreen()),
           ),
@@ -902,8 +902,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           icon: Icons.location_on_outlined,
           title: 'Saved addresses',
           subtitle: 'Manage delivery locations and contact details',
-          iconColor: AbashyakaColors.information,
-          iconBgColor: AbashyakaColors.pearlWhite,
+          iconColor: OdSaathiColors.information,
+          iconBgColor: OdSaathiColors.pearlWhite,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const CustomerAddressesScreen()),
           ),
@@ -914,8 +914,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           icon: Icons.favorite_border_rounded,
           title: 'Saved businesses',
           subtitle: 'Open your bookmarked shops and services',
-          iconColor: AbashyakaColors.favourite,
-          iconBgColor: AbashyakaColors.pearlWhite,
+          iconColor: OdSaathiColors.favourite,
+          iconBgColor: OdSaathiColors.pearlWhite,
           onTap: () =>
               Navigator.of(context)
                   .push(MaterialPageRoute(builder: (_) => const SavedScreen())),
@@ -929,8 +929,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         title: 'Switch Portal / Experience',
         subtitle:
             'Current mode: ${activeRole.toUpperCase()} · Available: ${availableRoles.join(', ')}',
-        iconColor: AbashyakaColors.warning,
-        iconBgColor: AbashyakaColors.warningSurface,
+        iconColor: OdSaathiColors.warning,
+        iconBgColor: OdSaathiColors.warningSurface,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
             builder: (_) => const RoleSelectionScreen(isSwitching: true),
@@ -946,7 +946,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           title: 'Merchant Workspace',
           subtitle: 'Manage your storefront, requests & catalog',
           iconColor: AppTheme.coral,
-          iconBgColor: AbashyakaColors.merchantSurface,
+          iconBgColor: OdSaathiColors.merchantSurface,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const MerchantWorkspaceScreen()),
           ),
@@ -960,8 +960,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           icon: Icons.delivery_dining_outlined,
           title: 'Rider Dashboard',
           subtitle: 'Active deliveries, dispatch & availability',
-          iconColor: AbashyakaColors.rider,
-          iconBgColor: AbashyakaColors.riderSurface,
+          iconColor: OdSaathiColors.rider,
+          iconBgColor: OdSaathiColors.riderSurface,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const RiderDashboardScreen()),
           ),
@@ -971,8 +971,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           icon: Icons.account_balance_wallet_outlined,
           title: 'Rider Earnings & COD Liability',
           subtitle: 'Delivery compensation, ledger summary & remittances',
-          iconColor: AbashyakaColors.rider,
-          iconBgColor: AbashyakaColors.riderSurface,
+          iconColor: OdSaathiColors.rider,
+          iconBgColor: OdSaathiColors.riderSurface,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const RiderEarningsScreen()),
           ),
@@ -986,8 +986,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           icon: Icons.admin_panel_settings_outlined,
           title: 'Admin Moderation Portal',
           subtitle: 'Review listings, claims & platform audit logs',
-          iconColor: AbashyakaColors.admin,
-          iconBgColor: AbashyakaColors.adminSurface,
+          iconColor: OdSaathiColors.admin,
+          iconBgColor: OdSaathiColors.adminSurface,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const AdminPortalScreen())),
@@ -999,13 +999,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       _buildAccountOption(
         icon: Icons.add_business_outlined,
         title: 'Register / Claim Business',
-        subtitle: 'List your shop or professional trade on Abashyaka',
+        subtitle: 'List your shop or professional trade on OdSaathi',
         iconColor: isMerchantRole
             ? AppTheme.coral
-            : AbashyakaColors.signatureTeal,
+            : OdSaathiColors.signatureTeal,
         iconBgColor: isMerchantRole
-            ? AbashyakaColors.merchantSurface
-            : AbashyakaColors.iceAquaWhite,
+            ? OdSaathiColors.merchantSurface
+            : OdSaathiColors.iceAquaWhite,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const MerchantRegistrationScreen()),
         ),
@@ -1016,8 +1016,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.security,
         title: 'Sign-in & security',
         subtitle: 'Protected by 6-digit phone OTP',
-        iconColor: AbashyakaColors.graphiteCharcoal,
-        iconBgColor: AbashyakaColors.pearlWhite,
+        iconColor: OdSaathiColors.graphiteCharcoal,
+        iconBgColor: OdSaathiColors.pearlWhite,
         onTap: () => _showSecurityDialog(context),
       ),
       const Divider(),
@@ -1025,8 +1025,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.notifications_outlined,
         title: 'Notification Settings',
         subtitle: 'Choose updates for your account',
-        iconColor: AbashyakaColors.offer,
-        iconBgColor: AbashyakaColors.offerSurface,
+        iconColor: OdSaathiColors.offer,
+        iconBgColor: OdSaathiColors.offerSurface,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const NotificationSettingsScreen()),
         ),
@@ -1040,8 +1040,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ThemeMode.dark => 'Dark (Midnight Slate)',
           ThemeMode.system => 'System default',
         },
-        iconColor: AbashyakaColors.metallicTeal,
-        iconBgColor: AbashyakaColors.iceAquaWhite,
+        iconColor: OdSaathiColors.metallicTeal,
+        iconBgColor: OdSaathiColors.iceAquaWhite,
         onTap: () => _showAppearanceSheet(context),
       ),
       const Divider(),
@@ -1049,8 +1049,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: Icons.privacy_tip_outlined,
         title: 'Privacy & data',
         subtitle: 'How account and location data are used',
-        iconColor: AbashyakaColors.signatureTeal,
-        iconBgColor: AbashyakaColors.iceAquaWhite,
+        iconColor: OdSaathiColors.signatureTeal,
+        iconBgColor: OdSaathiColors.iceAquaWhite,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const PrivacySettingsScreen()),
         ),
@@ -1065,12 +1065,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           title: isCustomer ? 'Account & Portals' : 'Account & Portal',
           options: [
             ...accountOptions,
-            const AboutAbashyakaLink(),
+            const AboutOdSaathiLink(),
             if (!isCustomer) ...[const Divider(), ...preferenceOptions],
           ],
         ),
         if (isCustomer) ...[
-          const SizedBox(height: AbashyakaSpacing.lg),
+          const SizedBox(height: OdSaathiSpacing.lg),
           _buildSettingsCard(
             icon: Icons.shield_outlined,
             title: 'Security & Preferences',
@@ -1092,21 +1092,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         children: [
           Row(
             children: [
-              Icon(icon, size: 20, color: AbashyakaColors.signatureTeal),
-              const SizedBox(width: AbashyakaSpacing.xs),
+              Icon(icon, size: 20, color: OdSaathiColors.signatureTeal),
+              const SizedBox(width: OdSaathiSpacing.xs),
               Expanded(
                 child: Text(
                   title,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: AbashyakaSpacing.xs),
+          const SizedBox(height: OdSaathiSpacing.xs),
           ...options,
         ],
       ),
@@ -1123,9 +1123,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     Color? iconBgColor,
   }) {
     final fg = iconColor ?? AppTheme.emerald;
-    final bg = context.abashyaka.isDark
+    final bg = context.odsaathi.isDark
         ? fg.withValues(alpha: 0.14)
-        : (iconBgColor ?? AbashyakaColors.iceAquaWhite);
+        : (iconBgColor ?? OdSaathiColors.iceAquaWhite);
     return InkWell(
       key: key,
       onTap: onTap,
@@ -1154,7 +1154,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: context.abashyaka.textPrimary,
+                      color: context.odsaathi.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -1162,7 +1162,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     subtitle,
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 ],
@@ -1186,10 +1186,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }) {
     if (isCustomer) {
       final style = OutlinedButton.styleFrom(
-        minimumSize: const Size(0, AbashyakaSpacing.touchTargetMin),
-        foregroundColor: context.abashyaka.danger,
-        backgroundColor: context.abashyaka.card,
-        side: BorderSide(color: context.abashyaka.danger),
+        minimumSize: const Size(0, OdSaathiSpacing.touchTargetMin),
+        foregroundColor: context.odsaathi.danger,
+        backgroundColor: context.odsaathi.card,
+        side: BorderSide(color: context.odsaathi.danger),
       );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1205,8 +1205,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             icon: const Icon(Icons.delete_outline),
             label: const Text('Delete account'),
             style: TextButton.styleFrom(
-              minimumSize: const Size(0, AbashyakaSpacing.touchTargetMin),
-              foregroundColor: context.abashyaka.danger,
+              minimumSize: const Size(0, OdSaathiSpacing.touchTargetMin),
+              foregroundColor: context.odsaathi.danger,
             ),
           ),
         ],
@@ -1256,7 +1256,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1282,7 +1282,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         IconButton(
                           icon: Icon(
                             Icons.arrow_back_rounded,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                           ),
                           tooltip: 'Back',
                           onPressed: () => Navigator.pop(ctx),
@@ -1297,7 +1297,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
-                                  color: context.abashyaka.textPrimary,
+                                  color: context.odsaathi.textPrimary,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -1305,7 +1305,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 'Update your personal information',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: context.abashyaka.textSecondary,
+                                  color: context.odsaathi.textSecondary,
                                 ),
                               ),
                             ],
@@ -1314,7 +1314,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         IconButton(
                           icon: Icon(
                             Icons.close,
-                            color: context.abashyaka.textSecondary,
+                            color: context.odsaathi.textSecondary,
                           ),
                           tooltip: 'Close',
                           onPressed: () => Navigator.pop(ctx),
@@ -1333,20 +1333,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         hintText: 'Enter your full name',
                         prefixIcon: Icon(
                           Icons.person_outline,
-                          color: context.abashyaka.accent,
+                          color: context.odsaathi.accent,
                         ),
                         filled: true,
-                        fillColor: context.abashyaka.cardElevated,
+                        fillColor: context.odsaathi.cardElevated,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide(
-                            color: context.abashyaka.border,
+                            color: context.odsaathi.border,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: const BorderSide(
-                            color: AbashyakaColors.signatureTeal,
+                            color: OdSaathiColors.signatureTeal,
                             width: 1.5,
                           ),
                         ),
@@ -1364,7 +1364,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         labelText: 'Mobile Number',
                         prefixIcon: Icon(
                           Icons.phone_android_outlined,
-                          color: context.abashyaka.textSecondary,
+                          color: context.odsaathi.textSecondary,
                         ),
                         suffixIcon: const Padding(
                           padding: EdgeInsets.only(right: 12),
@@ -1382,7 +1382,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: AbashyakaColors.signatureTeal,
+                                  color: OdSaathiColors.signatureTeal,
                                 ),
                               ),
                             ],
@@ -1391,11 +1391,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         helperText: 'Verified with SMS OTP. Mobile number cannot be changed directly.',
                         helperMaxLines: 2,
                         filled: true,
-                        fillColor: context.abashyaka.cardElevated,
+                        fillColor: context.odsaathi.cardElevated,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide(
-                            color: context.abashyaka.border,
+                            color: context.odsaathi.border,
                           ),
                         ),
                       ),
@@ -1411,20 +1411,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         hintText: 'name@example.com',
                         prefixIcon: Icon(
                           Icons.email_outlined,
-                          color: context.abashyaka.accent,
+                          color: context.odsaathi.accent,
                         ),
                         filled: true,
-                        fillColor: context.abashyaka.cardElevated,
+                        fillColor: context.odsaathi.cardElevated,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide(
-                            color: context.abashyaka.border,
+                            color: context.odsaathi.border,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: const BorderSide(
-                            color: AbashyakaColors.signatureTeal,
+                            color: OdSaathiColors.signatureTeal,
                             width: 1.5,
                           ),
                         ),
@@ -1447,10 +1447,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: context.abashyaka.cardElevated,
+                        color: context.odsaathi.cardElevated,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: context.abashyaka.border,
+                          color: context.odsaathi.border,
                         ),
                       ),
                       child: Column(
@@ -1466,7 +1466,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     size: 18,
                                     color: isMerchant
                                         ? AppTheme.coral
-                                        : AbashyakaColors.signatureTeal,
+                                        : OdSaathiColors.signatureTeal,
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
@@ -1474,7 +1474,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
-                                      color: context.abashyaka.textPrimary,
+                                      color: context.odsaathi.textPrimary,
                                     ),
                                   ),
                                 ],
@@ -1502,10 +1502,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                     color: isRider
-                                        ? AbashyakaColors.rider
+                                        ? OdSaathiColors.rider
                                         : (isMerchant
                                               ? AppTheme.coral
-                                              : AbashyakaColors.signatureTeal),
+                                              : OdSaathiColors.signatureTeal),
                                   ),
                                 ),
                               ),
@@ -1519,8 +1519,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               color: primaryAddr != null
-                                  ? context.abashyaka.textPrimary
-                                  : context.abashyaka.textSecondary,
+                                  ? context.odsaathi.textPrimary
+                                  : context.odsaathi.textSecondary,
                             ),
                           ),
                         ],
@@ -1535,20 +1535,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         labelText: 'Preferred Language',
                         prefixIcon: Icon(
                           Icons.translate_rounded,
-                          color: context.abashyaka.accent,
+                          color: context.odsaathi.accent,
                         ),
                         filled: true,
-                        fillColor: context.abashyaka.cardElevated,
+                        fillColor: context.odsaathi.cardElevated,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: BorderSide(
-                            color: context.abashyaka.border,
+                            color: context.odsaathi.border,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide: const BorderSide(
-                            color: AbashyakaColors.signatureTeal,
+                            color: OdSaathiColors.signatureTeal,
                             width: 1.5,
                           ),
                         ),
@@ -1580,14 +1580,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               side: BorderSide(
-                                color: context.abashyaka.border,
+                                color: context.odsaathi.border,
                               ),
                             ),
                             child: Text(
                               'CANCEL',
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
-                                color: context.abashyaka.textSecondary,
+                                color: context.odsaathi.textSecondary,
                               ),
                             ),
                           ),
@@ -1598,11 +1598,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           child: FilledButton(
                             style: FilledButton.styleFrom(
                               backgroundColor: isRider
-                                  ? AbashyakaColors.rider
+                                  ? OdSaathiColors.rider
                                   : (isMerchant
                                         ? AppTheme.coral
-                                        : AbashyakaColors.signatureTeal),
-                              foregroundColor: AbashyakaColors.pureWhite,
+                                        : OdSaathiColors.signatureTeal),
+                              foregroundColor: OdSaathiColors.pureWhite,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16),
                               ),
@@ -1638,10 +1638,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   backgroundColor: isRider
-                                      ? AbashyakaColors.rider
+                                      ? OdSaathiColors.rider
                                       : (isMerchant
                                             ? AppTheme.coral
-                                            : AbashyakaColors.signatureTeal),
+                                            : OdSaathiColors.signatureTeal),
                                   behavior: SnackBarBehavior.floating,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -1650,7 +1650,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     children: [
                                       const Icon(
                                         Icons.check_circle,
-                                        color: AbashyakaColors.pureWhite,
+                                        color: OdSaathiColors.pureWhite,
                                         size: 20,
                                       ),
                                       const SizedBox(width: 8),
@@ -1697,7 +1697,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   void _showAppearanceSheet(BuildContext context) {
     final current = ref.read(themeModeProvider);
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: palette.card,
@@ -1713,7 +1713,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
               child: Text(
                 'Appearance',
-                style: AbashyakaTypography.sectionTitle(
+                style: OdSaathiTypography.sectionTitle(
                   color: palette.textPrimary,
                 ),
               ),
@@ -1744,7 +1744,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 title: Text(
                   option.$2,
-                  style: AbashyakaTypography.cardTitle(
+                  style: OdSaathiTypography.cardTitle(
                     color: palette.textPrimary,
                   ),
                 ),
@@ -1770,7 +1770,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         icon: const Icon(Icons.verified_user_outlined, color: AppTheme.emerald),
         title: const Text('Secure OTP sign-in'),
         content: const Text(
-          'Abashyaka uses a one-time code sent to your verified phone number. This account has no password, so there is no password to change. Never share a verification code with anyone.',
+          'OdSaathi uses a one-time code sent to your verified phone number. This account has no password, so there is no password to change. Never share a verification code with anyone.',
         ),
         actions: [
           TextButton(
@@ -1843,7 +1843,7 @@ class NotificationSettingsScreen extends ConsumerWidget {
     final user = ref.watch(authProvider).user;
     final preferences = user?.notificationPreferences ?? const <String, bool>{};
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(title: const Text('Notification settings')),
       body: ListView(
         padding: const EdgeInsets.all(kScreenPadding),
@@ -1952,7 +1952,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final prefs = ref.watch(customerPreferencesProvider);
     final categories = ref.watch(categoriesProvider).items;
     final quietStart = prefs.quietHours['start']?.toString();
@@ -1981,7 +1981,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Control how Abashyaka uses your activity to personalize Home and recommendations.',
+                  'Control how OdSaathi uses your activity to personalize Home and recommendations.',
                   style: TextStyle(color: palette.textSecondary, height: 1.45),
                 ),
                 const SizedBox(height: 8),
@@ -2132,7 +2132,7 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
               ),
               title: const Text('Location permission'),
               subtitle: const Text(
-                'Review Abashyaka permissions in Android settings',
+                'Review OdSaathi permissions in Android settings',
               ),
               trailing: const Icon(Icons.open_in_new, size: 18),
               onTap: () async {

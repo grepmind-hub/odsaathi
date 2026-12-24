@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
 /// Screen 19 & 20: Rider Service Locality Hubs & Coverage Settings Screen.
 ///
-/// Implements authoritative workflow screens from `Abashyaka Rider App Workflow Screens.webp`:
+/// Implements authoritative workflow screens from `OdSaathi Rider App Workflow Screens.webp`:
 /// - Screen 19: Service Locality Hubs & Distribution Radar Canvas
 /// - Screen 20: Shift Coverage Range & Operational Radius Settings
 ///
@@ -124,17 +124,17 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Service Locality Hubs',
             subtitle: 'Dispatch zones & coverage radius',
             variant: FluidWaveVariant.rider,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 icon: Icons.refresh_rounded,
                 tooltip: 'Refresh hubs',
                 onPressed: _loading ? null : _load,
@@ -164,7 +164,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -379,7 +379,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        color: context.abashyaka.textPrimary,
+                                        color: context.odsaathi.textPrimary,
                                       ),
                                     ),
                                   ],
@@ -424,7 +424,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     fontSize: 15,
-                                    color: context.abashyaka.textPrimary,
+                                    color: context.odsaathi.textPrimary,
                                   ),
                                 ),
                               ),
@@ -453,7 +453,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                             'Adjust your active dispatch zone radius relative to approved regional hubs.',
                             style: TextStyle(
                               fontSize: 12,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -513,7 +513,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                                         fontWeight: FontWeight.w700,
                                         color: _shiftRadiusKm == preset
                                             ? Colors.white
-                                            : context.abashyaka.textPrimary,
+                                            : context.odsaathi.textPrimary,
                                       ),
                                     ),
                                   ),
@@ -570,7 +570,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -579,14 +579,14 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                       Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: context.abashyaka.card,
+                          color: context.odsaathi.card,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: const Color(0xFFE2E8F0)),
                         ),
                         child: Center(
                           child: Text(
                             'No localities registered for this regional hub.',
-                            style: TextStyle(color: context.abashyaka.textSecondary),
+                            style: TextStyle(color: context.odsaathi.textSecondary),
                           ),
                         ),
                       )
@@ -646,7 +646,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
         Text(
           value,
           style: TextStyle(
-            color: context.abashyaka.card,
+            color: context.odsaathi.card,
             fontWeight: FontWeight.w800,
             fontSize: 14,
           ),
@@ -673,7 +673,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isApproved
@@ -720,7 +720,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 14.5,
-                        color: context.abashyaka.textPrimary,
+                        color: context.odsaathi.textPrimary,
                       ),
                     ),
                     if (isApproved) ...[
@@ -751,7 +751,7 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                   '$district District · Active Hub',
                   style: TextStyle(
                     fontSize: 12,
-                    color: context.abashyaka.textSecondary,
+                    color: context.odsaathi.textSecondary,
                   ),
                 ),
               ],

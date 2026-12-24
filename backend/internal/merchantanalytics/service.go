@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 var (

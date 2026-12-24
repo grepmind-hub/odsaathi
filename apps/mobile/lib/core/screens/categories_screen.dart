@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/data/category_listings_data.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/local_listings_provider.dart';
-import 'package:abashyaka_mobile/core/screens/category_destination.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/category_outline_icon.dart';
-import 'package:abashyaka_mobile/core/widgets/discovery_controls.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_background.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/features/location/location_selection_sheet.dart';
+import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/local_listings_provider.dart';
+import 'package:odsaathi_mobile/core/screens/category_destination.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/category_outline_icon.dart';
+import 'package:odsaathi_mobile/core/widgets/discovery_controls.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
 class CategoriesScreen extends ConsumerStatefulWidget {
   const CategoriesScreen({super.key});
@@ -92,7 +92,7 @@ class CategoriesScreen extends ConsumerStatefulWidget {
         return const Color(0xFFFEF9C3);
       case 'services':
       case 'service':
-        return AbashyakaColors.tealTint;
+        return OdSaathiColors.tealTint;
       case 'electronics':
         return const Color(0xFFEEF2FF);
       case 'shops':
@@ -124,7 +124,7 @@ class CategoriesScreen extends ConsumerStatefulWidget {
       case 'hardware':
         return const Color(0xFFFFEDD5);
       default:
-        return AbashyakaColors.iceAquaWhite;
+        return OdSaathiColors.iceAquaWhite;
     }
   }
 
@@ -139,12 +139,12 @@ class CategoriesScreen extends ConsumerStatefulWidget {
       case 'medical':
         return const Color(0xFF0284C7);
       case 'doctors':
-        return AbashyakaColors.metallicTeal;
+        return OdSaathiColors.metallicTeal;
       case 'cab_auto':
-        return AbashyakaColors.metallicGold;
+        return OdSaathiColors.metallicGold;
       case 'services':
       case 'service':
-        return AbashyakaColors.signatureTeal;
+        return OdSaathiColors.signatureTeal;
       case 'electronics':
         return const Color(0xFF4F46E5);
       case 'shops':
@@ -154,7 +154,7 @@ class CategoriesScreen extends ConsumerStatefulWidget {
         return const Color(0xFFE11D48);
       case 'hotels_stays':
       case 'hotel':
-        return AbashyakaColors.signatureTeal;
+        return OdSaathiColors.signatureTeal;
       case 'fitness_wellness':
       case 'sports_fitness':
         return const Color(0xFFD97706);
@@ -163,20 +163,20 @@ class CategoriesScreen extends ConsumerStatefulWidget {
         return const Color(0xFFDB2777);
       case 'automobile':
       case 'automotive':
-        return AbashyakaColors.signatureTeal;
+        return OdSaathiColors.signatureTeal;
       case 'education':
         return const Color(0xFF2563EB);
       case 'home_furniture':
         return const Color(0xFFD97706);
       case 'events_catering':
-        return AbashyakaColors.metallicGold;
+        return OdSaathiColors.metallicGold;
       case 'agriculture':
         return const Color(0xFF15803D);
       case 'construction':
       case 'hardware':
         return const Color(0xFFB45309);
       default:
-        return AbashyakaColors.metallicTeal;
+        return OdSaathiColors.metallicTeal;
     }
   }
 }
@@ -195,10 +195,10 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
   Widget build(BuildContext context) {
     final location = ref.watch(appLocationProvider);
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         title: const Text('Categories'),
-        foregroundColor: AbashyakaColors.pureWhite,
+        foregroundColor: OdSaathiColors.pureWhite,
         flexibleSpace: const FluidWaveBackground(
           variant: FluidWaveVariant.compact,
         ),
@@ -340,7 +340,7 @@ class CategoryDirectory extends ConsumerWidget {
   }
 
   Widget _tile(BuildContext context, Category category, int? count) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final icon = SizedBox.square(
       dimension: grid ? 40 : 36,
       child: Center(

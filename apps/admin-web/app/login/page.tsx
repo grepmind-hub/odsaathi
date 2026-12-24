@@ -187,7 +187,7 @@ export default function LoginPage() {
           </div>
           <div className="space-y-1">
             <CardTitle className="text-2xl font-bold tracking-tight text-[#172820]">Admin sign in</CardTitle>
-            <CardDescription className="text-sm text-[#64748B]">Secure access to Abashyaka platform operations</CardDescription>
+            <CardDescription className="text-sm text-[#64748B]">Secure access to OdSaathi platform operations</CardDescription>
           </div>
 
           {/* Toggle between Password and Phone OTP */}
@@ -227,7 +227,7 @@ export default function LoginPage() {
                   <Input
                     type="text"
                     autoComplete="username"
-                    placeholder="admin@abashyaka.com or superadmin"
+                    placeholder="admin@odsaathi.com or superadmin"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required

@@ -3,21 +3,21 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:printing/printing.dart';
-import 'package:abashyaka_mobile/core/l10n/experience_strings.dart';
-import 'package:abashyaka_mobile/core/models/customer_order.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/screens/billing_pdf_viewer_screen.dart';
-import 'package:abashyaka_mobile/core/screens/checkout_review_screen.dart';
-import 'package:abashyaka_mobile/core/screens/customer_cart_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/service_request_status_screen.dart';
-import 'package:abashyaka_mobile/core/services/billing_document_service.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/category_placeholder.dart';
+import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
+import 'package:odsaathi_mobile/core/models/customer_order.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/screens/billing_pdf_viewer_screen.dart';
+import 'package:odsaathi_mobile/core/screens/checkout_review_screen.dart';
+import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_tracking_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart';
+import 'package:odsaathi_mobile/core/services/billing_document_service.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
 
 class OrderHistoryScreen extends ConsumerStatefulWidget {
   const OrderHistoryScreen({super.key});
@@ -107,7 +107,7 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
                     order.orderType == OrderType.platformOrder,
               )
               .firstOrNull;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final localizations = MaterialLocalizations.of(context);
 
     return Scaffold(
@@ -295,7 +295,7 @@ class _ActiveOrderHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final currentStep = switch (order.status) {
       OrderStatus.placed => 1,
       OrderStatus.accepted ||
@@ -526,7 +526,7 @@ class _StepItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -696,14 +696,14 @@ class _OrderCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final kind = switch (order.orderType) {
       OrderType.foodDelivery =>
         order.platformVertical == 'retail' ? 'Shop order' : 'Food order',
       OrderType.platformOrder =>
         order.platformVertical == 'grocery'
             ? 'Grocery order'
-            : 'Abashyaka Food order',
+            : 'OdSaathi Food order',
       OrderType.tableReservation => 'Table reservation',
       OrderType.hotelBooking => 'Stay booking',
       OrderType.serviceBooking => 'Service booking',
@@ -722,14 +722,14 @@ class _OrderCard extends ConsumerWidget {
         ? scheme.onErrorContainer
         : palette.isDark
         ? palette.accentSoft
-        : AbashyakaColors.information;
+        : OdSaathiColors.information;
     final statusSurface = isDelivered
         ? palette.successSurface
         : isCancelled
         ? scheme.errorContainer
         : palette.isDark
         ? palette.accentSurface
-        : AbashyakaColors.informationSurface;
+        : OdSaathiColors.informationSurface;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 14),
@@ -1141,7 +1141,7 @@ class _ReceiptBillDialogState extends State<_ReceiptBillDialog> {
   @override
   Widget build(BuildContext context) {
     final order = widget.order;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Dialog(
       backgroundColor: palette.card,
       insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
@@ -1502,7 +1502,7 @@ class _ErrorBanner extends StatelessWidget {
     margin: const EdgeInsets.only(bottom: 12),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
-      side: BorderSide(color: context.abashyaka.border),
+      side: BorderSide(color: context.odsaathi.border),
     ),
     child: ListTile(
       textColor: Theme.of(context).colorScheme.onErrorContainer,

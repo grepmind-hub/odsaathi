@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/internal/financialledger"
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/financialledger"
 )
 
 func (s *Service) GetCAReportSummary(w http.ResponseWriter, r *http.Request, actorID string) {
@@ -1037,9 +1037,9 @@ func reportExportName(w http.ResponseWriter, r *http.Request, kind, ext string) 
 	scope, _ := resolveReportScope(r)
 	if scope != "non_synthetic" {
 		w.Header().Set("X-Report-Disclosure", "TEST DATA - NOT FOR STATUTORY FILING")
-		return "abashyaka-" + kind + "-TEST-DATA-NOT-FOR-STATUTORY-FILING." + ext
+		return "odsaathi-" + kind + "-TEST-DATA-NOT-FOR-STATUTORY-FILING." + ext
 	}
-	return "abashyaka-" + kind + "." + ext
+	return "odsaathi-" + kind + "." + ext
 }
 
 func safeCSVText(value string) string {

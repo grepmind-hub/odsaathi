@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"abashyaka/backend/internal/financialledger"
+	"odsaathi/backend/internal/financialledger"
 
 	"github.com/jmoiron/sqlx"
 )

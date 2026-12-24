@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/providers/business_profile_provider.dart';
-import 'package:abashyaka_mobile/core/screens/about_abashyaka_screen.dart';
+import 'package:odsaathi_mobile/core/providers/business_profile_provider.dart';
+import 'package:odsaathi_mobile/core/screens/about_odsaathi_screen.dart';
 
 PublicBusinessProfile profile(String version) =>
     PublicBusinessProfile.fromJson({
@@ -38,10 +38,10 @@ void main() {
               return profile(call == 2 ? 'one' : 'two');
             }),
           ],
-          child: const MaterialApp(home: Scaffold(body: AboutAbashyakaLink())),
+          child: const MaterialApp(home: Scaffold(body: AboutOdSaathiLink())),
         ),
       );
-      await tester.tap(find.text('About Abashyaka'));
+      await tester.tap(find.text('About OdSaathi'));
       await tester.pumpAndSettle();
       expect(find.text('Could not load the business profile.'), findsOneWidget);
       await tester.tap(find.text('Retry'));

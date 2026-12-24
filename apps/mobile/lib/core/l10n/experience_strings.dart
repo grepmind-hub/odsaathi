@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 
 /// Shared EN/OR strings for the Phase 8C customer-experience surfaces
 /// (Explore rails 8C.6, Saved/Follows 8C.7, My Activity 8C.8, engagement

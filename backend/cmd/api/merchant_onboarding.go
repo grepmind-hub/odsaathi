@@ -13,8 +13,8 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/platformcatalog"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/platformcatalog"
+	"odsaathi/backend/pkg/database"
 )
 
 type createMerchantBusinessRequest struct {

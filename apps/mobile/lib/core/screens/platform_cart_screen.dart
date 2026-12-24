@@ -5,13 +5,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/customer_address.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/customer_orders_provider.dart';
-import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
-import 'package:abashyaka_mobile/core/screens/customer_addresses_screen.dart';
-import 'package:abashyaka_mobile/core/screens/order_tracking_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/models/customer_address.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
+import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
+import 'package:odsaathi_mobile/core/screens/customer_addresses_screen.dart';
+import 'package:odsaathi_mobile/core/screens/order_tracking_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// 2026 Mint + Emerald redesign of the Customer Cart & Checkout experience.
 /// Implements the approved UI showcase mockup with separate Grocery/Food tabs,
@@ -240,7 +240,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
   @override
   Widget build(BuildContext context) {
     final cart = ref.watch(platformCartProvider(_currentScope));
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
 
     return Scaffold(
       backgroundColor: palette.canvas,
@@ -267,7 +267,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
               ),
             ),
             Text(
-              'Abashyaka · ${_currentScope.locality}, ${_currentScope.district}',
+              'OdSaathi · ${_currentScope.locality}, ${_currentScope.district}',
               style: TextStyle(
                 fontSize: 11,
                 color: palette.textSecondary,
@@ -396,7 +396,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
                 ),
 
               const Text(
-                'Orders fulfilled with verified local partners under Abashyaka verified accountability.',
+                'Orders fulfilled with verified local partners under OdSaathi verified accountability.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppTheme.brandTextMuted, fontSize: 11),
               ),
@@ -409,7 +409,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
   }
 
   Widget _buildVerticalSwitcher() {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -443,7 +443,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
     required bool active,
     required VoidCallback onTap,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -522,7 +522,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
   }
 
   Widget _buildItemsCard(PlatformCartState cart) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       decoration: BoxDecoration(
         color: palette.card,
@@ -554,7 +554,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
   }
 
   Widget _buildCartLineRow(PlatformCartLine line) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
@@ -725,7 +725,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
         ? (quote['grand_total_minor'] as num).toInt()
         : cart.subtotalHintMinor;
 
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -828,7 +828,7 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
   }
 
   Widget _buildAddressCard() {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Container(
       decoration: BoxDecoration(
         color: palette.isDark ? palette.card : const Color(0xFFE8F6F3),

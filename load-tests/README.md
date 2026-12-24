@@ -3,7 +3,7 @@
 **Safety first:** these scripts target an *isolated* compose project only
 (loopback ports, restored dev-backup dataset, delivery providers disabled,
 all seven financial gates off). Never point `BASE_URL` at
-`api.abashyaka.com` or the shared development deployment.
+`api.odsaathi.com` or the shared development deployment.
 
 ## Isolated stack (commands used in 9B.2)
 
@@ -13,7 +13,7 @@ all seven financial gates off). Never point `BASE_URL` at
 # QA OTP + FCM test OTP disabled)
 docker compose -p abashyaka-loadtest \
   --env-file /opt/abashyaka/secrets/deployment.env \
-  -f deploy/abashyaka/compose.yaml -f /tmp/opencode/loadtest-override.yaml \
+  -f deploy/odsaathi/compose.yaml -f /tmp/opencode/loadtest-override.yaml \
   --profile api --profile portals --profile merchant --profile customer --profile gateway \
   up -d postgres minio admin merchant customer api nginx
 

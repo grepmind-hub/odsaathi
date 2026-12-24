@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"testing"
 
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestProductionPayoutProviderForConfigFailClosed(t *testing.T) {

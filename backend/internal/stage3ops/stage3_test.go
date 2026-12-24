@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 func TestWithholdingCalculations(t *testing.T) {
@@ -86,7 +86,11 @@ func TestStage3PoliciesWithholdingsAndCAReportsPostGIS(t *testing.T) {
 	if recC.Code != http.StatusCreated {
 		t.Fatalf("CreateCommercialPolicy failed: %d %s", recC.Code, recC.Body.String())
 	}
-	var created struct{ Data struct{ ID string `json:"id"` } `json:"data"` }
+	var created struct {
+		Data struct {
+			ID string `json:"id"`
+		} `json:"data"`
+	}
 	_ = json.Unmarshal(recC.Body.Bytes(), &created)
 
 	decBody, _ := json.Marshal(map[string]string{"decision": "approved", "reason": "Founder approved"})

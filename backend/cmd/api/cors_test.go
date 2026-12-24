@@ -23,8 +23,8 @@ func corsProbe(allowed []string, method, origin, reqMethod string) *httptest.Res
 }
 
 func TestCORSAllowsAllowlistedOrigin(t *testing.T) {
-	rec := corsProbe([]string{"https://customer.abashyaka.com"}, http.MethodGet, "https://customer.abashyaka.com", "")
-	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "https://customer.abashyaka.com" {
+	rec := corsProbe([]string{"https://odsaathi.com"}, http.MethodGet, "https://odsaathi.com", "")
+	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "https://odsaathi.com" {
 		t.Fatalf("allow-origin = %q, want echoed allowlisted origin", got)
 	}
 	if rec.Code != http.StatusOK {
@@ -33,7 +33,7 @@ func TestCORSAllowsAllowlistedOrigin(t *testing.T) {
 }
 
 func TestCORSPreflightAllowlisted(t *testing.T) {
-	rec := corsProbe([]string{"https://admin.abashyaka.com"}, http.MethodOptions, "https://admin.abashyaka.com", "POST")
+	rec := corsProbe([]string{"https://admin.odsaathi.com"}, http.MethodOptions, "https://admin.odsaathi.com", "POST")
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("preflight status = %d, want 204", rec.Code)
 	}
@@ -43,21 +43,21 @@ func TestCORSPreflightAllowlisted(t *testing.T) {
 }
 
 func TestCORSRejectsUnknownOriginSilently(t *testing.T) {
-	rec := corsProbe([]string{"https://customer.abashyaka.com"}, http.MethodGet, "https://evil.example", "")
+	rec := corsProbe([]string{"https://odsaathi.com"}, http.MethodGet, "https://evil.example", "")
 	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "" {
 		t.Fatalf("unknown origin must not be reflected, got %q", got)
 	}
 }
 
 func TestCORSEmptyAllowlistEmitsNothing(t *testing.T) {
-	rec := corsProbe(nil, http.MethodGet, "https://customer.abashyaka.com", "")
+	rec := corsProbe(nil, http.MethodGet, "https://odsaathi.com", "")
 	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "" {
 		t.Fatalf("empty allowlist must emit no CORS headers, got %q", got)
 	}
 }
 
 func TestCORSNoOriginPassthrough(t *testing.T) {
-	rec := corsProbe([]string{"https://customer.abashyaka.com"}, http.MethodGet, "", "")
+	rec := corsProbe([]string{"https://odsaathi.com"}, http.MethodGet, "", "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200 passthrough", rec.Code)
 	}

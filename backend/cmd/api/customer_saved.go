@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 8C.7 — typed saved items, follows, and recently-viewed management.

@@ -5,31 +5,33 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// A production Firebase project has not yet been supplied. Do not let the
-// development JSON be used by production, but keep unconfigured builds usable.
+// Firebase is enabled only when the matching flavor has its own configuration.
 tasks.configureEach {
-    if (name.startsWith("processProduction") && name.endsWith("GoogleServices") &&
-        !file("src/production/google-services.json").isFile) {
-        enabled = false
+    val flavor = listOf("Development", "Production").firstOrNull {
+        name.startsWith("process" + it) || name.startsWith("pre" + it)
     }
-    if (name.startsWith("preProduction") && name.endsWith("Build") &&
-        !file("src/production/google-services.json").isFile) {
-        doFirst {
-            val generated = layout.buildDirectory.dir("generated/res").get().asFile
-            val stale = generated.listFiles()?.any {
-                it.name.startsWith("processProduction") &&
-                    it.name.endsWith("GoogleServices") &&
-                    it.walkTopDown().any { entry -> entry.isFile }
-            } == true
-            check(!stale) {
-                "Stale production Firebase resources exist without a production configuration; clean the generated build before continuing."
+    if (flavor != null && !file("src/" + flavor.lowercase() + "/google-services.json").isFile) {
+        if (name.endsWith("GoogleServices")) {
+            enabled = false
+        }
+        if (name.startsWith("pre") && name.endsWith("Build")) {
+            doFirst {
+                val generated = layout.buildDirectory.dir("generated/res").get().asFile
+                val stale = generated.listFiles()?.any {
+                    it.name.startsWith("process" + flavor) &&
+                        it.name.endsWith("GoogleServices") &&
+                        it.walkTopDown().any { resource -> resource.isFile }
+                } == true
+                check(!stale) {
+                    "Stale " + flavor + " Firebase resources exist without matching configuration; clean the build."
+                }
             }
         }
     }
 }
 
 android {
-    namespace = "com.abashyaka.app"
+    namespace = "com.odsaathi.app"
     // sms_autofill 2.6.1 compiles against API 37. This changes the compile
     // API only; targetSdk, signing, and the Flutter/Android SDK paths stay intact.
     compileSdk = 37
@@ -42,7 +44,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.abashyaka.app"
+        applicationId = "com.odsaathi.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

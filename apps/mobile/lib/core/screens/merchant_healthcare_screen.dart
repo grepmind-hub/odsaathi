@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import '../theme/abashyaka_palette.dart';
+import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/healthcare_strings.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/abashyaka_colors.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
 import 'package:image_picker/image_picker.dart';
 
 class MerchantHealthcareScreen extends ConsumerStatefulWidget {
@@ -865,7 +865,7 @@ class _MerchantHealthcareScreenState
         .length;
 
     return Scaffold(
-      backgroundColor: context.abashyaka.canvas,
+      backgroundColor: context.odsaathi.canvas,
       body: Column(
         children: [
           Container(
@@ -875,8 +875,8 @@ class _MerchantHealthcareScreenState
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AbashyakaColors.darkOceanTeal,
-                  AbashyakaColors.signatureTeal,
+                  OdSaathiColors.darkOceanTeal,
+                  OdSaathiColors.signatureTeal,
                 ],
               ),
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
@@ -896,7 +896,7 @@ class _MerchantHealthcareScreenState
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(
                         Icons.arrow_back,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                     const Expanded(
@@ -931,7 +931,7 @@ class _MerchantHealthcareScreenState
                       },
                       icon: const Icon(
                         Icons.refresh,
-                        color: AbashyakaColors.pureWhite,
+                        color: OdSaathiColors.pureWhite,
                       ),
                     ),
                   ],
@@ -944,10 +944,10 @@ class _MerchantHealthcareScreenState
                       if (_businesses.length > 1)
                         DropdownButton<String>(
                           value: _selectedBusinessId,
-                          dropdownColor: AbashyakaColors.signatureTeal,
+                          dropdownColor: OdSaathiColors.signatureTeal,
                           underline: const SizedBox.shrink(),
                           style: const TextStyle(
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                           ),
@@ -970,7 +970,7 @@ class _MerchantHealthcareScreenState
                           (currentBiz['name'] ?? 'Pharmacy & Visiting Doctors')
                               .toString(),
                           style: const TextStyle(
-                            color: AbashyakaColors.pureWhite,
+                            color: OdSaathiColors.pureWhite,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                           ),
@@ -993,7 +993,7 @@ class _MerchantHealthcareScreenState
             child: _loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: AbashyakaColors.signatureTeal,
+                      color: OdSaathiColors.signatureTeal,
                     ),
                   )
                 : _error != null
@@ -1115,10 +1115,10 @@ class _MerchantHealthcareScreenState
                                     margin: const EdgeInsets.only(bottom: 10),
                                     padding: const EdgeInsets.all(14),
                                     decoration: BoxDecoration(
-                                      color: context.abashyaka.card,
+                                      color: context.odsaathi.card,
                                       borderRadius: BorderRadius.circular(14),
                                       border: Border.all(
-                                        color: context.abashyaka.border,
+                                        color: context.odsaathi.border,
                                       ),
                                     ),
                                     child: Column(
@@ -1139,7 +1139,7 @@ class _MerchantHealthcareScreenState
                                                   ? const Icon(
                                                       Icons
                                                           .medical_services_outlined,
-                                                      color: AbashyakaColors
+                                                      color: OdSaathiColors
                                                           .metallicTeal,
                                                     )
                                                   : null,
@@ -1155,14 +1155,14 @@ class _MerchantHealthcareScreenState
                                                     style: TextStyle(
                                                       fontWeight:
                                                           FontWeight.w700,
-                                                      color: context.abashyaka.textPrimary,
+                                                      color: context.odsaathi.textPrimary,
                                                     ),
                                                   ),
                                                   Text(
                                                     '${d['specialization_name_en'] ?? ''} · ${d['association_status'] ?? ''}',
                                                     style: TextStyle(
                                                       fontSize: 12.5,
-                                                      color: context.abashyaka.textSecondary,
+                                                      color: context.odsaathi.textSecondary,
                                                     ),
                                                   ),
                                                 ],
@@ -1181,7 +1181,7 @@ class _MerchantHealthcareScreenState
                                                 style: TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w600,
-                                                  color: context.abashyaka.textPrimary,
+                                                  color: context.odsaathi.textPrimary,
                                                 ),
                                               ),
                                               Text(
@@ -1189,7 +1189,7 @@ class _MerchantHealthcareScreenState
                                                 style: const TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w600,
-                                                  color: AbashyakaColors
+                                                  color: OdSaathiColors
                                                       .signatureTeal,
                                                 ),
                                               ),
@@ -1203,7 +1203,7 @@ class _MerchantHealthcareScreenState
                                             backgroundColor:
                                                 const Color(0xFFE6EFEF),
                                             color:
-                                                AbashyakaColors.signatureTeal,
+                                                OdSaathiColors.signatureTeal,
                                           ),
                                         ],
                                         const SizedBox(height: 10),
@@ -1271,17 +1271,17 @@ class _MerchantHealthcareScreenState
                                     margin: const EdgeInsets.only(bottom: 10),
                                     padding: const EdgeInsets.all(14),
                                     decoration: BoxDecoration(
-                                      color: context.abashyaka.card,
+                                      color: context.odsaathi.card,
                                       borderRadius: BorderRadius.circular(14),
                                       border: Border.all(
-                                        color: context.abashyaka.border,
+                                        color: context.odsaathi.border,
                                       ),
                                     ),
                                     child: Row(
                                       children: [
                                         const Icon(
                                           Icons.calendar_month_outlined,
-                                          color: AbashyakaColors.metallicTeal,
+                                          color: OdSaathiColors.metallicTeal,
                                         ),
                                         const SizedBox(width: 12),
                                         Expanded(
@@ -1294,14 +1294,14 @@ class _MerchantHealthcareScreenState
                                                     .toString(),
                                                 style: TextStyle(
                                                   fontWeight: FontWeight.w700,
-                                                  color: context.abashyaka.textPrimary,
+                                                  color: context.odsaathi.textPrimary,
                                                 ),
                                               ),
                                               Text(
                                                 '${s['recurrence_type']} · ${s['start_time']} - ${s['end_time']} IST · ${s['slot_duration_mins']}m',
                                                 style: TextStyle(
                                                   fontSize: 12.5,
-                                                  color: context.abashyaka.textSecondary,
+                                                  color: context.odsaathi.textSecondary,
                                                 ),
                                               ),
                                             ],
@@ -1338,10 +1338,10 @@ class _MerchantHealthcareScreenState
                                     margin: const EdgeInsets.only(bottom: 10),
                                     padding: const EdgeInsets.all(14),
                                     decoration: BoxDecoration(
-                                      color: context.abashyaka.card,
+                                      color: context.odsaathi.card,
                                       borderRadius: BorderRadius.circular(14),
                                       border: Border.all(
-                                        color: context.abashyaka.border,
+                                        color: context.odsaathi.border,
                                       ),
                                     ),
                                     child: Column(
@@ -1352,14 +1352,14 @@ class _MerchantHealthcareScreenState
                                           '${token != null ? '#$token · ' : ''}${ap['patient_name'] ?? 'Patient'} · ${ap['doctor_name'] ?? ''}',
                                           style: TextStyle(
                                             fontWeight: FontWeight.w700,
-                                            color: context.abashyaka.textPrimary,
+                                            color: context.odsaathi.textPrimary,
                                           ),
                                         ),
                                         Text(
                                           '${ap['local_date_label'] ?? 'Walk-in'} · $st',
                                           style: TextStyle(
                                             fontSize: 12.5,
-                                            color: context.abashyaka.textSecondary,
+                                            color: context.odsaathi.textSecondary,
                                           ),
                                         ),
                                         const SizedBox(height: 8),
@@ -1470,14 +1470,14 @@ class _MerchantHealthcareScreenState
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: context.abashyaka.card,
+          color: context.odsaathi.card,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: context.abashyaka.border),
+          border: Border.all(color: context.odsaathi.border),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: context.abashyaka.navActiveText, size: 22),
+            Icon(icon, color: context.odsaathi.navActiveText, size: 22),
             const SizedBox(height: 6),
             Text(
               label,
@@ -1487,7 +1487,7 @@ class _MerchantHealthcareScreenState
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
-                color: context.abashyaka.textPrimary,
+                color: context.odsaathi.textPrimary,
               ),
             ),
           ],
@@ -1500,9 +1500,9 @@ class _MerchantHealthcareScreenState
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1510,7 +1510,7 @@ class _MerchantHealthcareScreenState
         children: [
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+            style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
           ),
           const SizedBox(height: 4),
           Text(
@@ -1518,7 +1518,7 @@ class _MerchantHealthcareScreenState
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: context.abashyaka.navActiveText,
+              color: context.odsaathi.navActiveText,
             ),
           ),
         ],
@@ -1537,10 +1537,10 @@ class _MerchantHealthcareScreenState
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: selected
-                ? AbashyakaColors.signatureTeal
-                : context.abashyaka.card,
+                ? OdSaathiColors.signatureTeal
+                : context.odsaathi.card,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: context.abashyaka.border),
+            border: Border.all(color: context.odsaathi.border),
           ),
           child: Text(
             label,
@@ -1548,8 +1548,8 @@ class _MerchantHealthcareScreenState
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: selected
-                  ? AbashyakaColors.pureWhite
-                  : context.abashyaka.navActiveText,
+                  ? OdSaathiColors.pureWhite
+                  : context.odsaathi.navActiveText,
             ),
           ),
         ),

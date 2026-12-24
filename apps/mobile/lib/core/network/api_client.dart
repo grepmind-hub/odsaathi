@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:abashyaka_mobile/core/constants/app_constants.dart';
+import 'package:odsaathi_mobile/core/constants/app_constants.dart';
 
 /// Dio-based API client with automatic bearer-token injection.
 class ApiClient {

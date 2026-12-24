@@ -2,11 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/screens/home_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/screens/home_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class _QuietCategoriesNotifier extends CategoriesNotifier {
   @override
@@ -249,8 +249,8 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       final palette = mode == ThemeMode.dark
-          ? AbashyakaPalette.dark
-          : AbashyakaPalette.light;
+          ? OdSaathiPalette.dark
+          : OdSaathiPalette.light;
       final card = tester
           .element(title)
           .findAncestorWidgetOfExactType<Material>();
@@ -330,7 +330,7 @@ void main() {
       expect(groceryIcon, findsOneWidget);
       expect(
         tester.widget<Icon>(groceryIcon).color,
-        tester.element(groceryIcon).abashyaka.accent,
+        tester.element(groceryIcon).odsaathi.accent,
       );
       final selectedIcon = find.descendant(
         of: find.byKey(const ValueKey('home_category_all')),
@@ -338,7 +338,7 @@ void main() {
       );
       expect(
         tester.widget<Icon>(selectedIcon).color,
-        tester.element(selectedIcon).abashyaka.navActiveText,
+        tester.element(selectedIcon).odsaathi.navActiveText,
       );
       await tester.tap(groceryShortcut);
       await tester.pumpAndSettle();
@@ -348,7 +348,7 @@ void main() {
       final screenContext = tester.element(
         find.byKey(const ValueKey('grocery_search')),
       );
-      expect(screenContext.abashyaka.isDark, mode == ThemeMode.dark);
+      expect(screenContext.odsaathi.isDark, mode == ThemeMode.dark);
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.text('Doctors near you'), findsOneWidget);

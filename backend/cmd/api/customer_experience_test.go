@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestCustomerPreferencesAndEngagement covers Phase 8C.1: lazy preference
@@ -95,12 +95,12 @@ func TestCustomerPreferencesAndEngagement(t *testing.T) {
 
 	// Validation rejections.
 	for name, body := range map[string]string{
-		"bad language":      `{"preferred_language":"fr"}`,
-		"too many favs":     `{"favorite_categories":["` + strings.Repeat("a,", 40) + `x"]}`,
-		"empty favorite":    `{"favorite_categories":[""]}`,
-		"bad quiet key":     `{"quiet_hours":{"until":"07:00"}}`,
-		"bad notif prefs":   `{"notification_preferences":{"booking_updates":true}}`,
-		"unknown field":     `{"bogus":true}`,
+		"bad language":    `{"preferred_language":"fr"}`,
+		"too many favs":   `{"favorite_categories":["` + strings.Repeat("a,", 40) + `x"]}`,
+		"empty favorite":  `{"favorite_categories":[""]}`,
+		"bad quiet key":   `{"quiet_hours":{"until":"07:00"}}`,
+		"bad notif prefs": `{"notification_preferences":{"booking_updates":true}}`,
+		"unknown field":   `{"bogus":true}`,
 	} {
 		if rec := call(http.MethodPatch, "/api/v1/customer/preferences", tokA, body); rec.Code != http.StatusBadRequest {
 			t.Fatalf("%s: PATCH = %d, want 400: %s", name, rec.Code, rec.Body)
@@ -131,10 +131,10 @@ func TestCustomerPreferencesAndEngagement(t *testing.T) {
 
 	// Invalid taxonomy rejected.
 	for name, body := range map[string]string{
-		"bad event":       `{"event_type":"purchased_everything"}`,
-		"bad entity":      `{"event_type":"listing_viewed","entity_type":"condition"}`,
-		"bad locality":    `{"event_type":"listing_viewed","locality_id":"not-a-uuid"}`,
-		"oversized id":    `{"event_type":"listing_viewed","entity_id":"` + strings.Repeat("x", 81) + `"}`,
+		"bad event":    `{"event_type":"purchased_everything"}`,
+		"bad entity":   `{"event_type":"listing_viewed","entity_type":"condition"}`,
+		"bad locality": `{"event_type":"listing_viewed","locality_id":"not-a-uuid"}`,
+		"oversized id": `{"event_type":"listing_viewed","entity_id":"` + strings.Repeat("x", 81) + `"}`,
 	} {
 		if rec := call(http.MethodPost, "/api/v1/experience/events", tokA, body); rec.Code != http.StatusBadRequest {
 			t.Fatalf("%s: POST event = %d, want 400: %s", name, rec.Code, rec.Body)

@@ -186,7 +186,7 @@ class _MerchantTaxScreenState extends ConsumerState<MerchantTaxScreen> {
       );
       if (!mounted) return;
       setState(() {
-        _notice = 'Tax profile submitted for Abashyaka Admin verification.';
+        _notice = 'Tax profile submitted for OdSaathi Admin verification.';
         _legalCtrl.clear();
         _tradeCtrl.clear();
         _panCtrl.clear();
@@ -230,7 +230,7 @@ class _MerchantTaxScreenState extends ConsumerState<MerchantTaxScreen> {
       );
       if (!mounted) return;
       setState(() {
-        _notice = 'Licence submitted for Abashyaka Admin verification.';
+        _notice = 'Licence submitted for OdSaathi Admin verification.';
         _licNumberCtrl.clear();
         _licIssuedCtrl.clear();
         _licExpiryCtrl.clear();
@@ -247,7 +247,7 @@ class _MerchantTaxScreenState extends ConsumerState<MerchantTaxScreen> {
     labelText: label,
     hintText: hint,
     filled: true,
-    fillColor: context.abashyaka.cardElevated,
+    fillColor: context.odsaathi.cardElevated,
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
   );
 
@@ -262,7 +262,7 @@ class _MerchantTaxScreenState extends ConsumerState<MerchantTaxScreen> {
   Widget _statusChip(String status) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
     decoration: BoxDecoration(
-      color: context.abashyaka.accentSoft,
+      color: context.odsaathi.accentSoft,
       borderRadius: BorderRadius.circular(999),
     ),
     child: Text(
@@ -270,7 +270,7 @@ class _MerchantTaxScreenState extends ConsumerState<MerchantTaxScreen> {
       style: TextStyle(
         fontSize: 11,
         fontWeight: FontWeight.w700,
-        color: context.abashyaka.accent,
+        color: context.odsaathi.accent,
       ),
     ),
   );
@@ -301,7 +301,7 @@ class _MerchantTaxScreenState extends ConsumerState<MerchantTaxScreen> {
                     child: Text(
                       _notice!,
                       style: TextStyle(
-                        color: context.abashyaka.accent,
+                        color: context.odsaathi.accent,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

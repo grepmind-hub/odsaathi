@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/category_placeholder.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Verification / open-status badge chip.
@@ -57,7 +57,7 @@ class StatusChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AbashyakaTypography.categoryLabel(
+        style: OdSaathiTypography.categoryLabel(
           color: _fg,
           fontSize: size == StatusChipSize.small ? 10 : 11,
         ),
@@ -95,7 +95,7 @@ class BusinessCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final ratingVal = business.rating;
     final reviewsCount = business.reviewCount;
     final categoryText =
@@ -110,7 +110,7 @@ class BusinessCard extends StatelessWidget {
         color: palette.card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: palette.border),
-        boxShadow: palette.isDark ? null : AbashyakaShadows.card,
+        boxShadow: palette.isDark ? null : OdSaathiShadows.card,
       ),
       child: Material(
         color: Colors.transparent,
@@ -150,7 +150,7 @@ class BusinessCard extends StatelessWidget {
                         business.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AbashyakaTypography.cardTitle(
+                        style: OdSaathiTypography.cardTitle(
                           color: palette.textPrimary,
                         ).copyWith(fontWeight: FontWeight.w700),
                       ),
@@ -165,12 +165,12 @@ class BusinessCard extends StatelessWidget {
                             const Icon(
                               Icons.star_rounded,
                               size: 16,
-                              color: AbashyakaColors.ratingStar,
+                              color: OdSaathiColors.ratingStar,
                             ),
                             const SizedBox(width: 3),
                             Text(
                               ratingVal?.toStringAsFixed(1) ?? 'Not rated',
-                              style: AbashyakaTypography.ratingText(
+                              style: OdSaathiTypography.ratingText(
                                 color: palette.textPrimary,
                                 fontSize: 12,
                               ),
@@ -178,7 +178,7 @@ class BusinessCard extends StatelessWidget {
                             const SizedBox(width: 3),
                             Text(
                               reviewsCount == null ? '' : '($reviewsCount)',
-                              style: AbashyakaTypography.supportingText(
+                              style: OdSaathiTypography.supportingText(
                                 color: palette.textSecondary,
                                 fontSize: 12,
                               ),
@@ -198,7 +198,7 @@ class BusinessCard extends StatelessWidget {
                                   : categoryText,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AbashyakaTypography.supportingText(
+                              style: OdSaathiTypography.supportingText(
                                 color: palette.textSecondary,
                                 fontSize: 12,
                               ),
@@ -207,14 +207,14 @@ class BusinessCard extends StatelessWidget {
                           if (business.distanceM != null) ...[
                             Text(
                               ' • ',
-                              style: AbashyakaTypography.supportingText(
+                              style: OdSaathiTypography.supportingText(
                                 color: palette.textSecondary,
                                 fontSize: 12,
                               ),
                             ),
                             Text(
                               business.distanceText,
-                              style: AbashyakaTypography.supportingText(
+                              style: OdSaathiTypography.supportingText(
                                 color: palette.textSecondary,
                                 fontSize: 12,
                               ),
@@ -233,8 +233,8 @@ class BusinessCard extends StatelessWidget {
                             ),
                             decoration: BoxDecoration(
                               color: business.isOpenNow
-                                  ? AbashyakaColors.successSurface
-                                  : AbashyakaColors.unavailableSurface,
+                                  ? OdSaathiColors.successSurface
+                                  : OdSaathiColors.unavailableSurface,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -246,8 +246,8 @@ class BusinessCard extends StatelessWidget {
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: business.isOpenNow
-                                        ? AbashyakaColors.success
-                                        : AbashyakaColors.disabledText,
+                                        ? OdSaathiColors.success
+                                        : OdSaathiColors.disabledText,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
@@ -257,8 +257,8 @@ class BusinessCard extends StatelessWidget {
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     color: business.isOpenNow
-                                        ? AbashyakaColors.success
-                                        : AbashyakaColors.mutedText,
+                                        ? OdSaathiColors.success
+                                        : OdSaathiColors.mutedText,
                                   ),
                                 ),
                               ],
@@ -274,8 +274,8 @@ class BusinessCard extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: business.deliveryEnabled
-                                    ? AbashyakaColors.successSurface
-                                    : AbashyakaColors.unavailableSurface,
+                                    ? OdSaathiColors.successSurface
+                                    : OdSaathiColors.unavailableSurface,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
@@ -286,8 +286,8 @@ class BusinessCard extends StatelessWidget {
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
                                   color: business.deliveryEnabled
-                                      ? AbashyakaColors.success
-                                      : AbashyakaColors.secondaryText,
+                                      ? OdSaathiColors.success
+                                      : OdSaathiColors.secondaryText,
                                 ),
                               ),
                             ),
@@ -299,10 +299,10 @@ class BusinessCard extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: AbashyakaColors.iceAquaWhite,
+                              color: OdSaathiColors.iceAquaWhite,
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                color: AbashyakaColors.metallicTeal.withValues(alpha: 0.25),
+                                color: OdSaathiColors.metallicTeal.withValues(alpha: 0.25),
                               ),
                             ),
                             child: Text(
@@ -310,7 +310,7 @@ class BusinessCard extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: AbashyakaColors.signatureTeal,
+                                color: OdSaathiColors.signatureTeal,
                               ),
                             ),
                           ),
@@ -356,7 +356,7 @@ class BusinessCard extends StatelessWidget {
                           ),
                           child: Text(
                             'Call',
-                            style: AbashyakaTypography.buttonText(
+                            style: OdSaathiTypography.buttonText(
                               fontSize: 12,
                             ),
                           ),
@@ -381,7 +381,7 @@ class BusinessCard extends StatelessWidget {
                                 : Icons.favorite_border_rounded,
                             color: isFavorited
                                 ? AppTheme.error
-                                : AbashyakaColors.disabledText,
+                                : OdSaathiColors.disabledText,
                             size: 20,
                           ),
                         ),

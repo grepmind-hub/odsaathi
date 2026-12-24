@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_welcome_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_registration_screen.dart';
-import 'package:abashyaka_mobile/core/screens/merchant_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/screens/onboarding_screen.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_welcome_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_registration_screen.dart';
+import 'package:odsaathi_mobile/core/screens/merchant_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/onboarding_screen.dart';
 
 class _FakeMerchantNotifier extends MerchantNotifier {
   @override
@@ -74,10 +74,10 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Heading & Value propositions from Screen 2 of Abashyaka Merchant Showcase
-        expect(find.text('Abashyaka'), findsOneWidget);
+        // Heading & Value propositions from Screen 2 of OdSaathi Merchant Showcase
+        expect(find.text('OdSaathi'), findsOneWidget);
         expect(find.text('Merchant Partner'), findsOneWidget);
-        expect(find.text('Grow Your Business\nwith Abashyaka'), findsOneWidget);
+        expect(find.text('Grow Your Business\nwith OdSaathi'), findsOneWidget);
         expect(
           find.text('Get more customers in your locality'),
           findsOneWidget,

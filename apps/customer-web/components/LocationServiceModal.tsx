@@ -181,7 +181,7 @@ export function LocationServiceModal() {
         consent_given: true,
       });
       setNotifySent(true);
-      toast(t('We will notify you when Abashyaka launches here!', 'ଆରମ୍ଭ ହେଲେ ଆମେ ଆପଣଙ୍କୁ ଜଣାଇବୁ!'), 'success');
+      toast(t('We will notify you when OdSaathi launches here!', 'ଆରମ୍ଭ ହେଲେ ଆମେ ଆପଣଙ୍କୁ ଜଣାଇବୁ!'), 'success');
     } catch (err) {
       setError(apiErrorMessage(err, t('Could not save notification request.', 'ସୂଚନା ଅନୁରୋଧ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।')));
     } finally {
@@ -323,7 +323,7 @@ export function LocationServiceModal() {
                   <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                     {checkResult.message ||
                       t(
-                        'Abashyaka has not launched in this PIN code yet. Leave your number to get notified first!',
+                        'OdSaathi has not launched in this PIN code yet. Leave your number to get notified first!',
                         'ଆବଶ୍ୟକ ଏବେ ଏହି ପିନ୍ କୋଡ୍‌ରେ ଆରମ୍ଭ ହୋଇନାହିଁ। ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ନମ୍ବର ଦିଅନ୍ତୁ!',
                       )}
                   </p>
@@ -353,7 +353,7 @@ export function LocationServiceModal() {
                     />
                     <span>
                       {t(
-                        'Notify me when Abashyaka launches in my area.',
+                        'Notify me when OdSaathi launches in my area.',
                         'ମୋ ଅଞ୍ଚଳରେ ଆବଶ୍ୟକ ଆରମ୍ଭ ହେଲେ ମୋତେ ସୂଚନା ଦିଅନ୍ତୁ।',
                       )}
                     </span>

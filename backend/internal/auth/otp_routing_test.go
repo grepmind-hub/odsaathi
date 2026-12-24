@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/pkg/config"
 )
 
 type recordingProvider struct {

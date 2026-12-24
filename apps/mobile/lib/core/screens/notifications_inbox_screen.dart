@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
 class NotificationsInboxScreen extends StatefulWidget {
   final String? businessId;
@@ -116,20 +116,20 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
   Color _colorForType(String type) {
     final lower = type.toLowerCase();
     if (lower.contains('cancel') || lower.contains('reject')) {
-      return AbashyakaColors.error;
+      return OdSaathiColors.error;
     }
     if (lower.contains('ready') ||
         lower.contains('approved') ||
         lower.contains('verified')) {
-      return AbashyakaColors.success;
+      return OdSaathiColors.success;
     }
     if (lower.contains('cod') || lower.contains('settlement')) {
-      return AbashyakaColors.signatureTeal;
+      return OdSaathiColors.signatureTeal;
     }
     if (lower.contains('offer') || lower.contains('order')) {
-      return AbashyakaColors.saffronOrange;
+      return OdSaathiColors.saffronOrange;
     }
-    return AbashyakaColors.signatureTeal;
+    return OdSaathiColors.signatureTeal;
   }
 
   String _formatTime(String? raw) {
@@ -146,14 +146,14 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final unreadCount = _items.where((i) => i['is_read'] != true).length;
 
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: widget.title,
             subtitle: unreadCount > 0
                 ? '$unreadCount unread notification${unreadCount == 1 ? '' : 's'}'
@@ -162,12 +162,12 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
             showBackButton: true,
             actions: [
               if (unreadCount > 0)
-                AbashyakaWaveActionButton(
+                OdSaathiWaveActionButton(
                   icon: Icons.done_all_rounded,
                   tooltip: 'Mark all read',
                   onPressed: _markAllRead,
                 ),
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 icon: Icons.refresh_rounded,
                 tooltip: 'Refresh',
                 onPressed: _load,
@@ -249,7 +249,7 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
                                     item['event_type']?.toString() ??
                                     '';
                                 final title = item['title']?.toString() ??
-                                    'Abashyaka Update';
+                                    'OdSaathi Update';
                                 final body = item['body']?.toString() ?? '';
                                 final time = _formatTime(
                                   item['created_at']?.toString(),

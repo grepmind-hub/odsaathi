@@ -18,7 +18,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/pkg/database"
 )
 
 func TestStage3RE2EPoliciesPANConcurrencyAndXLSXPostGIS(t *testing.T) {

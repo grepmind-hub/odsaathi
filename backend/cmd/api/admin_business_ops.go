@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"abashyaka/backend/internal/platformcatalog"
-	"abashyaka/backend/pkg/database"
 	"github.com/google/uuid"
+	"odsaathi/backend/internal/platformcatalog"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 9B.8A Stage 1: Admin merchant operations.
@@ -344,4 +344,3 @@ func adminSuspendBusiness(db *database.DB, w http.ResponseWriter, r *http.Reques
 func adminReactivateBusiness(db *database.DB, w http.ResponseWriter, r *http.Request, adminID string) {
 	adminTransitionBusiness(db, w, r, adminID, "suspended", "approved", "reactivate_business", "Reactivated by administrator")
 }
-

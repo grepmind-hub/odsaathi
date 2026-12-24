@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
-import '../theme/abashyaka_palette.dart';
-import '../theme/abashyaka_tokens.dart';
+import '../theme/odsaathi_colors.dart';
+import '../theme/odsaathi_palette.dart';
+import '../theme/odsaathi_tokens.dart';
 
-/// The official glossy Pure White card for Abashyaka content and categories.
+/// The official glossy Pure White card for OdSaathi content and categories.
 class PremiumCard extends StatelessWidget {
   final Widget? child;
   final EdgeInsetsGeometry padding;
@@ -24,7 +24,7 @@ class PremiumCard extends StatelessWidget {
     this.child,
     this.padding = const EdgeInsets.all(16),
     this.margin,
-    this.radius = AbashyakaRadius.lg,
+    this.radius = OdSaathiRadius.lg,
     this.elevation = 0,
     this.borderColor,
     this.color,
@@ -37,7 +37,7 @@ class PremiumCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final resolvedColor = color ?? palette.card;
     final resolvedBorderColor = borderColor ?? palette.border;
     final borderRadius = BorderRadius.circular(radius);
@@ -60,7 +60,7 @@ class PremiumCard extends StatelessWidget {
                       offset: Offset(0, 2 + elevation),
                     ),
                   ]
-                : AbashyakaShadows.card),
+                : OdSaathiShadows.card),
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
@@ -79,7 +79,7 @@ class PremiumCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: borderRadius,
-          splashColor: AbashyakaColors.lightAqua.withValues(alpha: 0.2),
+          splashColor: OdSaathiColors.lightAqua.withValues(alpha: 0.2),
           child: content,
         ),
       );
@@ -99,7 +99,7 @@ class PremiumSection extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    this.radius = AbashyakaRadius.lg,
+    this.radius = OdSaathiRadius.lg,
   });
 
   @override

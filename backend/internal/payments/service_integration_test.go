@@ -18,9 +18,9 @@ import (
 	"github.com/google/uuid"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/platformfulfillment"
-	"abashyaka/backend/pkg/database"
-	"abashyaka/backend/pkg/logger"
+	"odsaathi/backend/internal/platformfulfillment"
+	"odsaathi/backend/pkg/database"
+	"odsaathi/backend/pkg/logger"
 )
 
 type ambiguousSandboxProvider struct {
@@ -436,7 +436,7 @@ func TestSandboxPaymentWebhookAndLedgerPostGISAcceptance(t *testing.T) {
 	callWebhook := func(raw []byte, signature string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(http.MethodPost, "/api/v1/payments/webhooks/"+sandboxProviderName, bytes.NewReader(raw))
 		req.SetPathValue("provider", sandboxProviderName)
-		req.Header.Set("X-Abashyaka-Sandbox-Signature", signature)
+		req.Header.Set("X-OdSaathi-Sandbox-Signature", signature)
 		rec := httptest.NewRecorder()
 		svc.ReceiveSandboxWebhook(rec, req)
 		return rec

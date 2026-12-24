@@ -16,9 +16,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 const defaultOfferTimeout = 60 * time.Second
@@ -352,7 +352,7 @@ func (s *Service) advanceJob(ctx context.Context, jobID string) error {
 		return err
 	}
 	if dispatchStarted {
-		s.publishScoped(ctx, customerID, businessID, jobID, "delivery.job_created", "Delivery dispatch started", "Your partner started preparing this order; Abashyaka is checking rider availability.")
+		s.publishScoped(ctx, customerID, businessID, jobID, "delivery.job_created", "Delivery dispatch started", "Your partner started preparing this order; OdSaathi is checking rider availability.")
 	}
 	if expiredOffer {
 		s.publishScoped(ctx, customerID, businessID, jobID, "delivery.offer_expired", "Rider offer expired", "A rider did not respond before the offer expired.")
@@ -770,7 +770,7 @@ func (s *Service) RespondOffer(w http.ResponseWriter, r *http.Request, riderID, 
 		return
 	}
 	if decision == "decline" {
-		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_declined", "Rider declined offer", "The rider declined; Abashyaka is checking the next eligible rider.")
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_declined", "Rider declined offer", "The rider declined; OdSaathi is checking the next eligible rider.")
 		if err := s.advanceJob(r.Context(), jobID); err != nil {
 			writeError(w, 500, "INTERNAL_ERROR", "The offer was declined, but dispatch could not be advanced.")
 			return
@@ -1145,7 +1145,7 @@ func (s *Service) CancelOffer(w http.ResponseWriter, r *http.Request, adminID st
 		writeFailure(w, err)
 		return
 	}
-	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_cancelled", "Rider offer cancelled", "An active rider offer was cancelled by Abashyaka Admin.")
+	s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.offer_cancelled", "Rider offer cancelled", "An active rider offer was cancelled by OdSaathi Admin.")
 	if err := s.advanceJob(r.Context(), jobID); err != nil {
 		writeError(w, 500, "INTERNAL_ERROR", "The offer was cancelled, but dispatch could not be advanced.")
 		return

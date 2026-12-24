@@ -1,10 +1,10 @@
 {
-  "title": "Abashyaka API Overview (9B.2 template)",
-  "uid": "abashyaka-api",
+  "title": "OdSaathi API Overview (9B.2 template)",
+  "uid": "odsaathi-api",
   "schemaVersion": 39,
   "version": 1,
   "tags": [
-    "abashyaka",
+    "odsaathi",
     "9b2-template"
   ],
   "time": {

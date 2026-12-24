@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/l10n/customer_preferences.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/providers/customer_activity_provider.dart';
-import 'package:abashyaka_mobile/core/providers/saved_items_provider.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/providers/customer_activity_provider.dart';
+import 'package:odsaathi_mobile/core/providers/saved_items_provider.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Screen 12: Product Details screen from Abashyaka UI showcase.
+/// Screen 12: Product Details screen from OdSaathi UI showcase.
 class ProductDetailScreen extends ConsumerStatefulWidget {
   final Product product;
   final Business? business;
@@ -72,14 +72,14 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         : null;
 
     return Scaffold(
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       appBar: AppBar(
-        backgroundColor: context.abashyaka.card,
+        backgroundColor: context.odsaathi.card,
         elevation: 0,
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: context.abashyaka.textPrimary,
+            color: context.odsaathi.textPrimary,
             size: 20,
           ),
           onPressed: () => Navigator.pop(context),
@@ -93,7 +93,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           IconButton(
             icon: Icon(
               Icons.share_outlined,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
             onPressed: () {},
           ),
@@ -110,7 +110,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                   Container(
                     width: double.infinity,
                     height: 260,
-                    color: context.abashyaka.cardElevated,
+                    color: context.odsaathi.cardElevated,
                     child: Center(
                       child: p.imageUrl != null && p.imageUrl!.isNotEmpty
                           ? PremiumNetworkImage(
@@ -133,7 +133,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: context.abashyaka.textPrimary,
+                            color: context.odsaathi.textPrimary,
                             letterSpacing: -0.3,
                           ),
                         ),
@@ -154,10 +154,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: context.abashyaka.cardElevated,
+                                    color: context.odsaathi.cardElevated,
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
-                                      color: context.abashyaka.border,
+                                      color: context.odsaathi.border,
                                     ),
                                   ),
                                   child: Text(
@@ -165,7 +165,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: context.abashyaka.textSecondary,
+                                      color: context.odsaathi.textSecondary,
                                     ),
                                   ),
                                 ),
@@ -177,8 +177,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: isOutOfStock
-                                        ? context.abashyaka.dangerSurface
-                                        : context.abashyaka.successSurface,
+                                        ? context.odsaathi.dangerSurface
+                                        : context.odsaathi.successSurface,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
@@ -187,8 +187,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: isOutOfStock
-                                          ? context.abashyaka.danger
-                                          : context.abashyaka.success,
+                                          ? context.odsaathi.danger
+                                          : context.odsaathi.success,
                                     ),
                                   ),
                                 ),
@@ -209,7 +209,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                 fontWeight: FontWeight.w800,
                                 color: hasPrice
                                     ? const Color(0xFFF97316)
-                                    : context.abashyaka.textPrimary,
+                                    : context.odsaathi.textPrimary,
                               ),
                             ),
                             if (mrpStr != null) ...[
@@ -219,7 +219,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                 style: TextStyle(
                                   fontSize: 16,
                                   decoration: TextDecoration.lineThrough,
-                                  color: context.abashyaka.textMuted,
+                                  color: context.odsaathi.textMuted,
                                 ),
                               ),
                             ],
@@ -231,10 +231,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: context.abashyaka.accentSurface,
+                                  color: context.odsaathi.accentSurface,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: context.abashyaka.border,
+                                    color: context.odsaathi.border,
                                   ),
                                 ),
                                 child: Text(
@@ -242,7 +242,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
-                                    color: context.abashyaka.accent,
+                                    color: context.odsaathi.accent,
                                   ),
                                 ),
                               ),
@@ -252,7 +252,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         const SizedBox(height: 20),
 
                         if (biz != null) ...[
-                          Divider(height: 1, color: context.abashyaka.border),
+                          Divider(height: 1, color: context.odsaathi.border),
                           const SizedBox(height: 16),
 
                           // Seller Store Card
@@ -261,17 +261,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                           const SizedBox(height: 10),
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: context.abashyaka.cardElevated,
+                              color: context.odsaathi.cardElevated,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                color: context.abashyaka.border,
+                                color: context.odsaathi.border,
                               ),
                             ),
                             child: Row(
@@ -280,12 +280,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                   width: 44,
                                   height: 44,
                                   decoration: BoxDecoration(
-                                    color: context.abashyaka.accentSurface,
+                                    color: context.odsaathi.accentSurface,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Icon(
                                     Icons.storefront_rounded,
-                                    color: context.abashyaka.accent,
+                                    color: context.odsaathi.accent,
                                     size: 24,
                                   ),
                                 ),
@@ -300,7 +300,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                         style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,
-                                          color: context.abashyaka.textPrimary,
+                                          color: context.odsaathi.textPrimary,
                                         ),
                                       ),
                                       if (biz.displayAddress.isNotEmpty) ...[
@@ -310,7 +310,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                           style: TextStyle(
                                             fontSize: 12,
                                             color:
-                                                context.abashyaka.textSecondary,
+                                                context.odsaathi.textSecondary,
                                           ),
                                         ),
                                       ],
@@ -322,7 +322,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                   IconButton(
                                     icon: Icon(
                                       Icons.phone_rounded,
-                                      color: context.abashyaka.accent,
+                                      color: context.odsaathi.accent,
                                     ),
                                     onPressed: () => _makeCall(biz.phoneE164),
                                   ),
@@ -339,7 +339,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: context.abashyaka.textPrimary,
+                              color: context.odsaathi.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -348,7 +348,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               height: 1.5,
-                              color: context.abashyaka.textSecondary,
+                              color: context.odsaathi.textSecondary,
                             ),
                           ),
                         ],
@@ -365,7 +365,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             decoration: BoxDecoration(
-              color: context.abashyaka.card,
+              color: context.odsaathi.card,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.06),
@@ -384,7 +384,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         side: BorderSide(
-                          color: context.abashyaka.accent,
+                          color: context.odsaathi.accent,
                           width: 1.5,
                         ),
                         shape: RoundedRectangleBorder(
@@ -397,7 +397,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                           Icon(
                             Icons.call_rounded,
                             size: 18,
-                            color: context.abashyaka.accent,
+                            color: context.odsaathi.accent,
                           ),
                           const SizedBox(width: 8),
                           Flexible(
@@ -406,7 +406,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
-                                color: context.abashyaka.accent,
+                                color: context.odsaathi.accent,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -479,10 +479,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           width: 28,
           height: 28,
           decoration: BoxDecoration(
-            color: context.abashyaka.cardElevated,
+            color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 16, color: context.abashyaka.accent),
+          child: Icon(icon, size: 16, color: context.odsaathi.accent),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -491,7 +491,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w500,
-              color: context.abashyaka.textPrimary,
+              color: context.odsaathi.textPrimary,
             ),
           ),
         ),
@@ -506,13 +506,13 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         Icon(
           Icons.hardware_rounded,
           size: 72,
-          color: context.abashyaka.textMuted,
+          color: context.odsaathi.textMuted,
         ),
         const SizedBox(height: 8),
         Text(
           'Cordless Drill Machine 18V',
           style: TextStyle(
-            color: context.abashyaka.textMuted,
+            color: context.odsaathi.textMuted,
             fontSize: 13,
             fontWeight: FontWeight.w600,
           ),

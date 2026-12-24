@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/platform_catalog_provider.dart';
-import 'package:abashyaka_mobile/core/providers/platform_cart_provider.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/platform_cart_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/platform_catalog_provider.dart';
+import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/platform_cart_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class PlatformProductDetailScreen extends ConsumerWidget {
   final String id;
@@ -211,7 +211,7 @@ class PlatformProductDetailScreen extends ConsumerWidget {
                               SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  'Abashyaka verifies availability and final pricing before checkout. Choose sandbox UPI or eligible cash on delivery when you place your order.',
+                                  'OdSaathi verifies availability and final pricing before checkout. Choose sandbox UPI or eligible cash on delivery when you place your order.',
                                 ),
                               ),
                             ],

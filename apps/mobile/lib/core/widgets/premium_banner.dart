@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../theme/abashyaka_colors.dart';
-import '../theme/abashyaka_gradients.dart';
-import '../theme/abashyaka_tokens.dart';
-import '../theme/abashyaka_typography.dart';
+import '../theme/odsaathi_colors.dart';
+import '../theme/odsaathi_gradients.dart';
+import '../theme/odsaathi_tokens.dart';
+import '../theme/odsaathi_typography.dart';
 import 'fluid_wave_painter.dart';
 
-/// The official promotional hero banner for Abashyaka Home screen.
+/// The official promotional hero banner for OdSaathi Home screen.
 class PremiumBanner extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -24,7 +24,7 @@ class PremiumBanner extends StatelessWidget {
     this.onExploreTap,
     this.illustration,
     this.height = 155.0,
-    this.radius = AbashyakaRadius.banner,
+    this.radius = OdSaathiRadius.banner,
   });
 
   @override
@@ -33,7 +33,7 @@ class PremiumBanner extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        gradient: AbashyakaGradients.promotionalBanner,
+        gradient: OdSaathiGradients.promotionalBanner,
         boxShadow: const [
           BoxShadow(
             color: Color(0x24003F46),
@@ -70,8 +70,8 @@ class PremiumBanner extends StatelessWidget {
                         Text(
                           title,
                           style:
-                              AbashyakaTypography.displayHeading(
-                                color: AbashyakaColors.pureWhite,
+                              OdSaathiTypography.displayHeading(
+                                color: OdSaathiColors.pureWhite,
                               ).copyWith(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
@@ -80,8 +80,8 @@ class PremiumBanner extends StatelessWidget {
                         ),
                         Text(
                           subtitle,
-                          style: AbashyakaTypography.bodyMedium(
-                            color: AbashyakaColors.lightAqua,
+                          style: OdSaathiTypography.bodyMedium(
+                            color: OdSaathiColors.lightAqua,
                           ).copyWith(fontSize: 14, fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 12),
@@ -96,7 +96,7 @@ class PremiumBanner extends StatelessWidget {
                               vertical: 7,
                             ),
                             decoration: BoxDecoration(
-                              color: AbashyakaColors.pureWhite,
+                              color: OdSaathiColors.pureWhite,
                               borderRadius: BorderRadius.circular(20),
                               boxShadow: const [
                                 BoxShadow(
@@ -112,8 +112,8 @@ class PremiumBanner extends StatelessWidget {
                                 Text(
                                   buttonText,
                                   style:
-                                      AbashyakaTypography.buttonText(
-                                        color: AbashyakaColors.deepMetallicTeal,
+                                      OdSaathiTypography.buttonText(
+                                        color: OdSaathiColors.deepMetallicTeal,
                                       ).copyWith(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
@@ -122,7 +122,7 @@ class PremiumBanner extends StatelessWidget {
                                 const SizedBox(width: 4),
                                 const Icon(
                                   Icons.arrow_forward_rounded,
-                                  color: AbashyakaColors.deepMetallicTeal,
+                                  color: OdSaathiColors.deepMetallicTeal,
                                   size: 13,
                                 ),
                               ],
@@ -141,14 +141,14 @@ class PremiumBanner extends StatelessWidget {
                       child:
                           illustration ??
                           Image.asset(
-                            'assets/abashyaka/home_banner_bags.png',
+                            'assets/odsaathi/home_banner_bags.png',
                             height: 100,
                             fit: BoxFit.contain,
                             errorBuilder: (context, error, stackTrace) =>
                                 const Icon(
                                   Icons.shopping_bag_outlined,
                                   size: 64,
-                                  color: AbashyakaColors.aquaGlow,
+                                  color: OdSaathiColors.aquaGlow,
                                 ),
                           ),
                     ),

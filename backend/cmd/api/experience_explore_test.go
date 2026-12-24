@@ -9,10 +9,10 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"abashyaka/backend/internal/auth"
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/internal/notifications"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/auth"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/internal/notifications"
+	"odsaathi/backend/pkg/config"
 )
 
 // TestExperienceExplore covers Phase 8C.6 Explore sections: trending from
@@ -85,10 +85,10 @@ func TestExperienceExplore(t *testing.T) {
 	}
 	var env struct {
 		Data struct {
-			Trending     []map[string]interface{} `json:"trending"`
-			New          []map[string]interface{} `json:"new_businesses"`
-			Offers       []map[string]interface{} `json:"offers"`
-			Collections  []map[string]interface{} `json:"collections"`
+			Trending    []map[string]interface{} `json:"trending"`
+			New         []map[string]interface{} `json:"new_businesses"`
+			Offers      []map[string]interface{} `json:"offers"`
+			Collections []map[string]interface{} `json:"collections"`
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
@@ -219,9 +219,9 @@ func TestNearbyDoctors(t *testing.T) {
 		return rec
 	}
 	type docRow struct {
-		DoctorID string `json:"doctor_id"`
-		Name     string `json:"doctor_name"`
-		Fee      *int   `json:"consultation_fee_minor"`
+		DoctorID string   `json:"doctor_id"`
+		Name     string   `json:"doctor_name"`
+		Fee      *int     `json:"consultation_fee_minor"`
 		Distance *float64 `json:"distance_m"`
 	}
 	decode := func(rec *httptest.ResponseRecorder) []docRow {

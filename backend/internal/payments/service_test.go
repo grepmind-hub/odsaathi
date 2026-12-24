@@ -39,7 +39,7 @@ func TestSandboxProviderSignsExactBodyAndEnforcesFreshness(t *testing.T) {
 		t.Fatal(err)
 	}
 	req := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(string(body)))
-	req.Header.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(body, time.Now()))
+	req.Header.Set("X-OdSaathi-Sandbox-Signature", provider.Sign(body, time.Now()))
 	verified, err := provider.VerifyWebhook(context.Background(), req.Header, body)
 	if err != nil || verified.EventID != event.EventID {
 		t.Fatalf("valid signature rejected: event=%+v err=%v", verified, err)
@@ -49,7 +49,7 @@ func TestSandboxProviderSignsExactBodyAndEnforcesFreshness(t *testing.T) {
 		t.Fatalf("signature accepted modified raw body: %v", err)
 	}
 	stale := http.Header{}
-	stale.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(body, time.Now().Add(-10*time.Minute)))
+	stale.Set("X-OdSaathi-Sandbox-Signature", provider.Sign(body, time.Now().Add(-10*time.Minute)))
 	if _, err = provider.VerifyWebhook(context.Background(), stale, body); !errors.Is(err, ErrInvalidWebhook) {
 		t.Fatalf("stale signature accepted: %v", err)
 	}
@@ -57,7 +57,7 @@ func TestSandboxProviderSignsExactBodyAndEnforcesFreshness(t *testing.T) {
 		t.Fatal(err)
 	}
 	rotated := http.Header{}
-	rotated.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(body, time.Now()))
+	rotated.Set("X-OdSaathi-Sandbox-Signature", provider.Sign(body, time.Now()))
 	if _, err := provider.VerifyWebhook(context.Background(), rotated, body); err != nil {
 		t.Fatalf("rotated key rejected: %v", err)
 	}
@@ -116,7 +116,7 @@ func TestSandboxProviderRefundIsCapturedAndIdempotent(t *testing.T) {
 		t.Fatal(err)
 	}
 	headers := http.Header{}
-	headers.Set("X-Abashyaka-Sandbox-Signature", provider.Sign(body, time.Now()))
+	headers.Set("X-OdSaathi-Sandbox-Signature", provider.Sign(body, time.Now()))
 	verified, err := provider.VerifyWebhook(context.Background(), headers, body)
 	if err != nil || verified.ObjectType != "refund" || verified.ProviderReference != first.Reference {
 		t.Fatalf("signed refund event rejected: verified=%+v err=%v", verified, err)

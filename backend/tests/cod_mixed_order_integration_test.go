@@ -20,13 +20,13 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
-	"abashyaka/backend/internal/codcash"
-	"abashyaka/backend/internal/merchantfinance"
-	"abashyaka/backend/internal/operations"
-	"abashyaka/backend/internal/payments"
-	"abashyaka/backend/internal/payouts"
-	"abashyaka/backend/internal/stage3ops"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/codcash"
+	"odsaathi/backend/internal/merchantfinance"
+	"odsaathi/backend/internal/operations"
+	"odsaathi/backend/internal/payments"
+	"odsaathi/backend/internal/payouts"
+	"odsaathi/backend/internal/stage3ops"
+	"odsaathi/backend/pkg/database"
 )
 
 // Phase 7A mixed-order COD acceptance.
@@ -1426,7 +1426,7 @@ func verifyUncommittedCODIntake(t *testing.T, db, runtime *database.DB, deliver 
 	case <-ctx.Done():
 		t.Fatal("handover did not commit after releasing the test barrier")
 	}
-if err := db.GetContext(ctx, &count, `SELECT count(*) FROM qa_fulfillment_accounting_events
+	if err := db.GetContext(ctx, &count, `SELECT count(*) FROM qa_fulfillment_accounting_events
     WHERE processing_state='pending' AND next_attempt_at='1970-01-01 00:00:00+00' AND order_id IN ($1,$2,$3)`, orderIDs[0], orderIDs[1], orderIDs[2]); err != nil || count != 1 {
 		state, workerErr := merchantfinance.ProcessAccountingEvent(ctx, runtime)
 		t.Fatalf("handover commit exposed %d immediately ready worker events: %v; worker=%s %v", count, err, state, workerErr)

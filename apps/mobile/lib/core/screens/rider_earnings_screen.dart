@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/rider_workspace_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
-import 'package:abashyaka_mobile/core/widgets/abashyaka_wave_header.dart';
-import 'package:abashyaka_mobile/core/widgets/fluid_wave_painter.dart';
-import 'package:abashyaka_mobile/core/widgets/luxe_components.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/rider_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
+import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/luxe_components.dart';
 
 class RiderEarningsScreen extends StatefulWidget {
   const RiderEarningsScreen({super.key});
@@ -128,17 +128,17 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
                 sum + ((row['unpriced_deliveries'] as num?)?.toInt() ?? 0),
           )
         : (summary?['unpriced_deliveries'] as num?)?.toInt();
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
-          AbashyakaWaveHeader(
+          OdSaathiWaveHeader(
             title: 'Rider Earnings',
             subtitle: 'Completed deliveries & settlement summary',
             variant: FluidWaveVariant.rider,
             actions: [
-              AbashyakaWaveActionButton(
+              OdSaathiWaveActionButton(
                 icon: Icons.refresh_rounded,
                 tooltip: 'Refresh earnings',
                 onPressed: _loading ? null : _load,
@@ -321,7 +321,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -343,7 +343,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: context.abashyaka.card,
+                  color: context.odsaathi.card,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -351,7 +351,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
                     Icon(
                       Icons.receipt_long_outlined,
                       size: 34,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                     const SizedBox(height: 8),
                     const Text(
@@ -362,7 +362,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
                     Text(
                       'Eligible completed deliveries will appear here when compensation policy is approved.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: context.abashyaka.textSecondary),
+                      style: TextStyle(color: context.odsaathi.textSecondary),
                     ),
                   ],
                 ),
@@ -475,9 +475,9 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -505,7 +505,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
           const SizedBox(height: 4),
           Text(
             'Settlement status is informational. QA transfer simulations are not bank payments; rider earnings remain separate from COD cash.',
-            style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+            style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
           ),
         ],
       ),
@@ -528,9 +528,9 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: context.abashyaka.border),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Row(
         children: [
@@ -560,7 +560,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
                     '${date.day}/${date.month}/${date.year}',
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
                 if (row['reason'] != null)
@@ -570,7 +570,7 @@ class _RiderEarningsScreenState extends State<RiderEarningsScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
-                      color: context.abashyaka.textSecondary,
+                      color: context.odsaathi.textSecondary,
                     ),
                   ),
               ],
@@ -595,7 +595,7 @@ class _CashAccountabilityTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: context.abashyaka.card,
+      color: context.odsaathi.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: AppTheme.border),
@@ -621,11 +621,11 @@ class _CashAccountabilityTile extends StatelessWidget {
         ),
         subtitle: Text(
           'COD collections & remittance history (separate from earnings)',
-          style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+          style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
         ),
         trailing: Icon(
           Icons.chevron_right_rounded,
-          color: context.abashyaka.textSecondary,
+          color: context.odsaathi.textSecondary,
         ),
         onTap: () => Navigator.push(
           context,
@@ -692,7 +692,7 @@ class _RiderBeneficiarySectionState extends State<_RiderBeneficiarySection> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: context.abashyaka.card,
+      backgroundColor: context.odsaathi.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -732,7 +732,7 @@ class _RiderBeneficiarySectionState extends State<_RiderBeneficiarySection> {
                 const SizedBox(height: 4),
                 Text(
                   'Enter verified bank account details for rider payouts.',
-                  style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+                  style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -854,7 +854,7 @@ class _RiderBeneficiarySectionState extends State<_RiderBeneficiarySection> {
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
-                              color: context.abashyaka.card,
+                              color: context.odsaathi.card,
                               strokeWidth: 2,
                             ),
                           )
@@ -895,7 +895,7 @@ class _RiderBeneficiarySectionState extends State<_RiderBeneficiarySection> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: context.abashyaka.card,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
         border: Border.all(color: AppTheme.border),
       ),
@@ -923,13 +923,13 @@ class _RiderBeneficiarySectionState extends State<_RiderBeneficiarySection> {
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
-                    color: context.abashyaka.textPrimary,
+                    color: context.odsaathi.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'Register your bank details for verified payouts.',
-                  style: TextStyle(fontSize: 12, color: context.abashyaka.textSecondary),
+                  style: TextStyle(fontSize: 12, color: context.odsaathi.textSecondary),
                 ),
               ],
             ),

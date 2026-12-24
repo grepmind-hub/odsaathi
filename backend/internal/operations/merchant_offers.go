@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"abashyaka/backend/internal/discovery"
+	"odsaathi/backend/internal/discovery"
 )
 
 type offerInput struct {

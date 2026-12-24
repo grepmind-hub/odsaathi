@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/models/business.dart';
-import 'package:abashyaka_mobile/core/providers/app_provider.dart';
-import 'package:abashyaka_mobile/core/screens/role_selection_screen.dart';
-import 'package:abashyaka_mobile/core/screens/profile_screen.dart';
+import 'package:odsaathi_mobile/core/models/business.dart';
+import 'package:odsaathi_mobile/core/providers/app_provider.dart';
+import 'package:odsaathi_mobile/core/screens/role_selection_screen.dart';
+import 'package:odsaathi_mobile/core/screens/profile_screen.dart';
 
 void main() {
   const dummyUser = AppUser(
@@ -45,7 +45,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Select Portal Experience'), findsOneWidget);
-      expect(find.text('Welcome to Abashyaka'), findsOneWidget);
+      expect(find.text('Welcome to OdSaathi'), findsOneWidget);
       expect(find.byKey(const ValueKey('role_card_customer')), findsOneWidget);
       expect(find.byKey(const ValueKey('role_card_merchant')), findsOneWidget);
       expect(find.byKey(const ValueKey('role_card_rider')), findsOneWidget);

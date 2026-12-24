@@ -16,9 +16,9 @@ import { getLocation, setLocation as persistLocation } from './data';
 import type { CartLine } from './types';
 
 const CART_KEY = 'customer_cart_v1';
-const THEME_KEY = 'abashyaka_customer_theme';
-const LANG_KEY = 'abashyaka_customer_lang';
-const LOC_META_KEY = 'abashyaka_customer_loc_meta';
+const THEME_KEY = 'odsaathi_customer_theme';
+const LANG_KEY = 'odsaathi_customer_lang';
+const LOC_META_KEY = 'odsaathi_customer_loc_meta';
 
 export type CustomerLocationState = {
   city: string;
@@ -186,7 +186,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           verified: Boolean(next.verified),
         }),
       );
-      window.dispatchEvent(new CustomEvent('abashyaka:location-changed', { detail: next }));
+      window.dispatchEvent(new CustomEvent('odsaathi:location-changed', { detail: next }));
     } catch {
       // ignore
     }

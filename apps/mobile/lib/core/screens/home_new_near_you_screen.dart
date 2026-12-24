@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:abashyaka_mobile/core/widgets/premium_network_image.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/providers/home_feed_provider.dart';
-import 'package:abashyaka_mobile/core/screens/business_detail_screen.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
+import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class HomeNewNearYouScreen extends StatefulWidget {
   const HomeNewNearYouScreen({
@@ -86,7 +86,7 @@ class _HomeNewNearYouScreenState extends State<HomeNewNearYouScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
@@ -197,7 +197,7 @@ class _HomeNewNearYouScreenState extends State<HomeNewNearYouScreen> {
   }
 
   Widget _filterChip(String value, String label) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     final selected = _filter == value;
     return ChoiceChip(
       label: Text(label),
@@ -222,7 +222,7 @@ class _HomeNewNearYouScreenState extends State<HomeNewNearYouScreen> {
     String? subtitle,
     Widget? action,
   }) {
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(28),
@@ -270,7 +270,7 @@ class _CatalogArrivalTile extends StatelessWidget {
         : item.priceMax == null || item.priceMax == item.price
         ? '₹${item.price!.toStringAsFixed(0)}'
         : '₹${item.price!.toStringAsFixed(0)} – ₹${item.priceMax!.toStringAsFixed(0)}';
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Material(
       color: palette.card,
       shape: RoundedRectangleBorder(

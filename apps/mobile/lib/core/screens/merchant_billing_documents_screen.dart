@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:abashyaka_mobile/core/network/api_client.dart';
-import 'package:abashyaka_mobile/core/screens/billing_pdf_viewer_screen.dart';
-import 'package:abashyaka_mobile/core/services/billing_document_service.dart';
-import 'package:abashyaka_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/screens/billing_pdf_viewer_screen.dart';
+import 'package:odsaathi_mobile/core/services/billing_document_service.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 class MerchantBillingDocumentsScreen extends ConsumerStatefulWidget {
   const MerchantBillingDocumentsScreen({
@@ -87,7 +87,7 @@ class _MerchantBillingDocumentsScreenState
   @override
   Widget build(BuildContext context) {
     final items = _filtered;
-    final palette = context.abashyaka;
+    final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
@@ -125,7 +125,7 @@ class _MerchantBillingDocumentsScreenState
                 fillColor: palette.card,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: context.abashyaka.border),
+                  borderSide: BorderSide(color: context.odsaathi.border),
                 ),
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
               ),

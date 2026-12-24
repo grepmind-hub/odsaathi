@@ -11,8 +11,8 @@ import (
 	"reflect"
 	"testing"
 
-	"abashyaka/backend/internal/discovery"
-	"abashyaka/backend/pkg/config"
+	"odsaathi/backend/internal/discovery"
+	"odsaathi/backend/pkg/config"
 )
 
 func TestMerchantCategoryTaxonomyInLaunchAreas(t *testing.T) {

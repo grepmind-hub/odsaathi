@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"abashyaka/backend/pkg/database"
 	"github.com/jackc/pgx/v5/pgconn"
+	"odsaathi/backend/pkg/database"
 )
 
 // Uses a pre-existing synthetic lifecycle fixture. Both connections must

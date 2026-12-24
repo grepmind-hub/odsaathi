@@ -13,7 +13,7 @@ enum ScreenIllustration {
   final int atlasIndex;
 }
 
-/// A compact, screen-specific visual that reuses the Abashyaka illustration set.
+/// A compact, screen-specific visual that reuses the OdSaathi illustration set.
 /// The source asset is a 3-by-2 atlas; clipping keeps each illustration independently
 /// reusable without adding image-processing dependencies or duplicate assets.
 class ScreenIllustrationCard extends StatelessWidget {

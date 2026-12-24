@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:abashyaka_mobile/core/widgets/skeleton_loader.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
 /// Shared cached network image widget with a shimmer skeleton placeholder
 /// and configurable error fallback.

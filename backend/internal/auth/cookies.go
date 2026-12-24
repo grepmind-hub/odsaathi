@@ -13,7 +13,7 @@ import (
 // tokens never touch JavaScript storage (audit S2/R3). Mobile and other API
 // clients keep the existing Bearer-token contract unchanged: handlers only
 // switch to cookie responses when the client identifies itself with
-// `X-Abashyaka-Client: web`. Access-token extraction everywhere accepts
+// `X-OdSaathi-Client: web`. Access-token extraction everywhere accepts
 // either the Authorization header (preferred) or the session cookie.
 
 const (
@@ -23,7 +23,7 @@ const (
 	// SignedInCookieName is a JS-readable presence marker (no credential value)
 	// so portals can gate signed-in UI without touching the HttpOnly session.
 	SignedInCookieName = "ab_signed_in"
-	WebClientHeader    = "X-Abashyaka-Client"
+	WebClientHeader    = "X-OdSaathi-Client"
 	CSRFHeader         = "X-CSRF-Token"
 )
 

@@ -14,11 +14,11 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"abashyaka/backend/internal/platformfulfillment"
-	"abashyaka/backend/internal/riderearnings"
-	"abashyaka/backend/internal/stage3ops"
-	"abashyaka/backend/pkg/config"
-	"abashyaka/backend/pkg/database"
+	"odsaathi/backend/internal/platformfulfillment"
+	"odsaathi/backend/internal/riderearnings"
+	"odsaathi/backend/internal/stage3ops"
+	"odsaathi/backend/pkg/config"
+	"odsaathi/backend/pkg/database"
 )
 
 // TestChhatiaDeliveryTimelineAndLocalityIsolation is opt-in and requires a
