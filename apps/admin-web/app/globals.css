@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.application-photo {
+  max-height: 21rem;
+}
+
+@media print {
+  body:has(.field-performance) :not(:has(.field-performance)):not(.field-performance):not(.field-performance *) {
+    display: none !important;
+  }
+
+  body:has(.field-performance) :has(.field-performance) {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .field-performance .field-performance-controls {
+    display: none !important;
+  }
+
+  .merchant-application-dialog .document-preview-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .merchant-application-dialog .document-preview-frame {
+    width: 100% !important;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+  }
+
+  .merchant-application-dialog .document-preview-frame img {
+    position: static;
+    width: 100% !important;
+    max-height: 55mm !important;
+    translate: none !important;
+    rotate: none !important;
+  }
+
+  body:has(.merchant-application-dialog[open]) > :not(.merchant-application-dialog) {
+    display: none !important;
+  }
+
+  .merchant-application-dialog[open] {
+    position: static;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    overflow: visible;
+    background: white;
+    box-shadow: none;
+  }
+
+  .merchant-application-dialog::backdrop {
+    background: transparent;
+  }
+
+  .merchant-application-dialog > header {
+    position: static;
+  }
+
+  .merchant-application-dialog .application-controls {
+    display: none !important;
+  }
+
+  .merchant-application-dialog .application-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .merchant-application-dialog .application-section {
+    break-inside: avoid;
+    background: white;
+  }
+
+  .application-photo {
+    max-height: 52mm;
+  }
+}
+
+:root {
+  --background: 75 15% 96%; /* Canvas #F5F6F2 */
+  --foreground: 221 37% 15%; /* #172033 */
+  --card: 0 0% 100%;
+  --card-foreground: 221 37% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 221 37% 15%;
+  --primary: 170 54% 15%; /* Forest #123D36 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 168 76% 36%; /* Mint #16A085 */
+  --secondary-foreground: 0 0% 100%;
+  --muted: 220 13% 46%; /* #667085 */
+  --muted-foreground: 220 13% 46%;
+  --accent: 168 50% 95%; /* Mint Light */
+  --accent-foreground: 170 54% 15%;
+  --destructive: 9 76% 62%; /* Coral #E66B55 */
+  --destructive-foreground: 0 0% 100%;
+  --warning: 39 89% 61%; /* Amber #F4B544 */
+  --warning-foreground: 39 80% 15%;
+  --border: 220 14% 92%; /* #E4E7EC */
+  --input: 220 14% 92%;
+  --ring: 168 76% 36%;
+  --radius: 1.25rem; /* 20px */
+}
+
+@layer base {
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #D0D5DD;
+  border-radius: 9999px;
+}

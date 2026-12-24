@@ -1,0 +1,39 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase-service-account*.json
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+secrets/
+
+# Build output and local caches
+node_modules/
+.next/
+.dart_tool/
+.flutter-plugins-dependencies
+.gradle/
+build/
+dist/
+coverage/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+*.apk
+*.aab
+local.properties
+
+# Local data and test output
+backups/
+*.dump
+test-results/
+playwright-report/
+*.log

@@ -1,0 +1,10 @@
+{
+  "Rules": [
+    {
+      "ID": "expire-backup-sets-after-400d",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "abashyaka/backups/" },
+      "Expiration": { "Days": 400 }
+    }
+  ]
+}

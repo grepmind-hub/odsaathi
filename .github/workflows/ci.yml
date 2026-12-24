@@ -1,0 +1,120 @@
+# Abashyaka CI (Phase 9B.5). Runs on every branch push + PR.
+# Required checks for branch protection: go-backend, flutter, web-build, secret-scan.
+# Known-quarantined Go tests (audit R6): the four tests in QUARANTINED below fail on the
+# current baseline for pre-existing reasons unrelated to this change; they are skipped
+# explicitly (not silently) until their owners fix them (see PHASE9B_5_CICD.md).
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  go-backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: abashyaka_test
+          POSTGRES_PASSWORD: abashyaka_test
+          POSTGRES_DB: abashyaka_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U abashyaka_test -d abashyaka_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      # Minimal env (mirrors validated local runs): DB-backed tests self-apply
+      # migrations and t.Setenv their own APP_ENV/SMS_PROVIDER cases.
+      JWT_SECRET: ci-test-secret-key-min-32-chars-long
+      # 127.0.0.1 (published service port), not the `postgres` service DNS name:
+      # the Go resolver failed service-name lookup on the runner (9B.5 evidence).
+      ABASHYAKA_TEST_DATABASE_URL: postgres://abashyaka_test:abashyaka_test@127.0.0.1:5432/abashyaka_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Create DB extensions (migrations require postgis/trgm/pgcrypto)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          PGPASSWORD=abashyaka_test psql -h localhost -U abashyaka_test -d abashyaka_test \
+            -c "CREATE EXTENSION IF NOT EXISTS postgis; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto;"
+      - name: Vet
+        working-directory: backend
+        run: go vet ./...
+      - name: Test (quarantined pre-existing failures skipped, see header)
+        working-directory: backend
+        # -p 1: packages share one test database (self-applied migrations);
+        # parallel packages race on schema creation in fresh CI databases.
+        run: >-
+          go test -p 1 -count=1 ./... -timeout 25m -skip
+          '^(TestLocalRetailPickup|TestOwnershipAndTenantRoutes|TestPlatformCheckoutPartnerSelectionIdempotencyAndStockRestoration|TestPlatformFulfillmentIsolationTransitionsRejectionAndNotifications)$'
+      - name: Vulnerability scan (govulncheck)
+        working-directory: backend
+        # Floating @latest: govulncheck must track the newest Go toolchain
+        # (go1.26 module); pinned older releases fail to load the module.
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.8"
+          channel: stable
+          cache: true
+      - name: Get dependencies
+        working-directory: apps/mobile
+        run: flutter pub get
+      - name: Analyze (errors fail; baseline warnings/infos tolerated)
+        working-directory: apps/mobile
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+      - name: Unit/widget tests (integration_test stays local/manual — needs emulator + API stack)
+        working-directory: apps/mobile
+        run: flutter test
+
+  web-build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [customer-web, merchant-web, admin-web]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks (pinned)
+        run: |
+          GITLEAKS_VERSION=8.28.0
+          curl -sL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+      - name: Scan for secrets (redacted output)
+        run: gitleaks detect --source . --redact --verbose

@@ -1,0 +1,26 @@
+# Abashyaka gitleaks configuration (Phase 9B.5).
+# Default rules plus a narrow allowlist for known test fixtures, placeholder
+# values, historical QA documentation, and the dev-flavor Firebase client
+# config (package-restricted identifier, not a server secret).
+# Real credentials must NEVER be committed; extending paths below requires
+# review (see docs/phases/phase-9b/PHASE9B_5_CICD.md residual-risk note).
+
+title = "Abashyaka gitleaks allowlist"
+
+[allowlist]
+description = "Test fixtures, placeholders, historical QA docs, dev google-services.json"
+paths = [
+  '''apps/mobile/android/app/src/development/google-services\.json$''',
+  '''\.env\.example$''',
+  '''docker-compose\.test\.yml$''',
+  '''backend/tests/.*''',
+  '''scripts/qa/.*''',
+  '''docs/phases/phase-7b1/.*''',
+  '''scripts/qa/migration-replay-091/.*''',
+]
+stopwords = [
+  "test-secret-key-min-32-chars-long",
+  "ci-test-secret-key-min-32-chars-long",
+  "replace-with-strong-secret-min-32-chars",
+  "abashyaka_test",
+]

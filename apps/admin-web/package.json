@@ -1,0 +1,35 @@
+{
+  "name": "abashyaka-admin-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abashyaka administrator portal (Next.js + TypeScript + Tailwind)",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.2",
+    "lucide-react": "^0.453.0",
+    "axios": "^1.7.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@playwright/test": "^1.48.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.5"
+  }
+}

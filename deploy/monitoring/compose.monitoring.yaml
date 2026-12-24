@@ -1,0 +1,91 @@
+# Monitoring stack template — deploy ONLY at Phase 9B.8 (cloud).
+# Merge with the production compose file there; never run against the dev
+# deployment. No ports are published except loopback-bound admin access;
+# Prometheus/API scraping happens over private container networks only.
+# Pin images by digest at deploy time (replace CHANGE_ME tags).
+services:
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.1.0 # CHANGE_ME: pin digest at 9B.8
+    container_name: abashyaka-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus-data
+      - --storage.tsdb.retention.time=15d
+      - --storage.tsdb.retention.size=20GB
+      - --web.enable-lifecycle
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus-data
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [monitoring_net]
+    mem_limit: 512m
+    depends_on: [alertmanager]
+
+  alertmanager:
+    profiles: [monitoring]
+    image: prom/alertmanager:v0.28.1 # CHANGE_ME: pin digest at 9B.8
+    container_name: abashyaka-alertmanager
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager-data
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager-data
+    networks: [monitoring_net]
+    mem_limit: 128m
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.3.0 # CHANGE_ME: pin digest at 9B.8
+    container_name: abashyaka-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?set in prod env}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set in prod env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks: [monitoring_net]
+    mem_limit: 512m
+    depends_on: [prometheus]
+
+  node-exporter:
+    profiles: [monitoring]
+    image: prom/node-exporter:v1.9.1 # CHANGE_ME: pin digest at 9B.8
+    container_name: abashyaka-node-exporter
+    command:
+      - --path.rootfs=/host
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    networks: [monitoring_net]
+    mem_limit: 128m
+
+  postgres-exporter:
+    profiles: [monitoring]
+    image: prometheuscommunity/postgres-exporter:v0.17.2 # CHANGE_ME: pin digest at 9B.8
+    container_name: abashyaka-postgres-exporter
+    environment:
+      # Restricted monitoring role (see monitoring/README.md). Never the app user.
+      DATA_SOURCE_NAME: ${MONITORING_PG_DSN:?postgresql://monitoring_exporter:***@postgres:5432/abashyaka?sslmode=require}
+    networks: [monitoring_net]
+    mem_limit: 128m
+
+volumes:
+  prometheus_data:
+  alertmanager_data:
+  grafana_data:
+
+networks:
+  monitoring_net:
+    internal: true
+  # NOTE (9B.8): prometheus/postgres-exporter must also join the application
+  # data network to scrape api:8080 and reach postgres:5432. Add that network
+  # to those two services at deploy time (networks list), never publish ports.

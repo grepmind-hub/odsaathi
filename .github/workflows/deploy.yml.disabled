@@ -1,0 +1,62 @@
+# Abashyaka deploy (Phase 9B.5 skeleton — ACTIVATION PENDING 9B.8).
+#
+# Safety properties (audit §11):
+# - Manual dispatch ONLY. Never auto-deploys on push.
+# - Runs in the GitHub `staging` Environment: configure required reviewers
+#   on that environment in repo settings to make founder approval the gate.
+# - Production deployment does not exist in this workflow (separate founder
+#   gate at 9B.12; intentionally no production option here).
+# - Fails fast with a clear message until staging vars/secrets are configured
+#   at 9B.8. No placeholder SSH target is ever contacted.
+name: Deploy Staging (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_sha:
+        description: "Full commit SHA whose GHCR images to deploy"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Require staging configuration (9B.8 activation)
+        run: |
+          if [ -z "${{ vars.STAGING_HOST }}" ] || [ -z "${{ vars.STAGING_URL }}" ]; then
+            echo "::error::Staging is not configured yet (vars.STAGING_HOST / vars.STAGING_URL unset). Activation happens at Phase 9B.8 — see docs/phases/phase-9b/PHASE9B_5_CICD.md."
+            exit 1
+          fi
+
+      - name: Pull SHA-pinned images
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          for svc in api customer merchant admin; do
+            docker pull "ghcr.io/${{ github.repository_owner }}/abashyaka-hub-${svc}:${{ inputs.image_sha }}"
+          done
+
+      # ACTIVATION (9B.8): replace the next step with the real rollout, e.g.
+      #   ssh deploy@${{ vars.STAGING_HOST }} \
+      #     "cd /opt/abashyaka && docker compose pull && docker compose up -d --no-deps api customer merchant admin nginx"
+      # preceded by the standard pre-deploy backup + migration preflight.
+      - name: Deploy to staging (pending 9B.8 wiring)
+        run: |
+          echo "::error::Rollout command not wired yet — activation at 9B.8. Images verified pullable above."
+          exit 1
+
+      - name: Verify staging health
+        run: |
+          attempt=0
+          while [ $attempt -lt 6 ]; do
+            attempt=$((attempt + 1))
+            curl -fsS "${{ vars.STAGING_URL }}/healthz" && exit 0
+            echo "attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
+          exit 1

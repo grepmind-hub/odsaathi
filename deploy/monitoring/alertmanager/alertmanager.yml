@@ -1,0 +1,27 @@
+# Alertmanager template (Phase 9B.8). No paid notification services.
+# Set a real receiver (email/SMTP or a self-hosted webhook) at deploy time;
+# the placeholder webhook below intentionally resolves nowhere.
+route:
+  receiver: default-email
+  group_by: ["alertname", "severity"]
+  group_wait: 30s
+  repeat_interval: 4h
+  routes:
+    - match:
+        severity: critical
+      receiver: default-email
+
+receivers:
+  - name: default-email
+    webhook_configs:
+      - url: "http://127.0.0.1:9/unconfigured-receiver"
+        send_resolved: true
+    # email_configs:  # enable at 9B.8 with founder SMTP details
+    #   - to: "ops@example.invalid"
+
+inhibit_rules:
+  - source_match:
+      alertname: ApiDown
+    target_match:
+      severity: warning
+    equal: []

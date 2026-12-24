@@ -1,0 +1,4 @@
+*.sh text eol=lf
+apps/mobile/android/gradlew text eol=lf
+backend/migrations/*.sql text eol=lf
+scripts/qa/migration-replay-091/replay_baseline_*.json text eol=lf
