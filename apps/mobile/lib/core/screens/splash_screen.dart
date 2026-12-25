@@ -130,7 +130,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                   ).createShader(rect),
                   blendMode: BlendMode.dstIn,
                   child: Image.asset(
-                    'assets/backgrounds/premium/onboarding_background.webp',
+                    'assets/illustrations/odisha_heritage_3d.webp',
                     width: double.infinity,
                     fit: BoxFit.fitWidth,
                     alignment: Alignment.bottomCenter,
@@ -153,12 +153,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    const OdSaathiLogoMark(size: 84, showBadge: false),
+                    const SizedBox(height: 12),
                     const OdSaathiWordmark(),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 4,
+                        horizontal: 14,
+                        vertical: 5,
                       ),
                       decoration: BoxDecoration(
                         color: dark
@@ -173,14 +175,24 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                                 ),
                         ),
                       ),
-                      child: Text(
-                        'ଆବଶ୍ୟକ · Odisha’s Own Local Commerce',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: dark
-                              ? const Color(0xFF55D6CD)
-                              : OdSaathiColors.signatureTeal,
+                      child: Text.rich(
+                        TextSpan(
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: dark
+                                ? const Color(0xFF55D6CD)
+                                : OdSaathiColors.signatureTeal,
+                          ),
+                          children: const [
+                            TextSpan(
+                              text: 'ଓଡ଼ିସାଥୀ',
+                              style: TextStyle(locale: Locale('or')),
+                            ),
+                            TextSpan(
+                              text: ' · Odisha’s Own Local Commerce',
+                            ),
+                          ],
                         ),
                       ),
                     ),

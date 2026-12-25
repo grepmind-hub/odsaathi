@@ -307,6 +307,7 @@ class AppTheme {
         surface: p.card,
         onSurface: p.textPrimary,
         onSurfaceVariant: p.textSecondary,
+        surfaceContainerHigh: p.card,
         surfaceContainerHighest: p.cardElevated,
         outline: p.border,
         error: p.danger,
@@ -319,6 +320,68 @@ class AppTheme {
         color: Color(0xFF244147),
         space: 1,
         thickness: 1,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: p.card,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          color: p.textPrimary,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+        ),
+        contentTextStyle: TextStyle(
+          color: p.textSecondary,
+          fontSize: 14,
+        ),
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: p.card,
+        dialBackgroundColor: p.cardElevated,
+        dialHandColor: p.accent,
+        dialTextColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return Colors.white;
+          return p.textPrimary;
+        }),
+        hourMinuteColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return p.accent;
+          return p.cardElevated;
+        }),
+        hourMinuteTextColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return Colors.white;
+          return p.textPrimary;
+        }),
+        dayPeriodColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return p.accent;
+          return p.cardElevated;
+        }),
+        dayPeriodTextColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return Colors.white;
+          return p.textPrimary;
+        }),
+        dayPeriodBorderSide: BorderSide(color: p.border),
+        entryModeIconColor: p.textSecondary,
+        helpTextStyle: TextStyle(
+          color: p.textSecondary,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: p.card,
+        surfaceTintColor: Colors.transparent,
+        headerBackgroundColor: p.accent,
+        headerForegroundColor: Colors.white,
+        dayForegroundColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return Colors.white;
+          if (states.contains(WidgetState.disabled)) return p.textMuted;
+          return p.textPrimary;
+        }),
+        dayBackgroundColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return p.accent;
+          return Colors.transparent;
+        }),
+        todayForegroundColor: WidgetStatePropertyAll(p.accentSoft),
+        todayBorder: BorderSide(color: p.accentSoft),
       ),
       cardTheme: CardThemeData(
         color: p.card,

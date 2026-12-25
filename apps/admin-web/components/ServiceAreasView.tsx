@@ -630,7 +630,13 @@ export const ServiceAreasView: React.FC = () => {
                     <input
                       type="checkbox"
                       checked={formData.is_active}
-                      onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          is_active: e.target.checked,
+                          launch_status: e.target.checked ? 'active' : 'inactive',
+                        })
+                      }
                       className="rounded border-[#D0D5DD] text-[#087F0D] focus:ring-[#087F0D]"
                     />
                     <span>Is Active</span>

@@ -146,7 +146,7 @@ func EvaluateSystemHealthTx(ctx context.Context, tx *sqlx.Tx) (SystemHealthSumma
 func checkMinIOHealth() string {
 	endpoint := strings.TrimSpace(os.Getenv("MINIO_ENDPOINT"))
 	if endpoint == "" {
-		endpoint = "http://abashyaka-minio:9000"
+		endpoint = "http://odsaathi-minio:9000"
 	}
 	if !strings.HasPrefix(endpoint, "http") {
 		endpoint = "http://" + endpoint
@@ -213,7 +213,7 @@ func readDiskUsedPercent(path string) float64 {
 
 func populateBackupMetrics(out *SystemHealthSummary, statusDir string) {
 	if strings.TrimSpace(statusDir) == "" {
-		statusDir = "/opt/abashyaka/backup-status"
+		statusDir = "/opt/odsaathi/backup-status"
 	}
 	out.NextScheduledBackup = "02:00 IST (daily)"
 	out.BackupEncryptionStatus = "AES-256-CBC supported"

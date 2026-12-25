@@ -184,7 +184,7 @@ func IssueDocumentsForOrderTx(ctx context.Context, tx *sqlx.Tx, orderID, orderSo
 			Scan(&merchantClass, &merchantLegalName, &merchantAddr)
 	}
 	if merchantLegalName == "" {
-		merchantLegalName = "ABASHYAKA Partner"
+		merchantLegalName = "OdSaathi Partner"
 		merchantAddr = "Odisha, India"
 	}
 

@@ -42,7 +42,8 @@ void main() {
         return (asset as AssetImage).assetName;
       }),
       containsAll([
-        'assets/backgrounds/premium/onboarding_background.webp',
+        'assets/illustrations/odisha_heritage_3d.webp',
+        'assets/odsaathi/brand_mark.png',
         'assets/odsaathi/heritage_wordmark.png',
       ]),
     );

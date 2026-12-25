@@ -22,7 +22,10 @@ services:
       PAYMENT_SANDBOX_WEBHOOK_SECRET: ''
       PAYMENT_SANDBOX_WEBHOOK_KEY_ID: ''
       PAYMENT_SANDBOX_QA_USER_IDS: ''
-      PAYMENT_PROVIDER: disabled
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-disabled}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
       GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:?Set the approved OdSaathi OAuth audience}
       CORS_ORIGINS: ${CORS_ORIGINS:-https://odsaathi.com,https://admin.odsaathi.com,https://merchant.odsaathi.com}
     networks: !override [data, app, edge]

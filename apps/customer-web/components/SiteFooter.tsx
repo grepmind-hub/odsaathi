@@ -4,7 +4,7 @@ export function SiteFooter() {
       <div className="page-container grid gap-8 py-10 sm:grid-cols-4">
         <div className="sm:col-span-2">
           <p className="text-base font-extrabold text-teal-deep dark:text-teal-200">
-            OdSaathi <span className="font-bold opacity-80">| ଆବଶ୍ୟକ</span>
+            OdSaathi <span className="font-bold opacity-80">| ଓଡ଼ିସାଥୀ</span>
           </p>
           <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
             Everything nearby. One tap away. Local shops, food, doctors, transport vehicles, services and verified offers across Odisha.

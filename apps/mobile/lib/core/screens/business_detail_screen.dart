@@ -18,6 +18,7 @@ import 'package:odsaathi_mobile/core/screens/checkout_review_screen.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/utils/contact_actions.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/core/widgets/visiting_doctors_section.dart';
 
@@ -1912,13 +1913,6 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           'bakery',
         }.contains(biz.categorySlug) ||
         (p.foodCategory != null && p.foodCategory!.isNotEmpty);
-    final dietaryBadge = switch (p.dietaryType) {
-      'veg' => ('Vegetarian', context.odsaathi.success),
-      'vegan' => ('Vegan', context.odsaathi.success),
-      'egg' => ('Contains egg', context.odsaathi.warning),
-      'non_veg' => ('Non-vegetarian', OdSaathiColors.error),
-      _ => null,
-    };
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1927,34 +1921,11 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Veg / Non-Veg Icon (food items only)
+              // Veg / Non-Veg / Egg / Vegan Icon
               Row(
                 children: [
-                  if (isFoodProduct && dietaryBadge != null) ...[
-                    Semantics(
-                      label: dietaryBadge.$1,
-                      child: Container(
-                        width: 16,
-                        height: 16,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: dietaryBadge.$2,
-                            width: 1.5,
-                          ),
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                        child: Center(
-                          child: Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: dietaryBadge.$2,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  if (p.dietaryType != null && p.dietaryType!.isNotEmpty) ...[
+                    DietaryBadge(dietaryType: p.dietaryType),
                     const SizedBox(width: 8),
                   ],
                   if ((p.foodCategory ?? p.groceryCategory) != null &&
@@ -2079,19 +2050,46 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: context.odsaathi.border),
               ),
-              child: Center(
-                child: Icon(
-                  isFoodProduct
-                      ? (p.isVeg ? Icons.eco_rounded : Icons.restaurant_rounded)
-                      : Icons.shopping_bag_outlined,
-                  color: isFoodProduct
-                      ? (p.isVeg
-                            ? context.odsaathi.success
-                            : OdSaathiColors.error)
-                      : OdSaathiColors.metallicTeal,
-                  size: 32,
-                ),
-              ),
+              child: p.imageUrl != null && p.imageUrl!.trim().isNotEmpty
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(11),
+                      child: PremiumNetworkImage(
+                        imageUrl: apiClient.resolveMediaUrl(p.imageUrl!),
+                        width: 88,
+                        height: 80,
+                        fit: BoxFit.cover,
+                        errorWidget: Center(
+                          child: Icon(
+                            isFoodProduct
+                                ? (p.isVeg
+                                    ? Icons.eco_rounded
+                                    : Icons.restaurant_rounded)
+                                : Icons.shopping_bag_outlined,
+                            color: isFoodProduct
+                                ? (p.isVeg
+                                    ? context.odsaathi.success
+                                    : OdSaathiColors.error)
+                                : OdSaathiColors.metallicTeal,
+                            size: 32,
+                          ),
+                        ),
+                      ),
+                    )
+                  : Center(
+                      child: Icon(
+                        isFoodProduct
+                            ? (p.isVeg
+                                ? Icons.eco_rounded
+                                : Icons.restaurant_rounded)
+                            : Icons.shopping_bag_outlined,
+                        color: isFoodProduct
+                            ? (p.isVeg
+                                ? context.odsaathi.success
+                                : OdSaathiColors.error)
+                            : OdSaathiColors.metallicTeal,
+                        size: 32,
+                      ),
+                    ),
             ),
             const SizedBox(height: 8),
             // Quantity Modifier / Add Button

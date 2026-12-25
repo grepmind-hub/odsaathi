@@ -1,6 +1,7 @@
 package payments
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
@@ -8,6 +9,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 
@@ -97,5 +99,30 @@ func TestCashfreeVerifyWebhook(t *testing.T) {
 	h.Set("x-webhook-signature", "invalid==")
 	if _, err := p.VerifyWebhook(context.Background(), h, body); err == nil {
 		t.Fatal("expected invalid signature error")
+	}
+}
+
+func TestReceiveWebhookRoutingForRazorpay(t *testing.T) {
+	p, err := NewRazorpayProvider("rzp_test_123", "rzp_secret_123", "razorpay_webhook_secret_123456")
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := NewServiceWithProvider(nil, p)
+
+	reqWrongProvider := httptest.NewRequest(http.MethodPost, "/api/v1/payments/webhooks/odsaathi_sandbox", bytes.NewReader([]byte(`{}`)))
+	reqWrongProvider.SetPathValue("provider", "odsaathi_sandbox")
+	recWrongProvider := httptest.NewRecorder()
+	svc.ReceiveSandboxWebhook(recWrongProvider, reqWrongProvider)
+	if recWrongProvider.Code != http.StatusNotFound {
+		t.Fatalf("mismatched provider status = %d, want 404", recWrongProvider.Code)
+	}
+
+	reqBadSig := httptest.NewRequest(http.MethodPost, "/api/v1/payments/webhooks/razorpay", bytes.NewReader([]byte(`{"event":"payment.captured"}`)))
+	reqBadSig.SetPathValue("provider", "razorpay")
+	reqBadSig.Header.Set("X-Razorpay-Signature", "deadbeef")
+	recBadSig := httptest.NewRecorder()
+	svc.ReceiveSandboxWebhook(recBadSig, reqBadSig)
+	if recBadSig.Code != http.StatusUnauthorized {
+		t.Fatalf("invalid signature status = %d, want 401", recBadSig.Code)
 	}
 }

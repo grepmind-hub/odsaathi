@@ -269,9 +269,9 @@ export function AdminPortalClient({ initialTab = 'overview', initialPaymentOrder
     }
   }
 
-  async function handleAddAdmin(phone: string, name?: string) {
+  async function handleAddAdmin(phone: string, name?: string, email?: string, password?: string) {
     try {
-      await addAdmin(phone, name);
+      await addAdmin(phone, name, email, password);
       await initSessionAndLoad();
     } catch (e) {
       console.error('Add admin failed:', e);

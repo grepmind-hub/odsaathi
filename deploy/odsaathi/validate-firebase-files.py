@@ -61,7 +61,7 @@ def main():
             fail('Expected a Google web OAuth client identifier')
         account = read_config(args.service_account, 'Service account', private=True)
         if account.get('type') != 'service_account' or account.get('project_id') != args.project:
-            fail('Service account does not belong to the selected dedicated project')
+            fail('Service account does not belong to the selected Firebase project')
         if not account.get('private_key') or not account.get('client_email'):
             fail('Service account JSON is missing key material or its principal')
         verify_android(args.development_client, args.project, args.audience, 'com.odsaathi.app.dev')
@@ -72,7 +72,7 @@ def main():
         parser.exit(1, 'A Firebase configuration file has an unexpected structure.\n')
     except ValueError as error:
         parser.exit(1, f'{error}\n')
-    print('PASS: dedicated Firebase project, private key file, both Android packages, and OAuth audience match locally.')
+    print('PASS: selected Firebase project, private key file, both Android packages, and OAuth audience match locally.')
 
 
 if __name__ == '__main__':

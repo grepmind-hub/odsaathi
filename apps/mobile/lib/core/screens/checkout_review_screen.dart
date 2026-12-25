@@ -579,32 +579,48 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
             ),
           ],
           if (_error != null)
-            Card(
-              color: Theme.of(context).colorScheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _error!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onErrorContainer,
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: _quoting || _submitting
-                          ? null
-                          : (_submissionUncertain ? _submit : _refreshQuote),
-                      child: Text(
-                        _submissionUncertain
-                            ? 'Retry same order'
-                            : 'Refresh quote',
-                      ),
-                    ),
-                  ],
+            Container(
+              margin: const EdgeInsets.only(top: 8),
+              decoration: BoxDecoration(
+                color: context.odsaathi.warningSurface,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: context.odsaathi.warning.withValues(alpha: 0.45),
                 ),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.info_outline_rounded,
+                    size: 20,
+                    color: context.odsaathi.warning,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      _error!,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: context.odsaathi.textPrimary,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.odsaathi.accentSoft,
+                    ),
+                    onPressed: _quoting || _submitting
+                        ? null
+                        : (_submissionUncertain ? _submit : _refreshQuote),
+                    child: Text(
+                      _submissionUncertain
+                          ? 'Retry same order'
+                          : 'Refresh quote',
+                    ),
+                  ),
+                ],
               ),
             ),
           if (_quote == null && !_quoting && _error == null)

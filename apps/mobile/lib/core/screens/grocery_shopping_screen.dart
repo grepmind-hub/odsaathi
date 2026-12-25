@@ -12,6 +12,7 @@ import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
 import 'package:odsaathi_mobile/core/screens/checkout_review_screen.dart';
 import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
@@ -625,14 +626,32 @@ class _LocalProductRow extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          product.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: styles.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            height: 1.25,
-                          ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (product.dietaryType != null &&
+                                product.dietaryType!.isNotEmpty) ...[
+                              Padding(
+                                padding: const EdgeInsets.only(top: 3),
+                                child: DietaryBadge(
+                                  dietaryType: product.dietaryType,
+                                  size: 15,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                            ],
+                            Expanded(
+                              child: Text(
+                                product.name,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: styles.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.25,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -777,13 +796,6 @@ class _LocalProductDetailsState extends ConsumerState<_LocalProductDetails> {
   @override
   Widget build(BuildContext context) {
     final listing = widget.item.product;
-    final dietaryLabel = switch (listing.dietaryType) {
-      'veg' => 'Vegetarian',
-      'vegan' => 'Vegan',
-      'non_veg' => 'Non-vegetarian',
-      'egg' => 'Contains egg',
-      _ => null,
-    };
     final product = listing.packs.isEmpty ? listing : listing.packs[_packIndex];
     final selectedItem = (
       product: product,
@@ -817,7 +829,10 @@ class _LocalProductDetailsState extends ConsumerState<_LocalProductDetails> {
             const SizedBox(height: 12),
             Text(listing.name, style: Theme.of(context).textTheme.titleLarge),
             Text(widget.item.seller),
-            if (dietaryLabel != null) Text(dietaryLabel),
+            if (listing.dietaryType != null && listing.dietaryType!.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              DietaryBadge(dietaryType: listing.dietaryType, showLabel: true),
+            ],
             if (listing.packs.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text('Pack size', style: Theme.of(context).textTheme.titleSmall),

@@ -1559,6 +1559,7 @@ class MerchantCatalogNotifier extends StateNotifier<MerchantCatalogState> {
     double? mrp,
     int? gstRateBasisPoints,
     String? hsnCode,
+    String? dietaryType,
     List<Map<String, dynamic>>? packs,
   }) async {
     try {
@@ -1577,6 +1578,7 @@ class MerchantCatalogNotifier extends StateNotifier<MerchantCatalogState> {
           'mrp': ?mrp,
           'gst_rate_bps': ?gstRateBasisPoints,
           'hsn_code': ?hsnCode,
+          'dietary_type': ?dietaryType,
           'packs': ?packs,
         },
       );

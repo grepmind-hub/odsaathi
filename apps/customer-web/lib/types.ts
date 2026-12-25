@@ -46,6 +46,7 @@ export type Product = {
   stock_status?: string;
   available_quantity?: number;
   inventory_mode?: string;
+  dietary_type?: 'veg' | 'non_veg' | 'egg' | 'vegan' | '';
 };
 
 export type Service = {

@@ -13,6 +13,7 @@ import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/utils/category_sample_image.dart';
 import 'package:odsaathi_mobile/core/utils/catalog_pricing.dart';
 
@@ -386,9 +387,9 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                 width: 72,
                 height: 72,
                 decoration: BoxDecoration(
-                  color: OdSaathiColors.verifiedSurface,
+                  color: context.odsaathi.cardElevated,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: OdSaathiColors.lightAqua),
+                  border: Border.all(color: context.odsaathi.border),
                 ),
                 child: p.imageUrl != null && p.imageUrl!.isNotEmpty
                     ? ClipRRect(
@@ -417,6 +418,11 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                   children: [
                     Row(
                       children: [
+                        if (p.dietaryType != null &&
+                            p.dietaryType!.isNotEmpty) ...[
+                          DietaryBadge(dietaryType: p.dietaryType, size: 15),
+                          const SizedBox(width: 6),
+                        ],
                         Expanded(
                           child: Text(
                             p.name,
@@ -966,25 +972,25 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
 
     switch (stock) {
       case 'in_stock':
-        bg = OdSaathiColors.successSurface;
-        fg = OdSaathiColors.success;
+        bg = context.odsaathi.successSurface;
+        fg = context.odsaathi.success;
         label = 'In Stock';
         icon = Icons.check_circle_outline;
         break;
       case 'limited':
-        bg = OdSaathiColors.warningSurface;
-        fg = OdSaathiColors.warning;
+        bg = context.odsaathi.warningSurface;
+        fg = context.odsaathi.warning;
         label = 'Limited';
         icon = Icons.timelapse;
         break;
       case 'out_of_stock':
-        bg = OdSaathiColors.errorSurface;
-        fg = OdSaathiColors.error;
+        bg = context.odsaathi.dangerSurface;
+        fg = context.odsaathi.danger;
         label = 'Out of Stock';
         icon = Icons.cancel_outlined;
         break;
       default:
-        bg = OdSaathiColors.unavailableSurface;
+        bg = context.odsaathi.cardElevated;
         fg = context.odsaathi.textSecondary;
         label = 'Unknown';
         icon = Icons.help_outline;
@@ -995,6 +1001,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1019,9 +1026,10 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: isPublished
-            ? OdSaathiColors.informationSurface
-            : OdSaathiColors.unavailableSurface,
+            ? context.odsaathi.accentSurface
+            : context.odsaathi.cardElevated,
         borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Text(
         isPublished ? 'Live' : 'Draft',
@@ -1029,7 +1037,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: isPublished
-              ? AppTheme.primary
+              ? context.odsaathi.accentSoft
               : context.odsaathi.textSecondary,
         ),
       ),
@@ -1117,6 +1125,11 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
         ref.read(_gstOptionsProvider).valueOrNull ?? _offlineGstRates;
     final profile = ref.read(merchantProfileProvider('')).profile;
     final category = profile?['category_slug'] as String?;
+    final allowDietary =
+        isFoodCatalogCategory(category) ||
+        (product?.dietaryType?.isNotEmpty ?? false);
+    String? selectedDietaryType =
+        (product?.dietaryType?.isNotEmpty ?? false) ? product!.dietaryType : null;
     final units = catalogUnits(category);
     final canEditPacks =
         ref.read(merchantCatalogProvider).supportsPacks &&
@@ -1743,6 +1756,48 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                   ),
                   const SizedBox(height: 14),
 
+                  if (allowDietary) ...[
+                    const Text(
+                      'Dietary type',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        ChoiceChip(
+                          label: const Text('Not specified'),
+                          selected: selectedDietaryType == null,
+                          onSelected: (_) => setModalState(
+                            () => selectedDietaryType = null,
+                          ),
+                        ),
+                        for (final opt in dietaryTypeOptions)
+                          ChoiceChip(
+                            label: DietaryBadge(
+                              dietaryType: opt.value,
+                              size: 14,
+                              showLabel: true,
+                              labelStyle: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: context.odsaathi.textPrimary,
+                              ),
+                            ),
+                            selected: selectedDietaryType == opt.value,
+                            onSelected: (_) => setModalState(
+                              () => selectedDietaryType = opt.value,
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+
                   // Product photography
                   const Text(
                     'Product photo (optional)',
@@ -2334,6 +2389,9 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                             'gst_rate_bps': gstEnabled
                                                 ? gstRate
                                                 : null,
+                                          if (allowDietary)
+                                            'dietary_type':
+                                                selectedDietaryType ?? '',
                                           'hsn_code': hsnSacCtrl.text.trim(),
                                         })
                                   : await ref
@@ -2352,6 +2410,9 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                                           packs: packPayload,
                                           gstRateBasisPoints: gstEnabled
                                               ? gstRate
+                                              : null,
+                                          dietaryType: allowDietary
+                                              ? selectedDietaryType
                                               : null,
                                           hsnCode: hsnSacCtrl.text.trim().isEmpty
                                               ? null

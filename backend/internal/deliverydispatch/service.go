@@ -1550,6 +1550,7 @@ func writeFailure(w http.ResponseWriter, err error) {
 		writeError(w, 409, "DISPATCH_CONFLICT", "Rider or job availability changed. Refresh dispatch state and retry.")
 		return
 	}
+	log.Printf("[deliverydispatch] internal error: %v", err)
 	writeError(w, 500, "INTERNAL_ERROR", "Unable to process delivery dispatch request.")
 }
 func writeError(w http.ResponseWriter, status int, code, message string) {

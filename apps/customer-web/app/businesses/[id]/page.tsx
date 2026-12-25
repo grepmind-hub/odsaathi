@@ -8,6 +8,7 @@ import { BadgeCheck, Bookmark, Clock3, MapPin, Phone, Star, Store } from 'lucide
 import { api, envelopeData, getAccessToken } from '@/lib/api';
 import { fetchBusinessDetail } from '@/lib/data';
 import type { BusinessDetail, Product, Service } from '@/lib/types';
+import { DietarySymbol } from '@/components/DietarySymbol';
 import { formatINR, useAppUI, useCart } from '@/lib/store';
 import { imageUrl } from '@/components/cards';
 
@@ -364,7 +365,10 @@ function BusinessInner() {
           )}
         </div>
         <div className="p-3">
-          <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{product.name}</p>
+          <div className="flex items-center gap-1.5">
+            <DietarySymbol type={product.dietary_type} size={15} />
+            <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{product.name}</p>
+          </div>
           {product.description && <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{product.description}</p>}
           <div className="mt-2 flex items-center justify-between">
             <span className="text-sm font-extrabold text-teal">{product.price != null ? formatINR(product.price) : '—'}</span>

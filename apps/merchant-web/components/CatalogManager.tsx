@@ -250,7 +250,23 @@ export const CatalogManager: React.FC<CatalogManagerProps> = ({
                 </div>
 
                 {/* Product Name & Description */}
-                <h4 className="mt-3 text-sm font-bold text-slateText-main line-clamp-1">{p.name}</h4>
+                <div className="mt-3 flex items-center gap-1.5">
+                  {p.dietaryType && ['veg', 'non_veg', 'egg', 'vegan'].includes(p.dietaryType) && (() => {
+                    const color = p.dietaryType === 'veg' ? '#16A34A' : p.dietaryType === 'vegan' ? '#15803D' : p.dietaryType === 'egg' ? '#D97706' : '#DC2626';
+                    const title = p.dietaryType === 'veg' ? 'Vegetarian' : p.dietaryType === 'vegan' ? 'Vegan' : p.dietaryType === 'egg' ? 'Contains egg' : 'Non-vegetarian';
+                    return (
+                      <svg width={14} height={14} viewBox="0 0 20 20" fill="none" aria-label={title} className="shrink-0">
+                        <title>{title}</title>
+                        <rect x="1.5" y="1.5" width="17" height="17" rx="3.5" stroke={color} strokeWidth="2" />
+                        {p.dietaryType === 'non_veg' ? <polygon points="10,5.2 15,14.2 5,14.2" fill={color} />
+                          : p.dietaryType === 'egg' ? <ellipse cx="10" cy="10" rx="4" ry="5.2" fill={color} />
+                          : p.dietaryType === 'vegan' ? <path d="M5.5 14C5.2 8.2 9.2 5.4 14.6 5.4C14.6 10.8 11.8 14.6 5.5 14Z" fill={color} />
+                          : <circle cx="10" cy="10" r="4.5" fill={color} />}
+                      </svg>
+                    );
+                  })()}
+                  <h4 className="text-sm font-bold text-slateText-main line-clamp-1">{p.name}</h4>
+                </div>
                 <p className="mt-1 text-xs text-slateText-secondary line-clamp-2 leading-relaxed">
                   {p.description}
                 </p>
@@ -467,8 +483,8 @@ export const CatalogManager: React.FC<CatalogManagerProps> = ({
                 <label>Barcode<input name="barcode" defaultValue={editingProduct?.barcode} /></label>
                 <label>Grocery category<input name="grocery_category" defaultValue={editingProduct?.groceryCategory} /></label>
                 {allowDietary && <label>Dietary type <select name="dietary_type" defaultValue={editingProduct?.dietaryType ?? ''}>
-                  <option value="">Unspecified</option><option value="veg">Vegetarian</option>
-                  <option value="non_veg">Non-vegetarian</option><option value="egg">Egg</option><option value="vegan">Vegan</option>
+                  <option value="">Unspecified</option><option value="veg">🟢 Vegetarian</option>
+                  <option value="non_veg">🔺 Non-vegetarian</option><option value="egg">🥚 Contains egg</option><option value="vegan">🌿 Vegan</option>
                 </select></label>}
                 <label><input type="checkbox" checked={finite} onChange={(event) => setFinite(event.target.checked)} /> Track stock quantity</label>
                 {finite && <label>Available quantity<input name="quantity" type="number" min={0} max={1000000} required defaultValue={editingProduct?.availableQuantity ?? 0} /></label>}

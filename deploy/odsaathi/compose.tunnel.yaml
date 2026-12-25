@@ -1,0 +1,19 @@
+services:
+  cloudflared:
+    container_name: odsaathi-cloudflared
+    profiles: [tunnel]
+    image: ${CLOUDFLARED_IMAGE:?Set a digest-pinned Cloudflare Tunnel image}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    user: '1000:1000'
+    command: [tunnel, --no-autoupdate, run, --token-file, /run/secrets/tunnel_token]
+    secrets: [tunnel_token]
+    depends_on:
+      nginx:
+        condition: service_healthy
+    networks: [edge]
+    mem_limit: 256m
+
+secrets:
+  tunnel_token:
+    file: ${TUNNEL_TOKEN_FILE:-/opt/odsaathi/secrets/tunnel-token}

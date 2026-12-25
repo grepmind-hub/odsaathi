@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 enum ScreenIllustration {
   discovery(0),
@@ -40,12 +41,13 @@ class ScreenIllustrationCard extends StatelessWidget {
     final column = tile % 3;
     final row = tile ~/ 3;
 
+    final palette = context.odsaathi;
     return Container(
       constraints: BoxConstraints(minHeight: compact ? 94 : 116),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: palette.card,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFD6E4F5)),
+        border: Border.all(color: palette.border),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -77,7 +79,7 @@ class ScreenIllustrationCard extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: const Color(0xFF17243B),
+                              color: palette.textPrimary,
                               fontSize: compact ? 14 : 15,
                               height: 1.15,
                               fontWeight: FontWeight.w800,
@@ -90,7 +92,7 @@ class ScreenIllustrationCard extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: const Color(0xFF58677D),
+                              color: palette.textSecondary,
                               fontSize: compact ? 11 : 12,
                               height: 1.25,
                               fontWeight: FontWeight.w500,

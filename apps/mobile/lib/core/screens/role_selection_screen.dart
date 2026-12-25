@@ -159,9 +159,9 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                   top: 8,
                   left: 8,
                   child: IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_back,
-                      color: Color(0xFF0F172A),
+                      color: context.odsaathi.textPrimary,
                     ),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
@@ -242,21 +242,24 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
 
                     if (_permissionError != null) ...[
                       Material(
-                        color: const Color(0xFFFFF1F2),
+                        color: context.odsaathi.dangerSurface,
                         borderRadius: BorderRadius.circular(12),
                         child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.info_outline,
-                                color: Color(0xFFBE123C),
+                                color: context.odsaathi.danger,
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
                                   _permissionError!,
-                                  style: const TextStyle(fontSize: 12),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: context.odsaathi.textPrimary,
+                                  ),
                                 ),
                               ),
                               TextButton(
@@ -277,100 +280,119 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                       const SizedBox(height: 12),
                     ],
 
-                    // 2x2 Grid of Role Cards
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Top-Left: Customer
-                        Expanded(
-                          child: _buildRoleGridCard(
-                            roleId: 'customer',
-                            title: 'Customer',
-                            subtitle: 'Discover shops, order food & grocery, and book services.',
-                            imageAsset: 'assets/icons/roles/customer.png',
-                            buttonBgColor: const Color(0xFFE8F7EE),
-                            buttonBorderColor: const Color(0xFF86EFAC),
-                            buttonTextColor: const Color(0xFF15803D),
-                            enabled:
-                                !_checkingPermissions &&
-                                user != null &&
-                                _canUseRole(user, 'customer'),
+                    // Role Cards Grid (aligned equal-height rows; Admin shown only for approved admin accounts)
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Top-Left: Customer
+                          Expanded(
+                            child: _buildRoleGridCard(
+                              roleId: 'customer',
+                              title: 'Customer',
+                              subtitle: 'Discover shops, order food & grocery, and book services.',
+                              imageAsset: 'assets/icons/roles/customer.png',
+                              buttonBgColor: const Color(0xFFE8F7EE),
+                              buttonBorderColor: const Color(0xFF86EFAC),
+                              buttonTextColor: const Color(0xFF15803D),
+                              enabled:
+                                  !_checkingPermissions &&
+                                  user != null &&
+                                  _canUseRole(user, 'customer'),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
+                          const SizedBox(width: 12),
 
-                        // Top-Right: Merchant
-                        Expanded(
-                          child: _buildRoleGridCard(
-                            roleId: 'merchant',
-                            title: 'Merchant',
-                            subtitle: 'List your business, manage orders, services and customers.',
-                            imageAsset: 'assets/icons/roles/merchant.png',
-                            buttonBgColor: const Color(0xFFFEF3C7),
-                            buttonBorderColor: const Color(0xFFFDE68A),
-                            buttonTextColor: const Color(0xFFB45309),
-                            enabled: !_checkingPermissions && user != null,
-                            onCustomTap: (user != null && !_canUseRole(user, 'merchant'))
-                                ? () async {
-                                    await Navigator.of(context).push(
-                                      MaterialPageRoute<void>(
-                                        builder: (_) => const MerchantRegistrationScreen(),
-                                      ),
-                                    );
-                                    if (mounted) _refreshPermissions();
-                                  }
-                                : null,
+                          // Top-Right: Merchant
+                          Expanded(
+                            child: _buildRoleGridCard(
+                              roleId: 'merchant',
+                              title: 'Merchant',
+                              subtitle: 'List your business, manage orders, services and customers.',
+                              imageAsset: 'assets/icons/roles/merchant.png',
+                              buttonBgColor: const Color(0xFFFEF3C7),
+                              buttonBorderColor: const Color(0xFFFDE68A),
+                              buttonTextColor: const Color(0xFFB45309),
+                              enabled: !_checkingPermissions && user != null,
+                              onCustomTap: (user != null && !_canUseRole(user, 'merchant'))
+                                  ? () async {
+                                      await Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) => const MerchantRegistrationScreen(),
+                                        ),
+                                      );
+                                      if (mounted) _refreshPermissions();
+                                    }
+                                  : null,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 12),
 
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Bottom-Left: Rider
-                        Expanded(
-                          child: _buildRoleGridCard(
-                            roleId: 'rider',
-                            title: 'Rider',
-                            subtitle: 'Pick orders, deliver to customers and earn with OdSaathi.',
-                            imageAsset: 'assets/icons/roles/rider.png',
-                            buttonBgColor: const Color(0xFFE0F2FE),
-                            buttonBorderColor: const Color(0xFFBAE6FD),
-                            buttonTextColor: const Color(0xFF0284C7),
-                            statusBadge: _checkingPermissions
-                                ? 'Checking authorization'
-                                : user?.riderStatus == 'approved'
-                                ? 'Approved rider'
-                                : user?.riderStatus == null
-                                ? 'Application required'
-                                : 'Application: ${user!.riderStatus}',
-                            enabled:
-                                !_checkingPermissions &&
-                                user != null &&
-                                _canUseRole(user, 'rider'),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
+                    Builder(
+                      builder: (context) {
+                        final showAdmin =
+                            !_checkingPermissions &&
+                            user != null &&
+                            _canUseRole(user, 'admin');
+                        final riderCard = _buildRoleGridCard(
+                          roleId: 'rider',
+                          title: 'Rider',
+                          subtitle: 'Pick orders, deliver to customers and earn with OdSaathi.',
+                          imageAsset: 'assets/icons/roles/rider.png',
+                          buttonBgColor: const Color(0xFFE0F2FE),
+                          buttonBorderColor: const Color(0xFFBAE6FD),
+                          buttonTextColor: const Color(0xFF0284C7),
+                          statusBadge: _checkingPermissions
+                              ? 'Checking authorization'
+                              : user?.riderStatus == 'approved'
+                              ? 'Approved rider'
+                              : user?.riderStatus == null
+                              ? 'Application required'
+                              : 'Application: ${user!.riderStatus}',
+                          enabled:
+                              !_checkingPermissions &&
+                              user != null &&
+                              _canUseRole(user, 'rider'),
+                        );
 
-                        // Bottom-Right: Admin
-                        Expanded(
-                          child: _buildRoleGridCard(
-                            roleId: 'admin',
-                            title: 'Admin',
-                            subtitle: 'Manage the platform, users, listings and operations.',
-                            imageAsset: 'assets/icons/roles/admin.png',
-                            buttonBgColor: const Color(0xFFF3E8FF),
-                            buttonBorderColor: const Color(0xFFE9D5FF),
-                            buttonTextColor: const Color(0xFF7E22CE),
-                            enabled:
-                                !_checkingPermissions &&
-                                user != null &&
-                                _canUseRole(user, 'admin'),
+                        if (!showAdmin) {
+                          return IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const Spacer(flex: 1),
+                                Expanded(flex: 2, child: riderCard),
+                                const Spacer(flex: 1),
+                              ],
+                            ),
+                          );
+                        }
+
+                        return IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(child: riderCard),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _buildRoleGridCard(
+                                  roleId: 'admin',
+                                  title: 'Admin',
+                                  subtitle: 'Manage the platform, users, listings and operations.',
+                                  imageAsset: 'assets/icons/roles/admin.png',
+                                  buttonBgColor: const Color(0xFFF3E8FF),
+                                  buttonBorderColor: const Color(0xFFE9D5FF),
+                                  buttonTextColor: const Color(0xFF7E22CE),
+                                  enabled: true,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
+                        );
+                      },
                     ),
 
                     if (user?.riderStatus != 'approved') ...[
@@ -386,19 +408,23 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                                         const RiderApplicationScreen(),
                                   ),
                                 ),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.assignment_ind_outlined,
                             size: 16,
-                            color: Color(0xFFB45309),
+                            color: context.odsaathi.isDark
+                                ? const Color(0xFFFBBF24)
+                                : const Color(0xFFB45309),
                           ),
                           label: Text(
                             user?.riderStatus == null
                                 ? 'Apply to become a rider'
                                 : 'View rider application',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 13,
-                              color: Color(0xFFB45309),
+                              color: context.odsaathi.isDark
+                                  ? const Color(0xFFFBBF24)
+                                  : const Color(0xFFB45309),
                             ),
                           ),
                         ),
@@ -470,20 +496,31 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
     VoidCallback? onCustomTap,
   }) {
     final isSelected = _selectedRole == roleId;
+    final palette = context.odsaathi;
+    final isDark = palette.isDark;
+    final effectiveTextColor = isDark
+        ? Color.lerp(buttonTextColor, Colors.white, 0.48)!
+        : buttonTextColor;
+    final effectivePillBg = isDark
+        ? buttonTextColor.withValues(alpha: 0.22)
+        : buttonBgColor;
+    final effectivePillBorder = isDark
+        ? effectiveTextColor.withValues(alpha: 0.45)
+        : buttonBorderColor;
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: palette.card,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: isSelected ? buttonTextColor : const Color(0xFFF1F5F9),
+          color: isSelected ? effectiveTextColor : palette.border,
           width: isSelected ? 2.0 : 1.0,
         ),
         boxShadow: [
           BoxShadow(
             color: isSelected
-                ? buttonTextColor.withValues(alpha: 0.16)
-                : Colors.black.withValues(alpha: 0.05),
+                ? effectiveTextColor.withValues(alpha: 0.18)
+                : Colors.black.withValues(alpha: isDark ? 0.28 : 0.05),
             blurRadius: isSelected ? 14 : 10,
             offset: const Offset(0, 4),
           ),
@@ -504,51 +541,55 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
           child: Padding(
             padding: const EdgeInsets.fromLTRB(10, 16, 10, 14),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // 3D Role Character Illustration
-                Image.asset(imageAsset, height: 85, fit: BoxFit.contain),
-                const SizedBox(height: 8),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // 3D Role Character Illustration
+                    Image.asset(imageAsset, height: 80, fit: BoxFit.contain),
+                    const SizedBox(height: 8),
 
-                // Role Title
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F172A),
-                    letterSpacing: -0.2,
-                  ),
-                ),
-                const SizedBox(height: 4),
-
-                // Subtitle
-                Text(
-                  subtitle,
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Color(0xFF64748B),
-                    height: 1.25,
-                  ),
-                ),
-                if (statusBadge != null) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    statusBadge,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: enabled
-                          ? const Color(0xFF008C95)
-                          : const Color(0xFFB45309),
+                    // Role Title
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: palette.textPrimary,
+                        letterSpacing: -0.2,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+
+                    // Subtitle
+                    Text(
+                      subtitle,
+                      textAlign: TextAlign.center,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: palette.textSecondary,
+                        height: 1.25,
+                      ),
+                    ),
+                    if (statusBadge != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        statusBadge,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: enabled ? palette.accent : palette.warning,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
                 const SizedBox(height: 12),
 
                 // Pill Action Button
@@ -559,9 +600,9 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                     horizontal: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: buttonBgColor,
+                    color: effectivePillBg,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: buttonBorderColor, width: 1.2),
+                    border: Border.all(color: effectivePillBorder, width: 1.2),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -574,7 +615,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: buttonTextColor,
+                            color: effectiveTextColor,
                           ),
                         ),
                       ),
@@ -582,7 +623,7 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                       Icon(
                         Icons.arrow_forward_rounded,
                         size: 13,
-                        color: buttonTextColor,
+                        color: effectiveTextColor,
                       ),
                     ],
                   ),

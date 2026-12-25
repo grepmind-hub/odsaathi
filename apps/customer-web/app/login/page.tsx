@@ -202,7 +202,7 @@ export default function LoginPage() {
       });
       envelopeData<Record<string, unknown>>(res as never);
       setAuthToken();
-      toast(t('Signed in to OdSaathi!', 'ଆବଶ୍ୟକରେ ସ୍ୱାଗତ!'), 'success');
+      toast(t('Signed in to OdSaathi!', 'ଓଡ଼ିସାଥୀରେ ସ୍ୱାଗତ!'), 'success');
       router.push('/profile');
       router.refresh();
     } catch (err) {
@@ -253,7 +253,7 @@ export default function LoginPage() {
           <h1 className="mt-3 text-xl font-extrabold tracking-tight">
             {step === 'otp'
               ? t('Verify OTP', 'OTP ଯାଞ୍ଚ କରନ୍ତୁ')
-              : t('Sign in to OdSaathi', 'ଓଡ଼ସାଥୀରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ')}
+              : t('Sign in to OdSaathi', 'ଓଡ଼ିସାଥୀରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ')}
           </h1>
           <p className="mt-1 text-xs text-teal-100/90">
             {!serviceabilityVerified

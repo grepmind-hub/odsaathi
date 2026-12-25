@@ -15,8 +15,31 @@ const dietaryLabels: Record<MerchantDietaryType | '', string> = {
   '': 'Not specified', veg: 'Vegetarian', non_veg: 'Non-vegetarian', egg: 'Contains egg', vegan: 'Vegan',
 };
 
+function DietaryIcon({ type }: { type?: string }) {
+  const color = type === 'veg' ? '#16A34A' : type === 'vegan' ? '#15803D' : type === 'egg' ? '#D97706' : type === 'non_veg' ? '#DC2626' : '';
+  if (!color) return null;
+  const label = dietaryLabels[(type as MerchantDietaryType) ?? ''] || '';
+  return <span className="inline-flex items-center gap-1" title={label}>
+    <svg width={14} height={14} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0">
+      <rect x="1.5" y="1.5" width="17" height="17" rx="3.5" stroke={color} strokeWidth="2" />
+      {type === 'non_veg' ? <polygon points="10,5.2 15,14.2 5,14.2" fill={color} />
+        : type === 'egg' ? <ellipse cx="10" cy="10" rx="4" ry="5.2" fill={color} />
+        : type === 'vegan' ? <path d="M5.5 14C5.2 8.2 9.2 5.4 14.6 5.4C14.6 10.8 11.8 14.6 5.5 14Z" fill={color} />
+        : <circle cx="10" cy="10" r="4.5" fill={color} />}
+    </svg>
+    <span>{label}</span>
+  </span>;
+}
+
 const input = 'mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm';
 const secondary = 'rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold disabled:opacity-50';
+
+function resolveProductImageSrc(url?: string): string | undefined {
+  const raw = (url ?? '').trim();
+  if (!raw) return undefined;
+  if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/api/')) return raw;
+  return `/api/v1/media/${raw.replace(/^\/+/, '')}`;
+}
 
 export function MerchantProductCatalog({ businessId, category, onCatalogSaved }: { businessId: string; category?: string; onCatalogSaved: () => void }) {
   const allowPacks = ['grocery', 'supermarket', 'kirana'].includes(category ?? '');
@@ -97,12 +120,19 @@ export function MerchantProductCatalog({ businessId, category, onCatalogSaved }:
           <th scope="col" className="p-3">Visibility</th>
           <th scope="col" className="p-3">Action</th>
         </tr></thead>
-        <tbody className="divide-y divide-slate-200">{page.data.map((product) => <tr key={product.id}>
+        <tbody className="divide-y divide-slate-200">{page.data.map((product) => {
+          const thumb = resolveProductImageSrc(product.image_url);
+          return <tr key={product.id}>
           <th scope="row" className="p-3 font-medium">
-            {product.name}
-            {product.product_code && <span className="block text-xs text-slate-600">{product.product_code}</span>}
-            {product.hsn_code ? <span className="block text-xs text-slate-600">HSN {product.hsn_code}</span> : <span className="block text-xs font-medium text-amber-700">HSN missing</span>}
-            {isFood && <span className="block text-xs text-slate-600">{dietaryLabels[product.dietary_type ?? '']}</span>}
+            <div className="flex items-start gap-3">
+              {thumb && <Image src={thumb} alt={product.name} width={40} height={40} unoptimized className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover" />}
+              <div>
+                {product.name}
+                {product.product_code && <span className="block text-xs text-slate-600">{product.product_code}</span>}
+                {product.hsn_code ? <span className="block text-xs text-slate-600">HSN {product.hsn_code}</span> : <span className="block text-xs font-medium text-amber-700">HSN missing</span>}
+                {isFood && <span className="block text-xs text-slate-600">{product.dietary_type ? <DietaryIcon type={product.dietary_type} /> : dietaryLabels['']}</span>}
+              </div>
+            </div>
           </th>
           <td className="whitespace-nowrap p-3">{product.price === null ? '—' : new Intl.NumberFormat('en-IN', {
             style: 'currency', currency: product.currency,
@@ -111,7 +141,8 @@ export function MerchantProductCatalog({ businessId, category, onCatalogSaved }:
           <td className="p-3">{product.is_published ? 'Published' : 'Hidden'}</td>
           <td className="p-3"><button type="button" disabled={adding || !!editing} aria-label={`Edit ${product.name}`}
             onClick={() => { setSavedMessage(''); setEditing(product); }} className={secondary}>Edit</button></td>
-        </tr>)}</tbody>
+        </tr>;
+        })}</tbody>
       </table>
     </div>}
     {page && (offset > 0 || page.meta.has_more === true) && <div className="flex justify-end gap-2">
@@ -210,7 +241,7 @@ function ProductEditor({ businessId, allowPacks, isFood, product, onSaved, onCan
           creation.current = {
             key: creation.current?.key ?? crypto.randomUUID(),
             data: {
-              name, description, price, mrp, ...(unitLabel && { unit_label: unitLabel }), ...(gstBps != null && { gst_rate_bps: gstBps }),
+              name, description, price,
               inventory_mode: inventoryMode, is_published: published,
               image_url: photo ? uploadedPhoto.current?.url : undefined,
               packs: packPayload,
@@ -232,6 +263,19 @@ function ProductEditor({ businessId, allowPacks, isFood, product, onSaved, onCan
         onSaved(created);
         return;
       }
+      let nextImageUrl: string | undefined;
+      if (photo && uploadedPhoto.current?.file !== photo.file) {
+        try {
+          uploadedPhoto.current = { file: photo.file, url: await uploadMerchantProductImage(businessId, photo.file) };
+          nextImageUrl = uploadedPhoto.current.url;
+        } catch (failure) {
+          const message = isAxiosError(failure) ? failure.response?.data?.error?.message : undefined;
+          setError(typeof message === 'string' ? message : 'The image upload did not complete. Try uploading it again.');
+          return;
+        }
+      } else if (photo) {
+        nextImageUrl = uploadedPhoto.current?.url;
+      }
       const updated = await updateAdminMerchantProduct(businessId, product.id, {
         updated_at: product.updated_at,
         packs: packPayload,
@@ -240,9 +284,7 @@ function ProductEditor({ businessId, allowPacks, isFood, product, onSaved, onCan
         ...(name !== product.name && { name }),
         ...(description !== product.description && { description }),
         ...(price !== undefined && price !== product.price && { price }),
-        ...(mrp !== (product.mrp ?? null) && { mrp }),
-        ...(unitLabel !== (product.unit_label ?? '') && { unit_label: unitLabel }),
-        ...(gstBps !== (product.gst_rate_bps ?? null) && { gst_rate_bps: gstBps }),
+        ...(nextImageUrl !== undefined && { image_url: nextImageUrl }),
         ...(!tracked && stock !== product.stock_status && { stock_status: stock }),
         ...(tracked && quantity !== product.available_quantity && { available_quantity: quantity }),
         ...(published !== product.is_published && { is_published: published }),
@@ -288,7 +330,7 @@ function ProductEditor({ businessId, allowPacks, isFood, product, onSaved, onCan
           {Object.entries(dietaryLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </label>}
-      {!product && <div className="space-y-2">
+      <div className="space-y-2">
         <label htmlFor="merchant-product-photo" className="block text-sm font-medium">Product image</label>
         <input id="merchant-product-photo" type="file" accept="image/jpeg,image/png,image/webp"
           onChange={(event) => { selectPhoto(event.target.files?.[0]); event.target.value = ''; }}
@@ -298,12 +340,15 @@ function ProductEditor({ businessId, allowPacks, isFood, product, onSaved, onCan
           <p role="alert" className="text-sm text-rose-800">{photoError}</p>
           <button type="button" onClick={() => selectPhoto()} className={secondary}>Clear image selection</button>
         </div>}
-        {photo && <div className="flex flex-wrap items-center gap-3">
+        {photo ? <div className="flex flex-wrap items-center gap-3">
           <Image src={photo.preview} alt="Selected product image" width={96} height={96} unoptimized className="h-24 w-24 rounded-lg object-cover" />
           <span className="max-w-[12rem] break-words text-sm">{photo.file.name}</span>
           <button type="button" onClick={() => selectPhoto()} className={secondary}>Remove image</button>
+        </div> : resolveProductImageSrc(product?.image_url) && <div className="flex flex-wrap items-center gap-3">
+          <Image src={resolveProductImageSrc(product?.image_url)!} alt={product?.name ?? 'Product image'} width={96} height={96} unoptimized className="h-24 w-24 rounded-lg border border-slate-200 object-cover" />
+          <span className="text-xs text-slate-600">Current uploaded image</span>
         </div>}
-      </div>}
+      </div>
       {!product && <div>
         <label htmlFor="product-inventory-mode" className="block text-sm font-medium">Inventory tracking</label>
         <select id="product-inventory-mode" value={inventoryMode}

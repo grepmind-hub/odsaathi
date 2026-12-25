@@ -3,6 +3,9 @@ class AppConstants {
   AppConstants._();
 
   static const String appName = 'OdSaathi';
+  static const String appNameOr = 'ଓଡ଼ିସାଥୀ';
+  static String localizedAppName(String localeCode) =>
+      localeCode == 'or' ? appNameOr : appName;
   static const String appVersion = '1.0.0';
 
   // API base URL. Configure via --dart-define=API_BASE_URL=http://...

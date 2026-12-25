@@ -547,11 +547,19 @@ export async function getAdmins(): Promise<AdminUser[]> {
   return res.data.data ?? [];
 }
 
-export async function addAdmin(phone_e164: string, display_name?: string): Promise<AdminUser> {
-  const res = await api.post<{ data: AdminUser }>('/admin/admins', {
+export async function addAdmin(
+  phone_e164: string,
+  display_name?: string,
+  email?: string,
+  password?: string,
+): Promise<AdminUser> {
+  const payload: Record<string, string> = {
     phone_e164,
     display_name: display_name || 'Platform Admin',
-  });
+  };
+  if (email?.trim()) payload.email = email.trim();
+  if (password) payload.password = password;
+  const res = await api.post<{ data: AdminUser }>('/admin/admins', payload);
   return res.data.data;
 }
 

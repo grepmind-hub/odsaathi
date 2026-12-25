@@ -30,7 +30,7 @@ interface FieldExecutiveRow {
 interface AdminUsersViewProps {
   admins: AdminUser[];
   canManageRoles: boolean;
-  onAddAdmin: (phone: string, name: string) => Promise<void>;
+  onAddAdmin: (phone: string, name: string, email?: string, password?: string) => Promise<void>;
   onRevokeAdmin: (userId: string) => Promise<void>;
 }
 
@@ -43,6 +43,8 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = ({
   const [showAddModal, setShowAddModal] = useState(false);
   const [phone, setPhone] = useState('+91 ');
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
   const [fieldExecutives, setFieldExecutives] = useState<FieldExecutiveRow[]>([]);
@@ -117,12 +119,19 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = ({
       return;
     }
 
+    if (password && password.length < 8) {
+      alert('Password must be at least 8 characters.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      await onAddAdmin(cleanPhone, name.trim());
+      await onAddAdmin(cleanPhone, name.trim(), email.trim() || undefined, password || undefined);
       setShowAddModal(false);
       setPhone('+91 ');
       setName('');
+      setEmail('');
+      setPassword('');
     } catch {
       alert('Failed to add platform administrator.');
     } finally {
@@ -410,8 +419,36 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = ({
                   className="w-full rounded-xl border border-[#D0D5DD] px-3.5 py-2 text-xs font-mono text-[#172033] focus:outline-none focus:ring-1 focus:ring-[#2457D6]"
                 />
                 <p className="text-[10px] text-[#667085] mt-1">
-                  The admin will use this mobile number to log in via secure passwordless Phone OTP.
+                  Supports both Phone OTP and Email/Mobile + Password login.
                 </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-semibold text-[#344054] block mb-1">
+                    Email (optional, for password login):
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ops.lead@odsaathi.com"
+                    className="w-full rounded-xl border border-[#D0D5DD] px-3.5 py-2 text-xs text-[#172033] focus:outline-none focus:ring-1 focus:ring-[#2457D6]"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-[#344054] block mb-1">
+                    Password (optional, min 8 chars):
+                  </label>
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Min 8 characters"
+                    minLength={8}
+                    className="w-full rounded-xl border border-[#D0D5DD] px-3.5 py-2 text-xs text-[#172033] focus:outline-none focus:ring-1 focus:ring-[#2457D6]"
+                  />
+                </div>
               </div>
 
               <div className="rounded-xl border border-[#E4E7EC] bg-[#F7F8FA] p-3 text-xs text-[#475467]">

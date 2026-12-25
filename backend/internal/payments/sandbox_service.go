@@ -69,6 +69,7 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 		return
 	}
 
+	providerName := s.provider.Name()
 	var attempt paymentAttempt
 	replay := false
 	err = s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
@@ -76,8 +77,8 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 		if err := tx.QueryRowxContext(r.Context(), `SELECT sandbox_payment_enabled,payment_attempt_creation_enabled,upi_enabled,real_money_enabled FROM financial_feature_config WHERE singleton=true FOR SHARE`).Scan(&sandboxEnabled, &attemptEnabled, &upiEnabled, &realMoney); err != nil {
 			return err
 		}
-		isSandbox := s.provider.Name() == sandboxProviderName
-		isLive := s.provider.Name() == providerRazorpay || s.provider.Name() == providerCashfree
+		isSandbox := providerName == sandboxProviderName
+		isLive := providerName == providerRazorpay || providerName == providerCashfree
 		if isSandbox && (!sandboxEnabled || !attemptEnabled || upiEnabled || realMoney) {
 			return &apiFailure{503, "SANDBOX_PROVIDER_DISABLED", "Sandbox payment sessions are disabled."}
 		}
@@ -103,7 +104,10 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 		if orderStatus == "cancelled" || orderStatus == "returned" || orderStatus == "delivered" || orderStatus == "completed" || payStatus == "paid" {
 			return &apiFailure{409, "PAYMENT_NOT_ELIGIBLE", "This order is not eligible for a new payment attempt."}
 		}
-		providerKey := "sandbox-" + key.String()
+		providerKey := providerName + "-" + key.String()
+		if isSandbox {
+			providerKey = "sandbox-" + key.String()
+		}
 		var priorOrder string
 		err := tx.QueryRowxContext(r.Context(), `SELECT a.id::text,a.payment_intent_id::text,i.order_id::text,a.provider,COALESCE(a.provider_reference,''),a.amount_minor,a.currency,a.status,COALESCE(a.expires_at,now()+interval '5 minutes') FROM payment_attempts a JOIN payment_intents i ON i.id=a.payment_intent_id WHERE a.provider_idempotency_key=$1 FOR UPDATE OF a,i`, providerKey).Scan(&attempt.ID, &attempt.IntentID, &priorOrder, &attempt.Provider, &attempt.ProviderReference, &attempt.AmountMinor, &attempt.Currency, &attempt.Status, &attempt.ExpiresAt)
 		if err == nil {
@@ -131,16 +135,16 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 		attempt.ID = uuid.NewString()
 		attempt.IntentID = intentID
 		attempt.OrderID = orderID.String()
-		attempt.Provider = sandboxProviderName
+		attempt.Provider = providerName
 		attempt.AmountMinor = amount
 		attempt.Currency = currency
 		attempt.Status = "initialized"
 		attempt.ExpiresAt = time.Now().UTC().Add(5 * time.Minute)
-		_, err = tx.ExecContext(r.Context(), `INSERT INTO payment_attempts(id,payment_intent_id,attempt_number,provider,amount_minor,currency,status,provider_idempotency_key,expires_at) VALUES($1,$2,$3,$4,$5,$6,'initialized',$7,$8)`, attempt.ID, intentID, next, sandboxProviderName, amount, currency, providerKey, attempt.ExpiresAt)
+		_, err = tx.ExecContext(r.Context(), `INSERT INTO payment_attempts(id,payment_intent_id,attempt_number,provider,amount_minor,currency,status,provider_idempotency_key,expires_at) VALUES($1,$2,$3,$4,$5,$6,'initialized',$7,$8)`, attempt.ID, intentID, next, providerName, amount, currency, providerKey, attempt.ExpiresAt)
 		return err
 	})
 	if err != nil {
-		writeServiceError(w, err, "Sandbox payment session could not be created.")
+		writeServiceError(w, err, "Payment session could not be created.")
 		return
 	}
 	if replay && (attempt.Status == "succeeded" || attempt.Status == "failed" || attempt.Status == "expired") {
@@ -148,16 +152,20 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 		_ = s.db.GetContext(r.Context(), &currentPayment, `SELECT payment_status FROM customer_orders WHERE id=$1 AND customer_user_id=$2`, attempt.OrderID, userID)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"attempt_id": attempt.ID, "payment_intent_id": attempt.IntentID, "provider": sandboxProviderName, "amount_minor": attempt.AmountMinor, "currency": attempt.Currency, "status": attempt.Status, "payment_status": currentPayment, "session_available": false}, "meta": map[string]bool{"idempotent_replay": true}})
+		_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"attempt_id": attempt.ID, "payment_intent_id": attempt.IntentID, "provider": attempt.Provider, "amount_minor": attempt.AmountMinor, "currency": attempt.Currency, "status": attempt.Status, "payment_status": currentPayment, "session_available": false}, "meta": map[string]bool{"idempotent_replay": true}})
 		return
 	}
-	session, providerErr := s.provider.CreateSession(r.Context(), CreateSessionRequest{OrderID: attempt.OrderID, IntentID: attempt.IntentID, IdempotencyKey: "sandbox-" + key.String(), Currency: attempt.Currency, AmountMinor: attempt.AmountMinor, ExpiresAt: attempt.ExpiresAt})
+	providerKey := providerName + "-" + key.String()
+	if providerName == sandboxProviderName {
+		providerKey = "sandbox-" + key.String()
+	}
+	session, providerErr := s.provider.CreateSession(r.Context(), CreateSessionRequest{OrderID: attempt.OrderID, IntentID: attempt.IntentID, IdempotencyKey: providerKey, Currency: attempt.Currency, AmountMinor: attempt.AmountMinor, ExpiresAt: attempt.ExpiresAt})
 	if providerErr != nil {
 		_ = s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
 			_, e := tx.ExecContext(r.Context(), `UPDATE payment_attempts SET status='reconciliation_required',updated_at=clock_timestamp() WHERE id=$1 AND status='initialized'`, attempt.ID)
 			return e
 		})
-		writeFailure(w, 503, "PAYMENT_PROVIDER_UNAVAILABLE", "Sandbox provider did not return a confirmed session; retry with the same key.")
+		writeFailure(w, 503, "PAYMENT_PROVIDER_UNAVAILABLE", "Payment provider did not return a confirmed session; retry with the same key.")
 		return
 	}
 	err = s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
@@ -173,7 +181,7 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 		return e
 	})
 	if err != nil {
-		writeFailure(w, 500, "INTERNAL_ERROR", "Sandbox session result could not be persisted.")
+		writeFailure(w, 500, "INTERNAL_ERROR", "Payment session result could not be persisted.")
 		return
 	}
 	status := http.StatusCreated
@@ -182,19 +190,23 @@ func (s *Service) CreateSandboxSession(w http.ResponseWriter, r *http.Request, u
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"attempt_id": attempt.ID, "payment_intent_id": attempt.IntentID, "provider": sandboxProviderName, "provider_reference": session.Reference, "launch_uri": session.LaunchURL, "amount_minor": attempt.AmountMinor, "currency": attempt.Currency, "status": "pending", "expires_at": session.ExpiresAt.UTC()}, "meta": map[string]bool{"idempotent_replay": replay}})
+	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"attempt_id": attempt.ID, "payment_intent_id": attempt.IntentID, "provider": providerName, "provider_reference": session.Reference, "launch_uri": session.LaunchURL, "amount_minor": attempt.AmountMinor, "currency": attempt.Currency, "status": "pending", "expires_at": session.ExpiresAt.UTC()}, "meta": map[string]bool{"idempotent_replay": replay}})
 }
 
 func (s *Service) ReceiveSandboxWebhook(w http.ResponseWriter, r *http.Request) {
-	if s.provider == nil || s.provider.Name() != sandboxProviderName {
-		writeFailure(w, 503, "SANDBOX_PROVIDER_DISABLED", "Sandbox webhook processing is disabled.")
+	if s.provider == nil || s.provider.Name() == "unconfigured" {
+		writeFailure(w, 503, "PAYMENT_PROVIDER_DISABLED", "Payment webhook processing is disabled.")
 		return
 	}
-	if r.PathValue("provider") != sandboxProviderName {
+	if r.PathValue("provider") != s.provider.Name() {
 		writeFailure(w, 404, "PROVIDER_NOT_FOUND", "Provider is not allowlisted.")
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, 16*1024)
+	maxBytes := int64(maxWebhookPayloadBytes)
+	if s.provider.Name() == sandboxProviderName {
+		maxBytes = 16 * 1024
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, maxBytes)
 	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		writeFailure(w, 413, "WEBHOOK_TOO_LARGE", "Webhook body is invalid or too large.")
@@ -456,9 +468,13 @@ func postSandboxCapture(ctx context.Context, tx *sqlx.Tx, a paymentAttempt, even
 		return "", err
 	}
 	if clearing == "" || receipts == "" {
-		return "", errors.New("sandbox payment ledger account mapping is incomplete")
+		return "", errors.New("payment ledger account mapping is incomplete")
 	}
-	j, err := financialledger.PostSandboxPaymentJournalTx(ctx, tx, financialledger.PostInput{Currency: event.Currency, SourceType: "sandbox_payment_capture", SourceID: a.ID, SourceEvent: "verified_capture", IdempotencyKey: "sandbox-capture-" + a.ID, Description: "Verified synthetic sandbox payment capture", Lines: []financialledger.Line{{AccountID: clearing, Side: "debit", Amount: event.AmountMinor, Memo: "Sandbox provider receivable"}, {AccountID: receipts, Side: "credit", Amount: event.AmountMinor, Memo: "Unapplied customer receipt"}}})
+	if a.Provider == sandboxProviderName || a.Provider == "abashyaka_sandbox" || a.Provider == "grepmind_sandbox" {
+		j, err := financialledger.PostSandboxPaymentJournalTx(ctx, tx, financialledger.PostInput{Currency: event.Currency, SourceType: "sandbox_payment_capture", SourceID: a.ID, SourceEvent: "verified_capture", IdempotencyKey: "sandbox-capture-" + a.ID, Description: "Verified synthetic sandbox payment capture", Lines: []financialledger.Line{{AccountID: clearing, Side: "debit", Amount: event.AmountMinor, Memo: "Sandbox provider receivable"}, {AccountID: receipts, Side: "credit", Amount: event.AmountMinor, Memo: "Unapplied customer receipt"}}})
+		return j.ID, err
+	}
+	j, err := financialledger.PostLivePaymentJournalTx(ctx, tx, financialledger.PostInput{Currency: event.Currency, SourceType: "live_payment_capture", SourceID: a.ID, SourceEvent: "verified_capture", IdempotencyKey: "live-capture-" + a.ID, Description: "Verified live payment capture (" + a.Provider + ")", Lines: []financialledger.Line{{AccountID: clearing, Side: "debit", Amount: event.AmountMinor, Memo: "Live provider receivable"}, {AccountID: receipts, Side: "credit", Amount: event.AmountMinor, Memo: "Unapplied customer receipt"}}})
 	return j.ID, err
 }
 
@@ -500,10 +516,11 @@ func (s *Service) VerifySandboxReconciliation(ctx context.Context, attemptID str
 }
 
 func (s *Service) ReconcileSandboxPayment(w http.ResponseWriter, r *http.Request, userID string) {
-	if s.provider == nil || s.provider.Name() != sandboxProviderName {
-		writeFailure(w, 503, "SANDBOX_PROVIDER_DISABLED", "Sandbox reconciliation is unavailable.")
+	if s.provider == nil || s.provider.Name() == "unconfigured" {
+		writeFailure(w, 503, "PAYMENT_PROVIDER_DISABLED", "Payment reconciliation is unavailable.")
 		return
 	}
+	providerName := s.provider.Name()
 	attemptID, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {
 		writeFailure(w, 400, "VALIDATION_ERROR", "A valid payment attempt ID is required.")
@@ -514,24 +531,29 @@ func (s *Service) ReconcileSandboxPayment(w http.ResponseWriter, r *http.Request
 		return
 	}
 	var a paymentAttempt
-	err = s.db.QueryRowxContext(r.Context(), `SELECT a.id::text,a.payment_intent_id::text,i.order_id::text,a.provider,a.provider_reference,a.amount_minor,a.currency,a.status,COALESCE(a.expires_at,now()) FROM payment_attempts a JOIN payment_intents i ON i.id=a.payment_intent_id WHERE a.id=$1 AND a.provider=$2`, attemptID.String(), sandboxProviderName).Scan(&a.ID, &a.IntentID, &a.OrderID, &a.Provider, &a.ProviderReference, &a.AmountMinor, &a.Currency, &a.Status, &a.ExpiresAt)
+	err = s.db.QueryRowxContext(r.Context(), `SELECT a.id::text,a.payment_intent_id::text,i.order_id::text,a.provider,a.provider_reference,a.amount_minor,a.currency,a.status,COALESCE(a.expires_at,now()) FROM payment_attempts a JOIN payment_intents i ON i.id=a.payment_intent_id WHERE a.id=$1 AND a.provider=$2`, attemptID.String(), providerName).Scan(&a.ID, &a.IntentID, &a.OrderID, &a.Provider, &a.ProviderReference, &a.AmountMinor, &a.Currency, &a.Status, &a.ExpiresAt)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeFailure(w, 404, "PAYMENT_ATTEMPT_NOT_FOUND", "Sandbox payment attempt was not found.")
+		writeFailure(w, 404, "PAYMENT_ATTEMPT_NOT_FOUND", "Payment attempt was not found.")
 		return
 	}
 	if err != nil {
 		writeFailure(w, 500, "INTERNAL_ERROR", "Payment attempt could not be loaded.")
 		return
 	}
-	var sandboxEnabled bool
-	if err = s.db.GetContext(r.Context(), &sandboxEnabled, `SELECT sandbox_payment_enabled AND NOT upi_enabled AND NOT real_money_enabled FROM financial_feature_config WHERE singleton=true`); err != nil || !sandboxEnabled {
-		writeFailure(w, 503, "SANDBOX_PROVIDER_DISABLED", "Sandbox reconciliation is disabled.")
+	var providerEnabled bool
+	if providerName == sandboxProviderName {
+		err = s.db.GetContext(r.Context(), &providerEnabled, `SELECT sandbox_payment_enabled AND NOT upi_enabled AND NOT real_money_enabled FROM financial_feature_config WHERE singleton=true`)
+	} else {
+		err = s.db.GetContext(r.Context(), &providerEnabled, `SELECT upi_enabled AND real_money_enabled AND NOT sandbox_payment_enabled FROM financial_feature_config WHERE singleton=true`)
+	}
+	if err != nil || !providerEnabled {
+		writeFailure(w, 503, "PAYMENT_PROVIDER_DISABLED", "Payment reconciliation is disabled.")
 		return
 	}
 	providerPayment, fetchErr := s.provider.FetchPayment(r.Context(), a.ProviderReference)
 	if fetchErr != nil {
 		_ = s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
-			_, e := tx.ExecContext(r.Context(), `INSERT INTO payment_reconciliation_events(payment_attempt_id,provider,outcome,details,actor_user_id) VALUES($1,$2,'unknown_reference','Sandbox provider has no matching reference',$3)`, a.ID, sandboxProviderName, userID)
+			_, e := tx.ExecContext(r.Context(), `INSERT INTO payment_reconciliation_events(payment_attempt_id,provider,outcome,details,actor_user_id) VALUES($1,$2,'unknown_reference','Provider has no matching reference',$3)`, a.ID, providerName, userID)
 			return e
 		})
 		writeFailure(w, 404, "PAYMENT_RECONCILIATION_REQUIRED", "Provider reference is unknown; exception recorded.")
@@ -542,7 +564,7 @@ func (s *Service) ReconcileSandboxPayment(w http.ResponseWriter, r *http.Request
 		return
 	}
 	now := time.Now().UTC()
-	event := VerifiedProviderEvent{Provider: sandboxProviderName, EventID: "reconcile-" + a.ID + "-" + providerPayment.Status + "-" + shortHash(fmt.Sprintf("%d:%s", providerPayment.AmountMinor, providerPayment.Currency)), ProviderReference: providerPayment.Reference, Status: providerPayment.Status, AmountMinor: providerPayment.AmountMinor, Currency: providerPayment.Currency, EventAt: now}
+	event := VerifiedProviderEvent{Provider: providerName, EventID: "reconcile-" + a.ID + "-" + providerPayment.Status + "-" + shortHash(fmt.Sprintf("%d:%s", providerPayment.AmountMinor, providerPayment.Currency)), ProviderReference: providerPayment.Reference, Status: providerPayment.Status, AmountMinor: providerPayment.AmountMinor, Currency: providerPayment.Currency, EventAt: now}
 	raw, _ := json.Marshal(event)
 	result, err := s.processVerifiedEvent(r.Context(), event, raw, "kid=server-reconcile")
 	if errors.Is(err, ErrWebhookReplayConflict) {
@@ -566,7 +588,7 @@ func (s *Service) ReconcileSandboxPayment(w http.ResponseWriter, r *http.Request
 		outcome = "currency_mismatch"
 	}
 	err = s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
-		_, e := tx.ExecContext(r.Context(), `INSERT INTO payment_reconciliation_events(payment_attempt_id,provider,outcome,provider_status,details,actor_user_id) VALUES($1,$2,$3,$4,$5,$6)`, a.ID, sandboxProviderName, outcome, providerPayment.Status, "Server-to-server sandbox provider status reconciliation", userID)
+		_, e := tx.ExecContext(r.Context(), `INSERT INTO payment_reconciliation_events(payment_attempt_id,provider,outcome,provider_status,details,actor_user_id) VALUES($1,$2,$3,$4,$5,$6)`, a.ID, providerName, outcome, providerPayment.Status, "Server-to-server provider status reconciliation", userID)
 		return e
 	})
 	if err != nil {

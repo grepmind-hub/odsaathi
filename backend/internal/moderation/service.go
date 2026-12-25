@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgconn"
+	"golang.org/x/crypto/bcrypt"
 	"odsaathi/backend/pkg/config"
 	"odsaathi/backend/pkg/database"
 )
@@ -1110,6 +1111,8 @@ func (s *Service) AddAdmin(w http.ResponseWriter, r *http.Request, adminUserID s
 	var req struct {
 		PhoneE164   string `json:"phone_e164"`
 		DisplayName string `json:"display_name"`
+		Email       string `json:"email"`
+		Password    string `json:"password"`
 	}
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8*1024))
 	decoder.DisallowUnknownFields()
@@ -1117,20 +1120,40 @@ func (s *Service) AddAdmin(w http.ResponseWriter, r *http.Request, adminUserID s
 		writeError(w, http.StatusBadRequest, "INVALID_INPUT", "Phone number is required.")
 		return
 	}
+	req.Email = strings.TrimSpace(req.Email)
 	if !assignablePhonePattern.MatchString(req.PhoneE164) || len(req.DisplayName) > 120 {
 		writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Use a valid Indian mobile number and a display name of at most 120 characters.")
 		return
 	}
+	if req.Email != "" && !strings.Contains(req.Email, "@") {
+		writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Use a valid email address.")
+		return
+	}
+	var passwordHash string
+	if req.Password != "" {
+		if len(req.Password) < 8 || len(req.Password) > 128 {
+			writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Password must be between 8 and 128 characters.")
+			return
+		}
+		digest, hashErr := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
+		if hashErr != nil {
+			writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to process password.")
+			return
+		}
+		passwordHash = string(digest)
+	}
 
 	var userID string
 	err := s.db.QueryRowxContext(r.Context(), `
-		INSERT INTO users (phone_e164, display_name, status, preferred_language)
-		VALUES ($1, $2, 'active', 'en')
+		INSERT INTO users (phone_e164, display_name, email, password_hash, status, preferred_language)
+		VALUES ($1, $2, NULLIF($3, ''), NULLIF($4, ''), 'active', 'en')
 		ON CONFLICT (phone_e164) DO UPDATE SET
 			display_name = CASE WHEN EXCLUDED.display_name != '' THEN EXCLUDED.display_name ELSE users.display_name END,
+			email = CASE WHEN EXCLUDED.email IS NOT NULL THEN EXCLUDED.email ELSE users.email END,
+			password_hash = CASE WHEN EXCLUDED.password_hash IS NOT NULL THEN EXCLUDED.password_hash ELSE users.password_hash END,
 			updated_at = now()
 		RETURNING id
-	`, req.PhoneE164, req.DisplayName).Scan(&userID)
+	`, req.PhoneE164, req.DisplayName, req.Email, passwordHash).Scan(&userID)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to create/update user.")
 		return

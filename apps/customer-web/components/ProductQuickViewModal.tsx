@@ -7,6 +7,7 @@ import { ArrowRight, Minus, Plus, ShoppingBag, Store, X } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { formatINR, useAppUI, useCart } from '@/lib/store';
 import { imageUrl } from './cards';
+import { DietarySymbol } from './DietarySymbol';
 
 export function ProductQuickViewModal({
   product,
@@ -75,7 +76,15 @@ export function ProductQuickViewModal({
               <Store size={13} /> {businessName}
             </p>
           )}
-          <h2 className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{product.name}</h2>
+          <div className="mt-1 flex items-center gap-2">
+            <DietarySymbol type={product.dietary_type} size={18} />
+            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{product.name}</h2>
+          </div>
+          {product.dietary_type && (
+            <div className="mt-1.5">
+              <DietarySymbol type={product.dietary_type} size={14} showLabel />
+            </div>
+          )}
           {product.description && (
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {product.description}

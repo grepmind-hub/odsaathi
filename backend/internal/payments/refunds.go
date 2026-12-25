@@ -35,6 +35,7 @@ type refundRow struct {
 // payment projection and current attempt. No provider payload or credentials
 // are returned to the client.
 const sandboxCaptureEnabled = `SELECT payment_intent_creation_enabled AND payment_attempt_creation_enabled AND financial_posting_enabled AND sandbox_payment_enabled AND NOT upi_enabled AND NOT cod_enabled AND NOT merchant_settlement_enabled AND NOT real_money_enabled FROM financial_feature_config WHERE singleton=true`
+const liveCaptureEnabled = `SELECT payment_intent_creation_enabled AND payment_attempt_creation_enabled AND financial_posting_enabled AND upi_enabled AND real_money_enabled AND NOT sandbox_payment_enabled FROM financial_feature_config WHERE singleton=true`
 
 // MerchantSandboxAvailable reports whether this customer can complete a demo UPI payment.
 func (s *Service) MerchantSandboxAvailable(ctx context.Context, userID string) bool {
@@ -59,12 +60,12 @@ func (s *Service) GetPaymentState(w http.ResponseWriter, r *http.Request, userID
 		PaymentStatus                                                                        string
 		OrderStatus, OrderSource, IntentID, IntentStatus, Currency, AttemptID, AttemptStatus string
 		Amount, Refundable                                                                   int64
-		SandboxReady, CashOnDelivery                                                         bool
+		SandboxReady, LiveReady, CashOnDelivery                                              bool
 	}
 	err = s.db.QueryRowxContext(r.Context(), `SELECT o.id::text,o.payment_status,o.status,o.order_source,COALESCE(i.id::text,''),COALESCE(i.status,''),COALESCE(i.currency,o.currency),COALESCE(a.id::text,''),COALESCE(a.status,''),COALESCE(i.amount_minor,round(o.grand_total*100)::bigint),COALESCE((SELECT a2.amount_minor FROM payment_attempts a2 WHERE a2.payment_intent_id=i.id AND a2.status='succeeded' ORDER BY a2.attempt_number DESC LIMIT 1),0)-COALESCE((SELECT sum(pr.amount_minor) FROM payment_refunds pr WHERE pr.payment_intent_id=i.id AND pr.status IN ('requested','approved','processing','failed','succeeded','reconciliation_required')),0),
-		COALESCE((`+sandboxCaptureEnabled+`), false), COALESCE(o.payment_method='cash_on_delivery', false)
+		COALESCE((`+sandboxCaptureEnabled+`), false), COALESCE((`+liveCaptureEnabled+`), false), COALESCE(o.payment_method='cash_on_delivery', false)
 		FROM customer_orders o LEFT JOIN payment_intents i ON i.order_id=o.id LEFT JOIN LATERAL (SELECT id,status FROM payment_attempts WHERE payment_intent_id=i.id ORDER BY attempt_number DESC LIMIT 1) a ON true
-		WHERE o.id=$1 AND o.customer_user_id=$2`, orderID.String(), userID).Scan(&state.OrderID, &state.PaymentStatus, &state.OrderStatus, &state.OrderSource, &state.IntentID, &state.IntentStatus, &state.Currency, &state.AttemptID, &state.AttemptStatus, &state.Amount, &state.Refundable, &state.SandboxReady, &state.CashOnDelivery)
+		WHERE o.id=$1 AND o.customer_user_id=$2`, orderID.String(), userID).Scan(&state.OrderID, &state.PaymentStatus, &state.OrderStatus, &state.OrderSource, &state.IntentID, &state.IntentStatus, &state.Currency, &state.AttemptID, &state.AttemptStatus, &state.Amount, &state.Refundable, &state.SandboxReady, &state.LiveReady, &state.CashOnDelivery)
 	if errors.Is(err, sql.ErrNoRows) {
 		writeFailure(w, 404, "ORDER_NOT_FOUND", "Order was not found for this account.")
 		return
@@ -78,11 +79,18 @@ func (s *Service) GetPaymentState(w http.ResponseWriter, r *http.Request, userID
 		writeFailure(w, 500, "INTERNAL_ERROR", "Refund history could not be loaded.")
 		return
 	}
-	canSimulate := state.SandboxReady && !state.CashOnDelivery && s.provider != nil && s.provider.Name() == sandboxProviderName && sandboxSimulationAllowed(userID)
-	supportedOrder := state.OrderSource == "platform_catalog" || (state.OrderSource == "merchant_catalog" && canSimulate)
-	eligible := state.SandboxReady && !state.CashOnDelivery && s.provider != nil && s.provider.Name() == sandboxProviderName && supportedOrder && state.PaymentStatus != "paid" && state.OrderStatus != "cancelled" && state.OrderStatus != "returned" && state.OrderStatus != "delivered" && state.OrderStatus != "completed" && state.AttemptStatus != "pending" && state.AttemptStatus != "session_created" && state.AttemptStatus != "reconciliation_required"
+	providerName := "unconfigured"
+	if s.provider != nil {
+		providerName = s.provider.Name()
+	}
+	isSandbox := providerName == sandboxProviderName
+	isLive := providerName == providerRazorpay || providerName == providerCashfree
+	canSimulate := state.SandboxReady && !state.CashOnDelivery && isSandbox && sandboxSimulationAllowed(userID)
+	supportedOrder := state.OrderSource == "platform_catalog" || (state.OrderSource == "merchant_catalog" && (canSimulate || isLive))
+	providerReady := (isSandbox && state.SandboxReady) || (isLive && state.LiveReady)
+	eligible := providerReady && !state.CashOnDelivery && supportedOrder && state.PaymentStatus != "paid" && state.OrderStatus != "cancelled" && state.OrderStatus != "returned" && state.OrderStatus != "delivered" && state.OrderStatus != "completed" && state.AttemptStatus != "pending" && state.AttemptStatus != "session_created" && state.AttemptStatus != "reconciliation_required"
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"order_id": state.OrderID, "payment_status": state.PaymentStatus, "payment_intent_id": state.IntentID, "intent_status": state.IntentStatus, "amount_minor": state.Amount, "currency": state.Currency, "latest_attempt_id": state.AttemptID, "latest_attempt_status": state.AttemptStatus, "eligible": eligible, "sandbox_confirmation_available": canSimulate, "refundable_amount_minor": max64(state.Refundable, 0), "refunds": refunds, "sandbox": true}})
+	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"order_id": state.OrderID, "payment_status": state.PaymentStatus, "payment_intent_id": state.IntentID, "intent_status": state.IntentStatus, "amount_minor": state.Amount, "currency": state.Currency, "latest_attempt_id": state.AttemptID, "latest_attempt_status": state.AttemptStatus, "eligible": eligible, "provider": providerName, "sandbox_confirmation_available": canSimulate, "refundable_amount_minor": max64(state.Refundable, 0), "refunds": refunds, "sandbox": isSandbox}})
 }
 
 func (s *Service) RequestRefund(w http.ResponseWriter, r *http.Request, userID string) {
@@ -143,13 +151,13 @@ func (s *Service) RequestRefund(w http.ResponseWriter, r *http.Request, userID s
 		if !platform || !paid {
 			return &apiFailure{409, "REFUND_NOT_ELIGIBLE", "A refund can only be requested for a verified paid platform order."}
 		}
-		var intentID, attemptID, currency, paymentRef string
+		var intentID, attemptID, currency, paymentRef, attemptProvider string
 		var captured, remaining int64
-		e = tx.QueryRowxContext(r.Context(), `SELECT i.id::text,a.id::text,a.currency,a.amount_minor,a.provider_reference,
+		e = tx.QueryRowxContext(r.Context(), `SELECT i.id::text,a.id::text,a.currency,a.amount_minor,a.provider_reference,a.provider,
 			a.amount_minor-COALESCE((SELECT sum(amount_minor) FROM payment_refunds WHERE payment_attempt_id=a.id AND status IN ('requested','approved','processing','failed','succeeded','reconciliation_required')),0)
-			FROM payment_intents i JOIN payment_attempts a ON a.payment_intent_id=i.id WHERE i.order_id=$1 AND i.customer_user_id=$2 AND a.status='succeeded' AND a.provider IN ('odsaathi_sandbox','abashyaka_sandbox') ORDER BY a.attempt_number DESC LIMIT 1 FOR UPDATE OF i,a`, orderID.String(), userID).Scan(&intentID, &attemptID, &currency, &captured, &paymentRef, &remaining)
+			FROM payment_intents i JOIN payment_attempts a ON a.payment_intent_id=i.id WHERE i.order_id=$1 AND i.customer_user_id=$2 AND a.status='succeeded' AND a.provider IN ('odsaathi_sandbox','abashyaka_sandbox','razorpay','cashfree') ORDER BY a.attempt_number DESC LIMIT 1 FOR UPDATE OF i,a`, orderID.String(), userID).Scan(&intentID, &attemptID, &currency, &captured, &paymentRef, &attemptProvider, &remaining)
 		if errors.Is(e, sql.ErrNoRows) {
-			return &apiFailure{409, "REFUND_NOT_ELIGIBLE", "No verified sandbox capture is available to refund."}
+			return &apiFailure{409, "REFUND_NOT_ELIGIBLE", "No verified payment capture is available to refund."}
 		}
 		if e != nil {
 			return e
@@ -158,7 +166,7 @@ func (s *Service) RequestRefund(w http.ResponseWriter, r *http.Request, userID s
 			return &apiFailure{409, "REFUND_AMOUNT_EXCEEDED", "Requested amount exceeds the remaining verified captured balance."}
 		}
 		out = refundRow{ID: uuid.NewString(), OrderID: orderID.String(), Status: "requested", Currency: currency, ReasonCode: in.ReasonCode, AmountMinor: in.AmountMinor, CreatedAt: time.Now().UTC().Format(time.RFC3339Nano)}
-		if _, e = tx.ExecContext(r.Context(), `INSERT INTO payment_refunds(id,payment_intent_id,payment_attempt_id,order_id,customer_user_id,amount_minor,currency,reason_code,idempotency_key,request_fingerprint,requested_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$5)`, out.ID, intentID, attemptID, orderID.String(), userID, in.AmountMinor, currency, in.ReasonCode, key.String(), fingerprint[:]); e != nil {
+		if _, e = tx.ExecContext(r.Context(), `INSERT INTO payment_refunds(id,payment_intent_id,payment_attempt_id,order_id,customer_user_id,amount_minor,currency,reason_code,idempotency_key,request_fingerprint,requested_by,provider) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$5,$11)`, out.ID, intentID, attemptID, orderID.String(), userID, in.AmountMinor, currency, in.ReasonCode, key.String(), fingerprint[:], attemptProvider); e != nil {
 			return e
 		}
 		_, e = tx.ExecContext(r.Context(), `INSERT INTO payment_refund_audit_events(refund_id,actor_user_id,event_type,reason,metadata) VALUES($1,$2,'requested','Customer submitted a sandbox refund request; eligibility is subject to finance review',jsonb_build_object('amount_minor',$3::bigint,'currency',$4::text,'reason_code',$5::text))`, out.ID, userID, in.AmountMinor, currency, in.ReasonCode)
@@ -276,8 +284,8 @@ func (s *Service) ReviewRefund(w http.ResponseWriter, r *http.Request, userID st
 		w.WriteHeader(204)
 		return
 	}
-	if s.provider == nil || s.provider.Name() != sandboxProviderName {
-		writeFailure(w, 503, "SANDBOX_PROVIDER_DISABLED", "Sandbox refund provider is unavailable.")
+	if s.provider == nil || s.provider.Name() == "unconfigured" {
+		writeFailure(w, 503, "PAYMENT_PROVIDER_DISABLED", "Refund provider is unavailable.")
 		return
 	}
 	var req CreateRefundRequest
@@ -343,7 +351,7 @@ func (s *Service) ReviewRefund(w http.ResponseWriter, r *http.Request, userID st
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"refund_id": refundID.String(), "status": "processing", "provider": "odsaathi_sandbox", "sandbox": true}})
+	_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"refund_id": refundID.String(), "status": "processing", "provider": s.provider.Name(), "sandbox": s.provider.Name() == sandboxProviderName}})
 }
 
 func (s *Service) ListAdminRefunds(w http.ResponseWriter, r *http.Request, userID string) {
@@ -743,15 +751,19 @@ func postSandboxRefund(ctx context.Context, tx *sqlx.Tx, refundID, attemptID str
 		return "", err
 	}
 	if clearing == "" || receipts == "" {
-		return "", errors.New("sandbox refund ledger mapping is incomplete")
+		return "", errors.New("refund ledger mapping is incomplete")
 	}
-	j, err := financialledger.PostSandboxPaymentJournalTx(ctx, tx, financialledger.PostInput{Currency: event.Currency, SourceType: "sandbox_payment_refund", SourceID: refundID, SourceEvent: "verified_refund", IdempotencyKey: "sandbox-refund-" + refundID, Description: "Verified synthetic sandbox refund", Lines: []financialledger.Line{{AccountID: receipts, Side: "debit", Amount: event.AmountMinor, Memo: "Sandbox customer refund obligation discharged"}, {AccountID: clearing, Side: "credit", Amount: event.AmountMinor, Memo: "Sandbox provider refund clearing"}}})
+	if event.Provider == sandboxProviderName || event.Provider == "abashyaka_sandbox" || event.Provider == "grepmind_sandbox" {
+		j, err := financialledger.PostSandboxPaymentJournalTx(ctx, tx, financialledger.PostInput{Currency: event.Currency, SourceType: "sandbox_payment_refund", SourceID: refundID, SourceEvent: "verified_refund", IdempotencyKey: "sandbox-refund-" + refundID, Description: "Verified synthetic sandbox refund", Lines: []financialledger.Line{{AccountID: receipts, Side: "debit", Amount: event.AmountMinor, Memo: "Sandbox customer refund obligation discharged"}, {AccountID: clearing, Side: "credit", Amount: event.AmountMinor, Memo: "Sandbox provider refund clearing"}}})
+		return j.ID, err
+	}
+	j, err := financialledger.PostLivePaymentJournalTx(ctx, tx, financialledger.PostInput{Currency: event.Currency, SourceType: "live_payment_refund", SourceID: refundID, SourceEvent: "verified_refund", IdempotencyKey: "live-refund-" + refundID, Description: "Verified live refund (" + event.Provider + ")", Lines: []financialledger.Line{{AccountID: receipts, Side: "debit", Amount: event.AmountMinor, Memo: "Live customer refund obligation discharged"}, {AccountID: clearing, Side: "credit", Amount: event.AmountMinor, Memo: "Live provider refund clearing"}}})
 	return j.ID, err
 }
 
 func (s *Service) ReconcileSandboxRefund(w http.ResponseWriter, r *http.Request, userID string) {
-	if s.provider == nil || s.provider.Name() != sandboxProviderName {
-		writeFailure(w, 503, "SANDBOX_PROVIDER_DISABLED", "Sandbox refund reconciliation is unavailable.")
+	if s.provider == nil || s.provider.Name() == "unconfigured" {
+		writeFailure(w, 503, "PAYMENT_PROVIDER_DISABLED", "Refund reconciliation is unavailable.")
 		return
 	}
 	id, err := uuid.Parse(r.PathValue("id"))
@@ -775,7 +787,7 @@ func (s *Service) ReconcileSandboxRefund(w http.ResponseWriter, r *http.Request,
 	}
 	// A fresh authenticated provider read is new evidence. The refund journal
 	// remains keyed to the refund ID across both reconciliation and webhooks.
-	ev := VerifiedProviderEvent{ObjectType: "refund", Provider: sandboxProviderName, EventID: "reconcile-refund-" + uuid.NewString(), ProviderReference: pr.Reference, Status: pr.Status, Currency: pr.Currency, AmountMinor: pr.AmountMinor, EventAt: time.Now().UTC()}
+	ev := VerifiedProviderEvent{ObjectType: "refund", Provider: s.provider.Name(), EventID: "reconcile-refund-" + uuid.NewString(), ProviderReference: pr.Reference, Status: pr.Status, Currency: pr.Currency, AmountMinor: pr.AmountMinor, EventAt: time.Now().UTC()}
 	raw, _ := json.Marshal(ev)
 	result, err := s.processVerifiedRefundEvent(r.Context(), ev, raw, "kid=server-reconcile")
 	if err != nil {

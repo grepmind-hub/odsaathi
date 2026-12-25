@@ -462,12 +462,20 @@ class _PreLoginAvailabilityScreenState
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'OdSaathi | ଓଡ଼ସାଥୀ',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w900,
-                              color: palette.textPrimary,
+                          Text.rich(
+                            TextSpan(
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                                color: palette.textPrimary,
+                              ),
+                              children: const [
+                                TextSpan(text: 'OdSaathi | '),
+                                TextSpan(
+                                  text: 'ଓଡ଼ିସାଥୀ',
+                                  style: TextStyle(locale: Locale('or')),
+                                ),
+                              ],
                             ),
                           ),
                           Text(
@@ -568,7 +576,7 @@ class _PreLoginAvailabilityScreenState
               Text(
                 _t(
                   'Enter your 6-digit PIN code or use GPS to see if OdSaathi serves your locality.',
-                  'ଆବଶ୍ୟକ ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ସେବା ଦେଉଛି କି ନାହିଁ ଜାଣିବାକୁ ପିନ୍ କୋଡ୍ କିମ୍ବା GPS ବ୍ୟବହାର କରନ୍ତୁ।',
+                  'ଓଡ଼ିସାଥୀ ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ସେବା ଦେଉଛି କି ନାହିଁ ଜାଣିବାକୁ ପିନ୍ କୋଡ୍ କିମ୍ବା GPS ବ୍ୟବହାର କରନ୍ତୁ।',
                 ),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white70, fontSize: 12.5),
@@ -827,7 +835,7 @@ class _PreLoginAvailabilityScreenState
         Text(
           _t(
             "OdSaathi hasn't reached your neighbourhood yet. We're working to bring local shopping, food, transport and everyday services closer to you.",
-            'ଆବଶ୍ୟକ ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ପହଞ୍ଚିନାହିଁ। ଆମେ ଶୀଘ୍ର ଆପଣଙ୍କ ନିକଟରେ ସ୍ଥାନୀୟ ଦୋକାନ, ଖାଦ୍ୟ, ପରିବହନ ଓ ସେବା ଆଣିବୁ।',
+            'ଓଡ଼ିସାଥୀ ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଅଞ୍ଚଳରେ ପହଞ୍ଚିନାହିଁ। ଆମେ ଶୀଘ୍ର ଆପଣଙ୍କ ନିକଟରେ ସ୍ଥାନୀୟ ଦୋକାନ, ଖାଦ୍ୟ, ପରିବହନ ଓ ସେବା ଆଣିବୁ।',
           ),
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 13, color: palette.textSecondary),
@@ -892,7 +900,7 @@ class _PreLoginAvailabilityScreenState
             title: Text(
               _t(
                 'I consent to receive a one-time launch notification when OdSaathi becomes active in my area.',
-                'ମୋ ଅଞ୍ଚଳରେ ଆବଶ୍ୟକ ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ମୁଁ ସମ୍ମତି ଦେଉଛି।',
+                'ମୋ ଅଞ୍ଚଳରେ ଓଡ଼ିସାଥୀ ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ମୁଁ ସମ୍ମତି ଦେଉଛି।',
               ),
               style: TextStyle(fontSize: 12, color: palette.textSecondary),
             ),

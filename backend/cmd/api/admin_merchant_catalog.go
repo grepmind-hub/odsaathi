@@ -52,6 +52,7 @@ type merchantProductChanges struct {
 	IsPublished       *bool    `json:"is_published"`
 	DietaryType       *string  `json:"dietary_type"`
 	HSNCode           *string  `json:"hsn_code"`
+	ImageURL          *string  `json:"image_url"`
 }
 
 type adminMerchantProductPatch struct {
@@ -383,6 +384,26 @@ func adminUpdateMerchantProduct(_ *auth.Service, db *database.DB, w http.Respons
 		writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
 		return
 	}
+	if patch.ImageURL != nil {
+		img := strings.TrimSpace(*patch.ImageURL)
+		if img != "" {
+			key, valid := media.MerchantProductImageKey(businessID, img)
+			if !valid {
+				writeError(w, http.StatusBadRequest, "INVALID_PRODUCT_IMAGE", "Upload a product image for this merchant before saving.")
+				return
+			}
+			var owned bool
+			if err := tx.GetContext(ctx, &owned, `SELECT EXISTS (SELECT 1 FROM media_assets WHERE object_key=$1 AND owner_user_id=$2 AND purpose='merchant_product_image')`, key, actorID); err != nil {
+				failure()
+				return
+			}
+			if !owned {
+				writeError(w, http.StatusBadRequest, "INVALID_PRODUCT_IMAGE", "Upload a product image for this merchant before saving.")
+				return
+			}
+		}
+		next.ImageURL = img
+	}
 	if patch.DietaryType != nil && next.DietaryType != "" {
 		var category string
 		if err := tx.GetContext(ctx, &category, `SELECT category_slug FROM businesses WHERE id=$1`, businessID); err != nil {
@@ -408,10 +429,11 @@ func adminUpdateMerchantProduct(_ *auth.Service, db *database.DB, w http.Respons
 		err = tx.GetContext(ctx, &product.UpdatedAt, `UPDATE products
 			SET name=$3, description=CASE WHEN $4 = COALESCE(description, '') THEN description ELSE $4 END,
 				price=$5, stock_status=$6, available_quantity=$7, is_published=$8, dietary_type=NULLIF($9, ''), hsn_code=NULLIF($10, ''),
+				image_url=NULLIF($11, ''),
 				published_at=CASE WHEN $8=is_published THEN published_at WHEN $8 THEN now() ELSE NULL END,
 				updated_at=GREATEST(clock_timestamp(), updated_at + interval '1 microsecond')
 			WHERE id=$1 AND business_id=$2 RETURNING updated_at`,
-			productID, businessID, next.Name, next.Description, next.Price, next.StockStatus, next.AvailableQuantity, next.IsPublished, next.DietaryType, next.HsnCode)
+			productID, businessID, next.Name, next.Description, next.Price, next.StockStatus, next.AvailableQuantity, next.IsPublished, next.DietaryType, next.HsnCode, next.ImageURL)
 		if err != nil {
 			failure()
 			return

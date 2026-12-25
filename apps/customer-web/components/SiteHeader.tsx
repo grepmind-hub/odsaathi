@@ -64,10 +64,15 @@ export function SiteHeader() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/customer/odsaathi_wordmark.png"
-              alt="OdSaathi"
+              alt={t('OdSaathi', 'ଓଡ଼ିସାଥୀ')}
               className="h-9 w-[108px] rounded-lg bg-white object-contain sm:h-11 sm:w-[132px]"
             />
             <div className="leading-tight">
+              {lang === 'or' && (
+                <span className="block text-sm font-extrabold tracking-tight text-white">
+                  ଓଡ଼ିସାଥୀ
+                </span>
+              )}
               <span className="hidden text-[10px] font-medium tracking-wide text-teal-100/80 xl:block">
                 {t('Everything Nearby. One Tap Away.', 'ସବୁକିଛି ନିକଟରେ। ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ।')}
               </span>

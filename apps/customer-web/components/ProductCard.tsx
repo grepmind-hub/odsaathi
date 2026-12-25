@@ -6,6 +6,7 @@ import { Eye, Minus, Plus } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { formatINR, useCart } from '@/lib/store';
 import { SafeCardImage, imageUrl } from './cards';
+import { DietarySymbol } from './DietarySymbol';
 import { ProductQuickViewModal } from './ProductQuickViewModal';
 
 /** Product card with real price + quick-view modal + one-tap add-to-cart / live stepper. */
@@ -43,9 +44,12 @@ export function ProductCard({ product, businessName }: { product: Product; busin
           )}
         </div>
         <Link href={`/businesses/${product.business_id}?product=${product.id}`} className="block p-3.5 pb-1.5">
-          <p className="truncate text-[15px] font-bold text-ink transition-colors group-hover:text-teal dark:text-white">
-            {product.name}
-          </p>
+          <div className="flex items-center gap-1.5">
+            <DietarySymbol type={product.dietary_type} size={15} />
+            <p className="truncate text-[15px] font-bold text-ink transition-colors group-hover:text-teal dark:text-white">
+              {product.name}
+            </p>
+          </div>
           {businessName && (
             <p className="truncate text-xs text-muted dark:text-slate-300">{businessName}</p>
           )}

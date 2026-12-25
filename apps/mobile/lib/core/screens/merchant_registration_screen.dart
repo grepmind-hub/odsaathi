@@ -209,8 +209,8 @@ class _CategoryPickerState extends State<_CategoryPicker> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Material(
                   color: selected
-                      ? AppTheme.primary.withValues(alpha: 0.06)
-                      : Colors.white,
+                      ? context.odsaathi.accentSurface
+                      : context.odsaathi.card,
                   borderRadius: BorderRadius.circular(14),
                   child: InkWell(
                     key: ValueKey('merchant_category_${category.slug}'),
@@ -225,7 +225,9 @@ class _CategoryPickerState extends State<_CategoryPicker> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: selected ? AppTheme.primary : AppTheme.border,
+                          color: selected
+                              ? context.odsaathi.accent
+                              : context.odsaathi.border,
                         ),
                       ),
                       child: Row(
@@ -903,9 +905,10 @@ class _MerchantRegistrationScreenState
   // Mode Switcher (Register New vs Claim Existing)
   // -------------------------------------------------------------
   Widget _buildModeSegmentedControl() {
+    final palette = context.odsaathi;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: OdSaathiColors.softGrey,
+        color: palette.cardElevated,
         borderRadius: BorderRadius.circular(OdSaathiRadius.md),
       ),
       child: Padding(
@@ -933,12 +936,13 @@ class _MerchantRegistrationScreenState
     required bool selected,
     required VoidCallback onTap,
   }) {
+    final palette = context.odsaathi;
     final radius = BorderRadius.circular(OdSaathiRadius.sm);
     return Expanded(
       child: Semantics(
         selected: selected,
         child: Material(
-          color: selected ? OdSaathiColors.pureWhite : Colors.transparent,
+          color: selected ? palette.card : Colors.transparent,
           borderRadius: radius,
           child: InkWell(
             borderRadius: radius,
@@ -955,8 +959,8 @@ class _MerchantRegistrationScreenState
                 style: TextStyle(
                   fontSize: 13,
                   color: selected
-                      ? OdSaathiColors.signatureTeal
-                      : OdSaathiColors.graphiteCharcoal,
+                      ? palette.accent
+                      : palette.textSecondary,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -994,6 +998,7 @@ class _MerchantRegistrationScreenState
   }
 
   Widget _buildStepProgressIndicator() {
+    final palette = context.odsaathi;
     const steps = [
       'Business type and category',
       'Business details',
@@ -1006,8 +1011,8 @@ class _MerchantRegistrationScreenState
         children: [
           Text(
             'Step ${_currentStep + 1} of ${steps.length}',
-            style: const TextStyle(
-              color: OdSaathiColors.graphiteCharcoal,
+            style: TextStyle(
+              color: palette.textSecondary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -1016,8 +1021,8 @@ class _MerchantRegistrationScreenState
             header: true,
             child: Text(
               steps[_currentStep],
-              style: const TextStyle(
-                color: OdSaathiColors.premiumObsidian,
+              style: TextStyle(
+                color: palette.textPrimary,
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
               ),
@@ -1029,8 +1034,8 @@ class _MerchantRegistrationScreenState
             child: LinearProgressIndicator(
               value: (_currentStep + 1) / steps.length,
               minHeight: 6,
-              color: OdSaathiColors.signatureTeal,
-              backgroundColor: OdSaathiColors.silverGlass,
+              color: palette.accent,
+              backgroundColor: palette.cardElevated,
             ),
           ),
         ],
@@ -1175,9 +1180,10 @@ class _MerchantRegistrationScreenState
     required Color color,
   }) {
     final isSelected = _enterpriseType == typeId;
+    final palette = context.odsaathi;
 
     return Material(
-      color: isSelected ? color.withValues(alpha: 0.08) : Colors.white,
+      color: isSelected ? color.withValues(alpha: 0.12) : palette.card,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         key: ValueKey('enterprise_type_$typeId'),
@@ -1192,7 +1198,7 @@ class _MerchantRegistrationScreenState
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isSelected ? color : AppTheme.border,
+              color: isSelected ? color : palette.border,
               width: isSelected ? 2.0 : 1.0,
             ),
             boxShadow: isSelected
@@ -1666,8 +1672,8 @@ class _MerchantRegistrationScreenState
         // Actual device location, captured only after merchant consent.
         PremiumCard(
           padding: const EdgeInsets.all(14),
-          color: OdSaathiColors.successSurface,
-          borderColor: OdSaathiColors.successSurface,
+          color: context.odsaathi.successSurface,
+          borderColor: context.odsaathi.border,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -2132,6 +2138,7 @@ class _MerchantRegistrationScreenState
 
   Widget _buildModePill(String modeId, String label, IconData icon) {
     final isSelected = _operatingMode == modeId;
+    final palette = context.odsaathi;
     return Expanded(
       child: GestureDetector(
         key: ValueKey('mode_pill_$modeId'),
@@ -2140,10 +2147,10 @@ class _MerchantRegistrationScreenState
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
           decoration: BoxDecoration(
-            color: isSelected ? AppTheme.primary : Colors.white,
+            color: isSelected ? AppTheme.primary : palette.card,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: isSelected ? AppTheme.primary : AppTheme.border,
+              color: isSelected ? AppTheme.primary : palette.border,
             ),
           ),
           child: Column(
@@ -2178,6 +2185,7 @@ class _MerchantRegistrationScreenState
 
   Widget _buildHoursRadio(String val, String title, String subtitle) {
     final isSelected = _hoursPreset == val;
+    final palette = context.odsaathi;
     return GestureDetector(
       key: ValueKey('hours_radio_$val'),
       behavior: HitTestBehavior.opaque,
@@ -2185,10 +2193,12 @@ class _MerchantRegistrationScreenState
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? OdSaathiColors.iceAquaWhite : Colors.white,
+          color: isSelected
+              ? palette.accentSurface
+              : palette.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppTheme.primary : AppTheme.border,
+            color: isSelected ? palette.accent : palette.border,
             width: isSelected ? 2.0 : 1.0,
           ),
         ),
@@ -2609,20 +2619,20 @@ class _MerchantRegistrationScreenState
                 _mode == 0
                     ? 'Verification Under Review'
                     : 'Claim Request Submitted',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: OdSaathiColors.premiumObsidian,
+                  color: context.odsaathi.textPrimary,
                   letterSpacing: -0.3,
                 ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Your business details have been submitted. We will verify and activate your store shortly.',
                 style: TextStyle(
                   fontSize: 14,
-                  color: OdSaathiColors.graphiteCharcoal,
+                  color: context.odsaathi.textSecondary,
                   height: 1.4,
                 ),
                 textAlign: TextAlign.center,
@@ -2634,9 +2644,9 @@ class _MerchantRegistrationScreenState
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: OdSaathiColors.luminousWhite,
+                  color: context.odsaathi.card,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: OdSaathiColors.aquaSilverBorder),
+                  border: Border.all(color: context.odsaathi.border),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,

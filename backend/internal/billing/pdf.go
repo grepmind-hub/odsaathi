@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	_ "embed"
 	"encoding/hex"
 	"fmt"
+	"image/jpeg"
 	"io"
 	"os"
 	"path/filepath"
@@ -15,6 +17,9 @@ import (
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 )
+
+//go:embed assets/odsaathi_wordmark.jpg
+var odsaathiWordmarkJPEG []byte
 
 func escapePDFText(s string) string {
 	s = strings.ReplaceAll(s, `\`, `\\`)
@@ -59,19 +64,12 @@ func BuildInvoicePDF(doc BillingDocument, lines []BillingDocumentLine) ([]byte, 
 		y -= 24
 	}
 
-	// Centered OdSaathi Logo Mark (Rounded-corner Dark Teal badge + white 'A' + orange crossbar) + Brand Title
-	lx, ly, lw, lh, lr := 228.0, y-30.0, 26.0, 26.0, 5.0
-	c.WriteString(fmt.Sprintf("0.000 0.302 0.322 rg %.1f %.1f m %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c %.1f %.1f l %.1f %.1f %.1f %.1f %.1f %.1f c f\n",
-		lx+lr, ly,
-		lx+lw-lr, ly, lx+lw, ly, lx+lw, ly+lr, lx+lw, ly+lr,
-		lx+lw, ly+lh-lr, lx+lw, ly+lh, lx+lw-lr, ly+lh, lx+lw-lr, ly+lh,
-		lx+lr, ly+lh, lx, ly+lh, lx, ly+lh-lr, lx, ly+lh-lr,
-		lx, ly+lr, lx, ly, lx+lr, ly, lx+lr, ly))
-	c.WriteString(fmt.Sprintf("1.000 1.000 1.000 rg %.1f %.1f m %.1f %.1f l %.1f %.1f l %.1f %.1f l %.1f %.1f l %.1f %.1f l %.1f %.1f l f\n",
-		241.0, y-7.5, 233.0, y-25.5, 236.5, y-25.5, 241.0, y-14.5, 245.5, y-25.5, 249.0, y-25.5, 241.0, y-7.5))
-	drawRect(235.5, y-22.0, 11.0, 2.8, 1.000, 0.478, 0.000)
-	drawText("F2", 16, 262, y-22, 0.000, 0.302, 0.322, "OdSaathi")
-	y -= 38
+	// Centered OdSaathi Wordmark Image (no 'A' icon)
+	imgW, imgH := 130.0, 68.0
+	imgX := (595.0 - imgW) / 2.0
+	imgY := y - 56.0
+	c.WriteString(fmt.Sprintf("q %.1f 0 0 %.1f %.1f %.1f cm /Im1 Do Q\n", imgW, imgH, imgX, imgY))
+	y -= 52
 	drawText("F1", 8.5, 238, y, 0.35, 0.40, 0.47, "Everything You Need, Locally.")
 	y -= 11
 	drawText("F1", 8.5, 248, y, 0.35, 0.40, 0.47, "E-Commerce & Services")
@@ -309,14 +307,27 @@ func BuildInvoicePDF(doc BillingDocument, lines []BillingDocumentLine) ([]byte, 
 	drawText("F2", 8.5, 225, 42, 0.000, 0.302, 0.322, "Thank you for shopping locally!")
 	drawText("F1", 7.5, 252, 30, 0.45, 0.50, 0.55, "odsaathi.com")
 
+	pxW, pxH := 480, 250
+	if cfg, err := jpeg.DecodeConfig(bytes.NewReader(odsaathiWordmarkJPEG)); err == nil {
+		pxW, pxH = cfg.Width, cfg.Height
+	}
+	var imgObj bytes.Buffer
+	imgObj.WriteString(fmt.Sprintf(
+		"7 0 obj\n<< /Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length %d >>\nstream\n",
+		pxW, pxH, len(odsaathiWordmarkJPEG),
+	))
+	imgObj.Write(odsaathiWordmarkJPEG)
+	imgObj.WriteString("\nendstream\nendobj\n")
+
 	stream := c.String()
 	objects := []string{
 		"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
 		"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-		"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>\nendobj\n",
+		"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /XObject << /Im1 7 0 R >> >> >>\nendobj\n",
 		fmt.Sprintf("4 0 obj\n<< /Length %d >>\nstream\n%sendstream\nendobj\n", len(stream), stream),
 		"5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
 		"6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n",
+		imgObj.String(),
 	}
 
 	var out bytes.Buffer
@@ -340,13 +351,27 @@ func BuildInvoicePDF(doc BillingDocument, lines []BillingDocumentLine) ([]byte, 
 
 func billingMinIOClient() (*minio.Client, string, bool, error) {
 	endpoint := strings.TrimSpace(os.Getenv("MINIO_ENDPOINT"))
+	if endpoint == "" {
+		endpoint = strings.TrimSpace(os.Getenv("S3_ENDPOINT"))
+		endpoint = strings.TrimPrefix(endpoint, "https://")
+		endpoint = strings.TrimPrefix(endpoint, "http://")
+	}
 	accessKey := strings.TrimSpace(os.Getenv("MINIO_ACCESS_KEY"))
+	if accessKey == "" {
+		accessKey = strings.TrimSpace(os.Getenv("S3_ACCESS_KEY"))
+	}
 	secretKey := strings.TrimSpace(os.Getenv("MINIO_SECRET_KEY"))
+	if secretKey == "" {
+		secretKey = strings.TrimSpace(os.Getenv("S3_SECRET_KEY"))
+	}
 	if endpoint == "" || accessKey == "" || secretKey == "" {
 		return nil, "", false, nil
 	}
 	useSSL := strings.EqualFold(strings.TrimSpace(os.Getenv("MINIO_USE_SSL")), "true")
 	bucket := strings.TrimSpace(os.Getenv("MINIO_BILLING_BUCKET"))
+	if bucket == "" {
+		bucket = strings.TrimSpace(os.Getenv("S3_PRIVATE_BUCKET"))
+	}
 	if bucket == "" {
 		bucket = "odsaathi-private-billing"
 	}

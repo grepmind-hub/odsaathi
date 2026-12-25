@@ -1404,14 +1404,47 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
       }
       await _load();
     } catch (error) {
-      const msg =
+      String msg =
           'Customer verification failed. The order was not marked delivered.';
+      if (error is DioException) {
+        final data = error.response?.data;
+        if (data is Map && data['error'] is Map) {
+          final apiMsg = (data['error'] as Map)['message']?.toString().trim();
+          if (apiMsg != null && apiMsg.isNotEmpty) {
+            msg = apiMsg;
+          }
+        }
+      }
       if (mounted) {
+        final palette = context.odsaathi;
         setState(() => _error = msg);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(msg),
-            backgroundColor: Color(0xFFB91C1C),
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: palette.cardElevated,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: palette.warning.withValues(alpha: 0.6)),
+            ),
+            content: Row(
+              children: [
+                Icon(
+                  Icons.info_outline_rounded,
+                  size: 18,
+                  color: palette.warning,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    msg,
+                    style: TextStyle(
+                      color: palette.textPrimary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       }
@@ -2095,20 +2128,24 @@ class _OfferCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: OdSaathiColors.iceAquaWhite,
+                color: context.odsaathi.accentSurface,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.bolt_rounded, size: 15, color: AppTheme.emerald),
-                  SizedBox(width: 4),
+                  Icon(
+                    Icons.bolt_rounded,
+                    size: 15,
+                    color: context.odsaathi.accentSoft,
+                  ),
+                  const SizedBox(width: 4),
                   Text(
                     'NEW DELIVERY OFFER',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.8,
-                      color: AppTheme.emeraldDark,
+                      color: context.odsaathi.accentSoft,
                     ),
                   ),
                 ],
@@ -2117,15 +2154,15 @@ class _OfferCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: OdSaathiColors.warningSurface,
+                color: context.odsaathi.warningSurface,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Text(
+              child: Text(
                 'Earn ~₹45 - ₹65',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  color: OdSaathiColors.warning,
+                  color: context.odsaathi.warning,
                 ),
               ),
             ),
@@ -2137,9 +2174,9 @@ class _OfferCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF8FAF9),
+            color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: OdSaathiColors.softGrey),
+            border: Border.all(color: context.odsaathi.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2149,23 +2186,23 @@ class _OfferCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
-                      color: OdSaathiColors.iceAquaWhite,
+                      color: context.odsaathi.accentSurface,
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.storefront_rounded,
                       size: 16,
-                      color: AppTheme.emerald,
+                      color: context.odsaathi.accentSoft,
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Text(
+                  Text(
                     'PICKUP PARTNER',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.8,
-                      color: AppTheme.emeraldDark,
+                      color: context.odsaathi.accentSoft,
                     ),
                   ),
                 ],
@@ -2178,18 +2215,19 @@ class _OfferCard extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text(
                     'Order #${offer['reference_code'] ?? offer['order_number']}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 13,
-                      color: Color(0xFF00545B),
+                      color: context.odsaathi.accentSoft,
                     ),
                   ),
                 ),
               Text(
                 offer['pickup_business']?.toString() ?? 'Partner pickup',
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 15,
+                  color: context.odsaathi.textPrimary,
                 ),
               ),
               if (offer['pickup_address'] != null)
@@ -2449,7 +2487,7 @@ class _AssignmentCard extends StatelessWidget {
       onException,
       onUnableToContinue;
 
-  Widget _buildDeliveryStepper(String state) {
+  Widget _buildDeliveryStepper(BuildContext context, String state) {
     final int current;
     if (state == 'assigned' || state == 'arriving_at_pickup') {
       current = 0;
@@ -2467,8 +2505,9 @@ class _AssignmentCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
       decoration: BoxDecoration(
-        color: OdSaathiColors.unavailableSurface,
+        color: context.odsaathi.cardElevated,
         borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Row(
         children: [
@@ -2478,8 +2517,8 @@ class _AssignmentCard extends StatelessWidget {
                 child: Container(
                   height: 2,
                   color: i <= current
-                      ? AppTheme.emerald
-                      : OdSaathiColors.aquaSilverBorder,
+                      ? context.odsaathi.accent
+                      : context.odsaathi.border,
                 ),
               ),
             Column(
@@ -2491,22 +2530,24 @@ class _AssignmentCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: i < current
-                        ? AppTheme.emerald
+                        ? context.odsaathi.accent
                         : i == current
-                        ? AppTheme.emeraldDark
-                        : OdSaathiColors.aquaSilverBorder,
+                        ? context.odsaathi.accentSoft
+                        : context.odsaathi.border,
                   ),
                   child: Center(
                     child: i < current
                         ? const Icon(
                             Icons.check,
                             size: 14,
-                            color: OdSaathiColors.pureWhite,
+                            color: Colors.white,
                           )
                         : Text(
                             '${i + 1}',
-                            style: const TextStyle(
-                              color: OdSaathiColors.pureWhite,
+                            style: TextStyle(
+                              color: i == current
+                                  ? Colors.white
+                                  : context.odsaathi.textSecondary,
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                             ),
@@ -2522,8 +2563,8 @@ class _AssignmentCard extends StatelessWidget {
                         ? FontWeight.w800
                         : FontWeight.w500,
                     color: i == current
-                        ? AppTheme.emeraldDark
-                        : OdSaathiColors.mutedText,
+                        ? context.odsaathi.accentSoft
+                        : context.odsaathi.textSecondary,
                   ),
                 ),
               ],
@@ -2568,16 +2609,16 @@ class _AssignmentCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: OdSaathiColors.iceAquaWhite,
+                  color: context.odsaathi.accentSurface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFB8F2DC)),
+                  border: Border.all(color: context.odsaathi.border),
                 ),
                 child: Text(
                   'Status · ${state.replaceAll('_', ' ')}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
-                    color: AppTheme.emeraldDark,
+                    color: context.odsaathi.accentSoft,
                   ),
                 ),
               ),
@@ -2586,16 +2627,16 @@ class _AssignmentCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Lifecycle Stepper
-          _buildDeliveryStepper(state),
+          _buildDeliveryStepper(context, state),
           const SizedBox(height: 14),
 
           // 1. Merchant Pickup Partner Block
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAF9),
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: OdSaathiColors.softGrey),
+              border: Border.all(color: context.odsaathi.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2605,23 +2646,23 @@ class _AssignmentCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: OdSaathiColors.iceAquaWhite,
+                        color: context.odsaathi.accentSurface,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.storefront_rounded,
                         size: 16,
-                        color: AppTheme.emerald,
+                        color: context.odsaathi.accentSoft,
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                    Text(
                       'PICKUP PARTNER',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: AppTheme.emeraldDark,
+                        color: context.odsaathi.accentSoft,
                       ),
                     ),
                     const Spacer(),
@@ -2643,19 +2684,19 @@ class _AssignmentCard extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: OdSaathiColors.iceAquaWhite,
+                          color: context.odsaathi.accentSurface,
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: OdSaathiColors.aquaSilverBorder,
+                            color: context.odsaathi.border,
                           ),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               Icons.navigation_outlined,
                               size: 12,
-                              color: AppTheme.emeraldDark,
+                              color: context.odsaathi.accentSoft,
                             ),
                             SizedBox(width: 4),
                             Text(
@@ -2738,23 +2779,23 @@ class _AssignmentCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE0F2FE),
+                        color: context.odsaathi.accentSurface,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.person_pin_circle_rounded,
                         size: 16,
-                        color: OdSaathiColors.information,
+                        color: context.odsaathi.accentSoft,
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                    Text(
                       'CUSTOMER HANDOVER',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: OdSaathiColors.information,
+                        color: context.odsaathi.accentSoft,
                       ),
                     ),
                     const Spacer(),
@@ -2776,25 +2817,25 @@ class _AssignmentCard extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE0F2FE),
+                          color: context.odsaathi.accentSurface,
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFFBAE6FD)),
+                          border: Border.all(color: context.odsaathi.border),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               Icons.navigation_outlined,
                               size: 12,
-                              color: OdSaathiColors.information,
+                              color: context.odsaathi.accentSoft,
                             ),
-                            SizedBox(width: 4),
+                            const SizedBox(width: 4),
                             Text(
                               'Route Map',
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: OdSaathiColors.information,
+                                color: context.odsaathi.accentSoft,
                               ),
                             ),
                           ],
@@ -2828,19 +2869,19 @@ class _AssignmentCard extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 6),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.phone_rounded,
                           size: 14,
-                          color: AppTheme.primary,
+                          color: context.odsaathi.accentSoft,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
                             'Contact · ${value['contact_phone']}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: AppTheme.primary,
+                              color: context.odsaathi.accentSoft,
                             ),
                           ),
                         ),
@@ -2854,8 +2895,8 @@ class _AssignmentCard extends StatelessWidget {
                             }
                           },
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppTheme.primary,
-                            side: const BorderSide(color: AppTheme.primary),
+                            foregroundColor: context.odsaathi.accentSoft,
+                            side: BorderSide(color: context.odsaathi.accentSoft),
                             minimumSize: const Size(0, 36),
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                           ),
@@ -2894,8 +2935,9 @@ class _AssignmentCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: OdSaathiColors.unavailableSurface,
+              color: context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: context.odsaathi.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2941,14 +2983,17 @@ class _AssignmentCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: OdSaathiColors.successSurface,
+                color: context.odsaathi.successSurface,
                 borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: context.odsaathi.success.withValues(alpha: 0.4),
+                ),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.verified_rounded,
-                    color: AppTheme.forest,
+                    color: context.odsaathi.success,
                     size: 16,
                   ),
                   const SizedBox(width: 6),
@@ -2956,9 +3001,9 @@ class _AssignmentCard extends StatelessWidget {
                     value['payment_status'] == 'paid'
                         ? 'Payment · UPI verified by OdSaathi'
                         : 'Payment · UPI not verified',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.forest,
+                      color: context.odsaathi.success,
                     ),
                   ),
                 ],
@@ -2969,35 +3014,46 @@ class _AssignmentCard extends StatelessWidget {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppTheme.riderAmberLight,
+                color: context.odsaathi.warningSurface,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppTheme.riderAmberBorder),
+                border: Border.all(
+                  color: context.odsaathi.warning.withValues(alpha: 0.45),
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.payments_rounded,
-                        color: AppTheme.riderAmberDark,
+                        color: context.odsaathi.warning,
                         size: 18,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         'Synthetic QA COD · ₹${((((value['cod_amount_minor'] as num?)?.toInt() ?? 0) / 100).toStringAsFixed(2))}',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: context.odsaathi.textPrimary,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Collection · ${value['cod_collection_state'] ?? 'due'}',
-                    style: const TextStyle(fontSize: 12),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.odsaathi.textSecondary,
+                    ),
                   ),
-                  const Text(
+                  Text(
                     'No real cash handling. Collection is recorded with customer handover verification.',
-                    style: TextStyle(fontSize: 12),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.odsaathi.textSecondary,
+                    ),
                   ),
                 ],
               ),

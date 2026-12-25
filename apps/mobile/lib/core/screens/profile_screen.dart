@@ -30,6 +30,7 @@ import 'package:odsaathi_mobile/core/screens/rider_earnings_screen.dart';
 import 'package:odsaathi_mobile/core/screens/about_odsaathi_screen.dart';
 import 'package:odsaathi_mobile/core/screens/appointment_history_screen.dart';
 import 'package:odsaathi_mobile/core/screens/doctor_workspace_screen.dart';
+import 'package:odsaathi_mobile/core/screens/onboarding_screen.dart';
 
 /// Cached Riverpod provider for customer delivery addresses, keyed by user ID.
 final customerAddressesProvider = FutureProvider.autoDispose
@@ -107,17 +108,55 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
 
     if (!authState.isAuthenticated) {
-      // Should be redirected to onboarding, but show illustrated empty state
-      return const Scaffold(
-        backgroundColor: AppTheme.background,
+      final palette = context.odsaathi;
+      return Scaffold(
+        backgroundColor: palette.canvas,
         body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
-            child: ScreenIllustrationCard(
-              illustration: ScreenIllustration.customer,
-              title: 'Sign in to view your profile',
-              subtitle: 'Access your saved places, delivery addresses, and order history.',
-              icon: Icons.person_outline_rounded,
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ScreenIllustrationCard(
+                  illustration: ScreenIllustration.customer,
+                  title: 'Sign in to view your profile',
+                  subtitle:
+                      'Access your saved places, delivery addresses, and order history.',
+                  icon: Icons.person_outline_rounded,
+                  onTap: () => Navigator.of(context, rootNavigator: true)
+                      .pushAndRemoveUntil(
+                    MaterialPageRoute<void>(
+                      builder: (_) => OnboardingScreen(),
+                    ),
+                    (route) => false,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: palette.accent,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: () => Navigator.of(context, rootNavigator: true)
+                        .pushAndRemoveUntil(
+                      MaterialPageRoute<void>(
+                        builder: (_) => OnboardingScreen(),
+                      ),
+                      (route) => false,
+                    ),
+                    child: const Text(
+                      'Sign In',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -1813,9 +1852,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: const Text('CANCEL'),
           ),
           FilledButton(
-            onPressed: () {
+            onPressed: () async {
+              final nav = Navigator.of(context, rootNavigator: true);
               Navigator.pop(context);
-              ref.read(authProvider.notifier).logout();
+              await ref.read(authProvider.notifier).logout();
+              nav.pushAndRemoveUntil(
+                MaterialPageRoute<void>(
+                  builder: (_) => OnboardingScreen(),
+                ),
+                (route) => false,
+              );
             },
             style: FilledButton.styleFrom(backgroundColor: AppTheme.error),
             child: const Text('LOG OUT'),

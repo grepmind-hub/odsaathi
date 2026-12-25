@@ -103,6 +103,25 @@ func PostSandboxPaymentJournalTx(ctx context.Context, tx *sqlx.Tx, in PostInput)
 	return postJournalCore(ctx, tx, in, "", "", true)
 }
 
+// PostLivePaymentJournalTx posts verified live payment gateway capture and
+// refund journals when financial posting, UPI, and real-money flags are active
+// and sandbox payment mode is disabled.
+func PostLivePaymentJournalTx(ctx context.Context, tx *sqlx.Tx, in PostInput) (Journal, error) {
+	validCapture := in.SourceType == "live_payment_capture" && in.SourceEvent == "verified_capture"
+	validRefund := in.SourceType == "live_payment_refund" && in.SourceEvent == "verified_refund"
+	if in.ActorUserID != "" || (!validCapture && !validRefund) || in.Currency != "INR" {
+		return Journal{}, ErrInvalidJournal
+	}
+	var allowed bool
+	if err := tx.GetContext(ctx, &allowed, `SELECT financial_posting_enabled AND upi_enabled AND real_money_enabled AND NOT sandbox_payment_enabled FROM financial_feature_config WHERE singleton=true`); err != nil {
+		return Journal{}, err
+	}
+	if !allowed {
+		return Journal{}, ErrPostingDisabled
+	}
+	return postJournalCore(ctx, tx, in, "", "", true)
+}
+
 // PostSandboxCODJournalTx permits only synthetic COD collection and verified
 // remittance journals while their separate QA gate is enabled. Real COD,
 // UPI, settlement, and real-money switches must remain disabled.

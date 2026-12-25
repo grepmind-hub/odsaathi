@@ -116,7 +116,8 @@ class OdSaathiWaveHeader extends StatelessWidget {
                                     ),
                                     const SizedBox(width: 6),
                                     Text(
-                                      'ଆବଶ୍ୟକ',
+                                      'ଓଡ଼ିସାଥୀ',
+                                      locale: const Locale('or'),
                                       style: OdSaathiTypography.odiaScript(
                                         fontSize: 13,
                                         color: OdSaathiColors.metallicGold,

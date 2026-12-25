@@ -324,7 +324,7 @@ export function LocationServiceModal() {
                     {checkResult.message ||
                       t(
                         'OdSaathi has not launched in this PIN code yet. Leave your number to get notified first!',
-                        'ଆବଶ୍ୟକ ଏବେ ଏହି ପିନ୍ କୋଡ୍‌ରେ ଆରମ୍ଭ ହୋଇନାହିଁ। ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ନମ୍ବର ଦିଅନ୍ତୁ!',
+                        'ଓଡ଼ିସାଥୀ ଏବେ ଏହି ପିନ୍ କୋଡ୍‌ରେ ଆରମ୍ଭ ହୋଇନାହିଁ। ଆରମ୍ଭ ହେଲେ ସୂଚନା ପାଇବାକୁ ନମ୍ବର ଦିଅନ୍ତୁ!',
                       )}
                   </p>
                 </div>
@@ -354,7 +354,7 @@ export function LocationServiceModal() {
                     <span>
                       {t(
                         'Notify me when OdSaathi launches in my area.',
-                        'ମୋ ଅଞ୍ଚଳରେ ଆବଶ୍ୟକ ଆରମ୍ଭ ହେଲେ ମୋତେ ସୂଚନା ଦିଅନ୍ତୁ।',
+                        'ମୋ ଅଞ୍ଚଳରେ ଓଡ଼ିସାଥୀ ଆରମ୍ଭ ହେଲେ ମୋତେ ସୂଚନା ଦିଅନ୍ତୁ।',
                       )}
                     </span>
                   </label>

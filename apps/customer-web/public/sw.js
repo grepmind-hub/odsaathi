@@ -1,5 +1,5 @@
-const CACHE_NAME = 'abashyaka-public-v1';
-const SAFE_PUBLIC_ASSETS = ['/customer/abashyaka_logo.png'];
+const CACHE_NAME = 'odsaathi-public-v1';
+const SAFE_PUBLIC_ASSETS = ['/customer/odsaathi_logo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
