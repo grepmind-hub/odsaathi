@@ -10,6 +10,7 @@ import 'about_odsaathi_screen.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:odsaathi_mobile/core/location/rider_location_service.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/notifications/alert_chime.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -213,6 +214,11 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
           (response.data as Map<String, dynamic>)['data']
               as Map<String, dynamic>;
       if (mounted) setState(() => _online = data['online'] == true);
+      if (data['online'] == true) {
+        await RiderLocationService.instance.startTracking();
+      } else {
+        await RiderLocationService.instance.stopTracking();
+      }
       await _poll();
     } on DioException catch (error) {
       if (mounted) {
@@ -1359,9 +1365,10 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
       _error = null;
     });
     try {
+      final gps = await RiderLocationService.instance.captureOnce();
       await apiClient.post(
         '/rider/delivery-jobs/$jobId/pickup/verify',
-        data: {'code': code},
+        data: {'code': code, if (gps != null) 'gps': gps},
       );
       await _load();
     } catch (_) {

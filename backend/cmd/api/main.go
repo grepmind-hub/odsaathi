@@ -31,6 +31,7 @@ import (
 	"odsaathi/backend/internal/financialledger"
 	"odsaathi/backend/internal/handoverotp"
 	"odsaathi/backend/internal/healthcare"
+	"odsaathi/backend/internal/location"
 	"odsaathi/backend/internal/media"
 	"odsaathi/backend/internal/merchantanalytics"
 	"odsaathi/backend/internal/merchantfinance"
@@ -480,6 +481,19 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 	if eng := dispatchSvc.HandoverEngine(); eng != nil {
 		defaultHandoverEngine = eng
 	}
+	locationSvc := location.NewService(authSvc.DB(), notifHub)
+	if defaultHandoverEngine != nil {
+		defaultHandoverEngine.SetProximityChecker(locationSvc)
+	}
+	mux.HandleFunc("POST /api/v1/location/update", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+		locationSvc.HandleUpdate(w, r, uid)
+	}))
+	mux.HandleFunc("GET /api/v1/orders/{id}/rider-location", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+		locationSvc.HandleOrderRiderLocation(w, r, uid)
+	}))
+	mux.HandleFunc("GET /api/v1/location/eta", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, _ string) {
+		locationSvc.HandleEstimateETA(w, r)
+	}))
 	fulfillmentSvc.SetReadyForPickupHook(dispatchSvc.EnsurePickupCodeForOrderTx)
 	if codSvc == nil {
 		codSvc = codcash.NewService(authSvc.DB(), config.Load().SandboxCODEnabled)

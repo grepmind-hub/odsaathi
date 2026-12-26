@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { BadgeCheck, Download, Eye, Phone, ReceiptText, RotateCcw, X } from 'lucide-react';
+import { LiveRiderMap } from '@/components/LiveRiderMap';
 import { api, apiErrorMessage, envelopeData } from '@/lib/api';
 import { fetchBusinessProducts } from '@/lib/data';
 import { customerPaymentLabel, humanStatus, orderReference, type CustomerOrder } from '@/lib/order';
@@ -228,7 +229,9 @@ export default function OrderDetailPage() {
         )}
 
         {deliveryCode && order.status === 'out_for_delivery' && (
-          <div className="mt-4 rounded-xl bg-[#005254] p-4 text-center text-white shadow-sm dark:bg-[#0A4143]">
+          <>
+            <LiveRiderMap orderId={order.id} />
+            <div className="mt-4 rounded-xl bg-[#005254] p-4 text-center text-white shadow-sm dark:bg-[#0A4143]">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-100">
               Your Delivery Verification Code
             </p>
@@ -246,6 +249,7 @@ export default function OrderDetailPage() {
               Share only after receiving your order. Valid for {Math.max(1, Math.round(deliveryCode.expiresIn / 60))} min.
             </p>
           </div>
+          </>
         )}
 
         {order.business_phone && (

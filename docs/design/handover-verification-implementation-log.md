@@ -71,3 +71,12 @@
 | Flutter mobile analyzer (`6` modified screens) | **PASS** | `0` errors |
 | Live DB concurrency, COD & accounting integration suite | **BLOCKED (Env)** | `odsaathi-postgres` does not publish `5432` to `127.0.0.1` for host `go test`; run with `HANDOVER_TEST_DSN` & `TEST_DATABASE_DSN` in CI/networked runner |
 | GPS proximity & Fast2SMS fallback | **BLOCKED (External)** | Intentionally disabled pending Location Tracking & DLT approval |
+
+---
+
+## 5. Checkpoint Verification Addendum (2026-12-26)
+
+- **GitHub Remote & Working Tree:** **PASS** — `git ls-remote origin dev-01-feature` confirmed `924dda16bcbeb53b74e6f821c1d22834526e8f66`, and `git status --short` returned clean.
+- **Dev Environment Key Provisioning:** **PASS** — Independent 64-hex-char `HANDOVER_OTP_HMAC_KEY` and `HANDOVER_OTP_AES_KEY` provisioned in local `.env` (gitignored, never printed); `HANDOVER_GPS_VALIDATION_ENABLED=false` and `HANDOVER_SMS_FALLBACK_ENABLED=false` confirmed.
+- **Runtime DB Grants (`odsaathi_app`):** **PASS** — `has_table_privilege` returned `t` for `handover_verifications` (`SELECT,INSERT,UPDATE`), `handover_verification_events` (`SELECT,INSERT`), and `handover_verification_exceptions` (`SELECT,INSERT,UPDATE`).
+- **Next Milestone Planned:** [location-intelligence-gps-plan.md](file:///d:/odsaathi-code/docs/design/location-intelligence-gps-plan.md) (`LOC-01` through `LOC-07`).
