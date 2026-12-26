@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/customer_address.dart';
 import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
-class CustomerAddressFormScreen extends StatefulWidget {
+class CustomerAddressFormScreen extends ConsumerStatefulWidget {
   const CustomerAddressFormScreen({super.key, this.address});
   final CustomerAddress? address;
   @override
-  State<CustomerAddressFormScreen> createState() =>
+  ConsumerState<CustomerAddressFormScreen> createState() =>
       _CustomerAddressFormScreenState();
 }
 
-class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
+class _CustomerAddressFormScreenState
+    extends ConsumerState<CustomerAddressFormScreen> {
   final _form = GlobalKey<FormState>();
   late final Map<String, TextEditingController> _fields;
   String _city = 'Cuttack';
@@ -141,10 +144,16 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
+    return Scaffold(
     backgroundColor: context.odsaathi.canvas,
     appBar: AppBar(
-      title: Text(widget.address == null ? 'Add address' : 'Edit address'),
+      title: Text(
+        widget.address == null
+            ? AppStrings.tr(locale, 'Add address', 'ଠିକଣା ଯୋଗ କରନ୍ତୁ')
+            : AppStrings.tr(locale, 'Edit address', 'ଠିକଣା ସମ୍ପାଦନ କରନ୍ତୁ'),
+      ),
     ),
     body: Form(
       key: _form,
@@ -153,7 +162,9 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
         children: [
           DropdownButtonFormField<String>(
             initialValue: _city,
-            decoration: const InputDecoration(labelText: 'City'),
+            decoration: InputDecoration(
+              labelText: AppStrings.tr(locale, 'City', 'ସହର'),
+            ),
             items: const [
               DropdownMenuItem(value: 'Cuttack', child: Text('Cuttack')),
               DropdownMenuItem(value: 'Jajpur', child: Text('Jajpur')),
@@ -169,10 +180,23 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
             }),
           ),
           const SizedBox(height: 12),
-          _field('label', 'Address label'),
-          _field('recipient_name', 'Recipient name'),
-          _field('address_line1', 'House / building / street'),
-          _field('locality', 'Locality'),
+          _field(
+            'label',
+            AppStrings.tr(locale, 'Address label', 'ଠିକଣା ନାମ'),
+          ),
+          _field(
+            'recipient_name',
+            AppStrings.tr(locale, 'Recipient name', 'ଗ୍ରାହକଙ୍କ ନାମ'),
+          ),
+          _field(
+            'address_line1',
+            AppStrings.tr(
+              locale,
+              'House / building / street',
+              'ଘର / କୋଠା / ରାସ୍ତା',
+            ),
+          ),
+          _field('locality', AppStrings.tr(locale, 'Locality', 'ଅଞ୍ଚଳ')),
           const SizedBox(height: 4),
           if (_loadingDeliveryLocations)
             const LinearProgressIndicator()
@@ -185,9 +209,17 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
                       .any((l) => l.id == _localityId)
                   ? _localityId
                   : null,
-              decoration: const InputDecoration(
-                labelText: 'OdSaathi delivery locality (optional)',
-                helperText: 'Required to check Food and Grocery delivery.',
+              decoration: InputDecoration(
+                labelText: AppStrings.tr(
+                  locale,
+                  'OdSaathi delivery locality (optional)',
+                  'OdSaathi ଡେଲିଭରି ଅଞ୍ଚଳ (ଇଚ୍ଛାଧୀନ)',
+                ),
+                helperText: AppStrings.tr(
+                  locale,
+                  'Required to check Food and Grocery delivery.',
+                  'ଖାଦ୍ୟ ଏବଂ ଗ୍ରୋସରି ଡେଲିଭରି ଯାଞ୍ଚ ପାଇଁ ଆବଶ୍ୟକ।',
+                ),
               ),
               items: [
                 for (final district in _deliveryDistricts.where(
@@ -266,7 +298,13 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
             value: _isDefault,
             activeTrackColor: AppTheme.emerald,
             onChanged: (v) => setState(() => _isDefault = v),
-            title: const Text('Make this my default address'),
+            title: Text(
+              AppStrings.tr(
+                locale,
+                'Make this my default address',
+                'ଏହାକୁ ମୋର ଡିଫଲ୍ଟ ଠିକଣା କରନ୍ତୁ',
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -304,17 +342,18 @@ class _CustomerAddressFormScreenState extends State<CustomerAddressFormScreen> {
       ),
     ),
   );
+  }
 }
 
-class _AddressMapPicker extends StatefulWidget {
+class _AddressMapPicker extends ConsumerStatefulWidget {
   const _AddressMapPicker({this.initial, required this.city});
   final LatLng? initial;
   final String city;
   @override
-  State<_AddressMapPicker> createState() => _AddressMapPickerState();
+  ConsumerState<_AddressMapPicker> createState() => _AddressMapPickerState();
 }
 
-class _AddressMapPickerState extends State<_AddressMapPicker> {
+class _AddressMapPickerState extends ConsumerState<_AddressMapPicker> {
   late LatLng _pin =
       widget.initial ??
       (widget.city == 'Jajpur'
@@ -322,7 +361,15 @@ class _AddressMapPickerState extends State<_AddressMapPicker> {
           : const LatLng(20.46, 85.88));
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Pin delivery location')),
+    appBar: AppBar(
+      title: Text(
+        AppStrings.tr(
+          resolveAppLocale(ref),
+          'Pin delivery location',
+          'ଡେଲିଭରି ସ୍ଥାନ ପିନ୍ କରନ୍ତୁ',
+        ),
+      ),
+    ),
     body: GoogleMap(
       initialCameraPosition: CameraPosition(target: _pin, zoom: 14),
       onTap: (p) => setState(() => _pin = p),

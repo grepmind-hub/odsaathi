@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
+import 'package:odsaathi_mobile/core/location/rider_location_service.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
@@ -280,6 +282,11 @@ class _TransportDriverWorkspaceScreenState
           if (coords != null) 'lng': coords.lng,
         },
       );
+      if (status == 'available') {
+        await RiderLocationService.instance.startTracking();
+      } else if (status == 'offline') {
+        await RiderLocationService.instance.stopTracking();
+      }
       if (!silent) {
         await _loadAll();
       }
@@ -359,27 +366,42 @@ class _TransportDriverWorkspaceScreenState
   Future<void> _quoteBooking(String bookingId) async {
     final fareCtrl = TextEditingController();
     final notesCtrl = TextEditingController();
+    final locale = resolveAppLocale(ref);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Send Fare Quote'),
+        title: Text(
+          AppStrings.tr(locale, 'Send Fare Quote', 'ଭଡ଼ା ମୂଲ୍ୟ ପଠାନ୍ତୁ'),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: fareCtrl,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Quoted Fare (₹)',
+              decoration: InputDecoration(
+                labelText: AppStrings.tr(
+                  locale,
+                  'Quoted Fare (₹)',
+                  'ମୂଲ୍ୟ (₹)',
+                ),
                 hintText: 'e.g. 150',
               ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: notesCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Notes (optional)',
-                hintText: 'Includes waiting / toll etc.',
+              decoration: InputDecoration(
+                labelText: AppStrings.tr(
+                  locale,
+                  'Notes (optional)',
+                  'ନୋଟ୍ (ଇଚ୍ଛାଧୀନ)',
+                ),
+                hintText: AppStrings.tr(
+                  locale,
+                  'Includes waiting / toll etc.',
+                  'ଅପେକ୍ଷା / ଟୋଲ୍ ଇତ୍ୟାଦି ଅନ୍ତର୍ଭୁକ୍ତ।',
+                ),
               ),
             ),
           ],
@@ -387,11 +409,13 @@ class _TransportDriverWorkspaceScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(AppStrings.tr(locale, 'Cancel', 'ବାତିଲ୍')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Send Quote'),
+            child: Text(
+              AppStrings.tr(locale, 'Send Quote', 'କୋଟ୍ ପଠାନ୍ତୁ'),
+            ),
           ),
         ],
       ),
@@ -411,27 +435,40 @@ class _TransportDriverWorkspaceScreenState
 
   Future<void> _startWithOtp(String bookingId) async {
     final otpCtrl = TextEditingController();
+    final locale = resolveAppLocale(ref);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Enter Customer Pickup Code'),
+        title: Text(
+          AppStrings.tr(
+            locale,
+            'Enter Customer Pickup Code',
+            'ଗ୍ରାହକ ପିକଅପ୍ କୋଡ୍ ଦିଅନ୍ତୁ',
+          ),
+        ),
         content: TextField(
           controller: otpCtrl,
           keyboardType: TextInputType.number,
-          maxLength: 4,
-          decoration: const InputDecoration(
-            labelText: '4-digit Pickup Code',
-            hintText: '1234',
+          maxLength: 6,
+          decoration: InputDecoration(
+            labelText: AppStrings.tr(
+              locale,
+              '6-digit Pickup Code',
+              '୬-ଅଙ୍କ ପିକଅପ୍ କୋଡ୍',
+            ),
+            hintText: '123456',
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(AppStrings.tr(locale, 'Cancel', 'ବାତିଲ୍')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Start Trip'),
+            child: Text(
+              AppStrings.tr(locale, 'Start Trip', 'ଯାତ୍ରା ଆରମ୍ଭ କରନ୍ତୁ'),
+            ),
           ),
         ],
       ),
@@ -470,17 +507,35 @@ class _TransportDriverWorkspaceScreenState
         actionsIconTheme: const IconThemeData(color: Colors.white),
         titleTextStyle: const TextStyle(color: Colors.white),
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Driver Workspace', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-            Text('Manage your vehicle & rides', style: TextStyle(fontSize: 11, color: Colors.white70)),
+            Text(
+              AppStrings.tr(
+                resolveAppLocale(ref),
+                'Driver Workspace',
+                'ଡ୍ରାଇଭର ୱର୍କସ୍ପେସ୍',
+              ),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+            Text(
+              AppStrings.tr(
+                resolveAppLocale(ref),
+                'Manage your vehicle & rides',
+                'ଆପଣଙ୍କ ଗାଡ଼ି ଏବଂ ରାଇଡ୍ ପରିଚାଳନା କରନ୍ତୁ',
+              ),
+              style: const TextStyle(fontSize: 11, color: Colors.white70),
+            ),
           ],
         ),
         actions: [
           if (_registered && !_editMode)
             IconButton(
-              tooltip: 'Edit / Resubmit Details',
+              tooltip: AppStrings.tr(
+                resolveAppLocale(ref),
+                'Edit / Resubmit Details',
+                'ବିବରଣୀ ସମ୍ପାଦନ / ପୁନଃଦାଖଲ କରନ୍ତୁ',
+              ),
               onPressed: _enterEditMode,
               icon: const Icon(Icons.edit_outlined),
             ),
@@ -853,14 +908,26 @@ class _TransportDriverWorkspaceScreenState
                       minimumSize: const Size(0, 44),
                     ),
                     onPressed: () => _quoteBooking(id),
-                    child: const Text('Send Fare Quote'),
+                    child: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Send Fare Quote',
+                        'ଭଡ଼ା ମୂଲ୍ୟ ପଠାନ୍ତୁ',
+                      ),
+                    ),
                   ),
                   OutlinedButton(
                     onPressed: () async {
                       await apiClient.post('/transport/driver/bookings/$id/decline');
                       await _loadAll();
                     },
-                    child: const Text('Decline'),
+                    child: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Decline',
+                        'ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତୁ',
+                      ),
+                    ),
                   ),
                 ],
                 if (status == 'confirmed')
@@ -869,7 +936,13 @@ class _TransportDriverWorkspaceScreenState
                       await apiClient.post('/transport/driver/bookings/$id/arrive');
                       await _loadAll();
                     },
-                    child: const Text('Mark Arrived'),
+                    child: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Mark Arrived',
+                        'ପହଞ୍ଚିଗଲି ଚିହ୍ନଟ କରନ୍ତୁ',
+                      ),
+                    ),
                   ),
                 if (status == 'confirmed' || status == 'arrived')
                   FilledButton(
@@ -879,7 +952,13 @@ class _TransportDriverWorkspaceScreenState
                       minimumSize: const Size(0, 44),
                     ),
                     onPressed: () => _startWithOtp(id),
-                    child: const Text('Start Trip (OTP)'),
+                    child: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Start Trip (OTP)',
+                        'ଯାତ୍ରା ଆରମ୍ଭ (OTP)',
+                      ),
+                    ),
                   ),
                 if (status == 'in_progress')
                   FilledButton(
@@ -892,7 +971,13 @@ class _TransportDriverWorkspaceScreenState
                       await apiClient.post('/transport/driver/bookings/$id/complete');
                       await _loadAll();
                     },
-                    child: const Text('Complete Trip'),
+                    child: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Complete Trip',
+                        'ଯାତ୍ରା ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ',
+                      ),
+                    ),
                   ),
               ],
             ),

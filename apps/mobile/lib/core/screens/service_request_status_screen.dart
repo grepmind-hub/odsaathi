@@ -1167,7 +1167,6 @@ class _ServiceRequestStatusScreenState
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         leading: BackButton(onPressed: () => Navigator.of(context).pop()),
         title: Text(_t('tracker_title'), maxLines: 2),
         actions: [

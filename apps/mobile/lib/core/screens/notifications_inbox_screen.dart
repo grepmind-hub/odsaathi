@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
-class NotificationsInboxScreen extends StatefulWidget {
+class NotificationsInboxScreen extends ConsumerStatefulWidget {
   final String? businessId;
   final String title;
   final FluidWaveVariant variant;
@@ -17,11 +19,12 @@ class NotificationsInboxScreen extends StatefulWidget {
   });
 
   @override
-  State<NotificationsInboxScreen> createState() =>
+  ConsumerState<NotificationsInboxScreen> createState() =>
       _NotificationsInboxScreenState();
 }
 
-class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
+class _NotificationsInboxScreenState
+    extends ConsumerState<NotificationsInboxScreen> {
   bool _loading = true;
   String? _error;
   List<Map<String, dynamic>> _items = const [];
@@ -146,30 +149,42 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
     final unreadCount = _items.where((i) => i['is_read'] != true).length;
+    final headerTitle = widget.title == 'Notifications'
+        ? AppStrings.tr(locale, 'Notifications', 'ସୂଚନା')
+        : widget.title;
 
     return Scaffold(
       backgroundColor: palette.canvas,
       body: Column(
         children: [
           OdSaathiWaveHeader(
-            title: widget.title,
+            title: headerTitle,
             subtitle: unreadCount > 0
-                ? '$unreadCount unread notification${unreadCount == 1 ? '' : 's'}'
-                : 'All caught up',
+                ? AppStrings.tr(
+                    locale,
+                    '$unreadCount unread notification${unreadCount == 1 ? '' : 's'}',
+                    '$unreadCountଟି ଅପଠିତ ସୂଚନା',
+                  )
+                : AppStrings.tr(locale, 'All caught up', 'ସବୁ ଦେଖାସରିଛି'),
             variant: widget.variant,
             showBackButton: true,
             actions: [
               if (unreadCount > 0)
                 OdSaathiWaveActionButton(
                   icon: Icons.done_all_rounded,
-                  tooltip: 'Mark all read',
+                  tooltip: AppStrings.tr(
+                    locale,
+                    'Mark all read',
+                    'ସବୁ ପଠିତ କରନ୍ତୁ',
+                  ),
                   onPressed: _markAllRead,
                 ),
               OdSaathiWaveActionButton(
                 icon: Icons.refresh_rounded,
-                tooltip: 'Refresh',
+                tooltip: AppStrings.tr(locale, 'Refresh', 'ରିଫ୍ରେସ୍'),
                 onPressed: _load,
               ),
             ],
@@ -183,13 +198,23 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              _error!,
+                              AppStrings.tr(
+                                locale,
+                                'Unable to load notifications.',
+                                'ସୂଚନା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।',
+                              ),
                               style: TextStyle(color: palette.textSecondary),
                             ),
                             const SizedBox(height: 12),
                             ElevatedButton(
                               onPressed: _load,
-                              child: const Text('Retry'),
+                              child: Text(
+                                AppStrings.tr(
+                                  locale,
+                                  'Retry',
+                                  'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -213,7 +238,11 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
                                       ),
                                       const SizedBox(height: 12),
                                       Text(
-                                        'No notifications yet',
+                                        AppStrings.tr(
+                                          locale,
+                                          'No notifications yet',
+                                          'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସୂଚନା ନାହିଁ',
+                                        ),
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w700,
@@ -222,7 +251,11 @@ class _NotificationsInboxScreenState extends State<NotificationsInboxScreen> {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        'Order alerts, pickups, and updates appear here.',
+                                        AppStrings.tr(
+                                          locale,
+                                          'Order alerts, pickups, and updates appear here.',
+                                          'ଅର୍ଡର ସୂଚନା, ପିକଅପ୍ ଏବଂ ଅପଡେଟ୍ ଏଠାରେ ଦେଖାଯିବ।',
+                                        ),
                                         style: TextStyle(
                                           fontSize: 13,
                                           color: palette.textSecondary,

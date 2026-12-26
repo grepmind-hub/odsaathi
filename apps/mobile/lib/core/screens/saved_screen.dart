@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
@@ -59,12 +60,12 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         exp.recentlyViewed.isEmpty &&
         exp.follows.isEmpty;
 
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: palette.card,
         surfaceTintColor: Colors.transparent,
         flexibleSpace: const FluidWaveBackground(
           variant: FluidWaveVariant.compact,
@@ -75,7 +76,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   Icons.arrow_back_rounded,
                   color: OdSaathiColors.pureWhite,
                 ),
-                tooltip: 'Back',
+                tooltip: AppStrings.tr(locale, 'Back', 'ପଛକୁ'),
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
@@ -84,7 +85,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Saved Places',
+              AppStrings.tr(locale, 'Saved Places', 'ସଂରକ୍ଷିତ ସ୍ଥାନଗୁଡ଼ିକ'),
               style: OdSaathiTypography.pageTitle(
                 color: OdSaathiColors.pureWhite,
                 fontSize: 18,

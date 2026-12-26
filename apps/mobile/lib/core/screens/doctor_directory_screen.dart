@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
 import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
@@ -153,7 +154,7 @@ class _DoctorDirectoryScreenState extends ConsumerState<DoctorDirectoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = ref.watch(healthcareLocaleProvider);
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
 
     return Scaffold(

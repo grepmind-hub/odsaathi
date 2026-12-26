@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:intl/intl.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
@@ -492,37 +493,31 @@ class _BookingSchedulerScreenState
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final monthFormat = DateFormat('MMMM yyyy');
     final formattedMonth = monthFormat.format(_selectedDate);
 
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
-        backgroundColor: context.odsaathi.card,
-        elevation: 0,
-        centerTitle: false,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 20,
-            color: AppTheme.mainText,
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          'Schedule $_providerShortName',
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: AppTheme.mainText,
-            letterSpacing: -0.3,
+          AppStrings.tr(
+            locale,
+            'Schedule $_providerShortName',
+            'ସମୟ ନିର୍ଦ୍ଧାରଣ · $_providerShortName',
           ),
         ),
         actions: [
           IconButton(
             icon: const Icon(
               Icons.bookmark_border_rounded,
-              color: AppTheme.mainText,
             ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(

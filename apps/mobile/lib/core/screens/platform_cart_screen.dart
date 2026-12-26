@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/customer_address.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
@@ -239,31 +240,26 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final cart = ref.watch(platformCartProvider(_currentScope));
     final palette = context.odsaathi;
 
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
-        backgroundColor: palette.canvas,
-        foregroundColor: palette.textPrimary,
-        systemOverlayStyle: palette.isDark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
-        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
+          icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Your Cart',
-              style: TextStyle(
+              AppStrings.tr(locale, 'Your Cart', 'ଆପଣଙ୍କ କାର୍ଟ'),
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: palette.textPrimary,
+                color: Colors.white,
               ),
             ),
             Text(
@@ -340,8 +336,16 @@ class _PlatformCartScreenState extends ConsumerState<PlatformCartScreen> {
                   maxLength: 300,
                   style: TextStyle(color: palette.textPrimary),
                   decoration: InputDecoration(
-                    labelText: 'Order note (optional)',
-                    hintText: 'Add an instruction for delivery or packing',
+                    labelText: AppStrings.tr(
+                      locale,
+                      'Order note (optional)',
+                      'ଅର୍ଡର ନୋଟ୍ (ଇଚ୍ଛାଧୀନ)',
+                    ),
+                    hintText: AppStrings.tr(
+                      locale,
+                      'Add an instruction for delivery or packing',
+                      'ଡେଲିଭରି କିମ୍ବା ପ୍ୟାକିଂ ପାଇଁ ନିର୍ଦ୍ଦେଶ ଦିଅନ୍ତୁ',
+                    ),
                     filled: true,
                     fillColor: palette.card,
                     border: OutlineInputBorder(

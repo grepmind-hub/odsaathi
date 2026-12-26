@@ -112,18 +112,17 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
     final palette = context.odsaathi;
     final localizations = MaterialLocalizations.of(context);
 
+    final locale = resolveAppLocale(ref);
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
-        title: const Text('Orders & bookings'),
-        backgroundColor: palette.card,
-        foregroundColor: palette.textPrimary,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
+        title: Text(
+          AppStrings.tr(locale, 'Orders & bookings', 'ଅର୍ଡର ଏବଂ ବୁକିଂ'),
+        ),
         actions: [
           if (userId.isNotEmpty && cart.userId == userId && cart.hasLines)
             IconButton(
-              tooltip: 'View cart',
+              tooltip: AppStrings.tr(locale, 'View cart', 'କାର୍ଟ ଦେଖନ୍ତୁ'),
               icon: const Icon(Icons.shopping_cart_outlined),
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -133,7 +132,11 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
             ),
           IconButton(
             onPressed: state.isLoading ? null : () => unawaited(_reload()),
-            tooltip: 'Refresh orders',
+            tooltip: AppStrings.tr(
+              locale,
+              'Refresh orders',
+              'ଅର୍ଡର ରିଫ୍ରେସ୍ କରନ୍ତୁ',
+            ),
             icon: const Icon(Icons.refresh_rounded),
           ),
         ],
@@ -145,16 +148,16 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
           children: [
             SegmentedButton<bool>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: false,
-                  label: Text('Active'),
-                  icon: Icon(Icons.receipt_long_outlined),
+                  label: Text(AppStrings.tr(locale, 'Active', 'ସକ୍ରିୟ')),
+                  icon: const Icon(Icons.receipt_long_outlined),
                 ),
                 ButtonSegment(
                   value: true,
-                  label: Text('History'),
-                  icon: Icon(Icons.history_rounded),
+                  label: Text(AppStrings.tr(locale, 'History', 'ଇତିହାସ')),
+                  icon: const Icon(Icons.history_rounded),
                 ),
               ],
               selected: {_showHistory},

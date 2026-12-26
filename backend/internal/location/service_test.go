@@ -47,3 +47,17 @@ func TestProximityAccuracyGuard(t *testing.T) {
 		t.Fatalf("expected low_gps_accuracy rejection, got %+v", res)
 	}
 }
+
+func TestGoogleRoutesProviderExplicitFallbackSource(t *testing.T) {
+	prov := NewGoogleRoutesProvider("")
+	est, err := prov.ComputeRoute(context.Background(), 20.4625, 85.8830, 20.6350, 86.0500)
+	if err != nil {
+		t.Fatalf("ComputeRoute: %v", err)
+	}
+	if est.Source != "haversine_estimate" {
+		t.Fatalf("expected explicit haversine_estimate source, got %q", est.Source)
+	}
+	if est.DistanceMeters <= 0 || est.DurationSeconds <= 0 {
+		t.Fatalf("expected positive distance/duration, got %+v", est)
+	}
+}

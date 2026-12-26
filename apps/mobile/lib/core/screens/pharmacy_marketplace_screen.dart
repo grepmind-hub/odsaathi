@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -108,14 +109,13 @@ class _PharmacyMarketplaceScreenState
         })
         .toList(growable: false);
 
+    final locale = resolveAppLocale(ref);
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
-        title: const Text('Medicines & Pharmacy'),
-        backgroundColor: context.odsaathi.card,
-        foregroundColor: context.odsaathi.textPrimary,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
+        title: Text(
+          AppStrings.tr(locale, 'Medicines & Pharmacy', 'ଔଷଧ ଏବଂ ଫାର୍ମାସି'),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.pop(context),
@@ -213,7 +213,13 @@ class _PharmacyMarketplaceScreenState
                     child: OutlinedButton.icon(
                       onPressed: () => _makeCall(_pharmacies.first.phoneE164),
                       icon: const Icon(Icons.call_rounded, size: 14),
-                      label: const Text('Call Pharmacy'),
+                      label: Text(
+                        AppStrings.tr(
+                          resolveAppLocale(ref),
+                          'Call Pharmacy',
+                          'ଫାର୍ମାସିକୁ କଲ୍ କରନ୍ତୁ',
+                        ),
+                      ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: const Color(0xFF064D3A),
                         side: const BorderSide(color: Color(0xFF0B6B4A)),
@@ -305,7 +311,13 @@ class _PharmacyMarketplaceScreenState
                             style: FilledButton.styleFrom(
                               backgroundColor: AppTheme.emerald,
                             ),
-                            child: const Text('Retry'),
+                            child: Text(
+                              AppStrings.tr(
+                                resolveAppLocale(ref),
+                                'Retry',
+                                'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
+                              ),
+                            ),
                           ),
                         ],
                       ),

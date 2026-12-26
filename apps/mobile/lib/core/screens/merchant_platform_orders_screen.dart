@@ -8,6 +8,7 @@ import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/notifications/alert_chime.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/handover_otp_card.dart';
 import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 
@@ -1171,28 +1172,18 @@ class _MerchantPlatformOrdersScreenState
                         (order['status'] == 'ready_for_pickup' ||
                             dispatch['execution_state'] == 'at_pickup')) ...[
                       const SizedBox(height: 10),
-                      Semantics(
-                        identifier: 'btn_merchant_issue_pickup_code',
-                        child: FilledButton.icon(
-                          key: ValueKey('issue_pickup_code_${order['id']}'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: OdSaathiColors.signatureTeal,
-                            foregroundColor: OdSaathiColors.inverseText,
-                            minimumSize: const Size(0, 48),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          onPressed: busy || confirmingPickup
-                              ? null
-                              : () => _issuePickupCode(order),
-                          icon: const Icon(Icons.verified_user_outlined),
-                          label: Text(
-                            busy
-                                ? 'Loading…'
-                                : 'View pickup code',
-                          ),
-                        ),
+                      HandoverOtpCard(
+                        key: ValueKey('pickup_otp_${dispatch['job_id']}'),
+                        semanticsId: 'card_merchant_pickup_code',
+                        title: 'Merchant Pickup Code',
+                        subtitle: 'Share only after handing over the package.',
+                        fetchPath:
+                            '/merchant/businesses/${dispatch['business_id'] ?? _businessId}/delivery-jobs/${dispatch['job_id']}/pickup-code',
+                        renewPath:
+                            '/merchant/businesses/${dispatch['business_id'] ?? _businessId}/delivery-jobs/${dispatch['job_id']}/pickup-code/renew',
+                        regeneratePath:
+                            '/merchant/businesses/${dispatch['business_id'] ?? _businessId}/delivery-jobs/${dispatch['job_id']}/pickup-code',
+                        codeField: 'pickup_code',
                       ),
                     ],
                   ],

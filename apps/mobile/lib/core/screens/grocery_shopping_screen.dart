@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -316,21 +317,30 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
   }
 
   Future<bool?> _confirmChangeShop(CartState cart, String seller) {
+    final locale = resolveAppLocale(ref);
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Switch shops?'),
+        title: Text(AppStrings.tr(locale, 'Switch shops?', 'ଦୋକାନ ବଦଳାଇବେ କି?')),
         content: Text(
-          'Your cart has items from ${cart.businessName ?? 'another shop'}. Replace them with items from $seller?',
+          AppStrings.tr(
+            locale,
+            'Your cart has items from ${cart.businessName ?? 'another shop'}. Replace them with items from $seller?',
+            'ଆପଣଙ୍କ କାର୍ଟରେ ${cart.businessName ?? 'ଅନ୍ୟ ଦୋକାନ'}ର ସାମଗ୍ରୀ ଅଛି। ସେଗୁଡ଼ିକୁ $seller ର ସାମଗ୍ରୀ ସହିତ ବଦଳାଇବେ କି?',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep cart'),
+            child: Text(
+              AppStrings.tr(locale, 'Keep cart', 'କାର୍ଟ ରଖନ୍ତୁ'),
+            ),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Replace cart'),
+            child: Text(
+              AppStrings.tr(locale, 'Replace cart', 'କାର୍ଟ ବଦଳାନ୍ତୁ'),
+            ),
           ),
         ],
       ),
@@ -395,17 +405,21 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
       (sum, line) => sum + line.priceHintMinor * line.quantity,
     );
 
+    final locale = resolveAppLocale(ref);
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.category.title),
         actions: [
           TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
             onPressed: () => LocationSelectionSheet.show(context),
             icon: const Icon(Icons.location_on_outlined, size: 18),
             label: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 140),
               child: Text(
-                widget.locality.isEmpty ? 'Select area' : widget.locality,
+                widget.locality.isEmpty
+                    ? AppStrings.tr(locale, 'Select area', 'ଏରିଆ ବାଛନ୍ତୁ')
+                    : widget.locality,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -433,7 +447,11 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
                           TextField(
                             key: ValueKey('${widget.category.slug}_search'),
                             decoration: InputDecoration(
-                              hintText: 'Search ${widget.category.items}',
+                              hintText: AppStrings.tr(
+                                resolveAppLocale(ref),
+                                'Search ${widget.category.items}',
+                                '${widget.category.items} ଖୋଜନ୍ତୁ',
+                              ),
                               prefixIcon: const Icon(Icons.search),
                             ),
                             maxLength: 100,
@@ -465,8 +483,16 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
                                     FilterChip(
                                       label: Text(
                                         showCart
-                                            ? 'Shop in cart'
-                                            : 'Selected shop',
+                                            ? AppStrings.tr(
+                                                resolveAppLocale(ref),
+                                                'Shop in cart',
+                                                'କାର୍ଟରେ ଥିବା ଦୋକାନ',
+                                              )
+                                            : AppStrings.tr(
+                                                resolveAppLocale(ref),
+                                                'Selected shop',
+                                                'ବଛାଯାଇଥିବା ଦୋକାନ',
+                                              ),
                                       ),
                                       selected: _seller != null,
                                       onSelected: (selected) {
@@ -479,7 +505,13 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
                                     ),
                                   if (_groups.isNotEmpty)
                                     ChoiceChip(
-                                      label: const Text('All'),
+                                      label: Text(
+                                        AppStrings.tr(
+                                          resolveAppLocale(ref),
+                                          'All',
+                                          'ସବୁ',
+                                        ),
+                                      ),
                                       selected: _group.isEmpty,
                                       onSelected: (_) {
                                         _group = '';
@@ -542,12 +574,22 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
                               )
                             : _items.isEmpty
                             ? Text(
-                                'No ${widget.category.items} match these filters.',
+                                AppStrings.tr(
+                                  resolveAppLocale(ref),
+                                  'No ${widget.category.items} match these filters.',
+                                  'ଏହି ଫିଲ୍ଟର୍ ସହିତ କୌଣସି ${widget.category.items} ମିଳିଲା ନାହିଁ।',
+                                ),
                               )
                             : _hasMore
                             ? TextButton(
                                 onPressed: _load,
-                                child: const Text('Load more'),
+                                child: Text(
+                                  AppStrings.tr(
+                                    resolveAppLocale(ref),
+                                    'Load more',
+                                    'ଆହୁରି ଦେଖନ୍ତୁ',
+                                  ),
+                                ),
                               )
                             : null,
                       ),
@@ -566,9 +608,19 @@ class _LocalProductListState extends ConsumerState<_LocalProductList> {
                   spacing: 12,
                   children: [
                     Text(
-                      '${cart.itemCount} ${cart.itemCount == 1 ? 'item' : 'items'} · ${_price(subtotal, cart.currency ?? 'INR')}',
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        '${cart.itemCount} ${cart.itemCount == 1 ? 'item' : 'items'} · ${_price(subtotal, cart.currency ?? 'INR')}',
+                        '${cart.itemCount}ଟି ସାମଗ୍ରୀ · ${_price(subtotal, cart.currency ?? 'INR')}',
+                      ),
                     ),
-                    const Text('View cart'),
+                    Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'View cart',
+                        'କାର୍ଟ ଦେଖନ୍ତୁ',
+                      ),
+                    ),
                   ],
                 ),
               ),

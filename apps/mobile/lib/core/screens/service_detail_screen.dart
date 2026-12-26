@@ -146,11 +146,9 @@ class _ServiceDetailScreenState extends ConsumerState<ServiceDetailScreen> {
     final biz = widget.business;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         title: Text(_t('service_details')),
-        backgroundColor: AppTheme.actionGreen,
-        foregroundColor: Colors.white,
       ),
       body: _loading
           ? const Center(

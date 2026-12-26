@@ -370,6 +370,15 @@ func (s *Service) VerifyPickup(w http.ResponseWriter, r *http.Request, riderID s
 			}); err != nil {
 				return err
 			}
+			// Mirror verified consumption to delivery_verification_codes for downstream execution/accounting invariants.
+			if _, err := tx.ExecContext(r.Context(), `
+				INSERT INTO delivery_verification_codes(job_id,purpose,code_hmac,issued_by,issued_at,expires_at,consumed_at)
+				SELECT $1::uuid,'pickup',hv.code_hmac,COALESCE(hv.recipient_user_id,$2::uuid),hv.issued_at,hv.expires_at,now()
+				FROM handover_verifications hv
+				WHERE hv.subject_type='delivery_job' AND hv.subject_id=$1::uuid AND hv.purpose='pickup' AND hv.consumed_at IS NOT NULL
+				ORDER BY hv.consumed_at DESC LIMIT 1`, jobID, riderID); err != nil {
+				return err
+			}
 			if err = changeExecutionState(r.Context(), tx, jobID, riderID, "rider", "pickup_verified", state, "picked_up", ""); err != nil {
 				return err
 			}
@@ -746,6 +755,15 @@ func (s *Service) ConfirmDelivery(w http.ResponseWriter, r *http.Request, riderI
 				Code:           in.Code,
 				GPS:            in.GPS,
 			}); err != nil {
+				return err
+			}
+			// Mirror verified consumption to delivery_verification_codes for COD/accounting triggers (034, 069-081, 115).
+			if _, err := tx.ExecContext(r.Context(), `
+				INSERT INTO delivery_verification_codes(job_id,purpose,code_hmac,issued_by,issued_at,expires_at,consumed_at)
+				SELECT $1::uuid,'delivery',hv.code_hmac,$2::uuid,hv.issued_at,hv.expires_at,now()
+				FROM handover_verifications hv
+				WHERE hv.subject_type='delivery_job' AND hv.subject_id=$1::uuid AND hv.purpose='delivery' AND hv.consumed_at IS NOT NULL
+				ORDER BY hv.consumed_at DESC LIMIT 1`, jobID, customerID); err != nil {
 				return err
 			}
 			if paymentMethod == "cash_on_delivery" {

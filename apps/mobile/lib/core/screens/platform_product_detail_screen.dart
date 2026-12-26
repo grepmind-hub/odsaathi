@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/platform_catalog_provider.dart';
 import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
@@ -26,6 +27,7 @@ class PlatformProductDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final locale = resolveAppLocale(ref);
     final userId = ref.watch(currentUserProvider)?.id ?? '';
     final cartScope = PlatformCartScope(
       userId: userId,
@@ -45,7 +47,7 @@ class PlatformProductDetailScreen extends ConsumerWidget {
       platformCatalogProductProvider((id: id, query: query)),
     );
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         leading: Navigator.canPop(context)
             ? IconButton(
@@ -54,7 +56,7 @@ class PlatformProductDetailScreen extends ConsumerWidget {
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
-        title: const Text('Product details'),
+        title: Text(AppStrings.tr(locale, 'Product details', 'ଉତ୍ପାଦ ବିବରଣୀ')),
       ),
       body: product.when(
         loading: () => const Center(child: CircularProgressIndicator()),

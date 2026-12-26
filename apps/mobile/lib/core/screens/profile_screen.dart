@@ -103,9 +103,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final authState = ref.watch(authProvider);
 
     if (authState.isLoading) {
-      return const Scaffold(
-        backgroundColor: AppTheme.background,
-        body: Center(child: CircularProgressIndicator()),
+      return Scaffold(
+        backgroundColor: context.odsaathi.canvas,
+        body: const Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -656,8 +656,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           const Divider(height: 20),
           _buildDetailRow(
             icon: Icons.translate_rounded,
-            label: 'Language',
-            value: user.preferredLanguage == 'or' ? 'ଓଡ଼ିଆ (Odia)' : 'English',
+            label: AppStrings.tr(resolveAppLocale(ref), 'Language', 'ଭାଷା'),
+            value: resolveAppLocale(ref) == 'or' ? 'ଓଡ଼ିଆ (Odia)' : 'English',
             isMerchant: isMerchant,
             isRider: isRider,
             onTap: () => _showEditDialog(context, user),
@@ -1289,7 +1289,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final isRider = activeRole == 'rider';
     final nameController = TextEditingController(text: user.displayName ?? '');
     final emailController = TextEditingController(text: _email ?? '');
-    var language = user.preferredLanguage;
+    var language = resolveAppLocale(ref);
     final formKey = GlobalKey<FormState>();
 
     showModalBottomSheet<void>(
@@ -1658,22 +1658,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               final newName = nameController.text.trim();
                               final newEmail = emailController.text.trim();
 
+                              // Apply locale immediately so UI switches even before /me completes
+                              setAppLocale(ref, language);
+
                               final ok = await ref
                                   .read(authProvider.notifier)
                                   .updateProfile({
                                     'display_name': newName,
                                     'preferred_language': language,
                                   });
-                              if (ok) {
-                                ref
-                                        .read(appLocaleOverrideProvider.notifier)
-                                        .state =
-                                    language;
-                                ref
-                                        .read(healthcareLocaleProvider.notifier)
-                                        .state =
-                                    language;
-                              }
 
                               if (newEmail.isNotEmpty) {
                                 await const FlutterSecureStorage().write(

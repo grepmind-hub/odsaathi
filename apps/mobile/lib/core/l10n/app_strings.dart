@@ -21,6 +21,14 @@ String resolveAppLocale(WidgetRef ref) {
   return ref.watch(healthcareLocaleProvider);
 }
 
+/// Sets the active app locale (`'en'` or `'or'`) immediately across all
+/// localization providers.
+void setAppLocale(WidgetRef ref, String locale) {
+  final normalized = locale == 'or' ? 'or' : 'en';
+  ref.read(appLocaleOverrideProvider.notifier).state = normalized;
+  ref.read(healthcareLocaleProvider.notifier).state = normalized;
+}
+
 /// Lightweight bilingual helper supporting English (`en`) and Odia (`or`).
 class AppStrings {
   const AppStrings._();

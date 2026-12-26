@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/home_feed_provider.dart';
 import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
-class HomeNewNearYouScreen extends StatefulWidget {
+class HomeNewNearYouScreen extends ConsumerStatefulWidget {
   const HomeNewNearYouScreen({
     super.key,
     required this.city,
@@ -16,10 +18,12 @@ class HomeNewNearYouScreen extends StatefulWidget {
   final String locality;
 
   @override
-  State<HomeNewNearYouScreen> createState() => _HomeNewNearYouScreenState();
+  ConsumerState<HomeNewNearYouScreen> createState() =>
+      _HomeNewNearYouScreenState();
 }
 
-class _HomeNewNearYouScreenState extends State<HomeNewNearYouScreen> {
+class _HomeNewNearYouScreenState
+    extends ConsumerState<HomeNewNearYouScreen> {
   String _filter = 'all';
   final List<HomeCatalogItem> _items = [];
   bool _loading = true;
@@ -86,20 +90,12 @@ class _HomeNewNearYouScreenState extends State<HomeNewNearYouScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
-        title: Text(
-          'New near you',
-          style: TextStyle(color: palette.textPrimary),
-        ),
-        backgroundColor: palette.canvas,
-        foregroundColor: palette.textPrimary,
-        systemOverlayStyle: palette.isDark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
-        surfaceTintColor: Colors.transparent,
+        title: Text(AppStrings.tr(locale, 'New near you', 'ଆପଣଙ୍କ ନିକଟରେ ନୂଆ')),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,7 +103,11 @@ class _HomeNewNearYouScreenState extends State<HomeNewNearYouScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
             child: Text(
-              'Recently published in ${widget.locality.isEmpty ? widget.city : widget.locality}',
+              AppStrings.tr(
+                locale,
+                'Recently published in ${widget.locality.isEmpty ? widget.city : widget.locality}',
+                '${widget.locality.isEmpty ? widget.city : widget.locality} ରେ ନିକଟରେ ପ୍ରକାଶିତ',
+              ),
               style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: palette.textSecondary),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
 import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
 import 'package:odsaathi_mobile/core/models/healthcare_models.dart';
@@ -67,7 +68,7 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = context.odsaathi;
-    final locale = ref.watch(healthcareLocaleProvider);
+    final locale = resolveAppLocale(ref);
     final profile = _profile;
 
     return Scaffold(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/screens/transport_driver_workspace_screen.dart';
@@ -143,7 +144,13 @@ class LocalTransportScreen extends ConsumerWidget {
                     ),
                   ),
                   icon: const Icon(Icons.history_rounded),
-                  label: const Text('My Bookings'),
+                  label: Text(
+                    AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'My Bookings',
+                      'ମୋର ବୁକିଂ',
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -160,7 +167,13 @@ class LocalTransportScreen extends ConsumerWidget {
                     ),
                   ),
                   icon: const Icon(Icons.drive_eta_rounded),
-                  label: const Text('Driver Mode'),
+                  label: Text(
+                    AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'Driver Mode',
+                      'ଡ୍ରାଇଭର ମୋଡ୍',
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -378,18 +391,36 @@ class _TransportDiscoveryScreenState
                 const SizedBox(height: 12),
                 TextField(
                   controller: pickupCtrl,
-                  decoration: const InputDecoration(labelText: 'Pickup Location *'),
+                  decoration: InputDecoration(
+                    labelText: AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'Pickup Location *',
+                      'ପିକଅପ୍ ସ୍ଥାନ *',
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 TextField(
                   controller: destCtrl,
-                  decoration: const InputDecoration(labelText: 'Destination *'),
+                  decoration: InputDecoration(
+                    labelText: AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'Destination *',
+                      'ଗନ୍ତବ୍ୟ ସ୍ଥାନ *',
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 if (widget.segment == 'passenger')
                   Row(
                     children: [
-                      const Text('Passengers: '),
+                      Text(
+                        AppStrings.tr(
+                          resolveAppLocale(ref),
+                          'Passengers: ',
+                          'ଯାତ୍ରୀ: ',
+                        ),
+                      ),
                       IconButton(
                         onPressed: passengers > 1
                             ? () => setSheet(() => passengers--)
@@ -406,7 +437,13 @@ class _TransportDiscoveryScreenState
                 else ...[
                   DropdownButtonFormField<String>(
                     initialValue: goodsType,
-                    decoration: const InputDecoration(labelText: 'Type of Goods *'),
+                    decoration: InputDecoration(
+                      labelText: AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Type of Goods *',
+                        'ସାମଗ୍ରୀର ପ୍ରକାର *',
+                      ),
+                    ),
                     items: const [
                       'Household items',
                       'Furniture',
@@ -425,29 +462,59 @@ class _TransportDiscoveryScreenState
                   TextField(
                     controller: weightCtrl,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Approximate Weight (kg)'),
+                    decoration: InputDecoration(
+                      labelText: AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Approximate Weight (kg)',
+                        'ଆନୁମାନିକ ଓଜନ (କି.ଗ୍ରା.)',
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     controller: dimCtrl,
-                    decoration: const InputDecoration(labelText: 'Load Dimensions (optional)'),
+                    decoration: InputDecoration(
+                      labelText: AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Load Dimensions (optional)',
+                        'ଲୋଡ୍ ମାପ (ଇଚ୍ଛାଧୀନ)',
+                      ),
+                    ),
                   ),
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
                     value: loadingAssist,
                     onChanged: (v) => setSheet(() => loadingAssist = v ?? false),
-                    title: const Text('Loading assistance needed'),
+                    title: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Loading assistance needed',
+                        'ଲୋଡିଂ ସହାୟତା ଆବଶ୍ୟକ',
+                      ),
+                    ),
                   ),
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
                     value: unloadingAssist,
                     onChanged: (v) => setSheet(() => unloadingAssist = v ?? false),
-                    title: const Text('Unloading assistance needed'),
+                    title: Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Unloading assistance needed',
+                        'ଅନଲୋଡିଂ ସହାୟତା ଆବଶ୍ୟକ',
+                      ),
+                    ),
                   ),
                 ],
                 TextField(
                   controller: notesCtrl,
-                  decoration: const InputDecoration(labelText: 'Additional Notes'),
+                  decoration: InputDecoration(
+                    labelText: AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'Additional Notes',
+                      'ଅତିରିକ୍ତ ନୋଟ୍',
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 SizedBox(
@@ -774,16 +841,16 @@ class _TransportDiscoveryScreenState
 }
 
 /// Customer's Transport Bookings (Confirm Fare Quote, View Pickup Code, Rate Driver)
-class TransportCustomerBookingsScreen extends StatefulWidget {
+class TransportCustomerBookingsScreen extends ConsumerStatefulWidget {
   const TransportCustomerBookingsScreen({super.key});
 
   @override
-  State<TransportCustomerBookingsScreen> createState() =>
+  ConsumerState<TransportCustomerBookingsScreen> createState() =>
       _TransportCustomerBookingsScreenState();
 }
 
 class _TransportCustomerBookingsScreenState
-    extends State<TransportCustomerBookingsScreen> {
+    extends ConsumerState<TransportCustomerBookingsScreen> {
   bool _loading = true;
   List<Map<String, dynamic>> _bookings = const [];
   final Map<String, String> _pickupCodes = {};
@@ -875,6 +942,7 @@ class _TransportCustomerBookingsScreenState
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
@@ -883,15 +951,18 @@ class _TransportCustomerBookingsScreenState
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
         actionsIconTheme: const IconThemeData(color: Colors.white),
-        titleTextStyle: const TextStyle(color: Colors.white),
+        titleTextStyle: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        title: const Text('My Transport Bookings'),
+        title: Text(AppStrings.tr(locale, 'My Transport Bookings', 'ମୋର ଟ୍ରାନ୍ସପୋର୍ଟ ବୁକିଂ')),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _bookings.isEmpty
           ? Center(
-              child: Text('No transport bookings yet.', style: TextStyle(color: palette.textSecondary)),
+              child: Text(
+                AppStrings.tr(locale, 'No transport bookings yet.', 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଟ୍ରାନ୍ସପୋର୍ଟ ବୁକିଂ ନାହିଁ।'),
+                style: TextStyle(color: palette.textSecondary),
+              ),
             )
           : RefreshIndicator(
               onRefresh: _load,
@@ -951,7 +1022,13 @@ class _TransportCustomerBookingsScreenState
                                     minimumSize: const Size(0, 44),
                                   ),
                                   onPressed: () => _confirmFare(id),
-                                  child: const Text('Confirm Fare'),
+                                  child: Text(
+                                    AppStrings.tr(
+                                      locale,
+                                      'Confirm Fare',
+                                      'ଭଡ଼ା ନିଶ୍ଚିତ କରନ୍ତୁ',
+                                    ),
+                                  ),
                                 ),
                               if (status == 'confirmed' ||
                                   status == 'arrived' ||
@@ -964,7 +1041,13 @@ class _TransportCustomerBookingsScreenState
                                     minimumSize: const Size(0, 44),
                                   ),
                                   onPressed: () => _fetchTripCode(id),
-                                  child: const Text('View 6-digit OTP'),
+                                  child: Text(
+                                    AppStrings.tr(
+                                      locale,
+                                      'View 6-digit OTP',
+                                      '୬-ଅଙ୍କ OTP ଦେଖନ୍ତୁ',
+                                    ),
+                                  ),
                                 ),
                               if (status == 'requested' || status == 'quoted' || status == 'confirmed')
                                 OutlinedButton(
@@ -977,7 +1060,9 @@ class _TransportCustomerBookingsScreenState
                                     await apiClient.post('/transport/bookings/$id/cancel');
                                     await _load();
                                   },
-                                  child: const Text('Cancel'),
+                                  child: Text(
+                                    AppStrings.tr(locale, 'Cancel', 'ବାତିଲ୍'),
+                                  ),
                                 ),
                               if (status == 'completed' && b['customer_rating'] == null)
                                 FilledButton(
@@ -987,7 +1072,13 @@ class _TransportCustomerBookingsScreenState
                                     minimumSize: const Size(0, 44),
                                   ),
                                   onPressed: () => _rateDriver(id),
-                                  child: const Text('Rate Driver'),
+                                  child: Text(
+                                    AppStrings.tr(
+                                      locale,
+                                      'Rate Driver',
+                                      'ଡ୍ରାଇଭରଙ୍କୁ ରେଟିଂ ଦିଅନ୍ତୁ',
+                                    ),
+                                  ),
                                 ),
                             ],
                           ),

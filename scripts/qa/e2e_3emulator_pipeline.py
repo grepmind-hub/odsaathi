@@ -496,25 +496,26 @@ class E2EPipeline:
         elif not m.find_node(r"Issue pickup code"):
             m.tap_text(r"ODS-[A-Z0-9]{6,}", timeout=6)
             time.sleep(1.5)
-        if not m.find_node(r"Issue pickup code"):
+        if not m.find_node(r"View pickup code|Issue pickup code"):
             m.scroll_down()
             time.sleep(1.0)
-        if m.find_node(r"Issue pickup code"):
-            m.tap_text(r"Issue pickup code", timeout=6)
-            time.sleep(1.5)
-            m.tap_text(r"^Issue code$|^Issue$|^Confirm$", timeout=6)
-            time.sleep(2.5)
+        if m.find_node(r"View pickup code|Issue pickup code"):
+            m.tap_text(r"View pickup code|Issue pickup code", timeout=6)
+            time.sleep(2.0)
+            if m.find_node(r"^Issue code$|^Issue$|^Confirm$"):
+                m.tap_text(r"^Issue code$|^Issue$|^Confirm$", timeout=4)
+                time.sleep(2.0)
 
         nodes = m.dump_nodes()
         pickup_code = None
         for n in nodes:
-            match = re.search(r"\b(\d{8})\b", n.label)
+            match = re.search(r"\b(\d{6})\b", n.label)
             if match:
                 pickup_code = match.group(1)
                 break
         if not pickup_code:
             m.screenshot("F5_merchant_no_code")
-            raise RuntimeError("8-digit pickup code not found on Merchant Ready for Pickup screen")
+            raise RuntimeError("6-digit pickup code not found on Merchant Ready for Pickup screen")
         self.shared["pickup_code"] = pickup_code
 
         # Step 5 (User): Go to Rider -> restart Rider app cleanly -> open Deliveries -> swipe Verify partner handover
@@ -543,7 +544,7 @@ class E2EPipeline:
             time.sleep(0.6)
             if not r.swipe_confirm_on(r"Verify partner handover", timeout=6):
                 raise RuntimeError("'Verify partner handover' swipe bar not found on Rider screen")
-        if r.wait_for(r"8-digit partner code|Verify pickup", timeout=6) is None:
+        if r.wait_for(r"6-digit partner code|8-digit partner code|Verify pickup", timeout=6) is None:
             raise RuntimeError("'Verify pickup' dialog did not open after swipe")
         time.sleep(0.6)
 
@@ -561,7 +562,7 @@ class E2EPipeline:
             time.sleep(0.8)
             if r.find_node(r"Confirm customer handover") is None:
                 raise RuntimeError("Pickup handover did not advance Rider to 'Confirm customer handover'")
-        return f"Merchant issued 8-digit pickup code {pickup_code} and Rider verified partner handover."
+        return f"Merchant showed 6-digit pickup code {pickup_code} and Rider verified partner handover."
 
     def step_6_customer_delivery_otp_and_complete(self) -> str:
         c = self.customer
@@ -614,12 +615,12 @@ class E2EPipeline:
         for n in c_nodes:
             if "ODS-" in n.label or "2026" in n.label:
                 continue
-            m_code = re.search(r"\b(\d{8})\b", n.label)
+            m_code = re.search(r"\b(\d{6})\b", n.label)
             if m_code:
                 delivery_code = m_code.group(1)
                 break
         if not delivery_code:
-            raise RuntimeError("8-digit customer delivery verification code not visible on Track Live screen")
+            raise RuntimeError("6-digit customer delivery verification code not visible on Track Live screen")
         self.shared["delivery_code"] = delivery_code
 
         if r.find_node(r"Open Active Delivery Controls|Show Partner Details"):
@@ -631,7 +632,7 @@ class E2EPipeline:
             time.sleep(0.8)
         if not r.swipe_confirm_on(r"Confirm customer handover", timeout=10):
             raise RuntimeError("'Confirm customer handover' swipe bar not found on Rider screen")
-        if r.wait_for(r"8-digit customer code|Confirm customer handover", timeout=6) is None:
+        if r.wait_for(r"6-digit customer code|8-digit customer code|Confirm customer handover", timeout=6) is None:
             raise RuntimeError("'Confirm customer handover' dialog did not open after swipe")
         time.sleep(0.8)
 

@@ -26,10 +26,11 @@ abstract final class OdSaathiTypography {
         color: color,
         height: height,
         letterSpacing: letterSpacing,
-      );
+      ).copyWith(fontFamilyFallback: const ['Noto Sans Oriya', 'sans-serif']);
     } catch (_) {
       return TextStyle(
         fontFamily: 'sans-serif',
+        fontFamilyFallback: const ['Noto Sans Oriya', 'sans-serif'],
         fontSize: fontSize,
         fontWeight: fontWeight,
         color: color,

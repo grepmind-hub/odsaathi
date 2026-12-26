@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/models/platform_catalog.dart';
 import 'package:odsaathi_mobile/core/models/customer_order.dart';
@@ -155,6 +156,7 @@ class _OrderShoppingHubScreenState
       platformCatalogProductsProvider(groceryQuery),
     );
 
+    final locale = resolveAppLocale(ref);
     final foodProducts = backendFoodState.valueOrNull?.products ?? const [];
     final groceryProducts = backendGroceryState.valueOrNull?.products ?? const [];
     return Scaffold(
@@ -190,7 +192,11 @@ class _OrderShoppingHubScreenState
                       ),
                       const SizedBox(width: 10),
                       Text(
-                        '$totalCartItems items in cart  ·  ₹${(totalCartMinor / 100).toStringAsFixed(0)}',
+                        AppStrings.tr(
+                          locale,
+                          '$totalCartItems items in cart  ·  ₹${(totalCartMinor / 100).toStringAsFixed(0)}',
+                          'କାର୍ଟରେ $totalCartItemsଟି ସାମଗ୍ରୀ  ·  ₹${(totalCartMinor / 100).toStringAsFixed(0)}',
+                        ),
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w700,
@@ -208,19 +214,19 @@ class _OrderShoppingHubScreenState
                                 foodCart.itemCount,
                                 groceryCart.itemCount,
                               ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'View Cart',
-                              style: TextStyle(
+                              AppStrings.tr(locale, 'View Cart', 'କାର୍ଟ ଦେଖନ୍ତୁ'),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13,
                               ),
                             ),
-                            SizedBox(width: 4),
-                            Icon(
+                            const SizedBox(width: 4),
+                            const Icon(
                               Icons.arrow_forward_rounded,
                               color: Colors.white,
                               size: 16,
@@ -266,9 +272,13 @@ class _OrderShoppingHubScreenState
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Delivering to',
-                                    style: TextStyle(
+                                  Text(
+                                    AppStrings.tr(
+                                      locale,
+                                      'Delivering to',
+                                      'ଡେଲିଭରି ସ୍ଥାନ',
+                                    ),
+                                    style: const TextStyle(
                                       fontSize: 11,
                                       color: Color(0xFFA7F3D0),
                                       fontWeight: FontWeight.w500,
@@ -295,7 +305,11 @@ class _OrderShoppingHubScreenState
                                       Flexible(
                                         child: Text(
                                           !hasDeliveryCity
-                                              ? 'Choose delivery location'
+                                              ? AppStrings.tr(
+                                                  locale,
+                                                  'Choose delivery location',
+                                                  'ଡେଲିଭରି ସ୍ଥାନ ବାଛନ୍ତୁ',
+                                                )
                                               : (locality == null
                                                     ? districtName
                                                     : '${locality.name}, $districtName'),
@@ -325,7 +339,11 @@ class _OrderShoppingHubScreenState
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              tooltip: 'My orders',
+                              tooltip: AppStrings.tr(
+                                locale,
+                                'My orders',
+                                'ମୋର ଅର୍ଡର',
+                              ),
                               onPressed: () => _openOrders(context),
                               icon: const Icon(
                                 Icons.receipt_long_outlined,
@@ -335,7 +353,11 @@ class _OrderShoppingHubScreenState
                             ),
                             IconButton(
                               key: const ValueKey('platform_cart_button'),
-                              tooltip: 'Food and Grocery carts',
+                              tooltip: AppStrings.tr(
+                                locale,
+                                'Food and Grocery carts',
+                                'ଖାଦ୍ୟ ଏବଂ ଗ୍ରୋସରି କାର୍ଟ',
+                              ),
                               onPressed: locality == null || userId.isEmpty
                                   ? null
                                   : () => _openCartPicker(
@@ -361,16 +383,20 @@ class _OrderShoppingHubScreenState
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const Row(
+                    Row(
                       children: [
-                        OdSaathiLogoMark(
+                        const OdSaathiLogoMark(
                           size: 28,
                           badgeColor: OdSaathiColors.pureWhite,
                         ),
-                        SizedBox(width: 8),
+                        const SizedBox(width: 8),
                         Text(
-                          'Order on OdSaathi',
-                          style: TextStyle(
+                          AppStrings.tr(
+                            locale,
+                            'Order on OdSaathi',
+                            'OdSaathi ରେ ଅର୍ଡର କରନ୍ତୁ',
+                          ),
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
@@ -408,17 +434,21 @@ class _OrderShoppingHubScreenState
                             ),
                           ],
                         ),
-                        child: const Row(
+                        child: Row(
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.search_rounded,
                               size: 20,
                               color: Color(0xFF94A3B8),
                             ),
-                            SizedBox(width: 10),
+                            const SizedBox(width: 10),
                             Text(
-                              'Search food, groceries & more',
-                              style: TextStyle(
+                              AppStrings.tr(
+                                locale,
+                                'Search food, groceries & more',
+                                'ଖାଦ୍ୟ, ଗ୍ରୋସରି ଏବଂ ଅନ୍ୟାନ୍ୟ ଖୋଜନ୍ତୁ',
+                              ),
+                              style: const TextStyle(
                                 color: Color(0xFF94A3B8),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
@@ -467,8 +497,16 @@ class _OrderShoppingHubScreenState
                     Expanded(
                       child: _HeroCategoryCard(
                         keyName: 'orders_food_catalog',
-                        title: 'Food & Meals',
-                        subtitle: 'Explore nearby restaurants',
+                        title: AppStrings.tr(
+                          locale,
+                          'Food & Meals',
+                          'ଖାଦ୍ୟ ଏବଂ ଭୋଜନ',
+                        ),
+                        subtitle: AppStrings.tr(
+                          locale,
+                          'Explore nearby restaurants',
+                          'ନିକଟସ୍ଥ ରେଷ୍ଟୁରାଣ୍ଟ ଦେଖନ୍ତୁ',
+                        ),
                         bgColor: context.odsaathi.warningSurface,
                         borderColor: context.odsaathi.warning.withValues(alpha: 0.35),
                         imageAsset: 'assets/odsaathi/trending_restaurants.png',
@@ -479,8 +517,16 @@ class _OrderShoppingHubScreenState
                     Expanded(
                       child: _HeroCategoryCard(
                         keyName: 'orders_grocery_catalog',
-                        title: 'Fresh Groceries',
-                        subtitle: 'Shop nearby stores',
+                        title: AppStrings.tr(
+                          locale,
+                          'Fresh Groceries',
+                          'ତାଜା ଗ୍ରୋସରି',
+                        ),
+                        subtitle: AppStrings.tr(
+                          locale,
+                          'Shop nearby stores',
+                          'ନିକଟସ୍ଥ ଦୋକାନରୁ କିଣନ୍ତୁ',
+                        ),
                         bgColor: context.odsaathi.successSurface,
                         borderColor: context.odsaathi.success.withValues(alpha: 0.35),
                         imageAsset: 'assets/odsaathi/trending_groceries.png',
@@ -506,8 +552,12 @@ class _OrderShoppingHubScreenState
                   child: _HubAction(
                     keyName: 'orders_history_entry',
                     icon: Icons.receipt_long_outlined,
-                    title: 'My Orders',
-                    subtitle: 'Order history, bookings and tracking',
+                    title: AppStrings.tr(locale, 'My Orders', 'ମୋର ଅର୍ଡର'),
+                    subtitle: AppStrings.tr(
+                      locale,
+                      'Order history, bookings and tracking',
+                      'ଅର୍ଡର ଇତିହାସ, ବୁକିଂ ଏବଂ ଟ୍ରାକିଂ',
+                    ),
                     onTap: () => _openOrders(context),
                   ),
                 ),
@@ -522,7 +572,12 @@ class _OrderShoppingHubScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _SectionHeader(
-                      title: 'Food & Meals',
+                      title: AppStrings.tr(
+                        locale,
+                        'Food & Meals',
+                        'ଖାଦ୍ୟ ଏବଂ ଭୋଜନ',
+                      ),
+                      seeAllLabel: AppStrings.tr(locale, 'See all', 'ସବୁ ଦେଖନ୍ତୁ'),
                       onSeeAll: () => _openCatalog(context, 'food', location),
                     ),
                     const SizedBox(height: 12),
@@ -563,7 +618,12 @@ class _OrderShoppingHubScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _SectionHeader(
-                      title: 'Fresh Groceries',
+                      title: AppStrings.tr(
+                        locale,
+                        'Fresh Groceries',
+                        'ତାଜା ଗ୍ରୋସରି',
+                      ),
+                      seeAllLabel: AppStrings.tr(locale, 'See all', 'ସବୁ ଦେଖନ୍ତୁ'),
                       onSeeAll: () =>
                           _openCatalog(context, 'grocery', location),
                     ),
@@ -613,8 +673,16 @@ class _OrderShoppingHubScreenState
                       _HubAction(
                         keyName: 'orders_active_shortcut',
                         icon: Icons.local_shipping_outlined,
-                        title: 'Active orders',
-                        subtitle: 'Track a recent order or booking',
+                        title: AppStrings.tr(
+                          locale,
+                          'Active orders',
+                          'ସକ୍ରିୟ ଅର୍ଡର',
+                        ),
+                        subtitle: AppStrings.tr(
+                          locale,
+                          'Track a recent order or booking',
+                          'ନିକଟସ୍ଥ ଅର୍ଡର କିମ୍ବା ବୁକିଂ ଟ୍ରାକ୍ କରନ୍ତୁ',
+                        ),
                         onTap: () => _openOrders(context),
                       ),
                       Divider(
@@ -626,8 +694,12 @@ class _OrderShoppingHubScreenState
                       _HubAction(
                         keyName: 'orders_history_entry',
                         icon: Icons.receipt_long_outlined,
-                        title: 'My Orders',
-                        subtitle: 'Order history, bookings and tracking',
+                        title: AppStrings.tr(locale, 'My Orders', 'ମୋର ଅର୍ଡର'),
+                        subtitle: AppStrings.tr(
+                          locale,
+                          'Order history, bookings and tracking',
+                          'ଅର୍ଡର ଇତିହାସ, ବୁକିଂ ଏବଂ ଟ୍ରାକିଂ',
+                        ),
                         onTap: () => _openOrders(context),
                       ),
                     ],
@@ -706,9 +778,19 @@ class _OrderShoppingHubScreenState
                 Icons.restaurant_outlined,
                 color: Color(0xFF0F5132),
               ),
-              title: const Text('Food cart'),
+              title: Text(
+                AppStrings.tr(
+                  resolveAppLocale(ref),
+                  'Food cart',
+                  'ଖାଦ୍ୟ କାର୍ଟ',
+                ),
+              ),
               subtitle: Text(
-                '$foodCount items · ${food.locality.isNotEmpty ? food.locality : food.district}',
+                AppStrings.tr(
+                  resolveAppLocale(ref),
+                  '$foodCount items · ${food.locality.isNotEmpty ? food.locality : food.district}',
+                  '$foodCountଟି ସାମଗ୍ରୀ · ${food.locality.isNotEmpty ? food.locality : food.district}',
+                ),
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () {
@@ -726,9 +808,19 @@ class _OrderShoppingHubScreenState
                 Icons.shopping_basket_outlined,
                 color: Color(0xFF0F766E),
               ),
-              title: const Text('Grocery cart'),
+              title: Text(
+                AppStrings.tr(
+                  resolveAppLocale(ref),
+                  'Grocery cart',
+                  'ଗ୍ରୋସରି କାର୍ଟ',
+                ),
+              ),
               subtitle: Text(
-                '$groceryCount items · ${grocery.locality.isNotEmpty ? grocery.locality : grocery.district}',
+                AppStrings.tr(
+                  resolveAppLocale(ref),
+                  '$groceryCount items · ${grocery.locality.isNotEmpty ? grocery.locality : grocery.district}',
+                  '$groceryCountଟି ସାମଗ୍ରୀ · ${grocery.locality.isNotEmpty ? grocery.locality : grocery.district}',
+                ),
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () {
@@ -773,7 +865,11 @@ class _OrderShoppingHubScreenState
               shrinkWrap: true,
               children: [
                 Text(
-                  'Delivery district',
+                  AppStrings.tr(
+                    resolveAppLocale(ref),
+                    'Delivery district',
+                    'ଡେଲିଭରି ଜିଲ୍ଲା',
+                  ),
                   style: Theme.of(sheetContext).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
@@ -800,7 +896,11 @@ class _OrderShoppingHubScreenState
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Delivery locality',
+                  AppStrings.tr(
+                    resolveAppLocale(ref),
+                    'Delivery locality',
+                    'ଡେଲିଭରି ଅଞ୍ଚଳ',
+                  ),
                   style: Theme.of(sheetContext).textTheme.titleMedium,
                 ),
                 for (final locality in district.localities)
@@ -815,8 +915,16 @@ class _OrderShoppingHubScreenState
                     title: Text(locality.name),
                     subtitle: Text(
                       locality.deliveryEnabled
-                          ? 'Delivery enabled'
-                          : 'Planned · delivery not enabled',
+                          ? AppStrings.tr(
+                              resolveAppLocale(ref),
+                              'Delivery enabled',
+                              'ଡେଲିଭରି ଉପଲବ୍ଧ',
+                            )
+                          : AppStrings.tr(
+                              resolveAppLocale(ref),
+                              'Planned · delivery not enabled',
+                              'ଯୋଜନାବଦ୍ଧ · ଡେଲିଭରି ଉପଲବ୍ଧ ନାହିଁ',
+                            ),
                     ),
                     trailing: locality.deliveryEnabled
                         ? const Icon(
@@ -855,7 +963,13 @@ class _OrderShoppingHubScreenState
                     Navigator.pop(sheetContext);
                   },
                   icon: const Icon(Icons.clear_rounded),
-                  label: const Text('Clear location'),
+                  label: Text(
+                    AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'Clear location',
+                      'ସ୍ଥାନ ହଟାନ୍ତୁ',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -868,9 +982,14 @@ class _OrderShoppingHubScreenState
 
 class _SectionHeader extends StatelessWidget {
   final String title;
+  final String seeAllLabel;
   final VoidCallback onSeeAll;
 
-  const _SectionHeader({required this.title, required this.onSeeAll});
+  const _SectionHeader({
+    required this.title,
+    required this.seeAllLabel,
+    required this.onSeeAll,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -898,7 +1017,7 @@ class _SectionHeader extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'See all',
+                  seeAllLabel,
                   style: OdSaathiTypography.categoryLabel(
                     color: palette.accent,
                     fontSize: 12,
@@ -1245,7 +1364,11 @@ class _FoodGridCard extends ConsumerWidget {
                                 padding: EdgeInsets.zero,
                               ),
                               child: Text(
-                                'ADD +',
+                                AppStrings.tr(
+                                  resolveAppLocale(ref),
+                                  'ADD +',
+                                  'ଯୋଗ +',
+                                ),
                                 style: OdSaathiTypography.buttonText(
                                   color: palette.accent,
                                   fontSize: 11,
@@ -1495,7 +1618,11 @@ class _GroceryGridCard extends ConsumerWidget {
                             padding: EdgeInsets.zero,
                           ),
                           child: Text(
-                            'ADD +',
+                            AppStrings.tr(
+                              resolveAppLocale(ref),
+                              'ADD +',
+                              'ଯୋଗ +',
+                            ),
                             style: OdSaathiTypography.buttonText(
                               color: palette.accent,
                               fontSize: 10.5,

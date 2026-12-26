@@ -194,13 +194,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
-        backgroundColor: palette.canvas,
-        elevation: 0,
-        title: Text(
-          _t('universal_search'),
-          style: TextStyle(color: palette.textPrimary),
-        ),
-        iconTheme: IconThemeData(color: palette.textPrimary),
+        title: Text(_t('universal_search')),
       ),
       body: Column(
         children: [

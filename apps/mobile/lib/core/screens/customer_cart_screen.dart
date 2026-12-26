@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
@@ -25,6 +26,7 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final cart = ref.watch(cartProvider);
     final notifier = ref.read(cartProvider.notifier);
     return Scaffold(
@@ -33,14 +35,17 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
         leading: Navigator.canPop(context)
             ? IconButton(
                 icon: const Icon(Icons.arrow_back_rounded),
-                tooltip: 'Back',
+                tooltip: AppStrings.tr(locale, 'Back', 'ପଛକୁ'),
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
-        title: const Text('Your cart'),
+        title: Text(AppStrings.tr(locale, 'Your cart', 'ଆପଣଙ୍କ କାର୍ଟ')),
         actions: [
           if (cart.hasLines)
-            TextButton(onPressed: notifier.clear, child: const Text('Clear')),
+            TextButton(
+              onPressed: notifier.clear,
+              child: Text(AppStrings.tr(locale, 'Clear', 'ଖାଲି କରନ୍ତୁ')),
+            ),
         ],
       ),
       body: !cart.hasLines
@@ -57,12 +62,20 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Your cart is empty',
+                      AppStrings.tr(
+                        locale,
+                        'Your cart is empty',
+                        'ଆପଣଙ୍କ କାର୍ଟ ଖାଲି ଅଛି',
+                      ),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Add orderable items from a nearby restaurant or cafe to get started.',
+                    Text(
+                      AppStrings.tr(
+                        locale,
+                        'Add orderable items from a nearby restaurant or cafe to get started.',
+                        'ଆରମ୍ଭ କରିବା ପାଇଁ ନିକଟସ୍ଥ ରେଷ୍ଟୁରାଣ୍ଟ କିମ୍ବା କ୍ୟାଫେରୁ ସାମଗ୍ରୀ ଯୋଗ କରନ୍ତୁ।',
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
@@ -75,7 +88,13 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                         ),
                       ),
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Explore businesses'),
+                      child: Text(
+                        AppStrings.tr(
+                          locale,
+                          'Explore businesses',
+                          'ବ୍ୟବସାୟ ଦେଖନ୍ତୁ',
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -108,13 +127,18 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                cart.businessName ?? 'Merchant',
+                                cart.businessName ??
+                                    AppStrings.tr(locale, 'Merchant', 'ଦୋକାନୀ'),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
-                                'Single-merchant cart',
+                                AppStrings.tr(
+                                  locale,
+                                  'Single-merchant cart',
+                                  'ଏକକ-ଦୋକାନୀ କାର୍ଟ',
+                                ),
                                 style: TextStyle(
                                   color: context.odsaathi.textSecondary,
                                 ),
@@ -151,15 +175,20 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                       action: TextButton.icon(
                         onPressed: notifier.validate,
                         icon: const Icon(Icons.refresh),
-                        label: const Text('Retry'),
+                        label: Text(
+                          AppStrings.tr(locale, 'Retry', 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ'),
+                        ),
                       ),
                     ),
                   for (final item in cart.validationItems.values.where(
                     (item) => item['available'] != true,
                   ))
                     _NoticeCard(
-                      message:
-                          '${item['name'] ?? 'An item'} is unavailable or no longer has enough stock. Remove it to continue.',
+                      message: AppStrings.tr(
+                        locale,
+                        '${item['name'] ?? 'An item'} is unavailable or no longer has enough stock. Remove it to continue.',
+                        '${item['name'] ?? 'ଏକ ସାମଗ୍ରୀ'} ଉପଲବ୍ଧ ନାହିଁ କିମ୍ବା ପର୍ଯ୍ୟାପ୍ତ ଷ୍ଟକ୍ ନାହିଁ। ଆଗକୁ ବଢ଼ିବାକୁ ଏହାକୁ ହଟାନ୍ତୁ।',
+                      ),
                     ),
                   if (cart.subtotalMinor != null)
                     Container(
@@ -173,21 +202,33 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                       child: Column(
                         children: [
                           _SummaryRow(
-                            label: 'Server-verified subtotal',
+                            label: AppStrings.tr(
+                              locale,
+                              'Server-verified subtotal',
+                              'ସର୍ଭର-ଯାଞ୍ଚିତ ମୋଟ ମୂଲ୍ୟ',
+                            ),
                             value: _money(cart.subtotalMinor!),
                           ),
                           if (cart.minimumOrderMinor != null &&
                               cart.minimumOrderMinor! > 0) ...[
                             const Divider(height: 24),
                             _SummaryRow(
-                              label: 'Merchant minimum',
+                              label: AppStrings.tr(
+                                locale,
+                                'Merchant minimum',
+                                'ଦୋକାନୀ ସର୍ବନିମ୍ନ',
+                              ),
                               value: _money(cart.minimumOrderMinor!),
                             ),
                             if (cart.subtotalMinor! < cart.minimumOrderMinor!)
                               Padding(
                                 padding: const EdgeInsets.only(top: 8),
                                 child: Text(
-                                  'Add ${_money(cart.minimumOrderMinor! - cart.subtotalMinor!)} more to meet the minimum order.',
+                                  AppStrings.tr(
+                                    locale,
+                                    'Add ${_money(cart.minimumOrderMinor! - cart.subtotalMinor!)} more to meet the minimum order.',
+                                    'ସର୍ବନିମ୍ନ ଅର୍ଡର ପୂରଣ କରିବାକୁ ଆଉ ${_money(cart.minimumOrderMinor! - cart.subtotalMinor!)} ଯୋଗ କରନ୍ତୁ।',
+                                  ),
                                   style: TextStyle(
                                     color: context.odsaathi.warning,
                                   ),
@@ -196,7 +237,11 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                           ],
                           const SizedBox(height: 8),
                           Text(
-                            'Prices and availability are refreshed from the merchant before continuing.',
+                            AppStrings.tr(
+                              locale,
+                              'Prices and availability are refreshed from the merchant before continuing.',
+                              'ଆଗକୁ ବଢ଼ିବା ପୂର୍ବରୁ ଦୋକାନୀଙ୍କଠାରୁ ମୂଲ୍ୟ ଏବଂ ଉପଲବ୍ଧତା ସତେଜ କରାଯାଏ।',
+                            ),
                             style: TextStyle(
                               color: context.odsaathi.textSecondary,
                               fontSize: 12,
@@ -217,7 +262,13 @@ class _CustomerCartScreenState extends ConsumerState<CustomerCartScreen> {
                       ? null
                       : () => Navigator.pop(context, true),
                   icon: const Icon(Icons.arrow_forward_rounded),
-                  label: const Text('Continue to order'),
+                  label: Text(
+                    AppStrings.tr(
+                      locale,
+                      'Continue to order',
+                      'ଅର୍ଡର କରିବାକୁ ଆଗକୁ ବଢ଼ନ୍ତୁ',
+                    ),
+                  ),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppTheme.emerald,
                     foregroundColor: Colors.white,

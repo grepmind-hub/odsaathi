@@ -2,12 +2,14 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../l10n/app_strings.dart';
 import '../theme/odsaathi_palette.dart';
 import 'package:printing/printing.dart';
 
 import '../services/billing_document_service.dart';
 
-class BillingPdfViewerScreen extends StatefulWidget {
+class BillingPdfViewerScreen extends ConsumerStatefulWidget {
   const BillingPdfViewerScreen({
     super.key,
     required this.title,
@@ -24,10 +26,12 @@ class BillingPdfViewerScreen extends StatefulWidget {
   final bool isSyntheticQa;
 
   @override
-  State<BillingPdfViewerScreen> createState() => _BillingPdfViewerScreenState();
+  ConsumerState<BillingPdfViewerScreen> createState() =>
+      _BillingPdfViewerScreenState();
 }
 
-class _BillingPdfViewerScreenState extends State<BillingPdfViewerScreen> {
+class _BillingPdfViewerScreenState
+    extends ConsumerState<BillingPdfViewerScreen> {
   Uint8List? _bytes;
   String? _error;
   bool _loading = true;
@@ -90,16 +94,11 @@ class _BillingPdfViewerScreenState extends State<BillingPdfViewerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF00545B),
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-        actionsIconTheme: const IconThemeData(color: Colors.white),
-        titleTextStyle: const TextStyle(color: Colors.white),
-        systemOverlayStyle: SystemUiOverlayStyle.light,
         title: Text(
           widget.title,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
@@ -107,18 +106,18 @@ class _BillingPdfViewerScreenState extends State<BillingPdfViewerScreen> {
         actions: [
           if (_bytes != null) ...[
             IconButton(
-              tooltip: 'Download PDF',
+              tooltip: AppStrings.tr(locale, 'Download PDF', 'PDF ଡାଉନଲୋଡ୍'),
               icon: const Icon(Icons.download_outlined),
               onPressed: _download,
             ),
             IconButton(
-              tooltip: 'Share PDF',
+              tooltip: AppStrings.tr(locale, 'Share PDF', 'PDF ସେୟାର'),
               icon: const Icon(Icons.share_outlined),
               onPressed: _share,
             ),
           ],
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: AppStrings.tr(locale, 'Refresh', 'ରିଫ୍ରେସ୍'),
             icon: const Icon(Icons.refresh),
             onPressed: _loading ? null : _load,
           ),
@@ -131,9 +130,13 @@ class _BillingPdfViewerScreenState extends State<BillingPdfViewerScreen> {
               width: double.infinity,
               color: const Color(0xFFFEF3C7),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: const Text(
-                'TEST / NOT A TAX INVOICE (SYNTHETIC QA DOCUMENT)',
-                style: TextStyle(
+              child: Text(
+                AppStrings.tr(
+                  locale,
+                  'TEST / NOT A TAX INVOICE (SYNTHETIC QA DOCUMENT)',
+                  'ପରୀକ୍ଷଣ / ଟ୍ୟାକ୍ସ ଇନଭଏସ୍ ନୁହେଁ (ସିନ୍ଥେଟିକ୍ QA ଡକ୍ୟୁମେଣ୍ଟ୍)',
+                ),
+                style: const TextStyle(
                   color: Color(0xFF92400E),
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
@@ -159,7 +162,13 @@ class _BillingPdfViewerScreenState extends State<BillingPdfViewerScreen> {
                               FilledButton.icon(
                                 onPressed: _load,
                                 icon: const Icon(Icons.refresh),
-                                label: const Text('Retry'),
+                                label: Text(
+                                  AppStrings.tr(
+                                    locale,
+                                    'Retry',
+                                    'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
+                                  ),
+                                ),
                               ),
                             ],
                           ),

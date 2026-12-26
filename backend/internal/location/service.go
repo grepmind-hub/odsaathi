@@ -20,6 +20,9 @@ const (
 	MaxIngestionAccuracyMeters  = 250.0
 	MaxProximityAccuracyMeters  = 50.0
 	MaxProximityFreshness       = 60 * time.Second
+	MaxPlausibleSpeedMPS        = 50.0 // 180 km/h teleportation/spoofing guard
+	BreadcrumbMinInterval       = 30 * time.Second
+	BreadcrumbMinDistanceMeters = 25.0
 	MerchantPickupRadiusMeters  = 100.0
 	CustomerDeliveryRadiusMeter = 150.0
 	RoadDistanceFactor          = 1.35
@@ -27,12 +30,19 @@ const (
 )
 
 type Service struct {
-	db  *database.DB
-	hub *notifications.Hub
+	db             *database.DB
+	hub            *notifications.Hub
+	routesProvider RoutesProvider
 }
 
 func NewService(db *database.DB, hub *notifications.Hub) *Service {
-	return &Service{db: db, hub: hub}
+	return &Service{db: db, hub: hub, routesProvider: HaversineEstimateProvider{}}
+}
+
+func (s *Service) SetRoutesProvider(p RoutesProvider) {
+	if p != nil {
+		s.routesProvider = p
+	}
 }
 
 type UpdateRequest struct {
@@ -73,6 +83,24 @@ func (s *Service) HandleUpdate(w http.ResponseWriter, r *http.Request, userID st
 		return
 	}
 
+	// Spoofing / teleportation check against previous live location.
+	var prevLat, prevLng float64
+	var prevAt time.Time
+	var hasPrev bool
+	if err := s.db.QueryRowxContext(r.Context(), `
+		SELECT latitude, longitude, recorded_at FROM rider_live_locations WHERE user_id = $1::uuid`, userID).
+		Scan(&prevLat, &prevLng, &prevAt); err == nil {
+		hasPrev = true
+		dt := recordedAt.Sub(prevAt).Seconds()
+		if dt >= 2.0 {
+			dist := HaversineMeters(prevLat, prevLng, in.Latitude, in.Longitude)
+			if dist/dt > MaxPlausibleSpeedMPS {
+				writeErr(w, http.StatusUnprocessableEntity, "LOCATION_SPOOF_DETECTED", "Implausible location jump detected.")
+				return
+			}
+		}
+	}
+
 	_, err := s.db.ExecContext(r.Context(), `
 		INSERT INTO rider_live_locations (
 			user_id, location, latitude, longitude, accuracy_meters, heading, speed_mps,
@@ -99,11 +127,13 @@ func (s *Service) HandleUpdate(w http.ResponseWriter, r *http.Request, userID st
 		writeErr(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to store location.")
 		return
 	}
-	_, _ = s.db.ExecContext(r.Context(), `
-		INSERT INTO location_breadcrumbs (user_id, subject_type, subject_id, location, latitude, longitude, accuracy_meters, recorded_at)
-		VALUES ($1::uuid, NULLIF($2, ''), NULLIF($3, '')::uuid, ST_SetSRID(ST_MakePoint($5, $4), 4326)::geography, $4, $5, $6, $7)`,
-		userID, strings.TrimSpace(in.SubjectType), strings.TrimSpace(in.SubjectID), in.Latitude, in.Longitude, in.AccuracyMeters, recordedAt,
-	)
+	if !hasPrev || recordedAt.Sub(prevAt) >= BreadcrumbMinInterval || HaversineMeters(prevLat, prevLng, in.Latitude, in.Longitude) >= BreadcrumbMinDistanceMeters {
+		_, _ = s.db.ExecContext(r.Context(), `
+			INSERT INTO location_breadcrumbs (user_id, subject_type, subject_id, location, latitude, longitude, accuracy_meters, recorded_at)
+			VALUES ($1::uuid, NULLIF($2, ''), NULLIF($3, '')::uuid, ST_SetSRID(ST_MakePoint($5, $4), 4326)::geography, $4, $5, $6, $7)`,
+			userID, strings.TrimSpace(in.SubjectType), strings.TrimSpace(in.SubjectID), in.Latitude, in.Longitude, in.AccuracyMeters, recordedAt,
+		)
+	}
 
 	s.publishScopedLocation(r.Context(), userID, in)
 	writeOK(w, map[string]any{"recorded": true, "recorded_at": recordedAt})
@@ -165,7 +195,9 @@ func (s *Service) HandleOrderRiderLocation(w http.ResponseWriter, r *http.Reques
 		JOIN delivery_jobs j ON j.order_id = o.id
 		JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
 		JOIN rider_live_locations rl ON rl.user_id = a.rider_user_id
-		WHERE o.id = $1::uuid AND o.customer_user_id = $2::uuid`, orderID, customerID).
+		WHERE o.id = $1::uuid AND o.customer_user_id = $2::uuid
+		  AND o.status NOT IN ('delivered', 'cancelled', 'rejected')
+		  AND j.execution_state NOT IN ('delivered', 'returned', 'cancelled')`, orderID, customerID).
 		Scan(&lat, &lng, &acc, &recordedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		writeErr(w, http.StatusNotFound, "NOT_FOUND", "Live rider location is not available for this order.")
@@ -182,6 +214,48 @@ func (s *Service) HandleOrderRiderLocation(w http.ResponseWriter, r *http.Reques
 		"accuracy_meters": acc,
 		"recorded_at":     recordedAt,
 	})
+}
+
+// HandleTransportBookingLocation returns live driver location for an active transport booking (LOC-04, Item 6).
+func (s *Service) HandleTransportBookingLocation(w http.ResponseWriter, r *http.Request, userID string) {
+	bookingID := r.PathValue("id")
+	var lat, lng, acc float64
+	var recordedAt time.Time
+	err := s.db.QueryRowxContext(r.Context(), `
+		SELECT rl.latitude, rl.longitude, rl.accuracy_meters, rl.recorded_at
+		FROM transport_bookings tb
+		JOIN rider_live_locations rl ON rl.user_id = tb.driver_user_id
+		WHERE tb.id = $1::uuid
+		  AND (tb.customer_user_id = $2::uuid OR tb.authorized_recipient_user_id = $2::uuid)
+		  AND tb.status IN ('confirmed', 'arrived', 'in_progress')`, bookingID, userID).
+		Scan(&lat, &lng, &acc, &recordedAt)
+	if errors.Is(err, sql.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "NOT_FOUND", "Live driver location is not available for this trip.")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to load driver location.")
+		return
+	}
+	writeOK(w, map[string]any{
+		"booking_id":      bookingID,
+		"latitude":        lat,
+		"longitude":       lng,
+		"accuracy_meters": acc,
+		"recorded_at":     recordedAt,
+	})
+}
+
+// PruneOldBreadcrumbs enforces bounded breadcrumb retention (Item 8).
+func (s *Service) PruneOldBreadcrumbs(ctx context.Context, olderThan time.Duration) (int64, error) {
+	if olderThan <= 0 {
+		olderThan = 30 * 24 * time.Hour
+	}
+	res, err := s.db.ExecContext(ctx, `DELETE FROM location_breadcrumbs WHERE recorded_at < now() - ($1 * interval '1 second')`, int(olderThan.Seconds()))
+	if err != nil {
+		return 0, err
+	}
+	return res.RowsAffected()
 }
 
 type NearbyRider struct {
@@ -221,11 +295,20 @@ func (s *Service) HandleEstimateETA(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusBadRequest, "VALIDATION_ERROR", "Valid from_lat, from_lng, to_lat, to_lng are required.")
 		return
 	}
-	distMeters, etaMinutes := EstimateRoadDistanceAndETA(fromLat, fromLng, toLat, toLng)
+	est, err := s.routesProvider.ComputeRoute(r.Context(), fromLat, fromLng, toLat, toLng)
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "ROUTE_ESTIMATE_FAILED", "Unable to compute route estimate.")
+		return
+	}
+	etaMinutes := int(math.Ceil(float64(est.DurationSeconds) / 60.0))
+	if etaMinutes < 1 {
+		etaMinutes = 1
+	}
 	writeOK(w, map[string]any{
 		"straight_distance_meters": math.Round(HaversineMeters(fromLat, fromLng, toLat, toLng)),
-		"road_distance_meters":     math.Round(distMeters),
+		"road_distance_meters":     math.Round(est.DistanceMeters),
 		"eta_minutes":              etaMinutes,
+		"source":                   est.Source,
 	})
 }
 

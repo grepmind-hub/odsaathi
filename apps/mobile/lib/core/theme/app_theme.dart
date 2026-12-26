@@ -111,9 +111,14 @@ class AppTheme {
     final baseTheme = Theme.of(context).textTheme;
     TextTheme jakartaBase;
     try {
-      jakartaBase = GoogleFonts.plusJakartaSansTextTheme(baseTheme);
+      jakartaBase = GoogleFonts.plusJakartaSansTextTheme(baseTheme).apply(
+        fontFamilyFallback: const ['Noto Sans Oriya', 'sans-serif'],
+      );
     } catch (_) {
-      jakartaBase = baseTheme.apply(fontFamily: 'sans-serif');
+      jakartaBase = baseTheme.apply(
+        fontFamily: 'sans-serif',
+        fontFamilyFallback: const ['Noto Sans Oriya', 'sans-serif'],
+      );
     }
     return jakartaBase.copyWith(
       displayLarge: OdSaathiTypography.displayHeading(fontSize: 32),
@@ -269,13 +274,18 @@ class AppTheme {
         ),
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
+        backgroundColor: OdSaathiColors.signatureTeal,
+        foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
-        systemOverlayStyle: SystemUiOverlayStyle.dark,
-        iconTheme: const IconThemeData(color: mainText),
-        titleTextStyle: OdSaathiTypography.pageTitle(fontSize: 18),
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        iconTheme: const IconThemeData(color: Colors.white),
+        actionsIconTheme: const IconThemeData(color: Colors.white),
+        titleTextStyle: OdSaathiTypography.pageTitle(
+          color: Colors.white,
+          fontSize: 18,
+        ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: secondary,
@@ -506,14 +516,16 @@ class AppTheme {
         ),
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
+        backgroundColor: const Color(0xFF0A4143),
+        foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        iconTheme: IconThemeData(color: p.textPrimary),
+        iconTheme: const IconThemeData(color: Colors.white),
+        actionsIconTheme: const IconThemeData(color: Colors.white),
         titleTextStyle: OdSaathiTypography.pageTitle(
-          color: p.textPrimary,
+          color: Colors.white,
           fontSize: 18,
         ),
       ),

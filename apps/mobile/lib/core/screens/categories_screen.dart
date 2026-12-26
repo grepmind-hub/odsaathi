@@ -5,6 +5,7 @@ import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/providers/local_listings_provider.dart';
 import 'package:odsaathi_mobile/core/screens/category_destination.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/category_outline_icon.dart';
 import 'package:odsaathi_mobile/core/widgets/discovery_controls.dart';
@@ -194,10 +195,11 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     final location = ref.watch(appLocationProvider);
+    final locale = resolveAppLocale(ref);
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
-        title: const Text('Categories'),
+        title: Text(AppStrings.tr(locale, 'Categories', 'ବର୍ଗଗୁଡ଼ିକ')),
         foregroundColor: OdSaathiColors.pureWhite,
         flexibleSpace: const FluidWaveBackground(
           variant: FluidWaveVariant.compact,
@@ -300,16 +302,34 @@ class CategoryDirectory extends ConsumerWidget {
           ?header,
           if (listings.hasError)
             ListTile(
-              title: const Text('Live listings could not be loaded.'),
+              title: Text(
+                AppStrings.tr(
+                  resolveAppLocale(ref),
+                  'Live listings could not be loaded.',
+                  'ଲାଇଭ୍ ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।',
+                ),
+              ),
               trailing: TextButton(
                 onPressed: () => ref.invalidate(provider),
-                child: const Text('Retry'),
+                child: Text(
+                  AppStrings.tr(
+                    resolveAppLocale(ref),
+                    'Retry',
+                    'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
+                  ),
+                ),
               ),
             ),
           if (categories.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: Text('No categories match your search.'),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text(
+                AppStrings.tr(
+                  resolveAppLocale(ref),
+                  'No categories match your search.',
+                  'ଆପଣଙ୍କ ଖୋଜା ସହିତ କୌଣସି ବର୍ଗ ମେଳ ଖାଉନାହିଁ।',
+                ),
+              ),
             ),
           if (grid)
             LayoutBuilder(

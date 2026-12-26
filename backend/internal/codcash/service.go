@@ -90,7 +90,10 @@ func (s *Service) RecordCollectionTx(ctx context.Context, tx *sqlx.Tx, jobID, ri
 		return fail(409, "COD_CUSTODY_INVALID", "Synthetic COD can be recorded only for the assigned rider at verified customer handover.")
 	}
 	var deliveryOTP bool
-	if err := tx.GetContext(ctx, &deliveryOTP, `SELECT EXISTS(SELECT 1 FROM delivery_verification_codes WHERE job_id=$1 AND purpose='delivery' AND consumed_at IS NOT NULL AND invalidated_at IS NULL)`, jobID); err != nil {
+	if err := tx.GetContext(ctx, &deliveryOTP, `SELECT (
+		EXISTS(SELECT 1 FROM handover_verifications WHERE subject_type='delivery_job' AND subject_id=$1::uuid AND purpose='delivery' AND consumed_at IS NOT NULL AND invalidated_at IS NULL)
+		OR EXISTS(SELECT 1 FROM delivery_verification_codes WHERE job_id=$1 AND purpose='delivery' AND consumed_at IS NOT NULL AND invalidated_at IS NULL)
+	)`, jobID); err != nil {
 		return err
 	}
 	if !deliveryOTP {

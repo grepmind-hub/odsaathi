@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -147,10 +148,13 @@ class _LocalListingSearchScreenState
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final area = ref.watch(appLocationProvider);
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
-      appBar: AppBar(title: const Text('Search nearby')),
+      appBar: AppBar(
+        title: Text(AppStrings.tr(locale, 'Search nearby', 'ନିକଟରେ ଖୋଜନ୍ତୁ')),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -407,7 +411,15 @@ class _SearchProductDetailsState extends ConsumerState<_SearchProductDetails> {
         : '${_selected.currency} ';
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
-      appBar: AppBar(title: const Text('Product details')),
+      appBar: AppBar(
+        title: Text(
+          AppStrings.tr(
+            resolveAppLocale(ref),
+            'Product details',
+            'ଉତ୍ପାଦ ବିବରଣୀ',
+          ),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -430,7 +442,13 @@ class _SearchProductDetailsState extends ConsumerState<_SearchProductDetails> {
             ),
           if (_packs.isNotEmpty) ...[
             const SizedBox(height: 12),
-            const Text('Pack size'),
+            Text(
+              AppStrings.tr(
+                resolveAppLocale(ref),
+                'Pack size',
+                'ପ୍ୟାକ୍ ସାଇଜ୍',
+              ),
+            ),
             Wrap(
               spacing: 8,
               children: [
@@ -452,9 +470,22 @@ class _SearchProductDetailsState extends ConsumerState<_SearchProductDetails> {
               '$currency${price.toStringAsFixed(2)}',
               style: Theme.of(context).textTheme.titleLarge,
             ),
-          if (_packs.isEmpty && price == null) const Text('Price on request'),
+          if (_packs.isEmpty && price == null)
+            Text(
+              AppStrings.tr(
+                resolveAppLocale(ref),
+                'Price on request',
+                'ଅନୁରୋଧରେ ମୂଲ୍ୟ',
+              ),
+            ),
           if (_selected.stockStatus == 'out_of_stock')
-            const Text('Out of stock'),
+            Text(
+              AppStrings.tr(
+                resolveAppLocale(ref),
+                'Out of stock',
+                'ଷ୍ଟକ୍ ସରିଯାଇଛି',
+              ),
+            ),
           TextButton(
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(
@@ -462,7 +493,9 @@ class _SearchProductDetailsState extends ConsumerState<_SearchProductDetails> {
                     BusinessDetailScreen(businessId: _listing.businessId),
               ),
             ),
-            child: const Text('View shop'),
+            child: Text(
+              AppStrings.tr(resolveAppLocale(ref), 'View shop', 'ଦୋକାନ ଦେଖନ୍ତୁ'),
+            ),
           ),
         ],
       ),
@@ -474,7 +507,9 @@ class _SearchProductDetailsState extends ConsumerState<_SearchProductDetails> {
               Expanded(
                 child: FilledButton(
                   onPressed: user == null || _busy ? null : () => _add(user.id),
-                  child: const Text('Add'),
+                  child: Text(
+                    AppStrings.tr(resolveAppLocale(ref), 'Add', 'ଯୋଗ କରନ୍ତୁ'),
+                  ),
                 ),
               ),
             if (_canAdd && inCart) const SizedBox(width: 8),
@@ -482,7 +517,13 @@ class _SearchProductDetailsState extends ConsumerState<_SearchProductDetails> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: _busy ? null : _viewCart,
-                  child: Text('View cart (${cart.itemCount})'),
+                  child: Text(
+                    AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'View cart (${cart.itemCount})',
+                      'କାର୍ଟ ଦେଖନ୍ତୁ (${cart.itemCount})',
+                    ),
+                  ),
                 ),
               ),
           ],

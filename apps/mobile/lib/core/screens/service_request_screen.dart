@@ -219,15 +219,13 @@ class _ServiceRequestScreenState extends ConsumerState<ServiceRequestScreen> {
     final services = businessDetailState.services;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: context.odsaathi.canvas,
       appBar: AppBar(
         title: Text(
           _showReview
               ? _t('request_title_review')
               : '${_t('request_title_from')} ${widget.businessName}',
         ),
-        backgroundColor: AppTheme.actionGreen,
-        foregroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () {

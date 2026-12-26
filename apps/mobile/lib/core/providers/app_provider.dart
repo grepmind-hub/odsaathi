@@ -10,6 +10,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:odsaathi_mobile/core/constants/app_constants.dart';
 import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/location/rider_location_service.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
@@ -234,7 +235,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await storage.delete(key: AppConstants.refreshTokenKey);
     await storage.delete(key: AppConstants.userKey);
     await storage.delete(key: AppConstants.activeRoleKey);
-    // Clean up device registration on logout (Phase F3).
+    // Clean up device registration and stop active GPS tracking on logout.
+    await RiderLocationService.instance.stopTracking();
     await NotificationManager().logoutCleanup();
     state = const AuthState();
   }

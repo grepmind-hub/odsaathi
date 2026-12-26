@@ -10,6 +10,7 @@ import 'package:odsaathi_mobile/core/providers/platform_cart_provider.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/screens/platform_cart_screen.dart';
 import 'package:odsaathi_mobile/core/screens/platform_product_detail_screen.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/sticky_cart_summary_bar.dart';
 
@@ -90,7 +91,10 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final title = _vertical == 'food' ? 'Food & Meals' : 'Groceries';
+    final locale = resolveAppLocale(ref);
+    final title = _vertical == 'food'
+        ? AppStrings.tr(locale, 'Food & Dining', 'ଖାଦ୍ୟ ଓ ଡାଇନିଂ')
+        : AppStrings.tr(locale, 'Grocery & Kirana', 'ଗ୍ରୋସରୀ ଓ କିରାନା');
     final userId = ref.watch(currentUserProvider)?.id ?? '';
     final cartScope = PlatformCartScope(
       userId: userId,
@@ -115,7 +119,11 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
         title: Text(title),
         actions: [
           IconButton(
-            tooltip: 'Open ${_vertical == 'food' ? 'Food' : 'Grocery'} cart',
+            tooltip: AppStrings.tr(
+              locale,
+              'Open ${_vertical == 'food' ? 'Food' : 'Grocery'} cart',
+              '${_vertical == 'food' ? 'ଖାଦ୍ୟ' : 'ଗ୍ରୋସରି'} କାର୍ଟ ଖୋଲନ୍ତୁ',
+            ),
             onPressed: _localityId.isEmpty || userId.isEmpty
                 ? null
                 : () => Navigator.push(
@@ -131,7 +139,11 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Refresh catalog',
+            tooltip: AppStrings.tr(
+              locale,
+              'Refresh catalog',
+              'କାଟାଲଗ୍ ରିଫ୍ରେସ୍ କରନ୍ତୁ',
+            ),
             onPressed: _city.isEmpty
                 ? null
                 : () {
@@ -147,13 +159,22 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
       body: _city.isEmpty
           ? _CatalogMessage(
               icon: Icons.location_off_outlined,
-              title: 'Choose a delivery location',
-              detail:
-                  'Select Cuttack or Jajpur to browse catalog availability.',
+              title: AppStrings.tr(
+                locale,
+                'Choose a delivery location',
+                'ଡେଲିଭରି ସ୍ଥାନ ବାଛନ୍ତୁ',
+              ),
+              detail: AppStrings.tr(
+                locale,
+                'Select Cuttack or Jajpur to browse catalog availability.',
+                'ଉପଲବ୍ଧତା ଦେଖିବା ପାଇଁ କଟକ କିମ୍ବା ଯାଜପୁର ବାଛନ୍ତୁ।',
+              ),
               action: TextButton.icon(
                 onPressed: _chooseLocation,
                 icon: const Icon(Icons.location_on_outlined),
-                label: const Text('Choose location'),
+                label: Text(
+                  AppStrings.tr(locale, 'Choose location', 'ସ୍ଥାନ ବାଛନ୍ତୁ'),
+                ),
               ),
             )
           : CustomScrollView(
@@ -185,7 +206,9 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
                               Icons.edit_location_alt_outlined,
                               size: 18,
                             ),
-                            label: const Text('Change'),
+                            label: Text(
+                              AppStrings.tr(locale, 'Change', 'ବଦଳାନ୍ତୁ'),
+                            ),
                           ),
                         ],
                       ),
@@ -291,12 +314,20 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
                           );
                         },
                         decoration: InputDecoration(
-                          hintText: 'Search $title',
+                          hintText: AppStrings.tr(
+                            locale,
+                            'Search $title',
+                            '$title ଖୋଜନ୍ତୁ',
+                          ),
                           prefixIcon: const Icon(Icons.search_rounded),
                           suffixIcon: _search.text.isEmpty
                               ? null
                               : IconButton(
-                                  tooltip: 'Clear search',
+                                  tooltip: AppStrings.tr(
+                                    locale,
+                                    'Clear search',
+                                    'ଖୋଜା ସଫା କରନ୍ତୁ',
+                                  ),
                                   onPressed: () {
                                     _debounce?.cancel();
                                     _search.clear();
@@ -319,14 +350,26 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
                         ),
                         error: (error, _) => Row(
                           children: [
-                            const Expanded(
-                              child: Text('Categories unavailable.'),
+                            Expanded(
+                              child: Text(
+                                AppStrings.tr(
+                                  locale,
+                                  'Categories unavailable.',
+                                  'ବର୍ଗଗୁଡ଼ିକ ଉପଲବ୍ଧ ନାହିଁ।',
+                                ),
+                              ),
                             ),
                             TextButton(
                               onPressed: () => ref.invalidate(
                                 platformCatalogCategoriesProvider(_baseQuery),
                               ),
-                              child: const Text('Retry'),
+                              child: Text(
+                                AppStrings.tr(
+                                  locale,
+                                  'Retry',
+                                  'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -335,7 +378,7 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
                           child: Row(
                             children: [
                               _CategoryChip(
-                                label: 'All',
+                                label: AppStrings.tr(locale, 'All', 'ସବୁ'),
                                 selected: _categoryId == null,
                                 onTap: () => setState(() {
                                   _categoryId = null;
@@ -370,14 +413,20 @@ class _PlatformCatalogScreenState extends ConsumerState<PlatformCatalogScreen> {
                     hasScrollBody: false,
                     child: _CatalogMessage(
                       icon: Icons.wifi_off_rounded,
-                      title: 'Catalog unavailable',
+                      title: AppStrings.tr(
+                        locale,
+                        'Catalog unavailable',
+                        'କାଟାଲଗ୍ ଉପଲବ୍ଧ ନାହିଁ',
+                      ),
                       detail: platformCatalogErrorMessage(error),
                       action: TextButton.icon(
                         onPressed: () => ref.invalidate(
                           platformCatalogProductsProvider(_query),
                         ),
                         icon: const Icon(Icons.refresh_rounded),
-                        label: const Text('Retry'),
+                        label: Text(
+                          AppStrings.tr(locale, 'Retry', 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ'),
+                        ),
                       ),
                     ),
                   ),

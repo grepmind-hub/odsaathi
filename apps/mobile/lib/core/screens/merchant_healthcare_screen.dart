@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
@@ -852,7 +853,7 @@ class _MerchantHealthcareScreenState
 
   @override
   Widget build(BuildContext context) {
-    final locale = ref.watch(healthcareLocaleProvider);
+    final locale = resolveAppLocale(ref);
     final currentBiz = _businesses.firstWhere(
       (b) => (b['id'] ?? '').toString() == _selectedBusinessId,
       orElse: () => const {'name': 'Merchant Workspace'},

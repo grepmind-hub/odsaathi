@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/customer_address.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/cart_provider.dart';
@@ -267,10 +268,11 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final cart = ref.watch(cartProvider);
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
-      appBar: AppBar(title: const Text('Review order')),
+      appBar: AppBar(title: Text(AppStrings.tr(locale, 'Review order', 'ଅର୍ଡର ସମୀକ୍ଷା'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -281,23 +283,25 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
           ),
           const SizedBox(height: 12),
           if (_pickupOnly)
-            const ListTile(
+            ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.storefront_outlined),
-              title: Text('Pickup from shop'),
+              leading: const Icon(Icons.storefront_outlined),
+              title: Text(
+                AppStrings.tr(locale, 'Pickup from shop', 'ଦୋକାନରୁ ପିକଅପ୍'),
+              ),
             )
           else
             SegmentedButton<bool>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: true,
-                  label: Text('Delivery'),
-                  icon: Icon(Icons.delivery_dining_outlined),
+                  label: Text(AppStrings.tr(locale, 'Delivery', 'ଡେଲିଭରି')),
+                  icon: const Icon(Icons.delivery_dining_outlined),
                 ),
                 ButtonSegment(
                   value: false,
-                  label: Text('Takeaway'),
-                  icon: Icon(Icons.shopping_bag_outlined),
+                  label: Text(AppStrings.tr(locale, 'Takeaway', 'ଟେକ୍‌ଆୱେ')),
+                  icon: const Icon(Icons.shopping_bag_outlined),
                 ),
               ],
               selected: {_delivery},
@@ -526,9 +530,13 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
             TextField(
               controller: _notes,
               maxLength: 250,
-              decoration: const InputDecoration(
-                labelText: 'Special instructions (optional)',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: AppStrings.tr(
+                  locale,
+                  'Special instructions (optional)',
+                  'ବିଶେଷ ନିର୍ଦ୍ଦେଶ (ଇଚ୍ଛାଧୀନ)',
+                ),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 4),
@@ -538,14 +546,26 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                   ButtonSegment<String>(
                     value: 'cash_on_delivery',
                     label: Text(
-                      _pickupOnly ? 'Pay at pickup' : 'Cash on Delivery',
+                      _pickupOnly
+                          ? AppStrings.tr(
+                              locale,
+                              'Pay at pickup',
+                              'ପିକଅପ୍ ସମୟରେ ପେମେଣ୍ଟ',
+                            )
+                          : AppStrings.tr(
+                              locale,
+                              'Cash on Delivery',
+                              'କ୍ୟାଶ୍ ଅନ୍ ଡେଲିଭରି',
+                            ),
                     ),
                     icon: const Icon(Icons.payments_outlined),
                   ),
-                  const ButtonSegment<String>(
+                  ButtonSegment<String>(
                     value: 'upi',
-                    label: Text('UPI (Sandbox)'),
-                    icon: Icon(Icons.qr_code_2_rounded),
+                    label: Text(
+                      AppStrings.tr(locale, 'UPI (Sandbox)', 'UPI (ସ୍ୟାଣ୍ଡବକ୍ସ)'),
+                    ),
+                    icon: const Icon(Icons.qr_code_2_rounded),
                   ),
                 ],
                 selected: {_paymentMethod},
@@ -627,7 +647,13 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
             TextButton.icon(
               onPressed: _refreshQuote,
               icon: const Icon(Icons.refresh),
-              label: const Text('Get server price'),
+              label: Text(
+                AppStrings.tr(
+                  locale,
+                  'Get server price',
+                  'ସର୍ଭର ମୂଲ୍ୟ ଦେଖନ୍ତୁ',
+                ),
+              ),
             ),
           const SizedBox(height: 24),
         ],
@@ -653,7 +679,13 @@ class _CheckoutReviewScreenState extends ConsumerState<CheckoutReviewScreen> {
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Send order request'),
+                : Text(
+                    AppStrings.tr(
+                      locale,
+                      'Send order request',
+                      'ଅର୍ଡର ଅନୁରୋଧ ପଠାନ୍ତୁ',
+                    ),
+                  ),
           ),
         ),
       ),

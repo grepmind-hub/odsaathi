@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/providers/customer_activity_provider.dart';
@@ -68,18 +69,15 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         : p.stockStatus == 'limited'
         ? 'Limited Stock'
         : p.stockStatus == 'in_stock'
-        ? 'In Stock'
+        ? AppStrings.tr(resolveAppLocale(ref), 'In Stock', 'ଷ୍ଟକ୍‌ରେ ଅଛି')
         : null;
 
     return Scaffold(
       backgroundColor: context.odsaathi.card,
       appBar: AppBar(
-        backgroundColor: context.odsaathi.card,
-        elevation: 0,
         leading: IconButton(
-          icon: Icon(
+          icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: context.odsaathi.textPrimary,
             size: 20,
           ),
           onPressed: () => Navigator.pop(context),
@@ -91,9 +89,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           // Phase 8C.10 user-requested price-drop alert.
           PriceAlertToggleButton(productId: p.id),
           IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.share_outlined,
-              color: context.odsaathi.textPrimary,
             ),
             onPressed: () {},
           ),

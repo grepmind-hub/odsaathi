@@ -482,6 +482,7 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 		defaultHandoverEngine = eng
 	}
 	locationSvc := location.NewService(authSvc.DB(), notifHub)
+	locationSvc.SetRoutesProvider(location.NewGoogleRoutesProvider(os.Getenv("GOOGLE_MAPS_API_KEY")))
 	if defaultHandoverEngine != nil {
 		defaultHandoverEngine.SetProximityChecker(locationSvc)
 	}
@@ -490,6 +491,9 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 	}))
 	mux.HandleFunc("GET /api/v1/orders/{id}/rider-location", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
 		locationSvc.HandleOrderRiderLocation(w, r, uid)
+	}))
+	mux.HandleFunc("GET /api/v1/transport/bookings/{id}/driver-location", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+		locationSvc.HandleTransportBookingLocation(w, r, uid)
 	}))
 	mux.HandleFunc("GET /api/v1/location/eta", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, _ string) {
 		locationSvc.HandleEstimateETA(w, r)

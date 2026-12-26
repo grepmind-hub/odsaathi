@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/odsaathi_palette.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/theme/odsaathi_colors.dart';
@@ -81,7 +82,7 @@ class _AppointmentHistoryScreenState
 
   @override
   Widget build(BuildContext context) {
-    final locale = ref.watch(healthcareLocaleProvider);
+    final locale = resolveAppLocale(ref);
     debugPrint(
       'AppointmentHistoryScreen build: loading=$_loading error=$_error items=${_items.length}',
     );
@@ -154,20 +155,34 @@ class _AppointmentHistoryScreenState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(_error!),
+                    Text(
+                      AppStrings.tr(
+                        locale,
+                        'Unable to load appointments.',
+                        'ଆପଏଣ୍ଟମେଣ୍ଟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।',
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     ElevatedButton(
                       onPressed: _load,
-                      child: const Text('Retry'),
+                      child: Text(
+                        AppStrings.tr(locale, 'Retry', 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ'),
+                      ),
                     ),
                   ],
                 ),
               ),
             )
           else if (_items.isEmpty)
-            const SliverFillRemaining(
+            SliverFillRemaining(
               child: Center(
-                child: Text('No doctor appointments yet.'),
+                child: Text(
+                  AppStrings.tr(
+                    locale,
+                    'No doctor appointments yet.',
+                    'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଡାକ୍ତର ଆପଏଣ୍ଟମେଣ୍ଟ ନାହିଁ।',
+                  ),
+                ),
               ),
             )
           else

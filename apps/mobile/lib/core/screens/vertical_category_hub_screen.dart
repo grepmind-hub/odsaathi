@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -40,20 +41,22 @@ class _VerticalCategoryHubScreenState
     _load();
   }
 
-  String get _displayTitle {
-    if ((widget.title ?? '').isNotEmpty) return widget.title!;
+  String _localizedTitle(String locale) {
+    if ((widget.title ?? '').isNotEmpty && locale != 'or') return widget.title!;
     return switch (widget.categorySlug) {
-      'hotels_stays' => 'Hotels & Stays',
-      'beauty_salon' => 'Beauty & Salon',
-      'fitness_wellness' => 'Fitness & Wellness',
-      'education' => 'Education & Coaching',
-      'automobile' => 'Automobile & Garage',
-      'events_catering' => 'Events & Catering',
-      'agriculture' => 'Agriculture & Farm',
-      'construction' => 'Construction & Hardware',
-      _ => 'Local Businesses',
+      'hotels_stays' => AppStrings.tr(locale, 'Hotels & Stays', 'ହୋଟେଲ ଏବଂ ରହଣି'),
+      'beauty_salon' => AppStrings.tr(locale, 'Beauty & Salon', 'ବିଉଟି ଏବଂ ସାଲୁନ୍'),
+      'fitness_wellness' => AppStrings.tr(locale, 'Fitness & Wellness', 'ଫିଟନେସ୍ ଏବଂ ସୁସ୍ଥତା'),
+      'education' => AppStrings.tr(locale, 'Education & Coaching', 'ଶିକ୍ଷା ଏବଂ କୋଚିଂ'),
+      'automobile' => AppStrings.tr(locale, 'Automobile & Garage', 'ଅଟୋମୋବାଇଲ୍ ଏବଂ ଗ୍ୟାରେଜ୍'),
+      'events_catering' => AppStrings.tr(locale, 'Events & Catering', 'ଇଭେଣ୍ଟ୍ ଏବଂ କ୍ୟାଟରିଂ'),
+      'agriculture' => AppStrings.tr(locale, 'Agriculture & Farm', 'କୃଷି ଏବଂ ଫାର୍ମ୍'),
+      'construction' => AppStrings.tr(locale, 'Construction & Hardware', 'ନିର୍ମାଣ ଏବଂ ହାର୍ଡୱେର୍'),
+      _ => AppStrings.tr(locale, 'Local Businesses', 'ସ୍ଥାନୀୟ ବ୍ୟବସାୟ'),
     };
   }
+
+  String get _displayTitle => _localizedTitle('en');
 
   String get _subtitle => switch (widget.categorySlug) {
         'hotels_stays' => 'Verified rooms, lodges & family stays near you',
@@ -143,7 +146,7 @@ class _VerticalCategoryHubScreenState
           fontSize: 18,
           fontWeight: FontWeight.w800,
         ),
-        title: Text(_displayTitle),
+        title: Text(_localizedTitle(resolveAppLocale(ref))),
         actions: [
           IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
         ],
@@ -234,7 +237,11 @@ class _VerticalCategoryHubScreenState
                   child: TextField(
                     onChanged: (v) => setState(() => _search = v),
                     decoration: InputDecoration(
-                      hintText: 'Search $_displayTitle...',
+                      hintText: AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Search $_displayTitle...',
+                        '$_displayTitle ଖୋଜନ୍ତୁ...',
+                      ),
                       prefixIcon: const Icon(Icons.search, size: 18),
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(vertical: 10),
@@ -246,7 +253,13 @@ class _VerticalCategoryHubScreenState
                 ),
                 const SizedBox(width: 8),
                 FilterChip(
-                  label: const Text('Verified'),
+                  label: Text(
+                    AppStrings.tr(
+                      resolveAppLocale(ref),
+                      'Verified',
+                      'ଯାଞ୍ଚିତ',
+                    ),
+                  ),
                   selected: _verifiedOnly,
                   onSelected: (v) => setState(() => _verifiedOnly = v),
                 ),
@@ -336,7 +349,13 @@ class _VerticalCategoryHubScreenState
                                             }
                                           },
                                           icon: const Icon(Icons.call_outlined, size: 16),
-                                          label: const Text('Call'),
+                                          label: Text(
+                                            AppStrings.tr(
+                                              resolveAppLocale(ref),
+                                              'Call',
+                                              'କଲ୍',
+                                            ),
+                                          ),
                                         ),
                                       ),
                                       const SizedBox(width: 10),

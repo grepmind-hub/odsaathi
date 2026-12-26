@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/customer_address.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/screens/customer_address_form_screen.dart';
 
-class CustomerAddressesScreen extends StatefulWidget {
+class CustomerAddressesScreen extends ConsumerStatefulWidget {
   const CustomerAddressesScreen({super.key, this.selectAddress = false});
   final bool selectAddress;
 
   @override
-  State<CustomerAddressesScreen> createState() =>
+  ConsumerState<CustomerAddressesScreen> createState() =>
       _CustomerAddressesScreenState();
 }
 
-class _CustomerAddressesScreenState extends State<CustomerAddressesScreen> {
+class _CustomerAddressesScreenState
+    extends ConsumerState<CustomerAddressesScreen> {
   List<CustomerAddress> _addresses = const [];
   bool _loading = true;
   String? _error;
@@ -65,24 +68,37 @@ class _CustomerAddressesScreenState extends State<CustomerAddressesScreen> {
   Future<void> _delete(CustomerAddress address) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete address?'),
-        content: Text(
-          address.isDefault
-              ? 'This is your default address. If another address exists, it will become the default.'
-              : 'This address will be removed from your account.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep'),
+      builder: (context) {
+        final locale = resolveAppLocale(ref);
+        return AlertDialog(
+          title: Text(
+            AppStrings.tr(locale, 'Delete address?', 'ଠିକଣା ବିଲୋପ କରିବେ କି?'),
           ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+          content: Text(
+            address.isDefault
+                ? AppStrings.tr(
+                    locale,
+                    'This is your default address. If another address exists, it will become the default.',
+                    'ଏହା ଆପଣଙ୍କ ଡିଫଲ୍ଟ ଠିକଣା। ଯଦି ଅନ୍ୟ ଠିକଣା ଥାଏ, ତେବେ ତାହା ଡିଫଲ୍ଟ ହେବ।',
+                  )
+                : AppStrings.tr(
+                    locale,
+                    'This address will be removed from your account.',
+                    'ଏହି ଠିକଣା ଆପଣଙ୍କ ଆକାଉଣ୍ଟରୁ ହଟାଯିବ।',
+                  ),
           ),
-        ],
-      ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(AppStrings.tr(locale, 'Keep', 'ରଖନ୍ତୁ')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(AppStrings.tr(locale, 'Delete', 'ବିଲୋପ')),
+            ),
+          ],
+        );
+      },
     );
     if (confirmed != true) {
       return;
@@ -101,26 +117,22 @@ class _CustomerAddressesScreenState extends State<CustomerAddressesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     final palette = context.odsaathi;
     return Scaffold(
       backgroundColor: palette.canvas,
       appBar: AppBar(
-        backgroundColor: palette.canvas,
-        foregroundColor: palette.textPrimary,
-        systemOverlayStyle: palette.isDark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
-        elevation: 0,
         leading: Navigator.canPop(context)
             ? IconButton(
-                icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
+                icon: const Icon(Icons.arrow_back_rounded),
                 tooltip: 'Back',
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
         title: Text(
-          widget.selectAddress ? 'Delivery address' : 'Saved addresses',
-          style: TextStyle(color: palette.textPrimary),
+          widget.selectAddress
+              ? AppStrings.tr(locale, 'Delivery address', 'ଡେଲିଭରି ଠିକଣା')
+              : AppStrings.tr(locale, 'Saved addresses', 'ସଂରକ୍ଷିତ ଠିକଣା'),
         ),
       ),
     floatingActionButton: FloatingActionButton.extended(
@@ -330,14 +342,18 @@ class _CustomerAddressesScreenState extends State<CustomerAddressesScreen> {
                                   style: TextButton.styleFrom(
                                     foregroundColor: palette.navActiveText,
                                   ),
-                                  child: const Text('Edit'),
+                                  child: Text(
+                                    AppStrings.tr(locale, 'Edit', 'ସମ୍ପାଦନ'),
+                                  ),
                                 ),
                                 TextButton(
                                   onPressed: () => _delete(address),
                                   style: TextButton.styleFrom(
                                     foregroundColor: palette.danger,
                                   ),
-                                  child: const Text('Delete'),
+                                  child: Text(
+                                    AppStrings.tr(locale, 'Delete', 'ବିଲୋପ'),
+                                  ),
                                 ),
                               ],
                             ),

@@ -384,6 +384,9 @@ func (s *Service) advanceJob(ctx context.Context, jobID string) error {
 			JOIN rider_profile_localities rl ON rl.rider_profile_id=p.id AND rl.locality_id=$1 AND rl.status='approved'
 			JOIN platform_delivery_localities l ON l.id=rl.locality_id AND l.is_active AND l.delivery_enabled
 			JOIN rider_availability_sessions av ON av.rider_user_id=p.user_id AND av.is_online AND av.lease_expires_at>now()
+			LEFT JOIN rider_live_locations rll ON rll.user_id=p.user_id AND rll.recorded_at > now() - interval '2 minutes'
+			LEFT JOIN delivery_jobs dj ON dj.id=$3
+			LEFT JOIN businesses jb ON jb.id=dj.business_id
 			WHERE p.status='approved'
 			AND NOT EXISTS (SELECT 1 FROM delivery_assignments a WHERE a.rider_user_id=p.user_id AND a.state='active')
 			AND NOT EXISTS (SELECT 1 FROM delivery_offers x WHERE x.rider_user_id=p.user_id AND x.state='offered')
@@ -392,6 +395,7 @@ func (s *Service) advanceJob(ctx context.Context, jobID string) error {
 			AND NOT EXISTS (SELECT 1 FROM rider_document_requirements q WHERE q.is_active AND q.is_required AND q.vehicle_type IN ('any',p.vehicle_type)
 				AND NOT EXISTS (SELECT 1 FROM rider_documents d WHERE d.rider_profile_id=p.id AND d.requirement_id=q.id AND d.review_status='accepted'))
 			ORDER BY (SELECT count(*) FROM delivery_assignments a WHERE a.rider_user_id=p.user_id),
+				CASE WHEN rll.location IS NOT NULL AND jb.location IS NOT NULL THEN ST_Distance(rll.location, jb.location) ELSE 1e9 END ASC,
 				(SELECT max(a.assigned_at) FROM delivery_assignments a WHERE a.rider_user_id=p.user_id) ASC NULLS FIRST,p.user_id
 			LIMIT 1 FOR UPDATE OF p,av,u,ur SKIP LOCKED`, localityID, runID, jobID).Scan(&candidate.UserID, &candidate.DisplayName, &candidate.VehicleType, &candidate.Locality, &candidate.AssignmentCount, &candidate.LastAssignedAt)
 		if errors.Is(err, sql.ErrNoRows) {

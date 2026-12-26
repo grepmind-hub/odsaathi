@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/screens/admin_portal_screen.dart';
@@ -199,7 +200,11 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
 
                     // Screen Title
                     Text(
-                      'Choose Your Role',
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Choose Your Role',
+                        'ଆପଣଙ୍କ ଭୂମିକା ବାଛନ୍ତୁ',
+                      ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
@@ -212,7 +217,11 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
 
                     // Subtitle
                     Text(
-                      'Select how you want to use OdSaathi',
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Select how you want to use OdSaathi',
+                        'ଆପଣ OdSaathi କିପରି ବ୍ୟବହାର କରିବାକୁ ଚାହୁଁଛନ୍ତି ବାଛନ୍ତୁ',
+                      ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: context.odsaathi.textSecondary,
@@ -229,10 +238,14 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                         backgroundColor: Color(0xFFE2E8F0),
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'Verifying your workspace access…',
+                      Text(
+                        AppStrings.tr(
+                          resolveAppLocale(ref),
+                          'Verifying your workspace access…',
+                          'ଆପଣଙ୍କ ୱର୍କସ୍ପେସ୍ ଅନୁମତି ଯାଞ୍ଚ ହେଉଛି…',
+                        ),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Color(0xFF64748B),
                           fontSize: 12,
                         ),
@@ -289,8 +302,16 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                           Expanded(
                             child: _buildRoleGridCard(
                               roleId: 'customer',
-                              title: 'Customer',
-                              subtitle: 'Discover shops, order food & grocery, and book services.',
+                              title: AppStrings.tr(
+                                resolveAppLocale(ref),
+                                'Customer',
+                                'ଗ୍ରାହକ',
+                              ),
+                              subtitle: AppStrings.tr(
+                                resolveAppLocale(ref),
+                                'Discover shops, order food & grocery, and book services.',
+                                'ଦୋକାନ ଖୋଜନ୍ତୁ, ଖାଦ୍ୟ ଓ ଗ୍ରୋସରି ଅର୍ଡର କରନ୍ତୁ ଏବଂ ସେବା ବୁକ୍ କରନ୍ତୁ।',
+                              ),
                               imageAsset: 'assets/icons/roles/customer.png',
                               buttonBgColor: const Color(0xFFE8F7EE),
                               buttonBorderColor: const Color(0xFF86EFAC),
@@ -307,8 +328,16 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                           Expanded(
                             child: _buildRoleGridCard(
                               roleId: 'merchant',
-                              title: 'Merchant',
-                              subtitle: 'List your business, manage orders, services and customers.',
+                              title: AppStrings.tr(
+                                resolveAppLocale(ref),
+                                'Merchant',
+                                'ଦୋକାନୀ',
+                              ),
+                              subtitle: AppStrings.tr(
+                                resolveAppLocale(ref),
+                                'List your business, manage orders, services and customers.',
+                                'ଆପଣଙ୍କ ବ୍ୟବସାୟ ତାଲିକାଭୁକ୍ତ କରନ୍ତୁ, ଅର୍ଡର ଓ ଗ୍ରାହକ ପରିଚାଳନା କରନ୍ତୁ।',
+                              ),
                               imageAsset: 'assets/icons/roles/merchant.png',
                               buttonBgColor: const Color(0xFFFEF3C7),
                               buttonBorderColor: const Color(0xFFFDE68A),
@@ -339,19 +368,39 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen>
                             _canUseRole(user, 'admin');
                         final riderCard = _buildRoleGridCard(
                           roleId: 'rider',
-                          title: 'Rider',
-                          subtitle: 'Pick orders, deliver to customers and earn with OdSaathi.',
+                          title: AppStrings.tr(
+                            resolveAppLocale(ref),
+                            'Rider',
+                            'ରାଇଡର୍',
+                          ),
+                          subtitle: AppStrings.tr(
+                            resolveAppLocale(ref),
+                            'Pick orders, deliver to customers and earn with OdSaathi.',
+                            'ଅର୍ଡର ନିଅନ୍ତୁ, ଗ୍ରାହକଙ୍କୁ ଡେଲିଭର କରନ୍ତୁ ଏବଂ OdSaathi ସହିତ ରୋଜଗାର କରନ୍ତୁ।',
+                          ),
                           imageAsset: 'assets/icons/roles/rider.png',
                           buttonBgColor: const Color(0xFFE0F2FE),
                           buttonBorderColor: const Color(0xFFBAE6FD),
                           buttonTextColor: const Color(0xFF0284C7),
                           statusBadge: _checkingPermissions
-                              ? 'Checking authorization'
+                              ? AppStrings.tr(
+                                  resolveAppLocale(ref),
+                                  'Checking authorization',
+                                  'ଅନୁମତି ଯାଞ୍ଚ ହେଉଛି',
+                                )
                               : user?.riderStatus == 'approved'
-                              ? 'Approved rider'
+                              ? AppStrings.tr(
+                                  resolveAppLocale(ref),
+                                  'Approved rider',
+                                  'ଅନୁମୋଦିତ ରାଇଡର୍',
+                                )
                               : user?.riderStatus == null
-                              ? 'Application required'
-                              : 'Application: ${user!.riderStatus}',
+                              ? AppStrings.tr(
+                                  resolveAppLocale(ref),
+                                  'Application required',
+                                  'ଆବେଦନ ଆବଶ୍ୟକ',
+                                )
+                              : '${AppStrings.tr(resolveAppLocale(ref), 'Application', 'ଆବେଦନ')}: ${user!.riderStatus}',
                           enabled:
                               !_checkingPermissions &&
                               user != null &&

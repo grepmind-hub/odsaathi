@@ -63,6 +63,13 @@ services:
       DB_USER: odsaathi_app
       DB_PASSWORD: ${DB_APP_PASSWORD:?Set the restricted PostgreSQL application password}
       JWT_SECRET: ${JWT_SECRET:?Set a unique JWT signing secret}
+      HANDOVER_OTP_ENABLED: ${HANDOVER_OTP_ENABLED:-true}
+      HANDOVER_OTP_KEY_VERSION: ${HANDOVER_OTP_KEY_VERSION:-1}
+      HANDOVER_OTP_HMAC_KEY: ${HANDOVER_OTP_HMAC_KEY:?Set an independent 32-byte HMAC key}
+      HANDOVER_OTP_AES_KEY: ${HANDOVER_OTP_AES_KEY:?Set an independent 32-byte AES-256-GCM key}
+      HANDOVER_GPS_VALIDATION_ENABLED: ${HANDOVER_GPS_VALIDATION_ENABLED:-false}
+      HANDOVER_SMS_FALLBACK_ENABLED: ${HANDOVER_SMS_FALLBACK_ENABLED:-false}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
       SMS_PROVIDER: qa_http
       QA_OTP_DELIVERY_ENABLED: "true"
       QA_OTP_DELIVERY_URL: http://qa-otp-inbox:8090

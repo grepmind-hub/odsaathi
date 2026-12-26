@@ -50,7 +50,6 @@ class _MyActivityScreenState extends ConsumerState<MyActivityScreen> {
       backgroundColor: palette.canvas,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: palette.card,
         surfaceTintColor: Colors.transparent,
         flexibleSpace: const FluidWaveBackground(
           variant: FluidWaveVariant.compact,

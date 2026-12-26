@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 
@@ -14,6 +15,8 @@ final serviceLocaleProvider = StateProvider<String>((ref) => 'en');
 /// wins, then the signed-in user's preferred language, then the healthcare
 /// toggle provider.
 String resolveServiceLocale(WidgetRef ref) {
+  final appOverride = ref.watch(appLocaleOverrideProvider);
+  if (appOverride != null && appOverride.isNotEmpty) return appOverride;
   final override = ref.watch(serviceLocaleProvider);
   if (override != 'en') return override;
   final userLang = ref.watch(currentUserProvider)?.preferredLanguage;

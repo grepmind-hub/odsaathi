@@ -18,6 +18,7 @@ import 'package:odsaathi_mobile/core/providers/customer_orders_provider.dart';
 import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
 import 'package:odsaathi_mobile/core/screens/order_payment_card.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/handover_otp_card.dart';
 import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
 import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
@@ -511,30 +512,30 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
                 events: _deliveryHistory,
                 error: _deliveryHistoryError,
               ),
-              if (!_isTerminal && _deliveryExecutionState == 'en_route') ...[
-                const SizedBox(height: 4),
-                FilledButton.icon(
-                  onPressed: _showDeliveryCode,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.emerald,
-                    foregroundColor: OdSaathiColors.pureWhite,
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+              if (!_isTerminal &&
+                  (_deliveryExecutionState == 'picked_up' ||
+                      _deliveryExecutionState == 'en_route')) ...[
+                const SizedBox(height: 6),
+                HandoverOtpCard(
+                  key: ValueKey('delivery_otp_${widget.orderId}'),
+                  semanticsId: 'card_customer_delivery_code',
+                  title: AppStrings.tr(
+                    locale,
+                    'Your Delivery Verification Code',
+                    'ଆପଣଙ୍କ ଡେଲିଭରି ଯାଞ୍ଚ କୋଡ୍',
                   ),
-                  icon: const Icon(Icons.key_rounded, size: 18),
-                  label: Semantics(
-                    identifier: 'btn_customer_show_delivery_code',
-                    child: Text(
-                      AppStrings.tr(
-                        locale,
-                        'Show delivery verification code',
-                        'ଡେଲିଭରି ଯାଞ୍ଚ କୋଡ୍ ଦେଖାନ୍ତୁ',
-                      ),
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
+                  subtitle: AppStrings.tr(
+                    locale,
+                    'Share only after receiving your order.',
+                    'ଅର୍ଡର ପାଇବା ପରେ ହିଁ ଏହି କୋଡ୍ ଦିଅନ୍ତୁ।',
                   ),
+                  fetchPath:
+                      '/orders/${Uri.encodeComponent(widget.orderId)}/delivery-code',
+                  renewPath:
+                      '/orders/${Uri.encodeComponent(widget.orderId)}/delivery-code/renew',
+                  regeneratePath:
+                      '/orders/${Uri.encodeComponent(widget.orderId)}/delivery-code',
+                  codeField: 'delivery_code',
                 ),
                 const SizedBox(height: 10),
               ],
