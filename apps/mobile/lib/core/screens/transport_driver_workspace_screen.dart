@@ -436,7 +436,7 @@ class _TransportDriverWorkspaceScreenState
         ],
       ),
     );
-    if (ok != true || otpCtrl.text.trim().length != 4) return;
+    if (ok != true || otpCtrl.text.trim().length != 6) return;
     try {
       await apiClient.post(
         '/transport/driver/bookings/$bookingId/start',

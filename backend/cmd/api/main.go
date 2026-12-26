@@ -29,6 +29,7 @@ import (
 	"odsaathi/backend/internal/financecompliance"
 	"odsaathi/backend/internal/financialaccess"
 	"odsaathi/backend/internal/financialledger"
+	"odsaathi/backend/internal/handoverotp"
 	"odsaathi/backend/internal/healthcare"
 	"odsaathi/backend/internal/media"
 	"odsaathi/backend/internal/merchantanalytics"
@@ -59,6 +60,9 @@ func main() {
 	}
 	if err := cfg.ValidateProductionGuards(); err != nil {
 		log.Fatal().Err(err).Msg("unsafe production configuration")
+	}
+	if err := cfg.ValidateHandoverOTP(); err != nil {
+		log.Fatal().Err(err).Msg("unsafe handover OTP configuration")
 	}
 
 	db, err := database.Open(cfg.DBDSN(), cfg.DBMaxOpenConns, cfg.DBMaxIdleConns, 5*time.Minute)
@@ -209,6 +213,8 @@ func main() {
 	}
 	fmt.Println("api stopped")
 }
+
+var defaultHandoverEngine *handoverotp.Engine
 
 func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *moderation.Service, mediaSvc *media.Service, notifHub *notifications.Hub, opsSvc *operations.Service, platformCommerceSvc *platformcommerce.Service, services ...any) *http.ServeMux {
 	mux := http.NewServeMux()
@@ -471,6 +477,10 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 	if dispatchSvc == nil {
 		dispatchSvc = deliverydispatch.NewService(authSvc.DB(), notifHub, config.Load(), earningsSvc.RecordCompletionTx)
 	}
+	if eng := dispatchSvc.HandoverEngine(); eng != nil {
+		defaultHandoverEngine = eng
+	}
+	fulfillmentSvc.SetReadyForPickupHook(dispatchSvc.EnsurePickupCodeForOrderTx)
 	if codSvc == nil {
 		codSvc = codcash.NewService(authSvc.DB(), config.Load().SandboxCODEnabled)
 	}
@@ -621,6 +631,18 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 
 		// Transport & Vehicles (Passenger Cab/Auto & Goods Transport)
 		transportSvc := transport.NewService(authSvc.DB(), transportHubNotifier{hub: notifHub})
+	if dispatchSvc != nil {
+		transportSvc.SetHandoverEngine(dispatchSvc.HandoverEngine())
+	}
+	mux.HandleFunc("GET /api/v1/transport/bookings/{id}/trip-code", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+		transportSvc.ViewTripCode(w, r, uid)
+	}))
+	mux.HandleFunc("POST /api/v1/transport/bookings/{id}/trip-code/renew", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+		transportSvc.RenewTripCode(w, r, uid)
+	}))
+	mux.HandleFunc("POST /api/v1/transport/bookings/{id}/trip-code/regenerate", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+		transportSvc.RegenerateTripCode(w, r, uid)
+	}))
 		mux.HandleFunc("GET /api/v1/transport/categories", func(w http.ResponseWriter, r *http.Request) {
 			transportSvc.ListCategories(w, r)
 		})
@@ -783,8 +805,14 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 		mux.HandleFunc("GET /api/v1/merchant/businesses/{businessId}/delivery-dispatch", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
 			dispatchSvc.MerchantSummary(w, r, uid)
 		}))
+		mux.HandleFunc("GET /api/v1/merchant/businesses/{businessId}/delivery-jobs/{jobId}/pickup-code", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+			dispatchSvc.ViewPickupCode(w, r, uid)
+		}))
 		mux.HandleFunc("POST /api/v1/merchant/businesses/{businessId}/delivery-jobs/{jobId}/pickup-code", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
 			dispatchSvc.IssuePickupCode(w, r, uid)
+		}))
+		mux.HandleFunc("POST /api/v1/merchant/businesses/{businessId}/delivery-jobs/{jobId}/pickup-code/renew", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+			dispatchSvc.RenewPickupCode(w, r, uid)
 		}))
 		mux.HandleFunc("POST /api/v1/merchant/businesses/{businessId}/delivery-jobs/{jobId}/return/confirm", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
 			dispatchSvc.ConfirmReturn(w, r, uid)
@@ -801,8 +829,153 @@ func setupRouter(authSvc *auth.Service, discSvc *discovery.Service, modSvc *mode
 		mux.HandleFunc("GET /api/v1/orders/{id}/delivery-history", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
 			dispatchSvc.CustomerTimeline(w, r, uid)
 		}))
+		mux.HandleFunc("GET /api/v1/orders/{id}/delivery-code", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+			dispatchSvc.ViewDeliveryCode(w, r, uid)
+		}))
 		mux.HandleFunc("POST /api/v1/orders/{id}/delivery-code", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
 			dispatchSvc.IssueDeliveryCode(w, r, uid)
+		}))
+		mux.HandleFunc("POST /api/v1/orders/{id}/delivery-code/renew", requireAuth(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+			dispatchSvc.RenewDeliveryCode(w, r, uid)
+		}))
+		mux.HandleFunc("GET /api/v1/service-requests/{id}/completion-code", requireAuth(authSvc, func(_ *auth.Service, db *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+			eng := dispatchSvc.HandoverEngine()
+			if eng == nil {
+				writeError(w, http.StatusServiceUnavailable, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+				return
+			}
+			reqID := r.PathValue("id")
+			var customerID, status string
+			if err := db.QueryRowxContext(r.Context(), `SELECT customer_user_id::text, status FROM service_requests WHERE id=$1::uuid`, reqID).Scan(&customerID, &status); err != nil || customerID != uid {
+				writeError(w, http.StatusNotFound, "NOT_FOUND", "Service request not found.")
+				return
+			}
+			if status != "in_progress" {
+				writeError(w, http.StatusConflict, "SERVICE_NOT_IN_PROGRESS", "Completion code activates once the service is in progress.")
+				return
+			}
+			view, err := eng.ViewActive(r.Context(), handoverotp.ViewParams{
+				SubjectType:  handoverotp.SubjectServiceRequest,
+				SubjectID:    reqID,
+				Purpose:      handoverotp.PurposeServiceCompletion,
+				ViewerUserID: uid,
+				ViewerRole:   "customer",
+			})
+			if err != nil {
+				var he *handoverotp.Error
+				if errors.As(err, &he) {
+					w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+					writeJSON(w, he.Status, map[string]any{"error": he})
+					return
+				}
+				writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to load completion code.")
+				return
+			}
+			w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+			w.Header().Set("Pragma", "no-cache")
+			writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
+				"request_id":         reqID,
+				"completion_code":    view.Code,
+				"expires_in_seconds": view.ExpiresInSeconds,
+				"expires_at":         view.ExpiresAt,
+			}})
+		}))
+		mux.HandleFunc("POST /api/v1/service-requests/{id}/completion-code/renew", requireAuth(authSvc, func(_ *auth.Service, db *database.DB, w http.ResponseWriter, r *http.Request, uid string) {
+			eng := dispatchSvc.HandoverEngine()
+			if eng == nil {
+				writeError(w, http.StatusServiceUnavailable, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+				return
+			}
+			reqID := r.PathValue("id")
+			var customerID string
+			if err := db.GetContext(r.Context(), &customerID, `SELECT customer_user_id::text FROM service_requests WHERE id=$1::uuid`, reqID); err != nil || customerID != uid {
+				writeError(w, http.StatusNotFound, "NOT_FOUND", "Service request not found.")
+				return
+			}
+			view, err := eng.RenewExpiry(r.Context(), handoverotp.RenewParams{
+				SubjectType: handoverotp.SubjectServiceRequest,
+				SubjectID:   reqID,
+				Purpose:     handoverotp.PurposeServiceCompletion,
+				ActorUserID: uid,
+				ActorRole:   "customer",
+			})
+			if err != nil {
+				var he *handoverotp.Error
+				if errors.As(err, &he) {
+					writeJSON(w, he.Status, map[string]any{"error": he})
+					return
+				}
+				writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to renew completion code.")
+				return
+			}
+			w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+			writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
+				"request_id":         reqID,
+				"completion_code":    view.Code,
+				"expires_in_seconds": view.ExpiresInSeconds,
+				"expires_at":         view.ExpiresAt,
+			}})
+		}))
+		mux.HandleFunc("GET /api/v1/admin/handover-exceptions", requireAdmin(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, _ string) {
+			eng := dispatchSvc.HandoverEngine()
+			if eng == nil {
+				writeError(w, http.StatusServiceUnavailable, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+				return
+			}
+			rows, err := eng.ListExceptions(r.Context(), strings.TrimSpace(r.URL.Query().Get("status")))
+			if err != nil {
+				writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to load handover exceptions.")
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]any{"data": rows})
+		}))
+		mux.HandleFunc("POST /api/v1/admin/handover-exceptions", requireAdmin(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, adminID string) {
+			eng := dispatchSvc.HandoverEngine()
+			if eng == nil {
+				writeError(w, http.StatusServiceUnavailable, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+				return
+			}
+			var in handoverotp.ExceptionRequest
+			if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192)).Decode(&in); err != nil {
+				writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid exception payload.")
+				return
+			}
+			id, err := eng.RequestException(r.Context(), adminID, in)
+			if err != nil {
+				var he *handoverotp.Error
+				if errors.As(err, &he) {
+					writeJSON(w, he.Status, map[string]any{"error": he})
+					return
+				}
+				writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to create exception request.")
+				return
+			}
+			writeJSON(w, http.StatusCreated, map[string]any{"data": map[string]any{"id": id, "status": "pending_approval"}})
+		}))
+		mux.HandleFunc("POST /api/v1/admin/handover-exceptions/{id}/decide", requireAdmin(authSvc, func(_ *auth.Service, _ *database.DB, w http.ResponseWriter, r *http.Request, adminID string) {
+			eng := dispatchSvc.HandoverEngine()
+			if eng == nil {
+				writeError(w, http.StatusServiceUnavailable, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+				return
+			}
+			var in struct {
+				Decision string `json:"decision"`
+				Notes    string `json:"notes"`
+			}
+			if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&in); err != nil {
+				writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid decision payload.")
+				return
+			}
+			if err := eng.DecideException(r.Context(), adminID, r.PathValue("id"), in.Decision, in.Notes); err != nil {
+				var he *handoverotp.Error
+				if errors.As(err, &he) {
+					writeJSON(w, he.Status, map[string]any{"error": he})
+					return
+				}
+				writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to decide exception.")
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{"id": r.PathValue("id"), "status": in.Decision}})
 		}))
 	}
 	if earningsSvc != nil && riderSvc != nil {
@@ -2808,7 +2981,10 @@ func merchantRequestStatus(authSvc *auth.Service, db *database.DB, w http.Respon
 	}
 
 	var reqBody struct {
-		Status string `json:"status"`
+		Status            string               `json:"status"`
+		RequestCompletion bool                 `json:"request_completion,omitempty"`
+		CompletionCode    string               `json:"completion_code,omitempty"`
+		GPS               handoverotp.GPSInput `json:"gps,omitempty"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&reqBody); err != nil {
 		writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid request body.")
@@ -2823,18 +2999,56 @@ func merchantRequestStatus(authSvc *auth.Service, db *database.DB, w http.Respon
 		"quotation_approved": true, "quotation_rejected": true,
 		"no_show": true, "disputed": true,
 	}
-	if !merchantAllowedStatus[reqBody.Status] {
+	if !reqBody.RequestCompletion && !merchantAllowedStatus[reqBody.Status] {
 		writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid status for this endpoint.")
 		return
 	}
 
 	var previousStatus, customerID string
+	var completionOTPRequired bool
+	var completionRequested bool
 	err := db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
-		if err := tx.QueryRowxContext(r.Context(), `SELECT status, customer_user_id FROM service_requests WHERE id=$1 AND business_id=$2 FOR UPDATE`, reqID, bizID).Scan(&previousStatus, &customerID); err != nil {
+		if err := tx.QueryRowxContext(r.Context(), `SELECT status, customer_user_id, COALESCE(completion_otp_required, true) FROM service_requests WHERE id=$1 AND business_id=$2 FOR UPDATE`, reqID, bizID).Scan(&previousStatus, &customerID, &completionOTPRequired); err != nil {
 			return sql.ErrNoRows
+		}
+		if reqBody.RequestCompletion {
+			if previousStatus != "in_progress" {
+				return errors.New("invalid request transition")
+			}
+			if completionOTPRequired && defaultHandoverEngine != nil {
+				if _, hErr := defaultHandoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+					SubjectType:     handoverotp.SubjectServiceRequest,
+					SubjectID:       reqID,
+					Purpose:         handoverotp.PurposeServiceCompletion,
+					AssignmentID:    reqID,
+					AssigneeUserID:  userID,
+					RecipientUserID: customerID,
+					IssuedBy:        userID,
+					ActorRole:       "provider",
+				}); hErr != nil {
+					return hErr
+				}
+			}
+			completionRequested = true
+			return nil
 		}
 		if !validServiceRequestTransition(previousStatus, reqBody.Status) {
 			return errors.New("invalid request transition")
+		}
+		if reqBody.Status == "completed" && previousStatus == "in_progress" && completionOTPRequired && defaultHandoverEngine != nil {
+			if vErr := defaultHandoverEngine.Verify(r.Context(), tx, handoverotp.VerifyParams{
+				SubjectType:    handoverotp.SubjectServiceRequest,
+				SubjectID:      reqID,
+				Purpose:        handoverotp.PurposeServiceCompletion,
+				AssignmentID:   reqID,
+				AssigneeUserID: userID,
+				ActorUserID:    userID,
+				ActorRole:      "provider",
+				Code:           reqBody.CompletionCode,
+				GPS:            reqBody.GPS,
+			}); vErr != nil {
+				return vErr
+			}
 		}
 		if _, err := tx.ExecContext(r.Context(), `UPDATE service_requests SET status=$1,updated_at=now() WHERE id=$2 AND business_id=$3`, reqBody.Status, reqID, bizID); err != nil {
 			return err
@@ -2864,11 +3078,26 @@ func merchantRequestStatus(authSvc *auth.Service, db *database.DB, w http.Respon
 		return
 	}
 	if err != nil {
+		var he *handoverotp.Error
+		if errors.As(err, &he) {
+			w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+			writeJSON(w, he.Status, map[string]any{"error": he})
+			return
+		}
 		if err.Error() == "invalid request transition" {
 			writeError(w, http.StatusConflict, "INVALID_STATE", "This request cannot transition from its current state.")
 			return
 		}
 		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to update request status.")
+		return
+	}
+	if completionRequested {
+		writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
+			"id":                       reqID,
+			"status":                   previousStatus,
+			"completion_otp_required":  completionOTPRequired,
+			"completion_otp_requested": completionOTPRequired,
+		}})
 		return
 	}
 
@@ -4388,17 +4617,20 @@ func handleCreateServiceRequest(notifHub *notifications.Hub) authedHandler {
 			} else if freeFormRequestedFor != nil {
 				requestedFor = *freeFormRequestedFor
 			}
+			var otpRequired bool
+			_ = tx.GetContext(r.Context(), &otpRequired, `
+				SELECT COALESCE((SELECT sc.completion_otp_required FROM businesses b LEFT JOIN service_categories sc ON sc.slug = b.category_slug WHERE b.id = $1), true)`, bizID)
 			// Readable reference preserving UUID primary key (Phase 8B Task 5).
 			if err := tx.QueryRowx(`
 				INSERT INTO service_requests (
 					customer_user_id, business_id, service_id, slot_id, description, requested_for,
-					status, created_at, updated_at, problem_media_urls, service_address, reference_code
+					status, created_at, updated_at, problem_media_urls, service_address, reference_code, completion_otp_required
 				) VALUES ($1,$2,$3,$4,$5,$6,'requested',now(),now(),$7::jsonb,$8::jsonb,
-					'ODS-SVC-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8))
+					'ODS-SVC-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8)), $9
 				)
 				RETURNING id, created_at, reference_code
 			`, customerUserID, bizID, req.ServiceID, req.SlotID, req.Description, requestedFor,
-				string(problemMediaJSON), serviceAddressJSON).Scan(&reqID, &createdAt, &referenceCode); err != nil {
+				string(problemMediaJSON), serviceAddressJSON, otpRequired).Scan(&reqID, &createdAt, &referenceCode); err != nil {
 				return err
 			}
 			_, err := tx.Exec(`INSERT INTO service_request_events(request_id,status,actor_user_id,created_at) VALUES($1,'requested',$2,$3)`, reqID, customerUserID, createdAt)

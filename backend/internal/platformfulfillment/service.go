@@ -18,8 +18,9 @@ import (
 )
 
 type Service struct {
-	db        *database.DB
-	publisher Publisher
+	db                *database.DB
+	publisher         Publisher
+	readyForPickupHook func(ctx context.Context, tx *sqlx.Tx, orderID, actorUserID string) error
 }
 
 type Publisher func(ctx context.Context, customerID, businessID, orderID, status, reason string)
@@ -27,6 +28,12 @@ type Publisher func(ctx context.Context, customerID, businessID, orderID, status
 func NewService(db *database.DB) *Service { return &Service{db: db} }
 
 func (s *Service) SetPublisher(p Publisher) { s.publisher = p }
+
+// SetReadyForPickupHook registers a transactional callback invoked when an order
+// transitions to ready_for_pickup (used for idempotent handover OTP issuance).
+func (s *Service) SetReadyForPickupHook(fn func(ctx context.Context, tx *sqlx.Tx, orderID, actorUserID string) error) {
+	s.readyForPickupHook = fn
+}
 
 type failure struct {
 	status  int
@@ -248,6 +255,11 @@ func (s *Service) transition(w http.ResponseWriter, r *http.Request, userID, tar
 		}
 		if _, err := tx.ExecContext(r.Context(), `INSERT INTO customer_order_status_events(order_id,status,event_kind,actor_user_id,reason) VALUES($1,$2,$3,$4,NULLIF($5,''))`, orderID, target, eventKind, userID, reason); err != nil {
 			return err
+		}
+		if target == "ready_for_pickup" && s.readyForPickupHook != nil {
+			if err := s.readyForPickupHook(r.Context(), tx, orderID, userID); err != nil {
+				return err
+			}
 		}
 		previous = target
 		changed = true

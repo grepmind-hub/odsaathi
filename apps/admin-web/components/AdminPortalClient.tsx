@@ -29,6 +29,7 @@ import { PlatformCatalogView } from '@/components/PlatformCatalogView';
 import { ServiceAreasView } from '@/components/ServiceAreasView';
 import { RiderManagementView } from '@/components/RiderManagementView';
 import { DispatchBoardView } from '@/components/DispatchBoardView';
+import { HandoverExceptionsView } from '@/components/HandoverExceptionsView';
 import { RiderEarningsView } from '@/components/RiderEarningsView';
 import { AdminReconciliationQueue } from '@/components/AdminReconciliationQueue';
 import { AdminPaymentTracking } from '@/components/AdminPaymentTracking';
@@ -505,6 +506,7 @@ export function AdminPortalClient({ initialTab = 'overview', initialPaymentOrder
               setCurrentTab('payment-tracking');
             } : undefined} />}
           {currentTab === 'dispatch' && <DispatchBoardView />}
+          {currentTab === 'handover-exceptions' && <HandoverExceptionsView />}
           {currentTab === 'rider-earnings' && <RiderEarningsView />}
           {currentTab === 'finance-overview' && <FinanceOverview onSelectTab={setCurrentTab}
             refundStatus={refundStatus} onRefundStatusChange={setRefundStatus} />}

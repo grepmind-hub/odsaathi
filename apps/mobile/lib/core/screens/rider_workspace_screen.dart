@@ -1350,8 +1350,8 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
   }
 
   Future<void> _verifyPickup() async {
-    final code = await _askCode('Verify pickup', '8-digit partner code');
-    if (!mounted || code == null || code.length != 8 || _busy) return;
+    final code = await _askCode('Verify pickup', '6-digit partner code');
+    if (!mounted || code == null || code.length != 6 || _busy) return;
     final jobId = _assignment?['job_id']?.toString();
     if (jobId == null) return;
     setState(() {
@@ -1379,10 +1379,10 @@ class _RiderDeliveriesScreenState extends State<RiderDeliveriesScreen> {
   Future<void> _confirmDelivery() async {
     final code = await _askCode(
       'Confirm customer handover',
-      '8-digit customer code',
+      '6-digit customer code',
     );
     if (!mounted) return;
-    if (code == null || code.length != 8 || _busy) return;
+    if (code == null || code.length != 6 || _busy) return;
     final jobId = _assignment?['job_id']?.toString();
     if (jobId == null) return;
     final isCOD = _assignment?['payment_method'] == 'cash_on_delivery';
@@ -4193,7 +4193,7 @@ class _RiderTextEntryDialog extends StatefulWidget {
     required this.title,
     required this.label,
     this.numeric = false,
-    this.maxLength = 8,
+    this.maxLength = 6,
     this.multiline = false,
   });
 

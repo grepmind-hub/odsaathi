@@ -34,6 +34,30 @@ export default function OrderDetailPage() {
   const [supportOpen, setSupportOpen] = useState(false);
   const [supportMsg, setSupportMsg] = useState('');
   const [previewDoc, setPreviewDoc] = useState<BillingDoc | null>(null);
+  const [deliveryCode, setDeliveryCode] = useState<{ code: string; expiresIn: number } | null>(null);
+
+  useEffect(() => {
+    if (!order || order.status !== 'out_for_delivery') {
+      setDeliveryCode(null);
+      return;
+    }
+    let cancelled = false;
+    api
+      .get(`/orders/${encodeURIComponent(order.id)}/delivery-code`)
+      .then((res) => {
+        if (cancelled) return;
+        const d = envelopeData<{ delivery_code?: string; expires_in_seconds?: number }>(res);
+        if (d?.delivery_code) {
+          setDeliveryCode({ code: d.delivery_code, expiresIn: d.expires_in_seconds ?? 0 });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setDeliveryCode(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [order?.id, order?.status]);
 
   useEffect(() => {
     let cancelled = false;
@@ -201,6 +225,27 @@ export default function OrderDetailPage() {
 
         {order.eta_minutes != null && order.eta_minutes > 0 && stageIdx >= 0 && order.status !== 'delivered' && (
           <p className="mt-3 text-sm font-semibold text-teal">Estimated time: ~{order.eta_minutes} mins</p>
+        )}
+
+        {deliveryCode && order.status === 'out_for_delivery' && (
+          <div className="mt-4 rounded-xl bg-[#005254] p-4 text-center text-white shadow-sm dark:bg-[#0A4143]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-100">
+              Your Delivery Verification Code
+            </p>
+            <div className="mt-2 flex justify-center gap-2" aria-label={`Delivery code ${deliveryCode.code}`}>
+              {deliveryCode.code.split('').map((digit, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex h-10 w-9 items-center justify-center rounded-lg bg-white text-lg font-extrabold text-[#005254]"
+                >
+                  {digit}
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-teal-100">
+              Share only after receiving your order. Valid for {Math.max(1, Math.round(deliveryCode.expiresIn / 60))} min.
+            </p>
+          </div>
         )}
 
         {order.business_phone && (

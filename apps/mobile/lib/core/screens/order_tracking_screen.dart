@@ -347,7 +347,7 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
       return;
     }
     try {
-      final response = await apiClient.post(
+      final response = await apiClient.get(
         '/orders/${Uri.encodeComponent(widget.orderId)}/delivery-code',
       );
       final data =
@@ -356,7 +356,8 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
       if (!mounted ||
           ref.read(currentUserProvider)?.id != customerId ||
           _isTerminal ||
-          _deliveryExecutionState != 'en_route') {
+          (_deliveryExecutionState != 'en_route' &&
+              _deliveryExecutionState != 'picked_up')) {
         return;
       }
       await showDialog<void>(

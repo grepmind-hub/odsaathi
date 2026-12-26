@@ -816,10 +816,28 @@ class _TransportCustomerBookingsScreenState
     final code = ((res.data as Map<String, dynamic>)['data']
         as Map<String, dynamic>)['pickup_code']
         ?.toString();
-    if (code != null) {
+    if (code != null && code.isNotEmpty) {
       _pickupCodes[id] = code;
     }
     await _load();
+  }
+
+  Future<void> _fetchTripCode(String id) async {
+    try {
+      final res = await apiClient.get('/transport/bookings/$id/trip-code');
+      final code = ((res.data as Map<String, dynamic>)['data']
+          as Map<String, dynamic>)['code']
+          ?.toString();
+      if (code != null && code.isNotEmpty && mounted) {
+        setState(() => _pickupCodes[id] = code);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Verification code not active yet: $e')),
+        );
+      }
+    }
   }
 
   Future<void> _rateDriver(String id) async {
@@ -934,6 +952,19 @@ class _TransportCustomerBookingsScreenState
                                   ),
                                   onPressed: () => _confirmFare(id),
                                   child: const Text('Confirm Fare'),
+                                ),
+                              if (status == 'confirmed' ||
+                                  status == 'arrived' ||
+                                  (status == 'in_progress' &&
+                                      b['segment'] == 'goods'))
+                                OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: _kTransportTeal,
+                                    side: const BorderSide(color: _kTransportTeal),
+                                    minimumSize: const Size(0, 44),
+                                  ),
+                                  onPressed: () => _fetchTripCode(id),
+                                  child: const Text('View 6-digit OTP'),
                                 ),
                               if (status == 'requested' || status == 'quoted' || status == 'confirmed')
                                 OutlinedButton(

@@ -1,6 +1,9 @@
 package config
 
 import (
+	"bytes"
+	"encoding/base64"
+	"encoding/hex"
 	"errors"
 	"os"
 	"strconv"
@@ -105,6 +108,22 @@ type Config struct {
 
 	AdminDefaultEmail    string
 	AdminDefaultPassword string
+
+	// Handover & Completion Verification Engine (HOV-01).
+	// Keys are independent, versioned, and never derived from JWTSecret.
+	HandoverOTPEnabled           bool
+	HandoverOTPKeyVersion        int
+	HandoverOTPHMACKey           string
+	HandoverOTPAESKey            string
+	HandoverOTPPreviousKeys      string
+	HandoverOTPPickupTTL         time.Duration
+	HandoverOTPDeliveryTTL       time.Duration
+	HandoverOTPServiceTTL        time.Duration
+	HandoverOTPMaxAttempts       int
+	HandoverOTPLockoutBase       time.Duration
+	HandoverOTPCooldown          time.Duration
+	HandoverGPSValidationEnabled bool
+	HandoverSMSFallbackEnabled   bool
 }
 
 func Load() *Config {
@@ -250,6 +269,20 @@ func Load() *Config {
 
 		AdminDefaultEmail:    getenv("ADMIN_DEFAULT_EMAIL", "admin@odsaathi.local"),
 		AdminDefaultPassword: getenv("ADMIN_DEFAULT_PASSWORD", "replace-me"),
+
+		HandoverOTPEnabled:           strings.EqualFold(getenv("HANDOVER_OTP_ENABLED", "true"), "true"),
+		HandoverOTPKeyVersion:        parseInt(getenv("HANDOVER_OTP_KEY_VERSION", "1")),
+		HandoverOTPHMACKey:           strings.TrimSpace(os.Getenv("HANDOVER_OTP_HMAC_KEY")),
+		HandoverOTPAESKey:            strings.TrimSpace(os.Getenv("HANDOVER_OTP_AES_KEY")),
+		HandoverOTPPreviousKeys:      strings.TrimSpace(os.Getenv("HANDOVER_OTP_PREVIOUS_KEYS")),
+		HandoverOTPPickupTTL:         parseDuration(getenv("HANDOVER_OTP_PICKUP_TTL", "30m")),
+		HandoverOTPDeliveryTTL:       parseDuration(getenv("HANDOVER_OTP_DELIVERY_TTL", "60m")),
+		HandoverOTPServiceTTL:        parseDuration(getenv("HANDOVER_OTP_SERVICE_TTL", "240m")),
+		HandoverOTPMaxAttempts:       parseInt(getenv("HANDOVER_OTP_MAX_ATTEMPTS", "5")),
+		HandoverOTPLockoutBase:       parseDuration(getenv("HANDOVER_OTP_LOCKOUT_BASE", "5m")),
+		HandoverOTPCooldown:          parseDuration(getenv("HANDOVER_OTP_COOLDOWN", "30s")),
+		HandoverGPSValidationEnabled: strings.EqualFold(getenv("HANDOVER_GPS_VALIDATION_ENABLED", "false"), "true"),
+		HandoverSMSFallbackEnabled:   strings.EqualFold(getenv("HANDOVER_SMS_FALLBACK_ENABLED", "false"), "true"),
 	}
 }
 
@@ -409,6 +442,80 @@ func (c *Config) ValidateProductionGuards() error {
 	}
 	if p := strings.TrimSpace(c.OTPProvider); p == "" || strings.EqualFold(p, "stub") {
 		return errors.New("production requires a real OTP delivery provider (stub provider cannot deliver login codes)")
+	}
+	return nil
+}
+
+// DecodeHandoverKeyBytes decodes a hex, base64, or raw UTF-8 secret into key bytes.
+func DecodeHandoverKeyBytes(raw string) ([]byte, error) {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return nil, errors.New("handover OTP key is required")
+	}
+	if len(trimmed) == 64 {
+		if b, err := hex.DecodeString(trimmed); err == nil && len(b) == 32 {
+			return b, nil
+		}
+	}
+	if b, err := base64.StdEncoding.DecodeString(trimmed); err == nil && len(b) >= 32 {
+		return b, nil
+	}
+	if b, err := base64.RawStdEncoding.DecodeString(trimmed); err == nil && len(b) >= 32 {
+		return b, nil
+	}
+	if len(trimmed) >= 32 {
+		return []byte(trimmed), nil
+	}
+	return nil, errors.New("handover OTP key must be at least 32 bytes (raw, hex, or base64)")
+}
+
+// ValidateHandoverOTP enforces independent, versioned HMAC and AES-256-GCM keys
+// and positive policy bounds. It fails closed whenever handover OTP is enabled
+// without valid independent configuration.
+func (c *Config) ValidateHandoverOTP() error {
+	if c == nil {
+		return errors.New("configuration is required")
+	}
+	if !c.HandoverOTPEnabled {
+		return nil
+	}
+	if c.HandoverOTPKeyVersion < 1 {
+		return errors.New("HANDOVER_OTP_KEY_VERSION must be >= 1")
+	}
+	hmacKey, err := DecodeHandoverKeyBytes(c.HandoverOTPHMACKey)
+	if err != nil {
+		return errors.New("HANDOVER_OTP_HMAC_KEY is missing or invalid: " + err.Error())
+	}
+	if len(hmacKey) < 32 {
+		return errors.New("HANDOVER_OTP_HMAC_KEY must decode to at least 32 bytes")
+	}
+	aesKey, err := DecodeHandoverKeyBytes(c.HandoverOTPAESKey)
+	if err != nil {
+		return errors.New("HANDOVER_OTP_AES_KEY is missing or invalid: " + err.Error())
+	}
+	if len(aesKey) != 32 {
+		return errors.New("HANDOVER_OTP_AES_KEY must decode to exactly 32 bytes for AES-256-GCM")
+	}
+	if c.JWTSecret != "" {
+		jwtBytes := []byte(strings.TrimSpace(c.JWTSecret))
+		if bytes.Equal(hmacKey, jwtBytes) || bytes.Equal(aesKey, jwtBytes) {
+			return errors.New("handover OTP keys must be independent of JWT_SECRET")
+		}
+	}
+	if bytes.Equal(hmacKey, aesKey) {
+		return errors.New("HANDOVER_OTP_HMAC_KEY and HANDOVER_OTP_AES_KEY must be distinct keys")
+	}
+	if c.HandoverOTPPickupTTL <= 0 || c.HandoverOTPDeliveryTTL <= 0 || c.HandoverOTPServiceTTL <= 0 {
+		return errors.New("handover OTP TTLs must be positive")
+	}
+	if c.HandoverOTPMaxAttempts < 1 || c.HandoverOTPMaxAttempts > 20 {
+		return errors.New("HANDOVER_OTP_MAX_ATTEMPTS must be between 1 and 20")
+	}
+	if c.HandoverOTPLockoutBase <= 0 || c.HandoverOTPCooldown < 0 {
+		return errors.New("handover OTP lockout and cooldown durations are invalid")
+	}
+	if c.HandoverSMSFallbackEnabled && strings.TrimSpace(c.Fast2SMSAPIKey) == "" {
+		return errors.New("HANDOVER_SMS_FALLBACK_ENABLED requires Fast2SMS credentials")
 	}
 	return nil
 }

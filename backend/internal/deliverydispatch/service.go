@@ -16,6 +16,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/handoverotp"
 	"odsaathi/backend/internal/notifications"
 	"odsaathi/backend/pkg/config"
 	"odsaathi/backend/pkg/database"
@@ -32,6 +33,7 @@ type Service struct {
 	offerTimeout          time.Duration
 	availabilityLease     time.Duration
 	verificationKey       [32]byte
+	handoverEngine        *handoverotp.Engine
 	completionRecorder    func(context.Context, *sqlx.Tx, string, string) error
 	codCollectionRecorder func(context.Context, *sqlx.Tx, string, string) error
 	// beforeHeartbeatLeaseUpdate is a nil-by-default synchronization hook used
@@ -50,6 +52,82 @@ func (s *Service) SetCODCollectionRecorder(recorder func(context.Context, *sqlx.
 	s.codCollectionRecorder = recorder
 }
 
+func (s *Service) SetHandoverEngine(engine *handoverotp.Engine) {
+	s.handoverEngine = engine
+}
+
+func (s *Service) HandoverEngine() *handoverotp.Engine {
+	return s.handoverEngine
+}
+
+// EnsurePickupCodeForOrderTx idempotently issues a pickup OTP when an order is
+// ready_for_pickup and has an active rider assignment.
+func (s *Service) EnsurePickupCodeForOrderTx(ctx context.Context, tx *sqlx.Tx, orderID, actorUserID string) error {
+	if s.handoverEngine == nil {
+		return nil
+	}
+	var jobID, assignmentID, riderID, recipientID string
+	err := tx.QueryRowxContext(ctx, `
+		SELECT j.id::text, a.id::text, a.rider_user_id::text, COALESCE(b.owner_user_id::text, '')
+		FROM delivery_jobs j
+		JOIN customer_orders o ON o.id = j.order_id
+		JOIN businesses b ON b.id = j.business_id
+		JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
+		WHERE j.order_id = $1::uuid AND o.status = 'ready_for_pickup'
+		FOR UPDATE OF j, a`, orderID).Scan(&jobID, &assignmentID, &riderID, &recipientID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	_, err = s.handoverEngine.EnsureActive(ctx, tx, handoverotp.IssueParams{
+		SubjectType:     handoverotp.SubjectDeliveryJob,
+		SubjectID:       jobID,
+		Purpose:         handoverotp.PurposePickup,
+		AssignmentID:    assignmentID,
+		AssigneeUserID:  riderID,
+		RecipientUserID: recipientID,
+		IssuedBy:        actorUserID,
+		ActorRole:       "system",
+	})
+	return err
+}
+
+// EnsurePickupCodeForJobTx idempotently issues a pickup OTP when a delivery job
+// has an active rider assignment and its order is ready_for_pickup.
+func (s *Service) EnsurePickupCodeForJobTx(ctx context.Context, tx *sqlx.Tx, jobID, actorUserID string) error {
+	if s.handoverEngine == nil {
+		return nil
+	}
+	var assignmentID, riderID, recipientID string
+	err := tx.QueryRowxContext(ctx, `
+		SELECT a.id::text, a.rider_user_id::text, COALESCE(b.owner_user_id::text, '')
+		FROM delivery_jobs j
+		JOIN customer_orders o ON o.id = j.order_id
+		JOIN businesses b ON b.id = j.business_id
+		JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
+		WHERE j.id = $1::uuid AND o.status = 'ready_for_pickup'
+		FOR UPDATE OF j, a`, jobID).Scan(&assignmentID, &riderID, &recipientID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	_, err = s.handoverEngine.EnsureActive(ctx, tx, handoverotp.IssueParams{
+		SubjectType:     handoverotp.SubjectDeliveryJob,
+		SubjectID:       jobID,
+		Purpose:         handoverotp.PurposePickup,
+		AssignmentID:    assignmentID,
+		AssigneeUserID:  riderID,
+		RecipientUserID: recipientID,
+		IssuedBy:        actorUserID,
+		ActorRole:       "system",
+	})
+	return err
+}
+
 func NewService(db *database.DB, hub *notifications.Hub, cfg *config.Config, completionRecorder ...func(context.Context, *sqlx.Tx, string, string) error) *Service {
 	offerTimeout, lease := defaultOfferTimeout, defaultAvailabilityLease
 	enabled := false
@@ -64,6 +142,11 @@ func NewService(db *database.DB, hub *notifications.Hub, cfg *config.Config, com
 	}
 	key := sha256.Sum256([]byte("abashyaka/delivery-verification/v1:" + configSecret(cfg)))
 	s := &Service{db: db, hub: hub, enabled: enabled, offerTimeout: offerTimeout, availabilityLease: lease, verificationKey: key}
+	if cfg != nil && cfg.HandoverOTPEnabled && cfg.ValidateHandoverOTP() == nil {
+		if eng, err := handoverotp.NewEngine(db, cfg); err == nil {
+			s.handoverEngine = eng
+		}
+	}
 	s.qaAccounting = cfg != nil && (cfg.Env == "qa" || cfg.Env == "test")
 	if len(completionRecorder) > 0 {
 		s.completionRecorder = completionRecorder[0]
@@ -740,6 +823,9 @@ func (s *Service) RespondOffer(w http.ResponseWriter, r *http.Request, riderID, 
 			if _, err := tx.ExecContext(r.Context(), `INSERT INTO delivery_events(job_id,event_type,offer_id,assignment_id,actor_user_id) VALUES($1,'offer_accepted',$2,$3,$4),($1,'rider_assigned',$2,$3,$4)`, jobID, offerID, assignmentID, riderID); err != nil {
 				return err
 			}
+			if err := s.EnsurePickupCodeForJobTx(r.Context(), tx, jobID, riderID); err != nil {
+				return err
+			}
 			_, err := tx.ExecContext(r.Context(), `INSERT INTO audit_logs(actor_user_id,action,target_type,target_id) VALUES($1,'delivery.rider_accepted','delivery_job',$2)`, riderID, jobID)
 			return err
 		}
@@ -1094,6 +1180,9 @@ func (s *Service) ManualAssign(w http.ResponseWriter, r *http.Request, adminID s
 			return err
 		}
 		if _, err := tx.ExecContext(r.Context(), `INSERT INTO audit_logs(actor_user_id,action,target_type,target_id,reason) VALUES($1,'delivery.manual_assignment','delivery_job',$2,$3)`, adminID, jobID, strings.TrimSpace(in.Reason)); err != nil {
+			return err
+		}
+		if err := s.EnsurePickupCodeForJobTx(r.Context(), tx, jobID, adminID); err != nil {
 			return err
 		}
 		return tx.QueryRowxContext(r.Context(), `SELECT o.customer_user_id::text,o.business_id::text FROM delivery_jobs j JOIN customer_orders o ON o.id=j.order_id WHERE j.id=$1`, jobID).Scan(&customerID, &businessID)

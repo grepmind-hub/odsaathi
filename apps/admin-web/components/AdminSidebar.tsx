@@ -46,6 +46,7 @@ export type AdminTab =
   | 'riders'
   | 'field-performance'
   | 'dispatch'
+  | 'handover-exceptions'
   | 'rider-earnings'
   | 'finance-overview'
   | 'gst-tax-master'
@@ -105,6 +106,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     { heading: 'Orders & Fulfillment', items: [
       { id: 'reports' as AdminTab, label: 'Reports & Disputes', description: 'Consumer complaints', icon: ShieldAlert, badge: reportsCount > 0 ? reportsCount : null, badgeColor: 'bg-rose-100 text-rose-800 border-rose-300' },
       { id: 'dispatch' as AdminTab, label: 'Delivery Dispatch', description: 'Jobs, offers & exceptions', icon: Truck, badge: null },
+      { id: 'handover-exceptions' as AdminTab, label: 'Handover Exceptions', description: 'OTP maker-checker review', icon: ShieldCheck, badge: null },
       { id: 'field-performance' as AdminTab, label: 'Field Executive performance', description: 'Merchant and rider onboarding', icon: UserRoundCheck, badge: null },
       { id: 'local-services' as AdminTab, label: 'Overview', description: 'Request activity & KPIs', icon: Wrench, badge: null },
       { id: 'local-service-requests' as AdminTab, label: 'Appointments & Jobs', description: 'Requests across businesses', icon: CalendarClock, badge: null },

@@ -1377,6 +1377,65 @@ class _ServiceRequestStatusScreenState
               ),
             ],
           ),
+          if (_currentStatus == 'in_progress' && (widget.requestId ?? '').isNotEmpty) ...[
+            const SizedBox(height: OdSaathiSpacing.sm),
+            OutlinedButton.icon(
+              onPressed: () async {
+                final locale = resolveServiceLocale(ref);
+                final reqId = widget.requestId ?? '';
+                try {
+                  final res = await apiClient.get(
+                    '/service-requests/${Uri.encodeComponent(reqId)}/completion-code',
+                  );
+                  final data = (res.data as Map<String, dynamic>)['data']
+                      as Map<String, dynamic>;
+                  final code = data['completion_code']?.toString() ?? '';
+                  if (!mounted || code.isEmpty) return;
+                  await showDialog<void>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(
+                        locale == 'or'
+                            ? 'ସେବା ସମ୍ପୂର୍ଣ୍ଣ କୋଡ୍'
+                            : 'Service Completion Code',
+                      ),
+                      content: SelectableText(
+                        code,
+                        style: const TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 6,
+                        ),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: Text(locale == 'or' ? 'ବନ୍ଦ କରନ୍ତୁ' : 'Close'),
+                        ),
+                      ],
+                    ),
+                  );
+                } catch (_) {
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        locale == 'or'
+                            ? 'ସେବା ପ୍ରଦାନକାରୀ ସମ୍ପୂର୍ଣ୍ଣ ଅନୁରୋଧ କଲା ପରେ କୋଡ୍ ଦେଖାଯିବ।'
+                            : 'Completion code appears once the provider requests completion.',
+                      ),
+                    ),
+                  );
+                }
+              },
+              icon: const Icon(Icons.verified_user_outlined),
+              label: Text(
+                resolveServiceLocale(ref) == 'or'
+                    ? 'ସମ୍ପୂର୍ଣ୍ଣ କୋଡ୍ ଦେଖନ୍ତୁ'
+                    : 'View Completion Code',
+              ),
+            ),
+          ],
           const SizedBox(height: OdSaathiSpacing.sm),
           Text(
             status.description,

@@ -12,6 +12,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/handoverotp"
 	"odsaathi/backend/internal/platformfulfillment"
 )
 
@@ -353,6 +354,11 @@ func (s *Service) AdminRecover(w http.ResponseWriter, r *http.Request, adminID s
 			if _, err := tx.ExecContext(r.Context(), `UPDATE delivery_verification_codes SET invalidated_at=now() WHERE job_id=$1 AND consumed_at IS NULL AND invalidated_at IS NULL`, jobID); err != nil {
 				return err
 			}
+			if s.handoverEngine != nil {
+				if err := s.handoverEngine.InvalidateOpen(r.Context(), tx, handoverotp.SubjectDeliveryJob, jobID, "", adminID, "admin", "cancelled_before_pickup"); err != nil {
+					return err
+				}
+			}
 			res, err := tx.ExecContext(r.Context(), `UPDATE customer_orders SET status='cancelled',cancelled_at=now(),updated_at=now() WHERE id=$1 AND status IN ('preparing','ready_for_pickup')`, orderID)
 			if err != nil {
 				return err
@@ -402,6 +408,11 @@ func (s *Service) AdminRecover(w http.ResponseWriter, r *http.Request, adminID s
 			}
 			if _, err := tx.ExecContext(r.Context(), `UPDATE delivery_verification_codes SET invalidated_at=now() WHERE job_id=$1 AND purpose='pickup' AND consumed_at IS NULL AND invalidated_at IS NULL`, jobID); err != nil {
 				return err
+			}
+			if s.handoverEngine != nil {
+				if err := s.handoverEngine.InvalidateOpen(r.Context(), tx, handoverotp.SubjectDeliveryJob, jobID, handoverotp.PurposePickup, adminID, "admin", "assignment_released_before_pickup"); err != nil {
+					return err
+				}
 			}
 			if _, err := tx.ExecContext(r.Context(), `UPDATE delivery_assignments SET state='released',ended_at=now() WHERE id=$1 AND state='active'`, assignmentID); err != nil {
 				return err

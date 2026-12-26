@@ -247,49 +247,12 @@ class _MerchantPlatformOrdersScreenState
 
     setState(() => _confirmingPickupOrder = orderId);
     try {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          backgroundColor: context.odsaathi.card,
-          scrollable: true,
-          icon: const Icon(
-            Icons.verified_user_outlined,
-            color: OdSaathiColors.signatureTeal,
-          ),
-          title: const Text('Issue pickup code?'),
-          content: Text(
-            'Confirm order $reference is ready and the assigned rider is physically at your pickup location. The short-lived code can be used to verify this handover.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: OdSaathiColors.signatureTeal,
-                foregroundColor: OdSaathiColors.inverseText,
-                minimumSize: const Size(0, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              onPressed: () => Navigator.pop(context, true),
-              child: Semantics(
-                identifier: 'btn_merchant_confirm_issue_code',
-                child: const Text('Issue code'),
-              ),
-            ),
-          ],
-        ),
-      );
-      if (confirmed != true || !mounted) return;
       setState(() {
         _confirmingPickupOrder = null;
         _busyOrder = orderId;
         _dispatchError = null;
       });
-      final response = await apiClient.post(
+      final response = await apiClient.get(
         '/merchant/businesses/$businessId/delivery-jobs/$jobId/pickup-code',
       );
       final data =
@@ -297,7 +260,7 @@ class _MerchantPlatformOrdersScreenState
               as Map<String, dynamic>;
       final code = data['pickup_code'] as String?;
       final expires = data['expires_in_seconds'] as int?;
-      if (code == null || code.length != 8 || expires == null || expires <= 0) {
+      if (code == null || code.length != 6 || expires == null || expires <= 0) {
         throw const FormatException('Invalid pickup code response.');
       }
       if (!mounted) return;
@@ -1204,8 +1167,9 @@ class _MerchantPlatformOrdersScreenState
                         ),
                       ),
                     ],
-                    if (dispatch['execution_state'] == 'at_pickup' &&
-                        dispatch['rider_assigned'] == true) ...[
+                    if (dispatch['rider_assigned'] == true &&
+                        (order['status'] == 'ready_for_pickup' ||
+                            dispatch['execution_state'] == 'at_pickup')) ...[
                       const SizedBox(height: 10),
                       Semantics(
                         identifier: 'btn_merchant_issue_pickup_code',
@@ -1225,10 +1189,8 @@ class _MerchantPlatformOrdersScreenState
                           icon: const Icon(Icons.verified_user_outlined),
                           label: Text(
                             busy
-                                ? 'Issuing…'
-                                : confirmingPickup
-                                ? 'Confirming…'
-                                : 'Issue pickup code',
+                                ? 'Loading…'
+                                : 'View pickup code',
                           ),
                         ),
                       ),

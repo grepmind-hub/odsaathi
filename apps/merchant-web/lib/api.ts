@@ -237,8 +237,12 @@ export async function fetchMerchantDeliveryDispatch(businessId: string): Promise
   return merchantApi<MerchantDeliveryDispatchSummary[]>(`/merchant/businesses/${encodeURIComponent(businessId)}/delivery-dispatch`);
 }
 
+export async function viewMerchantPickupCode(businessId: string, jobId: string): Promise<{ pickup_code: string; expires_in_seconds: number }> {
+  return merchantApi(`/merchant/businesses/${encodeURIComponent(businessId)}/delivery-jobs/${encodeURIComponent(jobId)}/pickup-code`, { method: 'GET', cache: 'no-store' });
+}
+
 export async function issueMerchantPickupCode(businessId: string, jobId: string): Promise<{ pickup_code: string; expires_in_seconds: number }> {
-  return merchantApi(`/merchant/businesses/${encodeURIComponent(businessId)}/delivery-jobs/${encodeURIComponent(jobId)}/pickup-code`, { method: 'POST' });
+  return merchantApi(`/merchant/businesses/${encodeURIComponent(businessId)}/delivery-jobs/${encodeURIComponent(jobId)}/pickup-code`, { method: 'POST', cache: 'no-store' });
 }
 
 export async function confirmMerchantReturn(businessId: string, jobId: string): Promise<void> {

@@ -57,6 +57,12 @@ services:
       DB_NAME: odsaathi_test
       DATABASE_URL: postgres://odsaathi_test:odsaathi_test@postgres:5432/odsaathi_test?sslmode=disable
       JWT_SECRET: test-secret-key-min-32-chars-long
+      HANDOVER_OTP_ENABLED: "true"
+      HANDOVER_OTP_KEY_VERSION: "1"
+      HANDOVER_OTP_HMAC_KEY: test-handover-hmac-key-independent-32-bytes
+      HANDOVER_OTP_AES_KEY: test-handover-aes256-key-exactly-32b
+      HANDOVER_GPS_VALIDATION_ENABLED: "false"
+      HANDOVER_SMS_FALLBACK_ENABLED: "false"
       OTP_PROVIDER: stub
       OTP_TTL: 10m
       OTP_FROM: OdSaathi

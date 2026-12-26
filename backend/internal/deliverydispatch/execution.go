@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/jmoiron/sqlx"
+	"odsaathi/backend/internal/handoverotp"
 	"odsaathi/backend/internal/platformfulfillment"
 )
 
@@ -79,12 +80,192 @@ func (s *Service) RiderTransition(w http.ResponseWriter, r *http.Request, riderI
 	writeJSON(w, 200, map[string]any{"data": map[string]string{"job_id": jobID, "state": in.State}})
 }
 
+func writeNoStoreJSON(w http.ResponseWriter, status int, payload any) {
+	w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+	w.Header().Set("Pragma", "no-cache")
+	writeJSON(w, status, payload)
+}
+
+func writeHandoverFailure(w http.ResponseWriter, err error) bool {
+	var he *handoverotp.Error
+	if errors.As(err, &he) {
+		w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+		writeJSON(w, he.Status, map[string]any{"error": he})
+		return true
+	}
+	return false
+}
+
+func (s *Service) ViewPickupCode(w http.ResponseWriter, r *http.Request, userID string) {
+	if !s.requireEnabled(w) {
+		return
+	}
+	if s.handoverEngine == nil {
+		writeError(w, 503, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+		return
+	}
+	jobID := r.PathValue("jobId")
+	businessID := r.PathValue("businessId")
+	var assignmentID, riderID, recipientID string
+	err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+		var orderStatus string
+		err := tx.QueryRowxContext(r.Context(), `
+			SELECT o.status, a.id::text, a.rider_user_id::text, COALESCE(b.owner_user_id::text, '')
+			FROM delivery_jobs j
+			JOIN customer_orders o ON o.id = j.order_id
+			JOIN businesses b ON b.id = j.business_id
+			JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
+			WHERE j.id = $1 AND j.business_id = $2
+			FOR UPDATE OF j, a`, jobID, businessID).Scan(&orderStatus, &assignmentID, &riderID, &recipientID)
+		if errorsNoRows(err) {
+			return failure(404, "NOT_FOUND", "Active delivery assignment not found for this business.")
+		}
+		if err != nil {
+			return err
+		}
+		if !merchantCanOperateTx(r.Context(), tx, businessID, userID) {
+			return failure(403, "FORBIDDEN", "Active business membership is required.")
+		}
+		if orderStatus != "ready_for_pickup" {
+			return failure(409, "PICKUP_NOT_READY", "Pickup code is available once the order is marked ready for pickup.")
+		}
+		_, err = s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+			SubjectType:     handoverotp.SubjectDeliveryJob,
+			SubjectID:       jobID,
+			Purpose:         handoverotp.PurposePickup,
+			AssignmentID:    assignmentID,
+			AssigneeUserID:  riderID,
+			RecipientUserID: recipientID,
+			IssuedBy:        userID,
+			ActorRole:       "merchant",
+		})
+		return err
+	})
+	if err != nil {
+		if !writeHandoverFailure(w, err) {
+			writeFailure(w, err)
+		}
+		return
+	}
+	view, err := s.handoverEngine.ViewActive(r.Context(), handoverotp.ViewParams{
+		SubjectType:  handoverotp.SubjectDeliveryJob,
+		SubjectID:    jobID,
+		Purpose:      handoverotp.PurposePickup,
+		ViewerUserID: recipientID,
+		ViewerRole:   "merchant",
+	})
+	if err != nil {
+		if !writeHandoverFailure(w, err) {
+			writeFailure(w, err)
+		}
+		return
+	}
+	writeNoStoreJSON(w, 200, map[string]any{"data": map[string]any{
+		"job_id":             jobID,
+		"pickup_code":        view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+		"attempts":           view.Attempts,
+		"max_attempts":       view.MaxAttempts,
+	}})
+}
+
+func (s *Service) RenewPickupCode(w http.ResponseWriter, r *http.Request, userID string) {
+	if !s.requireEnabled(w) {
+		return
+	}
+	if s.handoverEngine == nil {
+		writeError(w, 503, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+		return
+	}
+	jobID := r.PathValue("jobId")
+	businessID := r.PathValue("businessId")
+	var allowed bool
+	if err := s.db.GetContext(r.Context(), &allowed, `SELECT EXISTS(SELECT 1 FROM businesses b WHERE b.id=$1 AND b.owner_user_id=$2 AND b.status='approved' UNION ALL SELECT 1 FROM business_members m WHERE m.business_id=$1 AND m.user_id=$2 AND m.status='active' AND m.role IN ('owner','manager','staff'))`, businessID, userID); err != nil || !allowed {
+		writeError(w, 403, "FORBIDDEN", "Active business membership is required.")
+		return
+	}
+	view, err := s.handoverEngine.RenewExpiry(r.Context(), handoverotp.RenewParams{
+		SubjectType: handoverotp.SubjectDeliveryJob,
+		SubjectID:   jobID,
+		Purpose:     handoverotp.PurposePickup,
+		ActorUserID: userID,
+		ActorRole:   "merchant",
+	})
+	if err != nil {
+		if !writeHandoverFailure(w, err) {
+			writeError(w, 500, "INTERNAL_ERROR", "Unable to renew pickup code.")
+		}
+		return
+	}
+	writeNoStoreJSON(w, 200, map[string]any{"data": map[string]any{
+		"job_id":             jobID,
+		"pickup_code":        view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+	}})
+}
+
 func (s *Service) IssuePickupCode(w http.ResponseWriter, r *http.Request, userID string) {
 	if !s.requireEnabled(w) {
 		return
 	}
 	jobID := r.PathValue("jobId")
 	businessID := r.PathValue("businessId")
+	if s.handoverEngine != nil {
+		var assignmentID, riderID, recipientID string
+		err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+			var orderStatus string
+			err := tx.QueryRowxContext(r.Context(), `
+				SELECT o.status, a.id::text, a.rider_user_id::text, COALESCE(b.owner_user_id::text, '')
+				FROM delivery_jobs j
+				JOIN customer_orders o ON o.id = j.order_id
+				JOIN businesses b ON b.id = j.business_id
+				JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
+				WHERE j.id = $1 AND j.business_id = $2
+				FOR UPDATE OF j, a`, jobID, businessID).Scan(&orderStatus, &assignmentID, &riderID, &recipientID)
+			if errorsNoRows(err) {
+				return failure(404, "NOT_FOUND", "Delivery job not found for this business.")
+			}
+			if err != nil {
+				return err
+			}
+			if !merchantCanOperateTx(r.Context(), tx, businessID, userID) {
+				return failure(403, "FORBIDDEN", "Active business membership is required.")
+			}
+			if orderStatus != "ready_for_pickup" {
+				return failure(409, "PICKUP_NOT_READY", "Pickup verification is available only when the order is ready and a rider is assigned.")
+			}
+			return nil
+		})
+		if err != nil {
+			writeFailure(w, err)
+			return
+		}
+		view, err := s.handoverEngine.Regenerate(r.Context(), handoverotp.RegenerateParams{
+			SubjectType:     handoverotp.SubjectDeliveryJob,
+			SubjectID:       jobID,
+			Purpose:         handoverotp.PurposePickup,
+			AssignmentID:    assignmentID,
+			AssigneeUserID:  riderID,
+			RecipientUserID: recipientID,
+			ActorUserID:     userID,
+			ActorRole:       "merchant",
+		})
+		if err != nil {
+			if !writeHandoverFailure(w, err) {
+				writeError(w, 500, "INTERNAL_ERROR", "Unable to regenerate pickup code.")
+			}
+			return
+		}
+		writeNoStoreJSON(w, 200, map[string]any{"data": map[string]any{
+			"job_id":             jobID,
+			"pickup_code":        view.Code,
+			"expires_in_seconds": view.ExpiresInSeconds,
+			"expires_at":         view.ExpiresAt,
+		}})
+		return
+	}
 	code, err := randomVerificationCode()
 	if err != nil {
 		writeError(w, 500, "INTERNAL_ERROR", "Unable to issue pickup verification.")
@@ -136,10 +317,96 @@ func (s *Service) VerifyPickup(w http.ResponseWriter, r *http.Request, riderID s
 	}
 	jobID := r.PathValue("jobId")
 	var in struct {
-		Code string `json:"code"`
+		Code string               `json:"code"`
+		GPS  handoverotp.GPSInput `json:"gps,omitempty"`
 	}
-	if decodeBody(w, r, &in, 2048) != nil || len(in.Code) != 8 {
-		writeError(w, 400, "VALIDATION_ERROR", "Enter the 8-digit pickup code.")
+	expectedLen := 8
+	if s.handoverEngine != nil {
+		expectedLen = 6
+	}
+	if decodeBody(w, r, &in, 2048) != nil || len(strings.TrimSpace(in.Code)) != expectedLen {
+		if expectedLen == 6 {
+			writeError(w, 400, "VALIDATION_ERROR", "Enter the 6-digit pickup code.")
+		} else {
+			writeError(w, 400, "VALIDATION_ERROR", "Enter the 8-digit pickup code.")
+		}
+		return
+	}
+	if s.handoverEngine != nil {
+		var state, assignmentID, customerID, businessID string
+		var idempotent bool
+		err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+			var locality string
+			err := tx.QueryRowxContext(r.Context(), `SELECT j.execution_state,j.locality_id::text,a.id::text,o.customer_user_id::text,o.business_id::text FROM delivery_jobs j JOIN customer_orders o ON o.id=j.order_id JOIN delivery_assignments a ON a.job_id=j.id AND a.state='active' WHERE j.id=$1 AND a.rider_user_id=$2 FOR UPDATE OF j,a`, jobID, riderID).Scan(&state, &locality, &assignmentID, &customerID, &businessID)
+			if errorsNoRows(err) {
+				return failure(404, "NOT_FOUND", "Active rider assignment not found.")
+			}
+			if err != nil {
+				return err
+			}
+			if err := requireActiveRider(r.Context(), tx, riderID, locality); err != nil {
+				return err
+			}
+			if state == "picked_up" || state == "en_route" || state == "delivered" {
+				idempotent = true
+				return nil
+			}
+			if state != "at_pickup" {
+				return failure(409, "INVALID_DELIVERY_TRANSITION", "Pickup can be verified only after arrival at the ready partner.")
+			}
+			if err := requireDispatchPaymentEligibility(r.Context(), tx, jobID); err != nil {
+				return err
+			}
+			if err := s.handoverEngine.Verify(r.Context(), tx, handoverotp.VerifyParams{
+				SubjectType:    handoverotp.SubjectDeliveryJob,
+				SubjectID:      jobID,
+				Purpose:        handoverotp.PurposePickup,
+				AssignmentID:   assignmentID,
+				AssigneeUserID: riderID,
+				ActorUserID:    riderID,
+				ActorRole:      "rider",
+				Code:           in.Code,
+				GPS:            in.GPS,
+			}); err != nil {
+				return err
+			}
+			if err = changeExecutionState(r.Context(), tx, jobID, riderID, "rider", "pickup_verified", state, "picked_up", ""); err != nil {
+				return err
+			}
+			if _, err = tx.ExecContext(r.Context(), `UPDATE customer_orders SET status='out_for_delivery',updated_at=now() WHERE id=(SELECT order_id FROM delivery_jobs WHERE id=$1) AND status='ready_for_pickup'`, jobID); err != nil {
+				return err
+			}
+			if _, err = tx.ExecContext(r.Context(), `INSERT INTO customer_order_status_events(order_id,status,event_kind,actor_user_id) SELECT order_id,'out_for_delivery','status_change',$2 FROM delivery_jobs WHERE id=$1`, jobID, riderID); err != nil {
+				return err
+			}
+			if _, err = tx.ExecContext(r.Context(), `INSERT INTO audit_logs(actor_user_id,action,target_type,target_id) VALUES($1,'delivery.pickup_verified','delivery_job',$2)`, riderID, jobID); err != nil {
+				return err
+			}
+			// Automatically issue the customer delivery OTP upon verified pickup.
+			_, err = s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+				SubjectType:     handoverotp.SubjectDeliveryJob,
+				SubjectID:       jobID,
+				Purpose:         handoverotp.PurposeDelivery,
+				AssignmentID:    assignmentID,
+				AssigneeUserID:  riderID,
+				RecipientUserID: customerID,
+				IssuedBy:        riderID,
+				ActorRole:       "system",
+			})
+			return err
+		})
+		if err != nil {
+			if !writeHandoverFailure(w, err) {
+				writeFailure(w, err)
+			}
+			return
+		}
+		if idempotent {
+			writeJSON(w, 200, map[string]any{"data": map[string]any{"job_id": jobID, "state": state, "idempotent": true}})
+			return
+		}
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.pickup_confirmed", "Order picked up", "The partner handover was verified.")
+		writeJSON(w, 200, map[string]string{"job_id": jobID, "state": "picked_up"})
 		return
 	}
 	var state string
@@ -220,11 +487,165 @@ func (s *Service) VerifyPickup(w http.ResponseWriter, r *http.Request, riderID s
 	writeJSON(w, 200, map[string]any{"data": map[string]string{"job_id": jobID, "state": "picked_up"}})
 }
 
+func (s *Service) ViewDeliveryCode(w http.ResponseWriter, r *http.Request, customerID string) {
+	if !s.requireEnabled(w) {
+		return
+	}
+	if s.handoverEngine == nil {
+		writeError(w, 503, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+		return
+	}
+	orderID := r.PathValue("id")
+	var jobID, assignmentID, riderID string
+	err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+		var state string
+		err := tx.QueryRowxContext(r.Context(), `
+			SELECT j.id::text, j.execution_state, a.id::text, a.rider_user_id::text
+			FROM customer_orders o
+			JOIN delivery_jobs j ON j.order_id = o.id
+			JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
+			WHERE o.id = $1 AND o.customer_user_id = $2
+			FOR UPDATE OF j, a`, orderID, customerID).Scan(&jobID, &state, &assignmentID, &riderID)
+		if errorsNoRows(err) {
+			return failure(404, "NOT_FOUND", "Delivery order not found.")
+		}
+		if err != nil {
+			return err
+		}
+		if state != "picked_up" && state != "en_route" {
+			return failure(409, "DELIVERY_NOT_EN_ROUTE", "Delivery code is available after pickup.")
+		}
+		_, err = s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+			SubjectType:     handoverotp.SubjectDeliveryJob,
+			SubjectID:       jobID,
+			Purpose:         handoverotp.PurposeDelivery,
+			AssignmentID:    assignmentID,
+			AssigneeUserID:  riderID,
+			RecipientUserID: customerID,
+			IssuedBy:        customerID,
+			ActorRole:       "customer",
+		})
+		return err
+	})
+	if err != nil {
+		if !writeHandoverFailure(w, err) {
+			writeFailure(w, err)
+		}
+		return
+	}
+	view, err := s.handoverEngine.ViewActive(r.Context(), handoverotp.ViewParams{
+		SubjectType:  handoverotp.SubjectDeliveryJob,
+		SubjectID:    jobID,
+		Purpose:      handoverotp.PurposeDelivery,
+		ViewerUserID: customerID,
+		ViewerRole:   "customer",
+	})
+	if err != nil {
+		if !writeHandoverFailure(w, err) {
+			writeFailure(w, err)
+		}
+		return
+	}
+	writeNoStoreJSON(w, 200, map[string]any{"data": map[string]any{
+		"order_id":           orderID,
+		"delivery_code":      view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+		"attempts":           view.Attempts,
+		"max_attempts":       view.MaxAttempts,
+	}})
+}
+
+func (s *Service) RenewDeliveryCode(w http.ResponseWriter, r *http.Request, customerID string) {
+	if !s.requireEnabled(w) {
+		return
+	}
+	if s.handoverEngine == nil {
+		writeError(w, 503, "HANDOVER_ENGINE_UNAVAILABLE", "Handover verification engine is not configured.")
+		return
+	}
+	orderID := r.PathValue("id")
+	var jobID string
+	if err := s.db.GetContext(r.Context(), &jobID, `SELECT j.id::text FROM customer_orders o JOIN delivery_jobs j ON j.order_id=o.id WHERE o.id=$1 AND o.customer_user_id=$2`, orderID, customerID); err != nil {
+		writeError(w, 404, "NOT_FOUND", "Delivery order not found.")
+		return
+	}
+	view, err := s.handoverEngine.RenewExpiry(r.Context(), handoverotp.RenewParams{
+		SubjectType: handoverotp.SubjectDeliveryJob,
+		SubjectID:   jobID,
+		Purpose:     handoverotp.PurposeDelivery,
+		ActorUserID: customerID,
+		ActorRole:   "customer",
+	})
+	if err != nil {
+		if !writeHandoverFailure(w, err) {
+			writeError(w, 500, "INTERNAL_ERROR", "Unable to renew delivery code.")
+		}
+		return
+	}
+	writeNoStoreJSON(w, 200, map[string]any{"data": map[string]any{
+		"order_id":           orderID,
+		"delivery_code":      view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+	}})
+}
+
 func (s *Service) IssueDeliveryCode(w http.ResponseWriter, r *http.Request, customerID string) {
 	if !s.requireEnabled(w) {
 		return
 	}
 	orderID := r.PathValue("id")
+	if s.handoverEngine != nil {
+		var jobID, assignmentID, riderID string
+		err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+			var state string
+			err := tx.QueryRowxContext(r.Context(), `
+				SELECT j.id::text, j.execution_state, a.id::text, a.rider_user_id::text
+				FROM customer_orders o
+				JOIN delivery_jobs j ON j.order_id = o.id
+				JOIN delivery_assignments a ON a.job_id = j.id AND a.state = 'active'
+				WHERE o.id = $1 AND o.customer_user_id = $2
+				FOR UPDATE OF j, a`, orderID, customerID).Scan(&jobID, &state, &assignmentID, &riderID)
+			if errorsNoRows(err) {
+				return failure(404, "NOT_FOUND", "Delivery order not found.")
+			}
+			if err != nil {
+				return err
+			}
+			if state != "picked_up" && state != "en_route" {
+				return failure(409, "DELIVERY_NOT_EN_ROUTE", "Delivery code is available only after pickup.")
+			}
+			return nil
+		})
+		if err != nil {
+			writeFailure(w, err)
+			return
+		}
+		view, err := s.handoverEngine.Regenerate(r.Context(), handoverotp.RegenerateParams{
+			SubjectType:     handoverotp.SubjectDeliveryJob,
+			SubjectID:       jobID,
+			Purpose:         handoverotp.PurposeDelivery,
+			AssignmentID:    assignmentID,
+			AssigneeUserID:  riderID,
+			RecipientUserID: customerID,
+			ActorUserID:     customerID,
+			ActorRole:       "customer",
+		})
+		if err != nil {
+			if !writeHandoverFailure(w, err) {
+				writeError(w, 500, "INTERNAL_ERROR", "Unable to regenerate delivery code.")
+			}
+			return
+		}
+		writeNoStoreJSON(w, 200, map[string]any{"data": map[string]any{
+			"order_id":           orderID,
+			"delivery_code":      view.Code,
+			"expires_in_seconds": view.ExpiresInSeconds,
+			"expires_at":         view.ExpiresAt,
+		}})
+		return
+	}
 	code, err := randomVerificationCode()
 	if err != nil {
 		writeError(w, 500, "INTERNAL_ERROR", "Unable to issue delivery verification.")
@@ -270,11 +691,113 @@ func (s *Service) ConfirmDelivery(w http.ResponseWriter, r *http.Request, riderI
 	}
 	jobID := r.PathValue("jobId")
 	var in struct {
-		Code                 string `json:"code"`
-		ConfirmCODCollection bool   `json:"confirm_cod_collection"`
+		Code                 string               `json:"code"`
+		ConfirmCODCollection bool                 `json:"confirm_cod_collection"`
+		GPS                  handoverotp.GPSInput `json:"gps,omitempty"`
 	}
-	if decodeBody(w, r, &in, 2048) != nil || len(in.Code) != 8 {
-		writeError(w, 400, "VALIDATION_ERROR", "Enter the 8-digit customer delivery code.")
+	expectedLen := 8
+	if s.handoverEngine != nil {
+		expectedLen = 6
+	}
+	if decodeBody(w, r, &in, 2048) != nil || len(strings.TrimSpace(in.Code)) != expectedLen {
+		if expectedLen == 6 {
+			writeError(w, 400, "VALIDATION_ERROR", "Enter the 6-digit customer delivery code.")
+		} else {
+			writeError(w, 400, "VALIDATION_ERROR", "Enter the 8-digit customer delivery code.")
+		}
+		return
+	}
+	if s.handoverEngine != nil {
+		var state, assignmentID, customerID, businessID, paymentMethod string
+		var idempotent bool
+		err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+			var locality string
+			err := tx.QueryRowxContext(r.Context(), `SELECT j.execution_state,j.locality_id::text,a.id::text,o.customer_user_id::text,o.business_id::text,COALESCE(o.payment_method,'') FROM delivery_jobs j JOIN customer_orders o ON o.id=j.order_id JOIN delivery_assignments a ON a.job_id=j.id WHERE j.id=$1 AND a.rider_user_id=$2 AND (a.state='active' OR j.execution_state='delivered') ORDER BY a.assigned_at DESC LIMIT 1 FOR UPDATE OF j,a`, jobID, riderID).Scan(&state, &locality, &assignmentID, &customerID, &businessID, &paymentMethod)
+			if errorsNoRows(err) {
+				return failure(404, "NOT_FOUND", "Rider assignment not found.")
+			}
+			if err != nil {
+				return err
+			}
+			if state == "delivered" {
+				idempotent = true
+				return nil
+			}
+			if err := requireActiveRider(r.Context(), tx, riderID, locality); err != nil {
+				return err
+			}
+			if state != "en_route" {
+				return failure(409, "INVALID_DELIVERY_TRANSITION", "Delivery can be completed only after pickup and en-route confirmation.")
+			}
+			if paymentMethod == "cash_on_delivery" && !in.ConfirmCODCollection {
+				return failure(409, "COD_COLLECTION_CONFIRMATION_REQUIRED", "Confirm the synthetic QA COD collection at customer handover.")
+			}
+			if paymentMethod != "cash_on_delivery" && in.ConfirmCODCollection {
+				return failure(400, "COD_NOT_APPLICABLE", "This order does not have a Cash on Delivery obligation.")
+			}
+			if err := s.handoverEngine.Verify(r.Context(), tx, handoverotp.VerifyParams{
+				SubjectType:    handoverotp.SubjectDeliveryJob,
+				SubjectID:      jobID,
+				Purpose:        handoverotp.PurposeDelivery,
+				AssignmentID:   assignmentID,
+				AssigneeUserID: riderID,
+				ActorUserID:    riderID,
+				ActorRole:      "rider",
+				Code:           in.Code,
+				GPS:            in.GPS,
+			}); err != nil {
+				return err
+			}
+			if paymentMethod == "cash_on_delivery" {
+				if s.codCollectionRecorder == nil {
+					return failure(503, "SYNTHETIC_COD_UNAVAILABLE", "COD collection cannot be recorded in this environment.")
+				}
+				if err = s.codCollectionRecorder(r.Context(), tx, jobID, riderID); err != nil {
+					return err
+				}
+			}
+			if err = changeExecutionState(r.Context(), tx, jobID, riderID, "rider", "customer_otp_verified", state, "delivered", ""); err != nil {
+				return err
+			}
+			if _, err = tx.ExecContext(r.Context(), `UPDATE customer_orders SET status='delivered',updated_at=now() WHERE id=(SELECT order_id FROM delivery_jobs WHERE id=$1) AND status='out_for_delivery'`, jobID); err != nil {
+				return err
+			}
+			if _, err = tx.ExecContext(r.Context(), `INSERT INTO customer_order_status_events(order_id,status,event_kind,actor_user_id) SELECT order_id,'delivered','status_change',$2 FROM delivery_jobs WHERE id=$1`, jobID, riderID); err != nil {
+				return err
+			}
+			if _, err = tx.ExecContext(r.Context(), `UPDATE delivery_assignments SET state='released',ended_at=now() WHERE job_id=$1 AND rider_user_id=$2 AND state='active'`, jobID, riderID); err != nil {
+				return err
+			}
+			if s.completionRecorder != nil {
+				if err = s.completionRecorder(r.Context(), tx, jobID, riderID); err != nil {
+					return err
+				}
+			}
+			if s.qaAccounting {
+				var enabled bool
+				if err := tx.GetContext(r.Context(), &enabled, `SELECT to_regprocedure('public.record_qa_fulfillment_accounting(uuid)') IS NOT NULL`); err != nil {
+					return err
+				}
+				if enabled {
+					if _, err := tx.ExecContext(r.Context(), `SELECT public.record_qa_fulfillment_accounting($1)`, jobID); err != nil {
+						return err
+					}
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			if !writeHandoverFailure(w, err) {
+				writeFailure(w, err)
+			}
+			return
+		}
+		if idempotent {
+			writeJSON(w, 200, map[string]any{"data": map[string]any{"job_id": jobID, "state": "delivered", "idempotent": true}})
+			return
+		}
+		s.publishScoped(r.Context(), customerID, businessID, jobID, "delivery.delivered", "Order Delivered", "Your OdSaathi order has been delivered.")
+		writeJSON(w, 200, map[string]string{"job_id": jobID, "state": "delivered"})
 		return
 	}
 	var state string

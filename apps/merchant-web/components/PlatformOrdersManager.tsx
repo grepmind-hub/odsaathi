@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { OrderTicket } from './OrderTicket';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Clock3, Loader2, PackageCheck, RefreshCw, Store, X } from 'lucide-react';
-import { confirmMerchantNoHandover, confirmMerchantReturn, fetchMerchantDeliveryDispatch, issueMerchantPickupCode, submitMerchantReturnDisposition, type MerchantDeliveryDispatchSummary, type MerchantPlatformOrder } from '../lib/api';
+import { confirmMerchantNoHandover, confirmMerchantReturn, fetchMerchantDeliveryDispatch, issueMerchantPickupCode, submitMerchantReturnDisposition, viewMerchantPickupCode, type MerchantDeliveryDispatchSummary, type MerchantPlatformOrder } from '../lib/api';
 
 type Action = 'accept' | 'reject' | 'prepare' | 'ready';
 
@@ -74,10 +74,17 @@ export function PlatformOrdersManager({ businessId, orders, isLoading, error, bu
     setReason('');
   };
 
+  async function viewPickup(orderId: string, summary: MerchantDeliveryDispatchSummary) {
+    setDispatchBusy(orderId); setDispatchError(null);
+    try { const result = await viewMerchantPickupCode(businessId, summary.job_id); setPickupCode({ orderId, code: result.pickup_code, expires: result.expires_in_seconds }); await refreshDispatch(); }
+    catch { setDispatchError('Pickup verification code could not be loaded. Confirm the order is ready and a rider is assigned.'); }
+    finally { setDispatchBusy(null); }
+  }
+
   async function issuePickup(orderId: string, summary: MerchantDeliveryDispatchSummary) {
     setDispatchBusy(orderId); setDispatchError(null);
     try { const result = await issueMerchantPickupCode(businessId, summary.job_id); setPickupCode({ orderId, code: result.pickup_code, expires: result.expires_in_seconds }); await refreshDispatch(); }
-    catch { setDispatchError('Pickup verification could not be issued. Confirm the order is ready and the assigned rider is at the partner.'); }
+    catch { setDispatchError('Pickup verification could not be regenerated. Confirm the order is ready and the assigned rider is active.'); }
     finally { setDispatchBusy(null); }
   }
 
@@ -166,7 +173,8 @@ export function PlatformOrdersManager({ businessId, orders, isLoading, error, bu
                 <p className="flex items-center gap-2 text-xs text-slateText-secondary"><Clock3 size={14}/>{order.payment_method === 'cash_on_delivery' ? `Synthetic QA COD · customer collection ${order.cod_collection_state}. Payment status remains ${order.payment_status}; merchant cannot change amount or rider liability.` : `Payment remains ${order.payment_status}. Use the delivery progress controls below for verified partner handover.`}</p>
               </div>
               <div className="min-w-52 space-y-2">
-                {dispatch[order.id]?.execution_state === 'at_pickup' && order.status === 'ready_for_pickup' && <ActionButton disabled={dispatchBusy === order.id} onClick={() => void issuePickup(order.id, dispatch[order.id])} tone="primary"><Check size={16}/>{dispatchBusy === order.id ? 'Issuing…' : 'Issue pickup code'}</ActionButton>}
+                {dispatch[order.id]?.rider_assigned && order.status === 'ready_for_pickup' && <ActionButton disabled={dispatchBusy === order.id} onClick={() => void viewPickup(order.id, dispatch[order.id])} tone="primary"><Check size={16}/>{dispatchBusy === order.id ? 'Loading…' : 'View 6-digit pickup code'}</ActionButton>}
+                {dispatch[order.id]?.rider_assigned && order.status === 'ready_for_pickup' && pickupCode?.orderId === order.id && <button type="button" disabled={dispatchBusy === order.id} onClick={() => void issuePickup(order.id, dispatch[order.id])} className="inline-flex items-center gap-1.5 rounded-lg border border-borderMuted px-3 py-2 text-xs font-semibold"><RefreshCw size={14}/> Regenerate code</button>}
                 {dispatch[order.id]?.execution_state === 'return_in_progress' && <ActionButton disabled={dispatchBusy === order.id} onClick={() => void confirmReturn(order.id, dispatch[order.id])} tone="primary"><Check size={16}/>{dispatchBusy === order.id ? 'Confirming…' : 'Confirm return handover'}</ActionButton>}
                 <button type="button" className="block rounded-lg border border-borderMuted px-3 py-2 text-xs font-semibold" onClick={() => setTicket(order)}>View order ticket</button>
                 {ticket?.id === order.id && <OrderTicket order={ticket} onClose={() => setTicket(undefined)} />}

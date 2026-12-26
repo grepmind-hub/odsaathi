@@ -15,7 +15,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
+	"odsaathi/backend/internal/handoverotp"
 	"odsaathi/backend/pkg/database"
 )
 
@@ -25,12 +27,17 @@ type PushNotifier interface {
 }
 
 type Service struct {
-	db       *database.DB
-	notifier PushNotifier
+	db             *database.DB
+	notifier       PushNotifier
+	handoverEngine *handoverotp.Engine
 }
 
 func NewService(db *database.DB, notifier PushNotifier) *Service {
 	return &Service{db: db, notifier: notifier}
+}
+
+func (s *Service) SetHandoverEngine(engine *handoverotp.Engine) {
+	s.handoverEngine = engine
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {
@@ -434,12 +441,13 @@ func (s *Service) ConfirmBooking(w http.ResponseWriter, r *http.Request, custome
 	}
 	defer func() { _ = tx.Rollback() }()
 
-	var vehicleID, driverUID, status string
+	var vehicleID, driverUID, status, segment string
+	var requestedTime sql.NullTime
 	err = tx.QueryRowxContext(r.Context(), `
-		SELECT vehicle_id::text, driver_user_id::text, status
+		SELECT vehicle_id::text, driver_user_id::text, status, segment, requested_time
 		FROM transport_bookings
 		WHERE id = $1::uuid AND customer_user_id = $2::uuid
-		FOR UPDATE`, bookingID, customerUID).Scan(&vehicleID, &driverUID, &status)
+		FOR UPDATE`, bookingID, customerUID).Scan(&vehicleID, &driverUID, &status, &segment, &requestedTime)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			writeError(w, http.StatusNotFound, "booking not found")
@@ -473,19 +481,49 @@ func (s *Service) ConfirmBooking(w http.ResponseWriter, r *http.Request, custome
 		return
 	}
 
-	otp, err := GeneratePickupOTP()
-	if err != nil {
-		writeError(w, http.StatusInternalServerError, "failed to generate pickup code")
-		return
-	}
-	otpHash := HashOTP(bookingID, otp)
-
-	if _, err := tx.ExecContext(r.Context(), `
-		UPDATE transport_bookings
-		SET status = 'confirmed', confirmed_at = now(), pickup_otp_hash = $2, updated_at = now()
-		WHERE id = $1::uuid`, bookingID, otpHash); err != nil {
-		writeError(w, http.StatusInternalServerError, "failed to confirm booking")
-		return
+	var otp string
+	if s.handoverEngine != nil {
+		// Scheduled bookings activate OTP within 60m of requested pickup or on driver arrival.
+		activateNow := !requestedTime.Valid || requestedTime.Time.Before(time.Now().UTC().Add(60*time.Minute))
+		if activateNow {
+			view, hErr := s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+				SubjectType:     handoverotp.SubjectTransportBooking,
+				SubjectID:       bookingID,
+				Purpose:         handoverotp.PurposeTripStart,
+				AssignmentID:    bookingID,
+				AssigneeUserID:  driverUID,
+				RecipientUserID: customerUID,
+				IssuedBy:        customerUID,
+				ActorRole:       "customer",
+			})
+			if hErr != nil {
+				writeError(w, http.StatusInternalServerError, "failed to generate pickup code")
+				return
+			}
+			otp = view.Code
+		}
+		if _, err := tx.ExecContext(r.Context(), `
+			UPDATE transport_bookings
+			SET status = 'confirmed', confirmed_at = now(), updated_at = now()
+			WHERE id = $1::uuid`, bookingID); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to confirm booking")
+			return
+		}
+	} else {
+		var genErr error
+		otp, genErr = GeneratePickupOTP()
+		if genErr != nil {
+			writeError(w, http.StatusInternalServerError, "failed to generate pickup code")
+			return
+		}
+		otpHash := HashOTP(bookingID, otp)
+		if _, err := tx.ExecContext(r.Context(), `
+			UPDATE transport_bookings
+			SET status = 'confirmed', confirmed_at = now(), pickup_otp_hash = $2, updated_at = now()
+			WHERE id = $1::uuid`, bookingID, otpHash); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to confirm booking")
+			return
+		}
 	}
 	if _, err := tx.ExecContext(r.Context(), `
 		UPDATE transport_vehicles
@@ -1120,6 +1158,42 @@ func (s *Service) DeclineBooking(w http.ResponseWriter, r *http.Request, uid str
 
 func (s *Service) ArriveBooking(w http.ResponseWriter, r *http.Request, uid string) {
 	bookingID := r.PathValue("id")
+	if s.handoverEngine != nil {
+		tx, err := s.db.BeginTxx(r.Context(), nil)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to start transaction")
+			return
+		}
+		defer func() { _ = tx.Rollback() }()
+		var customerUID string
+		err = tx.QueryRowxContext(r.Context(), `
+			UPDATE transport_bookings SET status = 'arrived', updated_at = now()
+			WHERE id = $1::uuid AND driver_user_id = $2::uuid AND status = 'confirmed'
+			RETURNING customer_user_id::text`, bookingID, uid).Scan(&customerUID)
+		if err != nil {
+			writeError(w, http.StatusConflict, "booking must be confirmed first")
+			return
+		}
+		if _, err := s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+			SubjectType:     handoverotp.SubjectTransportBooking,
+			SubjectID:       bookingID,
+			Purpose:         handoverotp.PurposeTripStart,
+			AssignmentID:    bookingID,
+			AssigneeUserID:  uid,
+			RecipientUserID: customerUID,
+			IssuedBy:        uid,
+			ActorRole:       "driver",
+		}); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to activate trip start code")
+			return
+		}
+		if err := tx.Commit(); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to commit arrival")
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{"id": bookingID, "status": "arrived"}})
+		return
+	}
 	res, err := s.db.ExecContext(r.Context(), `
 		UPDATE transport_bookings SET status = 'arrived', updated_at = now()
 		WHERE id = $1::uuid AND driver_user_id = $2::uuid AND status = 'confirmed'`, bookingID, uid)
@@ -1137,10 +1211,88 @@ func (s *Service) ArriveBooking(w http.ResponseWriter, r *http.Request, uid stri
 func (s *Service) StartBooking(w http.ResponseWriter, r *http.Request, uid string) {
 	bookingID := r.PathValue("id")
 	var body struct {
-		PickupCode string `json:"pickup_code"`
+		PickupCode           string               `json:"pickup_code"`
+		AuthorizedRecipient  string               `json:"authorized_recipient_user_id,omitempty"`
+		GPS                  handoverotp.GPSInput `json:"gps,omitempty"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || strings.TrimSpace(body.PickupCode) == "" {
 		writeError(w, http.StatusBadRequest, "pickup_code is required")
+		return
+	}
+	if s.handoverEngine != nil {
+		tx, err := s.db.BeginTxx(r.Context(), nil)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to start transaction")
+			return
+		}
+		defer func() { _ = tx.Rollback() }()
+		var customerUID, segment string
+		err = tx.QueryRowxContext(r.Context(), `
+			SELECT customer_user_id::text, segment FROM transport_bookings
+			WHERE id = $1::uuid AND driver_user_id = $2::uuid AND status IN ('confirmed', 'arrived')
+			FOR UPDATE`, bookingID, uid).Scan(&customerUID, &segment)
+		if err != nil {
+			writeError(w, http.StatusConflict, "booking not ready to start")
+			return
+		}
+		if vErr := s.handoverEngine.Verify(r.Context(), tx, handoverotp.VerifyParams{
+			SubjectType:    handoverotp.SubjectTransportBooking,
+			SubjectID:      bookingID,
+			Purpose:        handoverotp.PurposeTripStart,
+			AssignmentID:   bookingID,
+			AssigneeUserID: uid,
+			ActorUserID:    uid,
+			ActorRole:      "driver",
+			Code:           body.PickupCode,
+			GPS:            body.GPS,
+		}); vErr != nil {
+			var he *handoverotp.Error
+			if errors.As(vErr, &he) {
+				writeJSON(w, he.Status, map[string]any{"error": he})
+				return
+			}
+			writeError(w, http.StatusBadRequest, "invalid customer pickup code")
+			return
+		}
+		if _, err := tx.ExecContext(r.Context(), `
+			UPDATE transport_bookings SET status = 'in_progress', started_at = now(), updated_at = now()
+			WHERE id = $1::uuid`, bookingID); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to start trip")
+			return
+		}
+		// Goods transport automatically issues a handover OTP for the authorized recipient.
+		if strings.Contains(strings.ToLower(segment), "goods") {
+			recipient := strings.TrimSpace(body.AuthorizedRecipient)
+			if recipient == "" {
+				var dbRecipient sql.NullString
+				_ = tx.GetContext(r.Context(), &dbRecipient, `SELECT authorized_recipient_user_id::text FROM transport_bookings WHERE id = $1::uuid`, bookingID)
+				if dbRecipient.Valid && dbRecipient.String != "" {
+					recipient = dbRecipient.String
+				} else {
+					recipient = customerUID
+				}
+			} else {
+				_, _ = tx.ExecContext(r.Context(), `UPDATE transport_bookings SET authorized_recipient_user_id = $2::uuid WHERE id = $1::uuid`, bookingID, recipient)
+			}
+			if _, err := s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+				SubjectType:     handoverotp.SubjectTransportBooking,
+				SubjectID:       bookingID,
+				Purpose:         handoverotp.PurposeGoodsHandover,
+				AssignmentID:    bookingID,
+				AssigneeUserID:  uid,
+				RecipientUserID: recipient,
+				IssuedBy:        uid,
+				ActorRole:       "system",
+			}); err != nil {
+				writeError(w, http.StatusInternalServerError, "failed to issue goods handover code")
+				return
+			}
+		}
+		if err := tx.Commit(); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to commit trip start")
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{"id": bookingID, "status": "in_progress"}})
 		return
 	}
 	var expectedHash string
@@ -1168,7 +1320,9 @@ func (s *Service) StartBooking(w http.ResponseWriter, r *http.Request, uid strin
 func (s *Service) CompleteBooking(w http.ResponseWriter, r *http.Request, uid string) {
 	bookingID := r.PathValue("id")
 	var body struct {
-		NextAvailability string `json:"next_availability"`
+		NextAvailability string               `json:"next_availability"`
+		HandoverCode     string               `json:"handover_code,omitempty"`
+		GPS              handoverotp.GPSInput `json:"gps,omitempty"`
 	}
 	_ = json.NewDecoder(r.Body).Decode(&body)
 	nextAvail := "available"
@@ -1183,14 +1337,42 @@ func (s *Service) CompleteBooking(w http.ResponseWriter, r *http.Request, uid st
 	}
 	defer func() { _ = tx.Rollback() }()
 
-	var vehicleID, custUID string
+	var vehicleID, custUID, segment string
 	err = tx.QueryRowxContext(r.Context(), `
-		UPDATE transport_bookings
-		SET status = 'completed', completed_at = now(), updated_at = now()
+		SELECT vehicle_id::text, customer_user_id::text, segment
+		FROM transport_bookings
 		WHERE id = $1::uuid AND driver_user_id = $2::uuid AND status = 'in_progress'
-		RETURNING vehicle_id::text, customer_user_id::text`, bookingID, uid).Scan(&vehicleID, &custUID)
+		FOR UPDATE`, bookingID, uid).Scan(&vehicleID, &custUID, &segment)
 	if err != nil {
 		writeError(w, http.StatusConflict, "trip must be in_progress to complete")
+		return
+	}
+	if s.handoverEngine != nil && strings.Contains(strings.ToLower(segment), "goods") {
+		if vErr := s.handoverEngine.Verify(r.Context(), tx, handoverotp.VerifyParams{
+			SubjectType:    handoverotp.SubjectTransportBooking,
+			SubjectID:      bookingID,
+			Purpose:        handoverotp.PurposeGoodsHandover,
+			AssignmentID:   bookingID,
+			AssigneeUserID: uid,
+			ActorUserID:    uid,
+			ActorRole:      "driver",
+			Code:           body.HandoverCode,
+			GPS:            body.GPS,
+		}); vErr != nil {
+			var he *handoverotp.Error
+			if errors.As(vErr, &he) {
+				writeJSON(w, he.Status, map[string]any{"error": he})
+				return
+			}
+			writeError(w, http.StatusBadRequest, "valid 6-digit handover_code is required for goods completion")
+			return
+		}
+	}
+	if _, err := tx.ExecContext(r.Context(), `
+		UPDATE transport_bookings
+		SET status = 'completed', completed_at = now(), updated_at = now()
+		WHERE id = $1::uuid AND driver_user_id = $2::uuid AND status = 'in_progress'`, bookingID, uid); err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to complete trip")
 		return
 	}
 	if _, err := tx.ExecContext(r.Context(), `
@@ -1571,4 +1753,178 @@ func (s *Service) AdminResolveIncident(w http.ResponseWriter, r *http.Request, a
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"data": map[string]any{"id": id, "status": body.Status}})
+}
+
+func writeTransportNoStoreJSON(w http.ResponseWriter, status int, payload any) {
+	w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+	w.Header().Set("Pragma", "no-cache")
+	writeJSON(w, status, payload)
+}
+
+// ViewTripCode returns the active 6-digit trip_start or goods_handover OTP for an
+// authorized booking customer (or goods recipient), activating scheduled trip_start
+// codes within 60m of scheduled_at or on driver arrival.
+func (s *Service) ViewTripCode(w http.ResponseWriter, r *http.Request, uid string) {
+	if s.handoverEngine == nil {
+		writeError(w, http.StatusServiceUnavailable, "handover verification engine is not configured")
+		return
+	}
+	bookingID := r.PathValue("id")
+	var customerUID, driverUID, authRecipientUID, status, segment string
+	var requestedTime sql.NullTime
+	err := s.db.QueryRowxContext(r.Context(), `
+		SELECT customer_user_id::text, COALESCE(driver_user_id::text,''), COALESCE(authorized_recipient_user_id::text,''), status, segment, requested_time
+		FROM transport_bookings WHERE id = $1::uuid`, bookingID).
+		Scan(&customerUID, &driverUID, &authRecipientUID, &status, &segment, &requestedTime)
+	if err != nil {
+		writeError(w, http.StatusNotFound, "booking not found")
+		return
+	}
+	purpose := handoverotp.PurposeTripStart
+	if status == "in_progress" && strings.Contains(strings.ToLower(segment), "goods") {
+		purpose = handoverotp.PurposeGoodsHandover
+	} else if status != "confirmed" && status != "arrived" {
+		writeError(w, http.StatusConflict, "trip verification code is not active for this status")
+		return
+	}
+
+	if purpose == handoverotp.PurposeTripStart {
+		if customerUID != uid {
+			writeError(w, http.StatusForbidden, "forbidden")
+			return
+		}
+		if requestedTime.Valid && requestedTime.Time.After(time.Now().UTC().Add(60*time.Minute)) && status != "arrived" {
+			writeError(w, http.StatusConflict, "trip start code activates within 60 minutes of scheduled pickup")
+			return
+		}
+		if err := s.db.Transaction(r.Context(), func(tx *sqlx.Tx) error {
+			_, e := s.handoverEngine.EnsureActive(r.Context(), tx, handoverotp.IssueParams{
+				SubjectType:     handoverotp.SubjectTransportBooking,
+				SubjectID:       bookingID,
+				Purpose:         handoverotp.PurposeTripStart,
+				AssignmentID:    bookingID,
+				AssigneeUserID:  driverUID,
+				RecipientUserID: customerUID,
+				IssuedBy:        uid,
+				ActorRole:       "customer",
+			})
+			return e
+		}); err != nil {
+			writeError(w, http.StatusInternalServerError, "unable to prepare trip code")
+			return
+		}
+	} else if customerUID != uid && authRecipientUID != uid {
+		writeError(w, http.StatusForbidden, "forbidden")
+		return
+	}
+
+	view, err := s.handoverEngine.ViewActive(r.Context(), handoverotp.ViewParams{
+		SubjectType:  handoverotp.SubjectTransportBooking,
+		SubjectID:    bookingID,
+		Purpose:      purpose,
+		ViewerUserID: uid,
+		ViewerRole:   "customer",
+	})
+	if err != nil {
+		var he *handoverotp.Error
+		if errors.As(err, &he) {
+			w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+			writeJSON(w, he.Status, map[string]any{"error": he})
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "unable to load trip code")
+		return
+	}
+	writeTransportNoStoreJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
+		"booking_id":         bookingID,
+		"purpose":            string(purpose),
+		"code":               view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+	}})
+}
+
+func (s *Service) RenewTripCode(w http.ResponseWriter, r *http.Request, uid string) {
+	if s.handoverEngine == nil {
+		writeError(w, http.StatusServiceUnavailable, "handover verification engine is not configured")
+		return
+	}
+	bookingID := r.PathValue("id")
+	var customerUID, status, segment string
+	if err := s.db.QueryRowxContext(r.Context(), `SELECT customer_user_id::text, status, segment FROM transport_bookings WHERE id=$1::uuid`, bookingID).
+		Scan(&customerUID, &status, &segment); err != nil || customerUID != uid {
+		writeError(w, http.StatusNotFound, "booking not found")
+		return
+	}
+	purpose := handoverotp.PurposeTripStart
+	if status == "in_progress" && strings.Contains(strings.ToLower(segment), "goods") {
+		purpose = handoverotp.PurposeGoodsHandover
+	}
+	view, err := s.handoverEngine.RenewExpiry(r.Context(), handoverotp.RenewParams{
+		SubjectType: handoverotp.SubjectTransportBooking,
+		SubjectID:   bookingID,
+		Purpose:     purpose,
+		ActorUserID: uid,
+		ActorRole:   "customer",
+	})
+	if err != nil {
+		var he *handoverotp.Error
+		if errors.As(err, &he) {
+			writeJSON(w, he.Status, map[string]any{"error": he})
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "unable to renew trip code")
+		return
+	}
+	writeTransportNoStoreJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
+		"booking_id":         bookingID,
+		"purpose":            string(purpose),
+		"code":               view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+	}})
+}
+
+func (s *Service) RegenerateTripCode(w http.ResponseWriter, r *http.Request, uid string) {
+	if s.handoverEngine == nil {
+		writeError(w, http.StatusServiceUnavailable, "handover verification engine is not configured")
+		return
+	}
+	bookingID := r.PathValue("id")
+	var customerUID, driverUID, status, segment string
+	if err := s.db.QueryRowxContext(r.Context(), `SELECT customer_user_id::text, COALESCE(driver_user_id::text,''), status, segment FROM transport_bookings WHERE id=$1::uuid`, bookingID).
+		Scan(&customerUID, &driverUID, &status, &segment); err != nil || customerUID != uid {
+		writeError(w, http.StatusNotFound, "booking not found")
+		return
+	}
+	purpose := handoverotp.PurposeTripStart
+	if status == "in_progress" && strings.Contains(strings.ToLower(segment), "goods") {
+		purpose = handoverotp.PurposeGoodsHandover
+	}
+	view, err := s.handoverEngine.Regenerate(r.Context(), handoverotp.RegenerateParams{
+		SubjectType:     handoverotp.SubjectTransportBooking,
+		SubjectID:       bookingID,
+		Purpose:         purpose,
+		AssignmentID:    bookingID,
+		AssigneeUserID:  driverUID,
+		RecipientUserID: customerUID,
+		ActorUserID:     uid,
+		ActorRole:       "customer",
+	})
+	if err != nil {
+		var he *handoverotp.Error
+		if errors.As(err, &he) {
+			writeJSON(w, he.Status, map[string]any{"error": he})
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "unable to regenerate trip code")
+		return
+	}
+	writeTransportNoStoreJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
+		"booking_id":         bookingID,
+		"purpose":            string(purpose),
+		"code":               view.Code,
+		"expires_in_seconds": view.ExpiresInSeconds,
+		"expires_at":         view.ExpiresAt,
+	}})
 }
