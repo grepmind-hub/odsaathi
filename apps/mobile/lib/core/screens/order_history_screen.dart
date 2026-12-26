@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:printing/printing.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/experience_strings.dart';
 import 'package:odsaathi_mobile/core/models/customer_order.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -18,6 +19,7 @@ import 'package:odsaathi_mobile/core/screens/service_request_status_screen.dart'
 import 'package:odsaathi_mobile/core/services/billing_document_service.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
 class OrderHistoryScreen extends ConsumerStatefulWidget {
   const OrderHistoryScreen({super.key});
@@ -166,10 +168,20 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
                 onRetry: () => unawaited(_reload()),
               ),
             if (!state.hasLoaded && state.isLoading)
-              const Center(child: CircularProgressIndicator()),
+              const SkeletonCardList(),
             if (visibleOrders.isNotEmpty) ...[
               Text(
-                _showHistory ? 'Past orders and bookings' : 'In progress',
+                _showHistory
+                    ? AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Past orders and bookings',
+                        'ପୂର୍ବ ଅର୍ଡର ଏବଂ ବୁକିଂ',
+                      )
+                    : AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'In progress',
+                        'ଚାଲୁ ରହିଛି',
+                      ),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),
@@ -256,10 +268,7 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
                     ref.invalidate(_customerRequestsProvider(userId)),
               ),
             if (requests.isLoading && visibleOrders.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(16),
-                child: Center(child: CircularProgressIndicator()),
-              ),
+              const SkeletonCardList(itemCount: 3),
             if (!state.isLoading &&
                 !requests.isLoading &&
                 !requests.hasError &&
@@ -272,7 +281,11 @@ class _OrderHistoryScreenState extends ConsumerState<OrderHistoryScreen> {
                 child: Center(
                   child: Text(
                     _showHistory
-                        ? 'No completed or cancelled activity yet.'
+                        ? AppStrings.tr(
+                            resolveAppLocale(ref),
+                            'No completed or cancelled activity yet.',
+                            'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସମ୍ପୂର୍ଣ୍ଣ କିମ୍ବା ବାତିଲ୍ ଅର୍ଡର ନାହିଁ।',
+                          )
                         : 'No active orders or bookings.',
                     style: Theme.of(context).textTheme.bodyMedium
                         ?.copyWith(color: palette.textMuted),

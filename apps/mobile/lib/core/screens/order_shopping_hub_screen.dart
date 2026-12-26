@@ -469,8 +469,8 @@ class _OrderShoppingHubScreenState
                         keyName: 'orders_food_catalog',
                         title: 'Food & Meals',
                         subtitle: 'Explore nearby restaurants',
-                        bgColor: const Color(0xFFFFF3E8),
-                        borderColor: const Color(0xFFFED7AA),
+                        bgColor: context.odsaathi.warningSurface,
+                        borderColor: context.odsaathi.warning.withValues(alpha: 0.35),
                         imageAsset: 'assets/odsaathi/trending_restaurants.png',
                         onTap: () => _openCatalog(context, 'food', location),
                       ),
@@ -481,8 +481,8 @@ class _OrderShoppingHubScreenState
                         keyName: 'orders_grocery_catalog',
                         title: 'Fresh Groceries',
                         subtitle: 'Shop nearby stores',
-                        bgColor: const Color(0xFFE8F5EF),
-                        borderColor: const Color(0xFFA7F3D0),
+                        bgColor: context.odsaathi.successSurface,
+                        borderColor: context.odsaathi.success.withValues(alpha: 0.35),
                         imageAsset: 'assets/odsaathi/trending_groceries.png',
                         onTap: () => _openCatalog(context, 'grocery', location),
                       ),
@@ -1618,16 +1618,20 @@ class _ActiveOrderHubBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.odsaathi;
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFE6F9F1), Color(0xFFF8FAF9)],
+        gradient: LinearGradient(
+          colors: [palette.accentSurface, palette.cardElevated],
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFB8F2DC), width: 1.5),
+        border: Border.all(
+          color: palette.accent.withValues(alpha: 0.35),
+          width: 1.5,
+        ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF059669).withValues(alpha: 0.08),
+            color: palette.accent.withValues(alpha: 0.1),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),

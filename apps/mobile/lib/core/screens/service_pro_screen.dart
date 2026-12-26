@@ -258,8 +258,9 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
                       ),
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.odsaathi.card,
                         borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: context.odsaathi.border),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.08),
@@ -425,7 +426,7 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
                             ],
                           ),
                           const SizedBox(height: 16),
-                          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                          Divider(height: 1, color: context.odsaathi.border),
                           const SizedBox(height: 12),
                           // Key Metrics Row (Screen 13 style)
                           Row(
@@ -549,13 +550,13 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? AppTheme.brandMint
-                                          : const Color(0xFFF8FAFC),
+                                          ? context.odsaathi.accentSurface
+                                          : context.odsaathi.cardElevated,
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
                                         color: isSelected
-                                            ? AppTheme.emerald
-                                            : const Color(0xFFE2E8F0),
+                                            ? context.odsaathi.accent
+                                            : context.odsaathi.border,
                                         width: isSelected ? 1.5 : 1,
                                       ),
                                     ),
@@ -682,7 +683,8 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
             bottom: 0,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.odsaathi.card,
+                border: Border(top: BorderSide(color: context.odsaathi.border)),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(20),
                 ),
@@ -754,14 +756,14 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
+                          color: context.odsaathi.cardElevated,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: context.odsaathi.border),
                         ),
                         child: IconButton(
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.edit_note_rounded,
-                            color: AppTheme.secondaryText,
+                            color: context.odsaathi.textSecondary,
                             size: 24,
                           ),
                           tooltip: 'Custom Request',
@@ -871,13 +873,14 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: context.odsaathi.cardElevated,
         borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: context.odsaathi.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: AppTheme.primary),
+          Icon(icon, size: 14, color: context.odsaathi.accentSoft),
           const SizedBox(width: 6),
           Text(
             text,
@@ -969,9 +972,9 @@ class _ServiceProScreenState extends ConsumerState<ServiceProScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.odsaathi.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE4E7EC)),
+        border: Border.all(color: context.odsaathi.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),

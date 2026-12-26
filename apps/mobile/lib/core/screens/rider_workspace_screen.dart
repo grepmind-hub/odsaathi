@@ -11,6 +11,7 @@ import 'about_odsaathi_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/notifications/alert_chime.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/screens/notifications_inbox_screen.dart';
 import 'package:odsaathi_mobile/core/screens/rider_earnings_screen.dart';
@@ -42,6 +43,8 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
   bool _showSecondaryCards = false;
   Timer? _pollTimer;
   String? _error;
+  bool _hasLoadedInitialOffers = false;
+  final Set<String> _knownOfferIds = {};
 
   @override
   void initState() {
@@ -113,6 +116,14 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                 as Map<String, dynamic>?;
       } catch (_) {}
       if (mounted) {
+        _hasLoadedInitialOffers = true;
+        _knownOfferIds
+          ..clear()
+          ..addAll(
+            offerData
+                .map((o) => o['id']?.toString() ?? '')
+                .where((id) => id.isNotEmpty),
+          );
         setState(() {
           _online = online;
           _offers = offerData;
@@ -165,6 +176,18 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                 as Map<String, dynamic>?;
       } catch (_) {}
       if (mounted) {
+        final incomingIds = data
+            .map((o) => o['id']?.toString() ?? '')
+            .where((id) => id.isNotEmpty)
+            .toSet();
+        if (_hasLoadedInitialOffers &&
+            incomingIds.any((id) => !_knownOfferIds.contains(id))) {
+          unawaited(AlertChime.playNewOfferAlert());
+        }
+        _hasLoadedInitialOffers = true;
+        _knownOfferIds
+          ..clear()
+          ..addAll(incomingIds);
         setState(() {
           _offers = data;
           _activeAssignment = activeAssignment;
@@ -2433,7 +2456,10 @@ class _OfferCard extends StatelessWidget {
                   ),
                 ),
                 onPressed: busy ? null : onDecline,
-                child: const Text('Decline'),
+                child: Semantics(
+                  identifier: 'btn_rider_decline_offer',
+                  child: const Text('Decline'),
+                ),
               ),
             ),
             const SizedBox(width: 12),
@@ -2448,9 +2474,12 @@ class _OfferCard extends StatelessWidget {
                   ),
                 ),
                 onPressed: busy ? null : onAccept,
-                child: const Text(
-                  'Accept',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                child: Semantics(
+                  identifier: 'btn_rider_accept_offer',
+                  child: const Text(
+                    'Accept',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
             ),
@@ -2704,7 +2733,7 @@ class _AssignmentCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AppTheme.emeraldDark,
+                                color: context.odsaathi.accentSoft,
                               ),
                             ),
                           ],
@@ -3062,6 +3091,7 @@ class _AssignmentCard extends StatelessWidget {
           if (busy) const LinearProgressIndicator(color: AppTheme.emerald),
           if (state == 'assigned')
             OdSaathiSwipeConfirm(
+              semanticId: 'swipe_arrived_at_pickup',
               label: 'Arrived at pickup',
               icon: Icons.storefront_outlined,
               color: AppTheme.emerald,
@@ -3070,6 +3100,7 @@ class _AssignmentCard extends StatelessWidget {
             ),
           if (state == 'arriving_at_pickup')
             OdSaathiSwipeConfirm(
+              semanticId: 'swipe_at_pickup',
               label: 'I am at the partner',
               icon: Icons.location_on_outlined,
               color: AppTheme.emerald,
@@ -3078,6 +3109,7 @@ class _AssignmentCard extends StatelessWidget {
             ),
           if (state == 'at_pickup')
             OdSaathiSwipeConfirm(
+              semanticId: 'swipe_verify_pickup',
               label: 'Verify partner handover',
               icon: Icons.verified_outlined,
               color: AppTheme.emerald,
@@ -3086,6 +3118,7 @@ class _AssignmentCard extends StatelessWidget {
             ),
           if (state == 'picked_up')
             OdSaathiSwipeConfirm(
+              semanticId: 'swipe_start_delivery',
               label: 'Start delivery',
               icon: Icons.route_outlined,
               color: AppTheme.emerald,
@@ -3094,6 +3127,7 @@ class _AssignmentCard extends StatelessWidget {
             ),
           if (state == 'en_route')
             OdSaathiSwipeConfirm(
+              semanticId: 'swipe_confirm_delivery',
               label: 'Confirm customer handover',
               icon: Icons.verified_user_outlined,
               color: AppTheme.emeraldDark,

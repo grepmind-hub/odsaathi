@@ -307,8 +307,8 @@ export function AdminPortalClient({ initialTab = 'overview', initialPaymentOrder
     }
   }
 
-  async function handleSaveUserAccess(phone: string, name: string, roles: string[]) {
-    await saveUserAccess(phone, name, roles);
+  async function handleSaveUserAccess(phone: string, name: string, roles: string[], financePermissions?: string[]) {
+    await saveUserAccess(phone, name, roles, financePermissions);
     const [nextAccess, nextAdmins] = await Promise.all([getUserAccess(), getAdmins()]);
     setUserAccess(nextAccess.users);
     setCanManageRoles(nextAccess.canManageRoles);
@@ -355,7 +355,7 @@ export function AdminPortalClient({ initialTab = 'overview', initialPaymentOrder
   };
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#F7F8FA]">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#F7F8FA] dark:bg-[#051114]">
       {/* Top Header */}
       <AdminHeader
         compactOnNarrow={reconciliationLayout}

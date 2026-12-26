@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:odsaathi_mobile/core/network/api_client.dart';
+import 'package:odsaathi_mobile/core/notifications/alert_chime.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
@@ -37,6 +38,8 @@ class _MerchantPlatformOrdersScreenState
   List<Map<String, dynamic>> _orders = const [];
   Map<String, Map<String, dynamic>> _dispatchByOrder = const {};
   Timer? _dispatchRefreshTimer;
+  bool _hasLoadedOrders = false;
+  final Set<String> _knownPlacedOrderIds = {};
 
   late TabController _tabController;
   final List<String> _tabs = const [
@@ -132,7 +135,20 @@ class _MerchantPlatformOrdersScreenState
           (response.data as Map<String, dynamic>)['data'] as List<dynamic>? ??
           const [];
       if (!mounted) return;
-      setState(() => _orders = data.cast<Map<String, dynamic>>());
+      final parsed = data.cast<Map<String, dynamic>>();
+      final incomingPlacedIds = parsed
+          .where((o) => o['status'] == 'placed' && o['id'] is String)
+          .map((o) => o['id'] as String)
+          .toSet();
+      if (_hasLoadedOrders &&
+          incomingPlacedIds.any((id) => !_knownPlacedOrderIds.contains(id))) {
+        unawaited(AlertChime.playNewOrderAlert());
+      }
+      _hasLoadedOrders = true;
+      _knownPlacedOrderIds
+        ..clear()
+        ..addAll(incomingPlacedIds);
+      setState(() => _orders = parsed);
       await _refreshDispatch(businessId);
       _startDispatchRefreshTimer();
     } catch (error) {
@@ -259,7 +275,10 @@ class _MerchantPlatformOrdersScreenState
                 ),
               ),
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Issue code'),
+              child: Semantics(
+                identifier: 'btn_merchant_confirm_issue_code',
+                child: const Text('Issue code'),
+              ),
             ),
           ],
         ),
@@ -865,13 +884,13 @@ class _MerchantPlatformOrdersScreenState
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: OdSaathiColors.iceAquaWhite,
+                  color: context.odsaathi.accentSurface,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.person_pin_circle_outlined,
                   size: 18,
-                  color: OdSaathiColors.signatureTeal,
+                  color: context.odsaathi.accentSoft,
                 ),
               ),
               title: Text(
@@ -1026,31 +1045,37 @@ class _MerchantPlatformOrdersScreenState
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: OdSaathiColors.error,
-                      side: const BorderSide(color: OdSaathiColors.error),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  child: Semantics(
+                    identifier: 'btn_merchant_reject_order',
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: OdSaathiColors.error,
+                        side: const BorderSide(color: OdSaathiColors.error),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
+                      onPressed: busy ? null : () => _reject(order),
+                      child: const Text('Reject'),
                     ),
-                    onPressed: busy ? null : () => _reject(order),
-                    child: const Text('Reject'),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.emerald,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  child: Semantics(
+                    identifier: 'btn_merchant_accept_order',
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppTheme.emerald,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
+                      onPressed: busy || !fulfillmentPaymentAllowed
+                          ? null
+                          : () => _act(order, 'accept'),
+                      child: const Text('Accept'),
                     ),
-                    onPressed: busy || !fulfillmentPaymentAllowed
-                        ? null
-                        : () => _act(order, 'accept'),
-                    child: const Text('Accept'),
                   ),
                 ),
               ],
@@ -1073,20 +1098,23 @@ class _MerchantPlatformOrdersScreenState
             ),
 
           if (status == 'accepted')
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                icon: const Icon(Icons.soup_kitchen_outlined, size: 18),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppTheme.emerald,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+            Semantics(
+              identifier: 'btn_merchant_start_prep',
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  icon: const Icon(Icons.soup_kitchen_outlined, size: 18),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppTheme.emerald,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
+                  onPressed: busy || !fulfillmentPaymentAllowed
+                      ? null
+                      : () => _act(order, 'prepare'),
+                  label: const Text('Start preparation'),
                 ),
-                onPressed: busy || !fulfillmentPaymentAllowed
-                    ? null
-                    : () => _act(order, 'prepare'),
-                label: const Text('Start preparation'),
               ),
             ),
 
@@ -1107,20 +1135,23 @@ class _MerchantPlatformOrdersScreenState
             ),
 
           if (status == 'preparing')
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                icon: const Icon(Icons.check_circle_outline, size: 18),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppTheme.emerald,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+            Semantics(
+              identifier: 'btn_merchant_ready_pickup',
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  icon: const Icon(Icons.check_circle_outline, size: 18),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppTheme.emerald,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
+                  onPressed: busy || !fulfillmentPaymentAllowed
+                      ? null
+                      : () => _act(order, 'ready'),
+                  label: const Text('Mark ready for pickup'),
                 ),
-                onPressed: busy || !fulfillmentPaymentAllowed
-                    ? null
-                    : () => _act(order, 'ready'),
-                label: const Text('Mark ready for pickup'),
               ),
             ),
 
@@ -1176,26 +1207,29 @@ class _MerchantPlatformOrdersScreenState
                     if (dispatch['execution_state'] == 'at_pickup' &&
                         dispatch['rider_assigned'] == true) ...[
                       const SizedBox(height: 10),
-                      FilledButton.icon(
-                        key: ValueKey('issue_pickup_code_${order['id']}'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: OdSaathiColors.signatureTeal,
-                          foregroundColor: OdSaathiColors.inverseText,
-                          minimumSize: const Size(0, 48),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                      Semantics(
+                        identifier: 'btn_merchant_issue_pickup_code',
+                        child: FilledButton.icon(
+                          key: ValueKey('issue_pickup_code_${order['id']}'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: OdSaathiColors.signatureTeal,
+                            foregroundColor: OdSaathiColors.inverseText,
+                            minimumSize: const Size(0, 48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
-                        ),
-                        onPressed: busy || confirmingPickup
-                            ? null
-                            : () => _issuePickupCode(order),
-                        icon: const Icon(Icons.verified_user_outlined),
-                        label: Text(
-                          busy
-                              ? 'Issuing…'
-                              : confirmingPickup
-                              ? 'Confirming…'
-                              : 'Issue pickup code',
+                          onPressed: busy || confirmingPickup
+                              ? null
+                              : () => _issuePickupCode(order),
+                          icon: const Icon(Icons.verified_user_outlined),
+                          label: Text(
+                            busy
+                                ? 'Issuing…'
+                                : confirmingPickup
+                                ? 'Confirming…'
+                                : 'Issue pickup code',
+                          ),
                         ),
                       ),
                     ],

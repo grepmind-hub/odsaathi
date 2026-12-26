@@ -3,6 +3,7 @@
 
 import React, { useState } from 'react';
 import { BrandLogo } from './BrandLogo';
+import ThemeToggle from './ThemeToggle';
 import { Business, MerchantSession } from '../lib/types';
 import { RealtimeNotification } from '../lib/api';
 import { ChevronDown, CheckCircle2, Clock, Bell, User, MapPin, LogOut, Check, Sparkles } from 'lucide-react';
@@ -124,6 +125,8 @@ export const Header: React.FC<HeaderProps> = ({
             />
           </button>
         </div>
+
+        <ThemeToggle />
 
         {/* Real-Time Notification Bell with Dropdown */}
         <div className="relative">

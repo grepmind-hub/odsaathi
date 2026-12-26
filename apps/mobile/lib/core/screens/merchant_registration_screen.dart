@@ -1979,15 +1979,18 @@ class _MerchantRegistrationScreenState
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: OdSaathiColors.iceAquaWhite,
+                      color: context.odsaathi.accentSurface,
                       borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: context.odsaathi.accent.withValues(alpha: 0.35),
+                      ),
                     ),
                     child: Text(
                       '${_serviceRadiusKm.toInt()} km radius',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.primary,
+                        color: context.odsaathi.accentSoft,
                       ),
                     ),
                   ),
@@ -2006,19 +2009,31 @@ class _MerchantRegistrationScreenState
                 min: 1.0,
                 max: 20.0,
                 divisions: 19,
-                activeColor: AppTheme.primary,
+                activeColor: context.odsaathi.isDark
+                    ? const Color(0xFF008C95)
+                    : AppTheme.primary,
+                inactiveColor: context.odsaathi.border,
+                thumbColor: context.odsaathi.isDark
+                    ? const Color(0xFF4FD1D8)
+                    : AppTheme.primary,
                 onChanged: (v) => setState(() => _serviceRadiusKm = v),
               ),
-              const Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     '1 km (Neighbourhood)',
-                    style: TextStyle(fontSize: 10, color: AppTheme.hintText),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: context.odsaathi.textMuted,
+                    ),
                   ),
                   Text(
                     '20 km (City-wide)',
-                    style: TextStyle(fontSize: 10, color: AppTheme.hintText),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: context.odsaathi.textMuted,
+                    ),
                   ),
                 ],
               ),
@@ -2063,17 +2078,17 @@ class _MerchantRegistrationScreenState
           decoration: BoxDecoration(
             color: context.odsaathi.cardElevated,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppTheme.border),
+            border: Border.all(color: context.odsaathi.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.fact_check_outlined,
                     size: 18,
-                    color: AppTheme.primary,
+                    color: context.odsaathi.accentSoft,
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -2206,7 +2221,9 @@ class _MerchantRegistrationScreenState
           children: [
             Icon(
               isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: isSelected ? AppTheme.primary : AppTheme.hintText,
+              color: isSelected
+                  ? palette.accentSoft
+                  : palette.textMuted,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -2220,8 +2237,8 @@ class _MerchantRegistrationScreenState
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: isSelected
-                          ? AppTheme.primary
-                          : context.odsaathi.textPrimary,
+                          ? palette.accentSoft
+                          : palette.textPrimary,
                     ),
                   ),
                   Text(
@@ -2246,7 +2263,7 @@ class _MerchantRegistrationScreenState
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: context.odsaathi.card,
-        border: const Border(top: BorderSide(color: AppTheme.border)),
+        border: Border(top: BorderSide(color: context.odsaathi.border)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),

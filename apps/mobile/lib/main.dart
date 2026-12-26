@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:odsaathi_mobile/core/constants/app_constants.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/screens/explore_screen.dart';
 import 'package:odsaathi_mobile/core/screens/home_screen.dart';
@@ -242,7 +243,7 @@ class _MainNavigatorState extends ConsumerState<MainNavigator> {
                         setState(() => _selectedIndex = i);
                       }
                     },
-                    items: _itemsForRole(widget.activeRole),
+                    items: _itemsForRole(widget.activeRole, resolveAppLocale(ref)),
                   ),
                 ),
               ),
@@ -292,69 +293,99 @@ class _MainNavigatorState extends ConsumerState<MainNavigator> {
     }
   }
 
-  List<BottomNavigationBarItem> _itemsForRole(String role) {
+  BottomNavigationBarItem _navTab({
+    required String id,
+    required IconData icon,
+    required IconData activeIcon,
+    required String label,
+    Widget? customActiveIcon,
+  }) {
+    return BottomNavigationBarItem(
+      icon: Semantics(identifier: id, child: Icon(icon)),
+      activeIcon: Semantics(
+        identifier: id,
+        child: customActiveIcon ?? Icon(activeIcon),
+      ),
+      label: label,
+    );
+  }
+
+  List<BottomNavigationBarItem> _itemsForRole(String role, String locale) {
     switch (role) {
       case 'merchant':
-        return const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard_outlined),
-            activeIcon: Icon(Icons.dashboard_rounded),
-            label: 'Dashboard',
+        return [
+          _navTab(
+            id: 'nav_merchant_dashboard',
+            icon: Icons.dashboard_outlined,
+            activeIcon: Icons.dashboard_rounded,
+            label: AppStrings.tr(locale, 'Dashboard', 'ଡ୍ୟାଶବୋର୍ଡ'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.receipt_long_outlined),
-            activeIcon: Icon(Icons.receipt_long_rounded),
-            label: 'Orders',
+          _navTab(
+            id: 'nav_merchant_orders',
+            icon: Icons.receipt_long_outlined,
+            activeIcon: Icons.receipt_long_rounded,
+            label: AppStrings.tr(locale, 'Orders', 'ଅର୍ଡର'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.inventory_2_outlined),
-            activeIcon: Icon(Icons.inventory_2_rounded),
-            label: 'Catalog',
+          _navTab(
+            id: 'nav_merchant_catalog',
+            icon: Icons.inventory_2_outlined,
+            activeIcon: Icons.inventory_2_rounded,
+            label: AppStrings.tr(locale, 'Catalog', 'ତାଲିକା'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance_wallet_outlined),
-            activeIcon: Icon(Icons.account_balance_wallet_rounded),
-            label: 'Earnings',
+          _navTab(
+            id: 'nav_merchant_earnings',
+            icon: Icons.account_balance_wallet_outlined,
+            activeIcon: Icons.account_balance_wallet_rounded,
+            label: AppStrings.tr(locale, 'Earnings', 'ଆୟ'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
-            label: 'Profile',
+          _navTab(
+            id: 'nav_merchant_profile',
+            icon: Icons.person_outline,
+            activeIcon: Icons.person,
+            label: AppStrings.tr(locale, 'Profile', 'ପ୍ରୋଫାଇଲ୍'),
           ),
         ];
       case 'rider':
-        return const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard_outlined),
-            activeIcon: Icon(Icons.dashboard_rounded),
-            label: 'Dashboard',
+        return [
+          _navTab(
+            id: 'nav_rider_dashboard',
+            icon: Icons.dashboard_outlined,
+            activeIcon: Icons.dashboard_rounded,
+            label: AppStrings.tr(locale, 'Dashboard', 'ଡ୍ୟାଶବୋର୍ଡ'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.delivery_dining_outlined),
-            activeIcon: Icon(Icons.delivery_dining_rounded),
-            label: 'Deliveries',
+          _navTab(
+            id: 'nav_rider_deliveries',
+            icon: Icons.delivery_dining_outlined,
+            activeIcon: Icons.delivery_dining_rounded,
+            label: AppStrings.tr(locale, 'Deliveries', 'ଡେଲିଭରି'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.hub_outlined),
-            activeIcon: Icon(Icons.hub_rounded),
-            label: 'Hubs',
+          _navTab(
+            id: 'nav_rider_hubs',
+            icon: Icons.hub_outlined,
+            activeIcon: Icons.hub_rounded,
+            label: AppStrings.tr(locale, 'Hubs', 'ହବ୍'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance_wallet_outlined),
-            activeIcon: Icon(Icons.account_balance_wallet_rounded),
-            label: 'Earnings',
+          _navTab(
+            id: 'nav_rider_earnings',
+            icon: Icons.account_balance_wallet_outlined,
+            activeIcon: Icons.account_balance_wallet_rounded,
+            label: AppStrings.tr(locale, 'Earnings', 'ଆୟ'),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
-            label: 'Profile',
+          _navTab(
+            id: 'nav_rider_profile',
+            icon: Icons.person_outline,
+            activeIcon: Icons.person,
+            label: AppStrings.tr(locale, 'Profile', 'ପ୍ରୋଫାଇଲ୍'),
           ),
         ];
       default:
         return [
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.home_outlined),
-            activeIcon: Container(
+          _navTab(
+            id: 'nav_customer_home',
+            icon: Icons.home_outlined,
+            activeIcon: Icons.home_rounded,
+            label: AppStrings.tr(locale, 'Home', 'ହୋମ୍'),
+            customActiveIcon: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
                 color: context.odsaathi.navActivePill,
@@ -365,22 +396,24 @@ class _MainNavigatorState extends ConsumerState<MainNavigator> {
                 color: context.odsaathi.navActiveText,
               ),
             ),
-            label: 'Home',
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.explore_outlined),
-            activeIcon: Icon(Icons.explore),
-            label: 'Explore',
+          _navTab(
+            id: 'nav_customer_explore',
+            icon: Icons.explore_outlined,
+            activeIcon: Icons.explore,
+            label: AppStrings.tr(locale, 'Explore', 'ଖୋଜନ୍ତୁ'),
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.inventory_2_outlined),
-            activeIcon: Icon(Icons.inventory_2),
-            label: 'Orders',
+          _navTab(
+            id: 'nav_customer_orders',
+            icon: Icons.inventory_2_outlined,
+            activeIcon: Icons.inventory_2,
+            label: AppStrings.tr(locale, 'Orders', 'ଅର୍ଡର'),
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
-            label: 'Profile',
+          _navTab(
+            id: 'nav_customer_profile',
+            icon: Icons.person_outline,
+            activeIcon: Icons.person,
+            label: AppStrings.tr(locale, 'Profile', 'ପ୍ରୋଫାଇଲ୍'),
           ),
         ];
     }

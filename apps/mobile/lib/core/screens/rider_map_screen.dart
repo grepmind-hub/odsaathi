@@ -304,8 +304,8 @@ class _RiderDeliveryRouteMapScreenState
                         ),
                         decoration: BoxDecoration(
                           color: isEnRoute
-                              ? const Color(0xFFE6F4F0)
-                              : const Color(0xFFFEF3C7),
+                              ? context.odsaathi.successSurface
+                              : context.odsaathi.warningSurface,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -316,8 +316,8 @@ class _RiderDeliveryRouteMapScreenState
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             color: isEnRoute
-                                ? AppTheme.emeraldDark
-                                : AppTheme.riderAmberDark,
+                                ? context.odsaathi.success
+                                : context.odsaathi.warning,
                           ),
                         ),
                       ),
@@ -345,14 +345,14 @@ class _RiderDeliveryRouteMapScreenState
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
+                          color: context.odsaathi.cardElevated,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
                           isEnRoute
                               ? Icons.person_pin_circle_rounded
                               : Icons.storefront_rounded,
-                          color: AppTheme.emeraldDark,
+                          color: context.odsaathi.accentSoft,
                           size: 24,
                         ),
                       ),
@@ -554,13 +554,17 @@ class _RiderRouteMapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // 1. Background map texture
-    final bgPaint = Paint()..color = const Color(0xFFF1F5F9);
+    // 1. Background map texture (adapts cleanly to system brightness)
+    final isDark =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+            Brightness.dark;
+    final bgPaint = Paint()
+      ..color = isDark ? const Color(0xFF0A1D20) : const Color(0xFFF1F5F9);
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
 
     // 2. Stylized road network grid
     final gridPaint = Paint()
-      ..color = const Color(0xFFE2E8F0)
+      ..color = isDark ? const Color(0xFF17353B) : const Color(0xFFE2E8F0)
       ..strokeWidth = 2.0;
 
     for (var x = 0.0; x < size.width; x += 50 * zoomLevel) {
@@ -572,7 +576,7 @@ class _RiderRouteMapPainter extends CustomPainter {
 
     // Secondary arterial roads
     final mainRoadPaint = Paint()
-      ..color = Colors.white
+      ..color = isDark ? const Color(0xFF214A52) : Colors.white
       ..strokeWidth = 6.0;
     canvas.drawLine(
       Offset(0, size.height * 0.45),

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 
 /// Canonical dietary options supported by the OdSaathi product catalog API.
-const List<({String value, String label})> dietaryTypeOptions = [
-  (value: 'veg', label: 'Vegetarian'),
-  (value: 'non_veg', label: 'Non-vegetarian'),
-  (value: 'egg', label: 'Contains egg'),
-  (value: 'vegan', label: 'Vegan'),
+const List<({String value, String label, String labelOr})> dietaryTypeOptions = [
+  (value: 'veg', label: 'Vegetarian', labelOr: 'ଶାକାହାରୀ'),
+  (value: 'non_veg', label: 'Non-vegetarian', labelOr: 'ଆମିଷ'),
+  (value: 'egg', label: 'Contains egg', labelOr: 'ଅଣ୍ଡା ଯୁକ୍ତ'),
+  (value: 'vegan', label: 'Vegan', labelOr: 'ଭିଗାନ୍'),
 ];
 
 /// Returns true for merchant categories that support dietary classification.
@@ -15,13 +15,26 @@ bool isFoodCatalogCategory(String? slug) {
 }
 
 /// Human-readable label for a canonical `dietary_type` value.
-String? dietaryTypeLabel(String? dietaryType) {
+String? dietaryTypeLabel(String? dietaryType, {String locale = 'en'}) {
+  final isOr = locale == 'or';
   return switch (dietaryType) {
-    'veg' => 'Vegetarian',
-    'non_veg' => 'Non-vegetarian',
-    'egg' => 'Contains egg',
-    'vegan' => 'Vegan',
+    'veg' => isOr ? 'ଶାକାହାରୀ' : 'Vegetarian',
+    'non_veg' => isOr ? 'ଆମିଷ' : 'Non-vegetarian',
+    'egg' => isOr ? 'ଅଣ୍ଡା ଯୁକ୍ତ' : 'Contains egg',
+    'vegan' => isOr ? 'ଭିଗାନ୍' : 'Vegan',
     _ => null,
+  };
+}
+
+/// Compact chip label for dietary filter bars.
+String dietaryFilterShortLabel(String dietaryType, {String locale = 'en'}) {
+  final isOr = locale == 'or';
+  return switch (dietaryType) {
+    'veg' => isOr ? 'ଶାକାହାରୀ' : 'Veg',
+    'non_veg' => isOr ? 'ଆମିଷ' : 'Non-Veg',
+    'egg' => isOr ? 'ଅଣ୍ଡା ଯୁକ୍ତ' : 'Contains Egg',
+    'vegan' => isOr ? 'ଭିଗାନ୍' : 'Vegan',
+    _ => dietaryType,
   };
 }
 
@@ -37,16 +50,18 @@ class DietaryBadge extends StatelessWidget {
     this.size = 16,
     this.showLabel = false,
     this.labelStyle,
+    this.locale = 'en',
   });
 
   final String? dietaryType;
   final double size;
   final bool showLabel;
   final TextStyle? labelStyle;
+  final String locale;
 
   @override
   Widget build(BuildContext context) {
-    final label = dietaryTypeLabel(dietaryType);
+    final label = dietaryTypeLabel(dietaryType, locale: locale);
     if (label == null) return const SizedBox.shrink();
 
     final palette = context.odsaathi;
@@ -160,5 +175,70 @@ class _DietarySymbolPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _DietarySymbolPainter oldDelegate) {
     return oldDelegate.type != type || oldDelegate.color != color;
+  }
+}
+
+
+/// Horizontal multi-select / single-toggle dietary filter bar supporting
+/// Veg (`veg`), Non-Veg (`non_veg`), Contains Egg (`egg`), and Vegan (`vegan`).
+class DietaryFilterChips extends StatelessWidget {
+  const DietaryFilterChips({
+    super.key,
+    required this.selectedTypes,
+    required this.onToggle,
+    this.locale = 'en',
+    this.padding = EdgeInsets.zero,
+  });
+
+  final Set<String> selectedTypes;
+  final ValueChanged<String> onToggle;
+  final String locale;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.odsaathi;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: padding,
+      child: Row(
+        children: dietaryTypeOptions.map((opt) {
+          final isSelected = selectedTypes.contains(opt.value);
+          final accentColor = switch (opt.value) {
+            'veg' => palette.success,
+            'vegan' => const Color(0xFF15803D),
+            'egg' => palette.warning,
+            'non_veg' => OdSaathiColors.error,
+            _ => palette.accent,
+          };
+          return Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FilterChip(
+              avatar: DietaryBadge(dietaryType: opt.value, size: 14, locale: locale),
+              label: Text(
+                dietaryFilterShortLabel(opt.value, locale: locale),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: isSelected ? accentColor : palette.textPrimary,
+                ),
+              ),
+              selected: isSelected,
+              onSelected: (_) => onToggle(opt.value),
+              backgroundColor: palette.cardElevated,
+              selectedColor: accentColor.withValues(alpha: 0.14),
+              checkmarkColor: accentColor,
+              showCheckmark: false,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: BorderSide(
+                  color: isSelected ? accentColor : palette.border,
+                ),
+              ),
+            ),
+          );
+        }).toList(growable: false),
+      ),
+    );
   }
 }

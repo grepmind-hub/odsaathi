@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/business_card.dart';
+import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
 import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
 import 'package:odsaathi_mobile/core/screens/nearby_map_screen.dart';
@@ -46,6 +49,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
   bool _isOpenNow = false;
   bool _isVerifiedOnly = false;
   String _sortBy = 'distance';
+  final Set<String> _selectedDietaryTypes = {};
 
   // Quick categories for 1-tap filtering
   static const List<Map<String, String>> _quickCategories = [
@@ -587,6 +591,26 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
             Divider(height: 1, thickness: 1, color: palette.border),
           ],
 
+          // Dietary Filter Strip for Food searches
+          if (isFoodCatalogCategory(_selectedCategory)) ...[
+            Container(
+              color: palette.card,
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: DietaryFilterChips(
+                selectedTypes: _selectedDietaryTypes,
+                locale: resolveAppLocale(ref),
+                onToggle: (type) {
+                  setState(() {
+                    if (!_selectedDietaryTypes.add(type)) {
+                      _selectedDietaryTypes.remove(type);
+                    }
+                  });
+                },
+              ),
+            ),
+            Divider(height: 1, thickness: 1, color: palette.border),
+          ],
+
           // Results Header bar
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
@@ -595,8 +619,16 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
               children: [
                 Text(
                   state.isLoading
-                      ? 'Searching...'
-                      : 'Showing ${items.length} nearby places',
+                      ? AppStrings.tr(
+                          resolveAppLocale(ref),
+                          'Searching...',
+                          'ଖୋଜୁଛି...',
+                        )
+                      : AppStrings.tr(
+                          resolveAppLocale(ref),
+                          'Showing ${items.length} nearby places',
+                          'ପାଖରେ ${items.length}ଟି ସ୍ଥାନ ଦେଖାଉଛି',
+                        ),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -635,10 +667,9 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
           // Results List
           Expanded(
             child: state.isLoading && items.isEmpty
-                ? const Center(
-                    child: CircularProgressIndicator(
-                      color: OdSaathiColors.signatureTeal,
-                    ),
+                ? ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: const [SkeletonCardList(itemCount: 5)],
                   )
                 : items.isEmpty
                 ? Center(
@@ -651,7 +682,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                             width: 72,
                             height: 72,
                             decoration: BoxDecoration(
-                              color: OdSaathiColors.iceAquaWhite,
+                              color: palette.accentSurface,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Icon(

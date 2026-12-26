@@ -4,6 +4,8 @@
 
 - Work in `D:\odsaathi-code`. Treat `D:\abashyaka-hub` as the preserved migration source.
 - Follow the component decisions in [PREPARE.md](PREPARE.md) and check the [source inventory](docs/migration/phase-00-source-inventory.md) before selecting source commits or modifying migrations.
+- Track active UI/UX and Light/Dark theme progress in [Phase 08 UI/UX Tracking](docs/migration/phase-08-ui-ux-tracking.md).
+- Always preserve Light & Dark mode compatibility across Mobile (`context.odsaathi`), Customer Web, Merchant Web, and Admin Web (`odsaathi_theme` + `html.dark`).
 - Keep Flutter, Go, Customer Web, Merchant Web and Admin Web buildable through their normal entry points. Preserve dependency paths, manifests and lockfiles during source import.
 - Use OdSaathi for product and technical identifiers. Preserve ABASHYAKA wherever it identifies the registered legal business, including GST and TCS registrations, bank account records, statutory invoice issuer details, payment gateway KYC, DLT entity registration and legal agreements. Review these fields individually when replacing brand references.
 

@@ -41,6 +41,7 @@ class MetallicButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDisabled = onPressed == null || isLoading;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Semantics(
       button: true,
@@ -51,12 +52,21 @@ class MetallicButton extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
-          gradient: isDisabled
+          gradient: isLoading
               ? const LinearGradient(
                   colors: [
-                    OdSaathiColors.softGrey,
-                    OdSaathiColors.silverGlass,
+                    Color(0xFF006E75),
+                    Color(0xFF004F55),
                   ],
+                )
+              : isDisabled
+              ? LinearGradient(
+                  colors: isDark
+                      ? const [Color(0xFF173338), Color(0xFF10272B)]
+                      : const [
+                          OdSaathiColors.softGrey,
+                          OdSaathiColors.silverGlass,
+                        ],
                 )
               : OdSaathiGradients.metallicButton,
           boxShadow: isDisabled ? null : OdSaathiShadows.metallicButton,

@@ -143,12 +143,13 @@ type AdminListingActivity struct {
 }
 
 type AdminAccountAccess struct {
-	ID          string   `json:"id"`
-	PhoneE164   string   `json:"phone_e164"`
-	DisplayName string   `json:"display_name"`
-	Status      string   `json:"status"`
-	Roles       []string `json:"roles"`
-	CreatedAt   string   `json:"created_at"`
+	ID                 string   `json:"id"`
+	PhoneE164          string   `json:"phone_e164"`
+	DisplayName        string   `json:"display_name"`
+	Status             string   `json:"status"`
+	Roles              []string `json:"roles"`
+	FinancePermissions []string `json:"finance_permissions"`
+	CreatedAt          string   `json:"created_at"`
 }
 
 const primarySuperadminPhone = "+910000000000"
@@ -960,7 +961,9 @@ func (s *Service) ListUserAccess(w http.ResponseWriter, r *http.Request, adminUs
 	}
 	rows, err := s.db.QueryxContext(r.Context(), `
 		SELECT u.id::text, u.phone_e164, COALESCE(u.display_name,''), u.status,
-		       COALESCE(string_agg(ur.role, ',' ORDER BY ur.role),''), u.created_at
+		       COALESCE(string_agg(ur.role, ',' ORDER BY ur.role),''),
+		       COALESCE((SELECT string_agg(f.permission, ',' ORDER BY f.permission) FROM financial_access_grants f WHERE f.user_id=u.id AND f.revoked_at IS NULL), ''),
+		       u.created_at
 		FROM users u LEFT JOIN user_roles ur ON ur.user_id=u.id
 		WHERE ($1='' OR u.phone_e164 ILIKE '%' || $1 || '%' OR COALESCE(u.display_name,'') ILIKE '%' || $1 || '%')
 		GROUP BY u.id ORDER BY u.updated_at DESC, u.created_at DESC LIMIT 200`, search)
@@ -973,8 +976,9 @@ func (s *Service) ListUserAccess(w http.ResponseWriter, r *http.Request, adminUs
 	for rows.Next() {
 		var item AdminAccountAccess
 		var roles string
+		var financePerms string
 		var createdAt time.Time
-		if err := rows.Scan(&item.ID, &item.PhoneE164, &item.DisplayName, &item.Status, &roles, &createdAt); err != nil {
+		if err := rows.Scan(&item.ID, &item.PhoneE164, &item.DisplayName, &item.Status, &roles, &financePerms, &createdAt); err != nil {
 			writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to parse user access record.")
 			return
 		}
@@ -982,6 +986,11 @@ func (s *Service) ListUserAccess(w http.ResponseWriter, r *http.Request, adminUs
 			item.Roles = strings.Split(roles, ",")
 		} else {
 			item.Roles = []string{}
+		}
+		if financePerms != "" {
+			item.FinancePermissions = strings.Split(financePerms, ",")
+		} else {
+			item.FinancePermissions = []string{}
 		}
 		item.CreatedAt = createdAt.Format(time.RFC3339)
 		items = append(items, item)
@@ -1002,9 +1011,10 @@ func (s *Service) ListUserAccess(w http.ResponseWriter, r *http.Request, adminUs
 // This handler is mounted behind the primary-superadmin-only middleware.
 func (s *Service) SetUserAccess(w http.ResponseWriter, r *http.Request, adminUserID string) {
 	var req struct {
-		PhoneE164   string   `json:"phone_e164"`
-		DisplayName string   `json:"display_name"`
-		Roles       []string `json:"roles"`
+		PhoneE164          string    `json:"phone_e164"`
+		DisplayName        string    `json:"display_name"`
+		Roles              []string  `json:"roles"`
+		FinancePermissions *[]string `json:"finance_permissions"`
 	}
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8*1024))
 	decoder.DisallowUnknownFields()
@@ -1053,6 +1063,78 @@ func (s *Service) SetUserAccess(w http.ResponseWriter, r *http.Request, adminUse
 		if _, err = tx.ExecContext(r.Context(), `INSERT INTO user_roles(user_id,role) VALUES($1,$2)`, userID, role); err != nil {
 			writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to assign account roles.")
 			return
+		}
+	}
+	if req.FinancePermissions != nil {
+		allowedPerms := map[string]bool{
+			"finance.read":      true,
+			"finance.post":      true,
+			"finance.reverse":   true,
+			"finance.configure": true,
+		}
+		targetSet := make(map[string]bool)
+		targetList := make([]string, 0, len(*req.FinancePermissions))
+		for _, raw := range *req.FinancePermissions {
+			p := strings.TrimSpace(raw)
+			if !allowedPerms[p] {
+				writeError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Unsupported finance permission: "+p)
+				return
+			}
+			if !targetSet[p] {
+				targetSet[p] = true
+				targetList = append(targetList, p)
+			}
+		}
+		// Revoke active finance grants removed from targetList.
+		activeRows, err := tx.QueryxContext(r.Context(), `SELECT permission FROM financial_access_grants WHERE user_id=$1 AND revoked_at IS NULL`, userID)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to inspect finance permissions.")
+			return
+		}
+		currentActive := make(map[string]bool)
+		for activeRows.Next() {
+			var p string
+			if err := activeRows.Scan(&p); err == nil {
+				currentActive[p] = true
+			}
+		}
+		activeRows.Close()
+		for p := range currentActive {
+			if !targetSet[p] {
+				if _, err := tx.ExecContext(r.Context(), `UPDATE financial_access_grants SET revoked_at=now(), revoked_by=$2, revocation_reason='Updated via Admin User Access Control' WHERE user_id=$1 AND permission=$3 AND revoked_at IS NULL`, userID, adminUserID, p); err != nil {
+					writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to revoke finance permission.")
+					return
+				}
+			}
+		}
+		// Grant newly checked finance permissions with a distinct active admin as dual-control approver.
+		needGrant := false
+		for _, p := range targetList {
+			if !currentActive[p] {
+				needGrant = true
+				break
+			}
+		}
+		if needGrant {
+			var approverID string
+			if err := tx.QueryRowxContext(r.Context(), `
+				SELECT u.id::text FROM users u
+				JOIN user_roles ur ON ur.user_id=u.id AND ur.role='admin'
+				WHERE u.status='active' AND u.id <> $1 AND u.id <> $2
+				ORDER BY u.created_at ASC LIMIT 1`, userID, adminUserID).Scan(&approverID); err != nil {
+				writeError(w, http.StatusBadRequest, "DUAL_CONTROL_REQUIRED", "A second active admin account is required to approve finance permissions.")
+				return
+			}
+			for _, p := range targetList {
+				if !currentActive[p] {
+					if _, err := tx.ExecContext(r.Context(), `
+						INSERT INTO financial_access_grants(user_id,permission,granted_by,approved_by,reason)
+						VALUES($1,$2,$3,$4,'Granted via Admin User Access Control')`, userID, p, adminUserID, approverID); err != nil {
+						writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Unable to grant finance permission.")
+						return
+					}
+				}
+			}
 		}
 	}
 	if _, err = tx.ExecContext(r.Context(), `UPDATE sessions SET revoked_at=COALESCE(revoked_at,now()) WHERE user_id=$1`, userID); err != nil {

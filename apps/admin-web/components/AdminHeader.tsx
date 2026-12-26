@@ -3,6 +3,7 @@
 import React from 'react';
 import { ShieldCheck, RefreshCw, LogOut } from 'lucide-react';
 import { AdminRecordSearch, type AdminSearchRecord } from '@/components/AdminRecordSearch';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface AdminHeaderProps {
   compactOnNarrow?: boolean;
@@ -126,6 +127,8 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
               <div className="text-[10px] text-[#667085]">{adminEmail?.trim() || 'Role checked by API'}</div>
             </div>
           </div>
+
+          <ThemeToggle />
 
           <button
             onClick={onSignOut}

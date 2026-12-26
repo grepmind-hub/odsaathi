@@ -696,15 +696,15 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
             height: 38,
             decoration: BoxDecoration(
               color: isApproved
-                  ? const Color(0xFFE6F4F0)
-                  : const Color(0xFFF1F5F9),
+                  ? context.odsaathi.successSurface
+                  : context.odsaathi.cardElevated,
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.location_on_rounded,
               color: isApproved
-                  ? AppTheme.emeraldDark
-                  : const Color(0xFF94A3B8),
+                  ? context.odsaathi.success
+                  : context.odsaathi.textMuted,
               size: 20,
             ),
           ),
@@ -731,15 +731,15 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE6F4F0),
+                          color: context.odsaathi.successSurface,
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Text(
+                        child: Text(
                           'YOUR HUB',
                           style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
-                            color: AppTheme.emeraldDark,
+                            color: context.odsaathi.success,
                           ),
                         ),
                       ),
@@ -761,10 +761,10 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: isApproved
-                  ? const Color(0xFFE6F4F0)
+                  ? context.odsaathi.successSurface
                   : isDeliveryEnabled
-                  ? const Color(0xFFFEF3C7)
-                  : const Color(0xFFF1F5F9),
+                  ? context.odsaathi.warningSurface
+                  : context.odsaathi.cardElevated,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -777,10 +777,10 @@ class _RiderLocalityHubsScreenState extends State<RiderLocalityHubsScreen>
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: isApproved
-                    ? AppTheme.emeraldDark
+                    ? context.odsaathi.success
                     : isDeliveryEnabled
-                    ? AppTheme.riderAmberDark
-                    : const Color(0xFF64748B),
+                    ? context.odsaathi.warning
+                    : context.odsaathi.textSecondary,
               ),
             ),
           ),

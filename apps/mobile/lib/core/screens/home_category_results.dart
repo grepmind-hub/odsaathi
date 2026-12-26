@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:odsaathi_mobile/core/data/category_listings_data.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/providers/app_provider.dart';
@@ -13,7 +14,9 @@ import 'package:odsaathi_mobile/core/screens/pharmacy_marketplace_screen.dart';
 import 'package:odsaathi_mobile/core/screens/search_results_screen.dart';
 import 'package:odsaathi_mobile/core/screens/service_pro_screen.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
+import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 import 'package:odsaathi_mobile/features/location/location_selection_sheet.dart';
 
 typedef HomeCategoryQuery = ({String category, String city, String locality});
@@ -92,7 +95,7 @@ Future<void> refreshHomeCategory(
   await ref.read(provider.future);
 }
 
-class HomeCategoryResults extends ConsumerWidget {
+class HomeCategoryResults extends ConsumerStatefulWidget {
   const HomeCategoryResults({
     super.key,
     required this.category,
@@ -103,6 +106,14 @@ class HomeCategoryResults extends ConsumerWidget {
   final String category;
   final AppLocation location;
   final String? label;
+
+  @override
+  ConsumerState<HomeCategoryResults> createState() =>
+      _HomeCategoryResultsState();
+}
+
+class _HomeCategoryResultsState extends ConsumerState<HomeCategoryResults> {
+  final Set<String> _selectedDietaryTypes = {};
 
   static const _labels = {
     'food': 'Food & Dining',
@@ -126,14 +137,18 @@ class HomeCategoryResults extends ConsumerWidget {
   };
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    final category = widget.category;
+    final location = widget.location;
+    final locale = resolveAppLocale(ref);
     final provider = homeCategoryResultsProvider(_query(category, location));
     final results = ref.watch(provider);
-    final label = this.label ?? _labels[category] ?? category;
+    final label = widget.label ?? _labels[category] ?? category;
     final place = location.localityName.isEmpty
         ? location.cityName
         : location.localityName;
     final palette = context.odsaathi;
+    final isFood = isFoodCatalogCategory(category);
     return Padding(
       key: ValueKey('home_results_$category'),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -141,95 +156,161 @@ class HomeCategoryResults extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            place.isEmpty ? label : '$label in $place',
+            place.isEmpty
+                ? label
+                : AppStrings.tr(locale, '$label in $place', '$place ରେ $label'),
             style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(fontWeight: FontWeight.w800),
           ),
+          if (isFood) ...[
+            const SizedBox(height: 10),
+            DietaryFilterChips(
+              selectedTypes: _selectedDietaryTypes,
+              locale: locale,
+              onToggle: (type) {
+                setState(() {
+                  if (!_selectedDietaryTypes.add(type)) {
+                    _selectedDietaryTypes.remove(type);
+                  }
+                });
+              },
+            ),
+          ],
           const SizedBox(height: 12),
           results.when(
-            loading: () => const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(child: CircularProgressIndicator()),
-            ),
+            loading: () => _productCategories.contains(category)
+                ? const SkeletonProductGrid()
+                : const SkeletonCardList(itemCount: 3, cardHeight: 84),
             error: (_, _) => Column(
               children: [
-                const Text('These listings could not be loaded.'),
+                Text(
+                  AppStrings.tr(
+                    locale,
+                    'These listings could not be loaded.',
+                    'ଏହି ତାଲିକା ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।',
+                  ),
+                ),
                 TextButton(
                   onPressed: () => ref.invalidate(provider),
-                  child: const Text('Retry'),
+                  child: Text(AppStrings.tr(locale, 'Retry', 'ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ')),
                 ),
               ],
             ),
-            data: (data) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (data.products.isNotEmpty)
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final twoColumns =
-                          constraints.maxWidth >= 300 &&
-                          MediaQuery.textScalerOf(context).scale(14) <= 21;
-                      return Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
-                        children: [
-                          for (final item in data.products)
-                            SizedBox(
-                              width: twoColumns
-                                  ? (constraints.maxWidth - 12) / 2
-                                  : constraints.maxWidth,
-                              child: _LocalProductCard(
-                                product: item.product,
-                                business: item.business,
+            data: (data) {
+              final filteredProducts = _selectedDietaryTypes.isEmpty
+                  ? data.products
+                  : data.products
+                        .where(
+                          (item) => _selectedDietaryTypes.contains(
+                            item.product.dietaryType,
+                          ),
+                        )
+                        .toList(growable: false);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (filteredProducts.isNotEmpty)
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final twoColumns =
+                            constraints.maxWidth >= 300 &&
+                            MediaQuery.textScalerOf(context).scale(14) <= 21;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            for (final item in filteredProducts)
+                              SizedBox(
+                                width: twoColumns
+                                    ? (constraints.maxWidth - 12) / 2
+                                    : constraints.maxWidth,
+                                child: _LocalProductCard(
+                                  product: item.product,
+                                  business: item.business,
+                                ),
                               ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                if (data.businesses.isNotEmpty && data.products.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16, bottom: 4),
-                    child: Text(
-                      'Local businesses',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                for (final business in data.businesses.take(6))
-                  Card(
-                    child: ListTile(
-                      leading: Icon(
-                        CategoriesScreen.getCategoryIcon(category),
-                        color: palette.accent,
+                          ],
+                        );
+                      },
+                    )
+                  else if (isFood &&
+                      data.products.isNotEmpty &&
+                      _selectedDietaryTypes.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Text(
+                        AppStrings.tr(
+                          locale,
+                          'No dishes match the selected dietary filter.',
+                          'ବଛାଯାଇଥିବା ଖାଦ୍ୟ ପ୍ରକାର ଅନୁଯାୟୀ କୌଣସି ଖାଦ୍ୟ ମିଳିଲା ନାହିଁ।',
+                        ),
+                        style: TextStyle(color: palette.textSecondary),
                       ),
-                      title: Text(business.name),
-                      subtitle: Text(business.locality ?? business.city ?? ''),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => business.shouldOpenServiceProfile
-                              ? ServiceProScreen(business: business)
-                              : BusinessDetailScreen(businessId: business.id),
+                    ),
+                  if (data.businesses.isNotEmpty && data.products.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16, bottom: 4),
+                      child: Text(
+                        AppStrings.tr(
+                          locale,
+                          'Local businesses',
+                          'ସ୍ଥାନୀୟ ବ୍ୟବସାୟ',
+                        ),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                  for (final business in data.businesses.take(6))
+                    Card(
+                      child: ListTile(
+                        leading: Icon(
+                          CategoriesScreen.getCategoryIcon(category),
+                          color: palette.accent,
+                        ),
+                        title: Text(business.name),
+                        subtitle: Text(
+                          business.locality ?? business.city ?? '',
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => business.shouldOpenServiceProfile
+                                ? ServiceProScreen(business: business)
+                                : BusinessDetailScreen(businessId: business.id),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                if (data.businesses.isEmpty) ...[
-                  Text(
-                    place.isEmpty
-                        ? 'Select a locality to see local listings.'
-                        : 'No listings for this category in $place yet.',
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton(
-                      onPressed: () => LocationSelectionSheet.show(context),
-                      child: const Text('Change area'),
+                  if (data.businesses.isEmpty) ...[
+                    Text(
+                      place.isEmpty
+                          ? AppStrings.tr(
+                              locale,
+                              'Select a locality to see local listings.',
+                              'ସ୍ଥାନୀୟ ତାଲିକା ଦେଖିବା ପାଇଁ ଏକ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।',
+                            )
+                          : AppStrings.tr(
+                              locale,
+                              'No listings for this category in $place yet.',
+                              '$place ରେ ଏହି ବର୍ଗ ପାଇଁ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ତାଲିକା ନାହିଁ।',
+                            ),
                     ),
-                  ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        onPressed: () => LocationSelectionSheet.show(context),
+                        child: Text(
+                          AppStrings.tr(
+                            locale,
+                            'Change area',
+                            'ଅଞ୍ଚଳ ବଦଳାନ୍ତୁ',
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
-              ],
-            ),
+              );
+            },
           ),
           const SizedBox(height: 12),
           OutlinedButton(

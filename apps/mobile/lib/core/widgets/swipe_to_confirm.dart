@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
@@ -9,7 +10,8 @@ class OdSaathiSwipeConfirm extends StatefulWidget {
   final IconData icon;
   final Color color;
   final bool busy;
-  final VoidCallback? onConfirmed;
+  final FutureOr<void> Function()? onConfirmed;
+  final String? semanticId;
 
   const OdSaathiSwipeConfirm({
     super.key,
@@ -18,6 +20,7 @@ class OdSaathiSwipeConfirm extends StatefulWidget {
     this.icon = Icons.arrow_forward_rounded,
     this.color = OdSaathiColors.signatureTeal,
     this.busy = false,
+    this.semanticId,
   });
 
   @override
@@ -31,9 +34,24 @@ class _OdSaathiSwipeConfirmState extends State<OdSaathiSwipeConfirm> {
   @override
   void didUpdateWidget(covariant OdSaathiSwipeConfirm oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.busy && oldWidget.busy) {
+    if ((!widget.busy && oldWidget.busy) || widget.label != oldWidget.label) {
       _dragX = 0;
       _triggered = false;
+    }
+  }
+
+  Future<void> _handleConfirm() async {
+    try {
+      await widget.onConfirmed?.call();
+    } finally {
+      // Auto-reset if the caller cancelled (e.g. dismissed OTP dialog) or failed
+      // without keeping busy=true.
+      if (mounted && !widget.busy) {
+        setState(() {
+          _dragX = 0;
+          _triggered = false;
+        });
+      }
     }
   }
 
@@ -42,6 +60,7 @@ class _OdSaathiSwipeConfirmState extends State<OdSaathiSwipeConfirm> {
     final disabled = widget.busy || widget.onConfirmed == null;
 
     return Semantics(
+      identifier: widget.semanticId,
       button: true,
       label: widget.label,
       child: LayoutBuilder(
@@ -124,7 +143,7 @@ class _OdSaathiSwipeConfirmState extends State<OdSaathiSwipeConfirm> {
                                 _triggered = true;
                               });
                               HapticFeedback.heavyImpact();
-                              widget.onConfirmed?.call();
+                              unawaited(_handleConfirm());
                             } else {
                               setState(() => _dragX = 0);
                             }

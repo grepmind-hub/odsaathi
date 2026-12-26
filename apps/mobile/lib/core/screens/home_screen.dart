@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/models/customer_order.dart';
@@ -126,6 +127,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           0,
           (sum, line) => sum + line.priceHintMinor * line.quantity,
         );
+    final locale = resolveAppLocale(ref);
     return Scaffold(
       backgroundColor: context.odsaathi.canvas,
       body: SafeArea(
@@ -217,9 +219,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     [
                       SliverToBoxAdapter(
                         child: _SectionHeading(
-                          title: 'Offers near you',
-                          subtitle:
-                              'Available now in ${location.cityName.isEmpty ? 'your selected city' : location.cityName}',
+                          title: AppStrings.tr(
+                            locale,
+                            'Offers near you',
+                            'ଆପଣଙ୍କ ପାଖରେ ଅଫର୍',
+                          ),
+                          subtitle: AppStrings.tr(
+                            locale,
+                            'Available now in ${location.cityName.isEmpty ? 'your selected city' : location.cityName}',
+                            '${location.cityName.isEmpty ? 'ଆପଣଙ୍କ ବଛା ସହର' : location.cityName} ରେ ଉପଲବ୍ଧ',
+                          ),
                         ),
                       ),
                       SliverToBoxAdapter(
@@ -278,9 +287,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     [
                       SliverToBoxAdapter(
                         child: _SectionHeading(
-                          title: 'New near you',
-                          subtitle: 'Fresh products and services from local businesses',
-                          action: 'See all',
+                          title: AppStrings.tr(
+                            locale,
+                            'New near you',
+                            'ଆପଣଙ୍କ ପାଖରେ ନୂଆ',
+                          ),
+                          subtitle: AppStrings.tr(
+                            locale,
+                            'Fresh products and services from local businesses',
+                            'ସ୍ଥାନୀୟ ବ୍ୟବସାୟରୁ ନୂଆ ସାମଗ୍ରୀ ଏବଂ ସେବା',
+                          ),
+                          action: AppStrings.tr(locale, 'See all', 'ସବୁ ଦେଖନ୍ତୁ'),
                           onAction: () => Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -305,9 +322,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     [
                       SliverToBoxAdapter(
                         child: _SectionHeading(
-                          title: 'Recommended for you',
-                          subtitle: 'Picked for your locality and interests',
-                          action: 'See all',
+                          title: AppStrings.tr(
+                            locale,
+                            'Recommended for you',
+                            'ଆପଣଙ୍କ ପାଇଁ ସୁପାରିଶ',
+                          ),
+                          subtitle: AppStrings.tr(
+                            locale,
+                            'Picked for your locality and interests',
+                            'ଆପଣଙ୍କ ଅଞ୍ଚଳ ଏବଂ ପସନ୍ଦ ଅନୁଯାୟୀ ବଛାଯାଇଛି',
+                          ),
+                          action: AppStrings.tr(locale, 'See all', 'ସବୁ ଦେଖନ୍ତୁ'),
                           onAction: () => _openExplore(context),
                         ),
                       ),
@@ -321,9 +346,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     [
                       SliverToBoxAdapter(
                         child: _SectionHeading(
-                          title: 'Trending nearby',
-                          subtitle: 'Popular with neighbours this week',
-                          action: 'See all',
+                          title: AppStrings.tr(
+                            locale,
+                            'Trending nearby',
+                            'ପାଖରେ ଟ୍ରେଣ୍ଡିଂ',
+                          ),
+                          subtitle: AppStrings.tr(
+                            locale,
+                            'Popular with neighbours this week',
+                            'ଏହି ସପ୍ତାହରେ ପଡ଼ୋଶୀଙ୍କ ମଧ୍ୟରେ ଲୋକପ୍ରିୟ',
+                          ),
+                          action: AppStrings.tr(locale, 'See all', 'ସବୁ ଦେଖନ୍ତୁ'),
                           onAction: () => _openExplore(context),
                         ),
                       ),
@@ -336,8 +369,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   'buy_again' when (feedData?.buyAgain.isNotEmpty ?? false) => [
                     SliverToBoxAdapter(
                       child: _SectionHeading(
-                        title: 'Buy again',
-                        subtitle: 'Your previous orders, at current prices',
+                        title: AppStrings.tr(
+                          locale,
+                          'Buy again',
+                          'ପୁଣି କିଣନ୍ତୁ',
+                        ),
+                        subtitle: AppStrings.tr(
+                          locale,
+                          'Your previous orders, at current prices',
+                          'ଆପଣଙ୍କ ପୂର୍ବ ଅର୍ଡର, ବର୍ତ୍ତମାନର ମୂଲ୍ୟରେ',
+                        ),
                       ),
                     ),
                     _newArrivalsRail(
@@ -352,8 +393,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     [
                       SliverToBoxAdapter(
                         child: _SectionHeading(
-                          title: 'Book again',
-                          subtitle: 'Repeat a service you completed before',
+                          title: AppStrings.tr(
+                            locale,
+                            'Book again',
+                            'ପୁଣି ବୁକ୍ କରନ୍ତୁ',
+                          ),
+                          subtitle: AppStrings.tr(
+                            locale,
+                            'Repeat a service you completed before',
+                            'ପୂର୍ବରୁ ନେଇଥିବା ସେବାକୁ ପୁଣି ବୁକ୍ କରନ୍ତୁ',
+                          ),
                         ),
                       ),
                       _newArrivalsRail(
@@ -369,8 +418,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     [
                       SliverToBoxAdapter(
                         child: _SectionHeading(
-                          title: 'Recently viewed',
-                          subtitle: 'Continue exploring',
+                          title: AppStrings.tr(
+                            locale,
+                            'Recently viewed',
+                            'ସମ୍ପ୍ରତି ଦେଖାଯାଇଥିବା',
+                          ),
+                          subtitle: AppStrings.tr(
+                            locale,
+                            'Continue exploring',
+                            'ଖୋଜିବା ଜାରି ରଖନ୍ତୁ',
+                          ),
                         ),
                       ),
                       _newArrivalsRail(
@@ -384,8 +441,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   'sponsored' when sponsoredItems.isNotEmpty => [
                     SliverToBoxAdapter(
                       child: _SectionHeading(
-                        title: 'Sponsored',
-                        subtitle: 'Promoted by local businesses',
+                        title: AppStrings.tr(
+                          locale,
+                          'Sponsored',
+                          'ପ୍ରାୟୋଜିତ',
+                        ),
+                        subtitle: AppStrings.tr(
+                          locale,
+                          'Promoted by local businesses',
+                          'ସ୍ଥାନୀୟ ବ୍ୟବସାୟ ଦ୍ୱାରା ପ୍ରଚାରିତ',
+                        ),
                       ),
                     ),
                     _newArrivalsRail(

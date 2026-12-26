@@ -380,6 +380,7 @@ export interface UserAccessRecord {
   display_name: string;
   status: string;
   roles: string[];
+  finance_permissions?: string[];
   created_at: string;
 }
 
@@ -411,8 +412,18 @@ export async function getUserAccess(): Promise<{ users: UserAccessRecord[]; canM
   return { users: res.data.data ?? [], canManageRoles: res.data.meta?.can_manage_roles === true };
 }
 
-export async function saveUserAccess(phone_e164: string, display_name: string, roles: string[]): Promise<void> {
-  await api.post('/admin/user-access', { phone_e164, display_name, roles });
+export async function saveUserAccess(
+  phone_e164: string,
+  display_name: string,
+  roles: string[],
+  finance_permissions?: string[],
+): Promise<void> {
+  await api.post('/admin/user-access', {
+    phone_e164,
+    display_name,
+    roles,
+    ...(finance_permissions !== undefined ? { finance_permissions } : {}),
+  });
 }
 
 export async function getPendingBusinesses(): Promise<Business[]> {

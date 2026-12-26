@@ -992,10 +992,21 @@ class _PreviewBadge extends StatelessWidget {
           width: 46,
           height: 46,
           decoration: BoxDecoration(
-            color: _kVibrantTeal.withValues(alpha: 0.12),
+            color: palette.isDark
+                ? const Color(0xFF008C95).withValues(alpha: 0.18)
+                : _kVibrantTeal.withValues(alpha: 0.12),
             shape: BoxShape.circle,
+            border: Border.all(
+              color: palette.isDark
+                  ? const Color(0xFF008C95).withValues(alpha: 0.45)
+                  : Colors.transparent,
+            ),
           ),
-          child: Icon(icon, color: _kDeepTeal, size: 22),
+          child: Icon(
+            icon,
+            color: palette.isDark ? const Color(0xFF008C95) : _kDeepTeal,
+            size: 22,
+          ),
         ),
         const SizedBox(height: 6),
         Text(label, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: palette.textPrimary)),

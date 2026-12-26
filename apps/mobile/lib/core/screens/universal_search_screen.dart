@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
 import 'package:odsaathi_mobile/core/l10n/service_strings.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
@@ -10,6 +11,7 @@ import 'package:odsaathi_mobile/core/providers/app_provider.dart';
 import 'package:odsaathi_mobile/core/screens/business_detail_screen.dart';
 import 'package:odsaathi_mobile/core/screens/doctor_profile_screen.dart';
 import 'package:odsaathi_mobile/core/theme/odsaathi_palette.dart';
+import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
@@ -43,6 +45,7 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
   bool _searched = false;
   String? _error;
   String _filter = 'all';
+  final Set<String> _selectedDietaryTypes = {};
 
   static const _filters = [
     'all',
@@ -403,25 +406,75 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
         ),
       );
     }
-    final visibleGroups = _filter == 'all'
+    final locale = resolveAppLocale(ref);
+    final rawGroups = _filter == 'all'
         ? _groups.entries.toList()
         : _groups.entries.where((e) => e.key == _filter).toList();
+    final hasProducts = (_groups['products'] ?? const []).isNotEmpty;
+    final visibleGroups = rawGroups
+        .map((e) {
+          if (e.key != 'products' || _selectedDietaryTypes.isEmpty) return e;
+          final filtered = e.value
+              .where(
+                (item) => _selectedDietaryTypes.contains(
+                  item['dietary_type']?.toString(),
+                ),
+              )
+              .toList(growable: false);
+          return MapEntry(e.key, filtered);
+        })
+        .toList(growable: false);
     final total = visibleGroups.fold<int>(0, (sum, e) => sum + e.value.length);
     if (total == 0) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Text(
-            _t('no_results'),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: palette.textSecondary),
+      return Column(
+        children: [
+          if (hasProducts && (_filter == 'all' || _filter == 'products'))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: DietaryFilterChips(
+                selectedTypes: _selectedDietaryTypes,
+                locale: locale,
+                onToggle: (type) {
+                  setState(() {
+                    if (!_selectedDietaryTypes.add(type)) {
+                      _selectedDietaryTypes.remove(type);
+                    }
+                  });
+                },
+              ),
+            ),
+          Expanded(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Text(
+                  _t('no_results'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: palette.textSecondary),
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
       );
     }
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
+        if (hasProducts && (_filter == 'all' || _filter == 'products')) ...[
+          DietaryFilterChips(
+            selectedTypes: _selectedDietaryTypes,
+            locale: locale,
+            onToggle: (type) {
+              setState(() {
+                if (!_selectedDietaryTypes.add(type)) {
+                  _selectedDietaryTypes.remove(type);
+                }
+              });
+            },
+          ),
+          const SizedBox(height: 10),
+        ],
         for (final group in visibleGroups)
           if (group.value.isNotEmpty) ...[
             _sectionLabel(_groupTitle(group.key)),
@@ -470,14 +523,28 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
                 backgroundColor: palette.accentSurface,
                 child: Icon(_groupIcon(group), color: palette.accent, size: 20),
               ),
-        title: Text(
-          name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            color: palette.textPrimary,
-          ),
+        title: Row(
+          children: [
+            if (group == 'products' && item['dietary_type'] != null) ...[
+              DietaryBadge(
+                dietaryType: item['dietary_type']?.toString(),
+                size: 14,
+                locale: resolveAppLocale(ref),
+              ),
+              const SizedBox(width: 6),
+            ],
+            Expanded(
+              child: Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: palette.textPrimary,
+                ),
+              ),
+            ),
+          ],
         ),
         subtitle: Text(
           subtitle,

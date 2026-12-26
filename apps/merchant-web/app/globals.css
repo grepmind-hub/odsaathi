@@ -23,3 +23,77 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* OdSaathi Dark Mode Palette */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #051114;
+  color: #EEF7F8;
+}
+
+html.dark .bg-background {
+  background-color: #051114 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-surface {
+  background-color: #0A1D20 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #0F272B !important;
+}
+
+html.dark .text-slateText-main,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: #EEF7F8 !important;
+}
+
+html.dark .text-slateText-muted,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
+  color: #9AC3C7 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: #1F4A50 !important;
+}
+
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1F4A50 !important;
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']),
+html.dark select,
+html.dark textarea {
+  background-color: #0F272B;
+  color: #EEF7F8;
+  border-color: #1F4A50;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6B9499;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #133136 !important;
+}

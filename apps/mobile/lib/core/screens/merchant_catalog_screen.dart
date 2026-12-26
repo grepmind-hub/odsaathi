@@ -13,6 +13,7 @@ import 'package:odsaathi_mobile/core/widgets/odsaathi_wave_header.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_painter.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_card.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/utils/category_sample_image.dart';
 import 'package:odsaathi_mobile/core/utils/catalog_pricing.dart';
@@ -1757,9 +1758,13 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                   const SizedBox(height: 14),
 
                   if (allowDietary) ...[
-                    const Text(
-                      'Dietary type',
-                      style: TextStyle(
+                    Text(
+                      AppStrings.tr(
+                        resolveAppLocale(ref),
+                        'Dietary type',
+                        'ଖାଦ୍ୟ ପ୍ରକାର',
+                      ),
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1770,7 +1775,13 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                       runSpacing: 8,
                       children: [
                         ChoiceChip(
-                          label: const Text('Not specified'),
+                          label: Text(
+                            AppStrings.tr(
+                              resolveAppLocale(ref),
+                              'Not specified',
+                              'ନିର୍ଦ୍ଦିଷ୍ଟ ନୁହେଁ',
+                            ),
+                          ),
                           selected: selectedDietaryType == null,
                           onSelected: (_) => setModalState(
                             () => selectedDietaryType = null,
@@ -1782,6 +1793,7 @@ class _MerchantCatalogScreenState extends ConsumerState<MerchantCatalogScreen>
                               dietaryType: opt.value,
                               size: 14,
                               showLabel: true,
+                              locale: resolveAppLocale(ref),
                               labelStyle: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,

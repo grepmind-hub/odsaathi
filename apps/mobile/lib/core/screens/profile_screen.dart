@@ -6,7 +6,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:odsaathi_mobile/core/notifications/notification_permission_card.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/l10n/customer_preferences.dart';
+import 'package:odsaathi_mobile/core/l10n/healthcare_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/models/customer_address.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
@@ -1571,7 +1573,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     DropdownButtonFormField<String>(
                       initialValue: language,
                       decoration: InputDecoration(
-                        labelText: 'Preferred Language',
+                        labelText: AppStrings.tr(
+                          resolveAppLocale(ref),
+                          'Preferred Language',
+                          'ପସନ୍ଦର ଭାଷା',
+                        ),
                         prefixIcon: Icon(
                           Icons.translate_rounded,
                           color: context.odsaathi.accent,
@@ -1658,6 +1664,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     'display_name': newName,
                                     'preferred_language': language,
                                   });
+                              if (ok) {
+                                ref
+                                        .read(appLocaleOverrideProvider.notifier)
+                                        .state =
+                                    language;
+                                ref
+                                        .read(healthcareLocaleProvider.notifier)
+                                        .state =
+                                    language;
+                              }
 
                               if (newEmail.isNotEmpty) {
                                 await const FlutterSecureStorage().write(

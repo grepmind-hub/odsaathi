@@ -18,6 +18,7 @@ import 'package:odsaathi_mobile/core/screens/checkout_review_screen.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/utils/contact_actions.dart';
 import 'package:odsaathi_mobile/core/widgets/fluid_wave_background.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/widgets/dietary_badge.dart';
 import 'package:odsaathi_mobile/core/widgets/premium_network_image.dart';
 import 'package:odsaathi_mobile/core/widgets/visiting_doctors_section.dart';
@@ -50,7 +51,7 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
 
   // Cart State for Food & Multi-Item Ordering
   String _selectedFoodCategory = 'All';
-  bool _vegOnly = false;
+  final Set<String> _selectedDietaryTypes = {};
 
   // Custom User Submitted Reviews
   final List<Map<String, dynamic>> _customReviews = [];
@@ -1772,7 +1773,8 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
       if (_selectedFoodCategory != 'All' && cat != _selectedFoodCategory) {
         return false;
       }
-      if (_vegOnly && !p.isVeg) {
+      if (_selectedDietaryTypes.isNotEmpty &&
+          !_selectedDietaryTypes.contains(p.dietaryType)) {
         return false;
       }
       return true;
@@ -1792,44 +1794,20 @@ class _BusinessDetailScreenState extends ConsumerState<BusinessDetailScreen>
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                // Veg Only Toggle Chip
+                // Dietary Type Filter Chips (Veg, Non-Veg, Contains Egg, Vegan)
                 if (isFood) ...[
-                  FilterChip(
-                    avatar: Container(
-                      width: 14,
-                      height: 14,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: context.odsaathi.success,
-                          width: 1.5,
-                        ),
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                      child: Center(
-                        child: CircleAvatar(
-                          radius: 3,
-                          backgroundColor: context.odsaathi.success,
-                        ),
-                      ),
-                    ),
-                    label: const Text(
-                      'Veg Only',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    selected: _vegOnly,
-                    onSelected: (val) => setState(() => _vegOnly = val),
-                    backgroundColor: context.odsaathi.cardElevated,
-                    selectedColor: context.odsaathi.successSurface,
-                    checkmarkColor: context.odsaathi.success,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      side: BorderSide(color: context.odsaathi.border),
-                    ),
+                  DietaryFilterChips(
+                    selectedTypes: _selectedDietaryTypes,
+                    locale: resolveAppLocale(ref),
+                    onToggle: (type) {
+                      setState(() {
+                        if (!_selectedDietaryTypes.add(type)) {
+                          _selectedDietaryTypes.remove(type);
+                        }
+                      });
+                    },
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 4),
                 ],
                 ...categories.map((cat) {
                   final isSelected = _selectedFoodCategory == cat;

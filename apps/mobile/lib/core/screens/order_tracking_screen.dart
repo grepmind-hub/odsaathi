@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:odsaathi_mobile/core/l10n/app_strings.dart';
 import 'package:odsaathi_mobile/core/models/business.dart';
 import 'package:odsaathi_mobile/core/models/customer_order.dart';
 import 'package:odsaathi_mobile/core/network/api_client.dart';
@@ -18,6 +19,7 @@ import 'package:odsaathi_mobile/core/screens/customer_cart_screen.dart';
 import 'package:odsaathi_mobile/core/screens/order_payment_card.dart';
 import 'package:odsaathi_mobile/core/theme/app_theme.dart';
 import 'package:odsaathi_mobile/core/widgets/category_placeholder.dart';
+import 'package:odsaathi_mobile/core/widgets/skeleton_loader.dart';
 
 part 'order_tracking/order_timeline_widgets.dart';
 
@@ -420,15 +422,33 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
   }
 
   Widget _buildScreen(BuildContext context) {
+    final locale = resolveAppLocale(ref);
     if (_loading && _order == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        backgroundColor: context.odsaathi.canvas,
+        appBar: AppBar(
+          title: Text(AppStrings.tr(locale, 'Order details', 'ଅର୍ଡର ବିବରଣୀ')),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: const [SkeletonCardList()],
+        ),
+      );
     }
     if (_order == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Order details')),
+        appBar: AppBar(
+          title: Text(AppStrings.tr(locale, 'Order details', 'ଅର୍ଡର ବିବରଣୀ')),
+        ),
         body: _LoadFailure(
           notFound: _notFound,
-          message: _error ?? 'Order details could not be loaded.',
+          message:
+              _error ??
+              AppStrings.tr(
+                locale,
+                'Order details could not be loaded.',
+                'ଅର୍ଡର ବିବରଣୀ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।',
+              ),
           onRetry: () => _loadOrder(),
         ),
       );
@@ -440,18 +460,18 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
         leading: Navigator.canPop(context)
             ? IconButton(
                 icon: const Icon(Icons.arrow_back_rounded),
-                tooltip: 'Back',
+                tooltip: AppStrings.tr(locale, 'Back', 'ପଛକୁ'),
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
-        title: const Text('Order details'),
+        title: Text(AppStrings.tr(locale, 'Order details', 'ଅର୍ଡର ବିବରଣୀ')),
         elevation: 0,
         backgroundColor: context.odsaathi.card,
         foregroundColor: context.odsaathi.textPrimary,
         actions: [
           IconButton(
             onPressed: _loading ? null : () => _loadOrder(),
-            tooltip: 'Refresh order',
+            tooltip: AppStrings.tr(locale, 'Refresh order', 'ଅର୍ଡର ରିଫ୍ରେସ୍ କରନ୍ତୁ'),
             icon: const Icon(Icons.refresh_rounded),
           ),
         ],
@@ -503,9 +523,16 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.key_rounded, size: 18),
-                  label: const Text(
-                    'Show delivery verification code',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  label: Semantics(
+                    identifier: 'btn_customer_show_delivery_code',
+                    child: Text(
+                      AppStrings.tr(
+                        locale,
+                        'Show delivery verification code',
+                        'ଡେଲିଭରି ଯାଞ୍ଚ କୋଡ୍ ଦେଖାନ୍ତୁ',
+                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),
